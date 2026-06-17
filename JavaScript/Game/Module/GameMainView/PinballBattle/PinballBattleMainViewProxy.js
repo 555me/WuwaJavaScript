@@ -1,32 +1,50 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PinballBattleMainViewProxy = void 0;
-const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
-    UiLayerType_1 = require("../../../Ui/Define/UiLayerType"),
-    UiModel_1 = require("../../../Ui/UiModel"),
-    ActivityControllerHolder_1 = require("../../Activity/ActivityControllerHolder"),
-    GameMainViewProxy_1 = require("../GameMainViewProxy"),
-    PinballBattleMainBattlePanel_1 = require("./ChildPanel/Battle/PinballBattleMainBattlePanel");
-class PinballBattleMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy {
-    constructor() {
-        super(...arguments), this.BattlePanel = void 0
+});
+exports.PinballBattleMainViewProxy = void 0;
+const CustomPromise_1 = require("../../../../Core/Common/CustomPromise");
+UiLayerType_1 = require("../../../Ui/Define/UiLayerType");
+UiModel_1 = require("../../../Ui/UiModel");
+ActivityControllerHolder_1 = require("../../Activity/ActivityControllerHolder");
+GameMainViewProxy_1 = require("../GameMainViewProxy");
+PinballBattleMainBattlePanel_1 = require("./ChildPanel/Battle/PinballBattleMainBattlePanel");
+class PinballBattleMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.BattlePanel = void 0
     }
-    ShouldCreateJoystickPanel() {
+    ShouldCreateJoystickPanel()
+    {
+
         return !1
     }
-    async OnBeforeStartAsync() {
+    async OnBeforeStartAsync()
+    {
+
         await Promise.all([this.uCC()])
     }
-    OnStart() {
+    OnStart()
+    {
+
         this.BattlePanel.GetOriginalItem()?.SetAsFirstHierarchy()
     }
-    async uCC() {
-        this.BattlePanel = await this.CreateChildPanel("UiItem_FlipperMainBattle", this.View.GetContentPanel(), PinballBattleMainBattlePanel_1.PinballBattleMainBattlePanel, !0, !0, 45)
+    async uCC()
+    {
+
+        this.BattlePanel = await this.CreateChildPanel("UiItem_FlipperMainBattle"; this.View.GetContentPanel(), PinballBattleMainBattlePanel_1.PinballBattleMainBattlePanel, !0, !0, 45)
     }
-    async OnPlayingHideSequenceAsync() {
+    async OnPlayingHideSequenceAsync()
+    {
+
         var e;
-        UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal) === this.View && this.View.GetActive() && (this.BattlePanel.PlaySequence("Switch_Out"), e = new CustomPromise_1.CustomPromise, ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenBubbleView(e), await e.Promise)
+        UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal) === this.View && this.View.GetActive() && (this.BattlePanel.PlaySequence("Switch_Out"); e = new CustomPromise_1.CustomPromise, ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenBubbleView(e), await e.Promise)
     }
 }
 exports.PinballBattleMainViewProxy = PinballBattleMainViewProxy;

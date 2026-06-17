@@ -1,537 +1,838 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TrapDefenseActivity = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    IntArray_1 = require("./SubType/IntArray");
-class TrapDefenseActivity {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.TrapDefenseActivity = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+IntArray_1 = require("./SubType/IntArray");
+class TrapDefenseActivity
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get InstId() {
+    get InstId()
+    {
+
         return this.instid()
     }
-    get ModeType() {
+    get ModeType()
+    {
+
         return this.modetype()
     }
-    get GroupId() {
+    get GroupId()
+    {
+
         return this.groupid()
     }
-    get LevelGaining() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.levelgainingLength(), this.levelgaining, this)
+    get LevelGaining()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.levelgainingLength(); this.levelgaining, this)
     }
-    get OpenDay() {
+    get OpenDay()
+    {
+
         return this.openday()
     }
-    get OpenCondition() {
+    get OpenCondition()
+    {
+
         return this.opencondition()
     }
-    get NextId() {
+    get NextId()
+    {
+
         return this.nextid()
     }
-    get StarRatingConditions() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.starratingconditionsLength(), this.starratingconditions, this)
+    get StarRatingConditions()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.starratingconditionsLength(); this.starratingconditions, this)
     }
-    get RewardStarLimit() {
+    get RewardStarLimit()
+    {
+
         return this.rewardstarlimit()
     }
-    get RewardMoneyCount() {
+    get RewardMoneyCount()
+    {
+
         return this.rewardmoneycount()
     }
-    get RewardBuildingTypes() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.rewardbuildingtypesLength(), this.rewardbuildingtypes, this)
+    get RewardBuildingTypes()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.rewardbuildingtypesLength(); this.rewardbuildingtypes, this)
     }
-    get RewardAuxiliaryTypes() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.rewardauxiliarytypesLength(), this.rewardauxiliarytypes, this)
+    get RewardAuxiliaryTypes()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.rewardauxiliarytypesLength(); this.rewardauxiliarytypes, this)
     }
-    get RewardBd() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.rewardbdLength(), this.rewardbd, this)
+    get RewardBd()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.rewardbdLength(); this.rewardbd, this)
     }
-    get InitHealth() {
+    get InitHealth()
+    {
+
         return this.inithealth()
     }
-    get InitGold() {
+    get InitGold()
+    {
+
         return this.initgold()
     }
-    get InitMaxBuildingCount() {
+    get InitMaxBuildingCount()
+    {
+
         return this.initmaxbuildingcount()
     }
-    get AuxiliarySummonCfgId() {
+    get AuxiliarySummonCfgId()
+    {
+
         return this.auxiliarysummoncfgid()
     }
-    get DefaultBuildingType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.defaultbuildingtypeLength(), this.defaultbuildingtype, this)
+    get DefaultBuildingType()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.defaultbuildingtypeLength(); this.defaultbuildingtype, this)
     }
-    get DefaultAuxiliaryType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.defaultauxiliarytypeLength(), this.defaultauxiliarytype, this)
+    get DefaultAuxiliaryType()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.defaultauxiliarytypeLength(); this.defaultauxiliarytype, this)
     }
-    get ForceBuildingType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.forcebuildingtypeLength(), this.forcebuildingtype, this)
+    get ForceBuildingType()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.forcebuildingtypeLength(); this.forcebuildingtype, this)
     }
-    get ForceAuxiliaryType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.forceauxiliarytypeLength(), this.forceauxiliarytype, this)
+    get ForceAuxiliaryType()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.forceauxiliarytypeLength(); this.forceauxiliarytype, this)
     }
-    get RecommendBuildingType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.recommendbuildingtypeLength(), this.recommendbuildingtype, this)
+    get RecommendBuildingType()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.recommendbuildingtypeLength(); this.recommendbuildingtype, this)
     }
-    get RecommendAuxiliaryType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.recommendauxiliarytypeLength(), this.recommendauxiliarytype, this)
+    get RecommendAuxiliaryType()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.recommendauxiliarytypeLength(); this.recommendauxiliarytype, this)
     }
-    get BaseEquipCount() {
+    get BaseEquipCount()
+    {
+
         return this.baseequipcount()
     }
-    get BaseAuxiliaryCount() {
+    get BaseAuxiliaryCount()
+    {
+
         return this.baseauxiliarycount()
     }
-    get BaseResolvePolluteCount() {
+    get BaseResolvePolluteCount()
+    {
+
         return this.baseresolvepollutecount()
     }
-    get Difficulty() {
+    get Difficulty()
+    {
+
         return this.difficulty()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get LevelNameImage() {
+    get LevelNameImage()
+    {
+
         return this.levelnameimage()
     }
-    get LevelImage() {
+    get LevelImage()
+    {
+
         return this.levelimage()
     }
-    get ResultImage() {
+    get ResultImage()
+    {
+
         return this.resultimage()
     }
-    get DifficultyDesc() {
+    get DifficultyDesc()
+    {
+
         return this.difficultydesc()
     }
-    get DifficultyDescArgs() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.difficultydescargsLength(), this.difficultydescargs, this)
+    get DifficultyDescArgs()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.difficultydescargsLength(); this.difficultydescargs, this)
     }
-    get LockDesc() {
+    get LockDesc()
+    {
+
         return this.lockdesc()
     }
-    get TargetDesc() {
+    get TargetDesc()
+    {
+
         return this.targetdesc()
     }
-    get RewardDrop() {
+    get RewardDrop()
+    {
+
         return this.rewarddrop()
     }
-    get RewardDesc() {
+    get RewardDesc()
+    {
+
         return this.rewarddesc()
     }
-    get UseBdList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.usebdlistLength(), this.usebdlist, this)
+    get UseBdList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.usebdlistLength(); this.usebdlist, this)
     }
-    get GuranteeDraw() {
+    get GuranteeDraw()
+    {
+
         return this.guranteedraw()
     }
-    get MonsterWaveMainId() {
+    get MonsterWaveMainId()
+    {
+
         return this.monsterwavemainid()
     }
-    get LoopStartWaveId() {
+    get LoopStartWaveId()
+    {
+
         return this.loopstartwaveid()
     }
-    get LoopStartWaveDesc() {
+    get LoopStartWaveDesc()
+    {
+
         return this.loopstartwavedesc()
     }
-    get SplineList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.splinelistLength(), this.splinelist, this)
+    get SplineList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.splinelistLength(); this.splinelist, this)
     }
-    get LevelMapUiShow() {
+    get LevelMapUiShow()
+    {
+
         return this.levelmapuishow()
     }
-    get UnlockLevelNeedStar() {
+    get UnlockLevelNeedStar()
+    {
+
         return this.unlocklevelneedstar()
     }
-    get NeedStarWhenPause() {
+    get NeedStarWhenPause()
+    {
+
         return this.needstarwhenpause()
     }
-    get IsCanSave() {
+    get IsCanSave()
+    {
+
         return this.iscansave()
     }
-    get WorldKillZ() {
+    get WorldKillZ()
+    {
+
         return this.worldkillz()
     }
-    get ObstacleSegments() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.obstaclesegmentsLength(), this.obstaclesegments, this)
+    get ObstacleSegments()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.obstaclesegmentsLength(); this.obstaclesegments, this)
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsTrapDefenseActivity(t, i) {
+    static getRootAsTrapDefenseActivity(t, i)
+    {
+
         return (i || new TrapDefenseActivity).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    instid() {
+    instid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    modetype() {
+    modetype()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    groupid() {
+    groupid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetLevelgainingAt(t) {
+    GetLevelgainingAt(t)
+    {
+
         return this.levelgaining(t)
     }
-    levelgaining(t) {
+    levelgaining(t)
+    {
+
         var i = this.J7.__offset(this.z7, 14);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    levelgainingLength() {
+    levelgainingLength()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    levelgainingArray() {
+    levelgainingArray()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    openday() {
+    openday()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    opencondition() {
+    opencondition()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    nextid() {
+    nextid()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetStarratingconditionsAt(t, i) {
+    GetStarratingconditionsAt(t, i)
+    {
+
         return this.starratingconditions(t)
     }
-    starratingconditions(t, i) {
+    starratingconditions(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 22);
-        return s ? (i || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    starratingconditionsLength() {
+    starratingconditionsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    rewardstarlimit() {
+    rewardstarlimit()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    rewardmoneycount() {
+    rewardmoneycount()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetRewardbuildingtypesAt(t) {
+    GetRewardbuildingtypesAt(t)
+    {
+
         return this.rewardbuildingtypes(t)
     }
-    rewardbuildingtypes(t) {
+    rewardbuildingtypes(t)
+    {
+
         var i = this.J7.__offset(this.z7, 28);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    rewardbuildingtypesLength() {
+    rewardbuildingtypesLength()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    rewardbuildingtypesArray() {
+    rewardbuildingtypesArray()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetRewardauxiliarytypesAt(t) {
+    GetRewardauxiliarytypesAt(t)
+    {
+
         return this.rewardauxiliarytypes(t)
     }
-    rewardauxiliarytypes(t) {
+    rewardauxiliarytypes(t)
+    {
+
         var i = this.J7.__offset(this.z7, 30);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    rewardauxiliarytypesLength() {
+    rewardauxiliarytypesLength()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    rewardauxiliarytypesArray() {
+    rewardauxiliarytypesArray()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetRewardbdAt(t) {
+    GetRewardbdAt(t)
+    {
+
         return this.rewardbd(t)
     }
-    rewardbd(t) {
+    rewardbd(t)
+    {
+
         var i = this.J7.__offset(this.z7, 32);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    rewardbdLength() {
+    rewardbdLength()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    rewardbdArray() {
+    rewardbdArray()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    inithealth() {
+    inithealth()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    initgold() {
+    initgold()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    initmaxbuildingcount() {
+    initmaxbuildingcount()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    auxiliarysummoncfgid() {
+    auxiliarysummoncfgid()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetDefaultbuildingtypeAt(t) {
+    GetDefaultbuildingtypeAt(t)
+    {
+
         return this.defaultbuildingtype(t)
     }
-    defaultbuildingtype(t) {
+    defaultbuildingtype(t)
+    {
+
         var i = this.J7.__offset(this.z7, 42);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    defaultbuildingtypeLength() {
+    defaultbuildingtypeLength()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    defaultbuildingtypeArray() {
+    defaultbuildingtypeArray()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetDefaultauxiliarytypeAt(t) {
+    GetDefaultauxiliarytypeAt(t)
+    {
+
         return this.defaultauxiliarytype(t)
     }
-    defaultauxiliarytype(t) {
+    defaultauxiliarytype(t)
+    {
+
         var i = this.J7.__offset(this.z7, 44);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    defaultauxiliarytypeLength() {
+    defaultauxiliarytypeLength()
+    {
+
         var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    defaultauxiliarytypeArray() {
+    defaultauxiliarytypeArray()
+    {
+
         var t = this.J7.__offset(this.z7, 44);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetForcebuildingtypeAt(t) {
+    GetForcebuildingtypeAt(t)
+    {
+
         return this.forcebuildingtype(t)
     }
-    forcebuildingtype(t) {
+    forcebuildingtype(t)
+    {
+
         var i = this.J7.__offset(this.z7, 46);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    forcebuildingtypeLength() {
+    forcebuildingtypeLength()
+    {
+
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    forcebuildingtypeArray() {
+    forcebuildingtypeArray()
+    {
+
         var t = this.J7.__offset(this.z7, 46);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetForceauxiliarytypeAt(t) {
+    GetForceauxiliarytypeAt(t)
+    {
+
         return this.forceauxiliarytype(t)
     }
-    forceauxiliarytype(t) {
+    forceauxiliarytype(t)
+    {
+
         var i = this.J7.__offset(this.z7, 48);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    forceauxiliarytypeLength() {
+    forceauxiliarytypeLength()
+    {
+
         var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    forceauxiliarytypeArray() {
+    forceauxiliarytypeArray()
+    {
+
         var t = this.J7.__offset(this.z7, 48);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetRecommendbuildingtypeAt(t) {
+    GetRecommendbuildingtypeAt(t)
+    {
+
         return this.recommendbuildingtype(t)
     }
-    recommendbuildingtype(t) {
+    recommendbuildingtype(t)
+    {
+
         var i = this.J7.__offset(this.z7, 50);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    recommendbuildingtypeLength() {
+    recommendbuildingtypeLength()
+    {
+
         var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    recommendbuildingtypeArray() {
+    recommendbuildingtypeArray()
+    {
+
         var t = this.J7.__offset(this.z7, 50);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetRecommendauxiliarytypeAt(t) {
+    GetRecommendauxiliarytypeAt(t)
+    {
+
         return this.recommendauxiliarytype(t)
     }
-    recommendauxiliarytype(t) {
+    recommendauxiliarytype(t)
+    {
+
         var i = this.J7.__offset(this.z7, 52);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    recommendauxiliarytypeLength() {
+    recommendauxiliarytypeLength()
+    {
+
         var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    recommendauxiliarytypeArray() {
+    recommendauxiliarytypeArray()
+    {
+
         var t = this.J7.__offset(this.z7, 52);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    baseequipcount() {
+    baseequipcount()
+    {
+
         var t = this.J7.__offset(this.z7, 54);
         return t ? this.J7.readInt32(this.z7 + t) : 3
     }
-    baseauxiliarycount() {
+    baseauxiliarycount()
+    {
+
         var t = this.J7.__offset(this.z7, 56);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    baseresolvepollutecount() {
+    baseresolvepollutecount()
+    {
+
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    difficulty() {
+    difficulty()
+    {
+
         var t = this.J7.__offset(this.z7, 60);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 62),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    name(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 62);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    levelnameimage(t) {
-        var i = this.J7.__offset(this.z7, 64),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    levelnameimage(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 64);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    levelimage(t) {
-        var i = this.J7.__offset(this.z7, 66),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    levelimage(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 66);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    resultimage(t) {
-        var i = this.J7.__offset(this.z7, 68),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    resultimage(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 68);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    difficultydesc(t) {
-        var i = this.J7.__offset(this.z7, 70),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    difficultydesc(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 70);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetDifficultydescargsAt(t) {
+    GetDifficultydescargsAt(t)
+    {
+
         return this.difficultydescargs(t)
     }
-    difficultydescargs(t, i) {
-        var s = this.J7.__offset(this.z7, 72),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    difficultydescargs(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 72);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    difficultydescargsLength() {
+    difficultydescargsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 72);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    lockdesc(t) {
-        var i = this.J7.__offset(this.z7, 74),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    lockdesc(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 74);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    targetdesc(t) {
-        var i = this.J7.__offset(this.z7, 76),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    targetdesc(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 76);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    rewarddrop() {
+    rewarddrop()
+    {
+
         var t = this.J7.__offset(this.z7, 78);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rewarddesc(t) {
-        var i = this.J7.__offset(this.z7, 80),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    rewarddesc(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 80);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetUsebdlistAt(t) {
+    GetUsebdlistAt(t)
+    {
+
         return this.usebdlist(t)
     }
-    usebdlist(t) {
+    usebdlist(t)
+    {
+
         var i = this.J7.__offset(this.z7, 82);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    usebdlistLength() {
+    usebdlistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 82);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    usebdlistArray() {
+    usebdlistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 82);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    guranteedraw() {
+    guranteedraw()
+    {
+
         var t = this.J7.__offset(this.z7, 84);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    monsterwavemainid() {
+    monsterwavemainid()
+    {
+
         var t = this.J7.__offset(this.z7, 86);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    loopstartwaveid() {
+    loopstartwaveid()
+    {
+
         var t = this.J7.__offset(this.z7, 88);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    loopstartwavedesc(t) {
-        var i = this.J7.__offset(this.z7, 90),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    loopstartwavedesc(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 90);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetSplinelistAt(t) {
+    GetSplinelistAt(t)
+    {
+
         return this.splinelist(t)
     }
-    splinelist(t) {
+    splinelist(t)
+    {
+
         var i = this.J7.__offset(this.z7, 92);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    splinelistLength() {
+    splinelistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 92);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    splinelistArray() {
+    splinelistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 92);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    levelmapuishow(t) {
-        var i = this.J7.__offset(this.z7, 94),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    levelmapuishow(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 94);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    unlocklevelneedstar() {
+    unlocklevelneedstar()
+    {
+
         var t = this.J7.__offset(this.z7, 96);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    needstarwhenpause() {
+    needstarwhenpause()
+    {
+
         var t = this.J7.__offset(this.z7, 98);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    iscansave() {
+    iscansave()
+    {
+
         var t = this.J7.__offset(this.z7, 100);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    worldkillz() {
+    worldkillz()
+    {
+
         var t = this.J7.__offset(this.z7, 102);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetObstaclesegmentsAt(t, i) {
+    GetObstaclesegmentsAt(t, i)
+    {
+
         return this.obstaclesegments(t)
     }
-    obstaclesegments(t, i) {
+    obstaclesegments(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 104);
-        return s ? (i || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    obstaclesegmentsLength() {
+    obstaclesegmentsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 104);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }

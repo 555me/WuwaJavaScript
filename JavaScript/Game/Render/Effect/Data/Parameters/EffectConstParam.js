@@ -1,10 +1,17 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
 });
-class EffectConstParameter {
-    constructor(t, e) {
-        this.Name = t, this.Value = e
+class EffectConstParameter
+{
+
+    constructor(t, e)
+    {
+
+        this.Name = t;
+        this.Value = e
     }
 }
 exports.default = EffectConstParameter;

@@ -1,79 +1,128 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RegressQuest = void 0;
+});
+exports.RegressQuest = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class RegressQuest {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class RegressQuest
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get TaskType() {
+    get TaskType()
+    {
+
         return this.tasktype()
     }
-    get TargetName() {
+    get TargetName()
+    {
+
         return this.targetname()
     }
-    get TaskSubType() {
+    get TaskSubType()
+    {
+
         return this.tasksubtype()
     }
-    get AccessPathId() {
+    get AccessPathId()
+    {
+
         return this.accesspathid()
     }
-    get TargetReward() {
+    get TargetReward()
+    {
+
         return this.targetreward()
     }
-    get ProgressType() {
+    get ProgressType()
+    {
+
         return this.progresstype()
     }
-    get Grade() {
+    get Grade()
+    {
+
         return this.grade()
     }
-    get Version() {
+    get Version()
+    {
+
         return this.version()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsRegressQuest(t, s) {
+    static getRootAsRegressQuest(t, s)
+    {
+
         return (s || new RegressQuest).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    tasktype() {
+    tasktype()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 2
     }
-    targetname(t) {
-        var s = this.J7.__offset(this.z7, 8),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    targetname(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 8);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    tasksubtype() {
+    tasksubtype()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    accesspathid() {
+    accesspathid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    targetreward() {
+    targetreward()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    progresstype() {
+    progresstype()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    grade() {
+    grade()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    version() {
+    version()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

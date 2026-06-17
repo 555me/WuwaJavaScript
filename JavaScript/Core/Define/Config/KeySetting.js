@@ -1,275 +1,430 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.KeySetting = void 0;
+});
+exports.KeySetting = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class KeySetting {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class KeySetting
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get TypeId() {
+    get TypeId()
+    {
+
         return this.typeid()
     }
-    get ExclusiveType() {
+    get ExclusiveType()
+    {
+
         return this.exclusivetype()
     }
-    get InputControllerType() {
+    get InputControllerType()
+    {
+
         return this.inputcontrollertype()
     }
-    get SortId() {
+    get SortId()
+    {
+
         return this.sortid()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get OpenViewType() {
+    get OpenViewType()
+    {
+
         return this.openviewtype()
     }
-    get ButtonTextId() {
+    get ButtonTextId()
+    {
+
         return this.buttontextid()
     }
-    get ActionOrAxis() {
+    get ActionOrAxis()
+    {
+
         return this.actionoraxis()
     }
-    get ActionOrAxisName() {
+    get ActionOrAxisName()
+    {
+
         return this.actionoraxisname()
     }
-    get CanCombination() {
+    get CanCombination()
+    {
+
         return this.cancombination()
     }
-    get PcKeyIndex() {
+    get PcKeyIndex()
+    {
+
         return this.pckeyindex()
     }
-    get XBoxKeyIndex() {
+    get XBoxKeyIndex()
+    {
+
         return this.xboxkeyindex()
     }
-    get ConnectedKeySettingId() {
+    get ConnectedKeySettingId()
+    {
+
         return this.connectedkeysettingid()
     }
-    get ConnectedKeySettingIdList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.connectedkeysettingidlistLength(), this.connectedkeysettingidlist, this)
+    get ConnectedKeySettingIdList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.connectedkeysettingidlistLength(); this.connectedkeysettingidlist, this)
     }
-    get PcAxisValue() {
+    get PcAxisValue()
+    {
+
         return this.pcaxisvalue()
     }
-    get XBoxAxisValue() {
+    get XBoxAxisValue()
+    {
+
         return this.xboxaxisvalue()
     }
-    get IsLock() {
+    get IsLock()
+    {
+
         return this.islock()
     }
-    get BothActionName() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.bothactionnameLength(), this.bothactionname, this)
+    get BothActionName()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.bothactionnameLength(); this.bothactionname, this)
     }
-    get BothActionSyncAllExclusive() {
+    get BothActionSyncAllExclusive()
+    {
+
         return this.bothactionsyncallexclusive()
     }
-    get IsCheckSameKey() {
+    get IsCheckSameKey()
+    {
+
         return this.ischecksamekey()
     }
-    get CanDisable() {
+    get CanDisable()
+    {
+
         return this.candisable()
     }
-    get AllowKeys() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.allowkeysLength(), this.allowkeys, this)
+    get AllowKeys()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.allowkeysLength(); this.allowkeys, this)
     }
-    get AllowMainKeys() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.allowmainkeysLength(), this.allowmainkeys, this)
+    get AllowMainKeys()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.allowmainkeysLength(); this.allowmainkeys, this)
     }
-    get AllowSecondKeys() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.allowsecondkeysLength(), this.allowsecondkeys, this)
+    get AllowSecondKeys()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.allowsecondkeysLength(); this.allowsecondkeys, this)
     }
-    get AllowKeysPool() {
+    get AllowKeysPool()
+    {
+
         return this.allowkeyspool()
     }
-    get AllowMainKeysPool() {
+    get AllowMainKeysPool()
+    {
+
         return this.allowmainkeyspool()
     }
-    get AllowSecondKeysPool() {
+    get AllowSecondKeysPool()
+    {
+
         return this.allowsecondkeyspool()
     }
-    get DetailTextId() {
+    get DetailTextId()
+    {
+
         return this.detailtextid()
     }
-    get OnlyWorkNotShow() {
+    get OnlyWorkNotShow()
+    {
+
         return this.onlyworknotshow()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsKeySetting(t, i) {
+    static getRootAsKeySetting(t, i)
+    {
+
         return (i || new KeySetting).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    typeid() {
+    typeid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    exclusivetype() {
+    exclusivetype()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    inputcontrollertype() {
+    inputcontrollertype()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sortid() {
+    sortid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    name(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    openviewtype() {
+    openviewtype()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    buttontextid(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    buttontextid(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    actionoraxis() {
+    actionoraxis()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    actionoraxisname(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    actionoraxisname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    cancombination() {
+    cancombination()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    pckeyindex() {
+    pckeyindex()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    xboxkeyindex() {
+    xboxkeyindex()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    connectedkeysettingid() {
+    connectedkeysettingid()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetConnectedkeysettingidlistAt(t) {
+    GetConnectedkeysettingidlistAt(t)
+    {
+
         return this.connectedkeysettingidlist(t)
     }
-    connectedkeysettingidlist(t) {
+    connectedkeysettingidlist(t)
+    {
+
         var i = this.J7.__offset(this.z7, 32);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    connectedkeysettingidlistLength() {
+    connectedkeysettingidlistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    connectedkeysettingidlistArray() {
+    connectedkeysettingidlistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    pcaxisvalue() {
+    pcaxisvalue()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    xboxaxisvalue() {
+    xboxaxisvalue()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    islock() {
+    islock()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    GetBothactionnameAt(t) {
+    GetBothactionnameAt(t)
+    {
+
         return this.bothactionname(t)
     }
-    bothactionname(t, i) {
-        var s = this.J7.__offset(this.z7, 40),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    bothactionname(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 40);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    bothactionnameLength() {
+    bothactionnameLength()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    bothactionsyncallexclusive() {
+    bothactionsyncallexclusive()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    ischecksamekey() {
+    ischecksamekey()
+    {
+
         var t = this.J7.__offset(this.z7, 44);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    candisable() {
+    candisable()
+    {
+
         var t = this.J7.__offset(this.z7, 46);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    GetAllowkeysAt(t) {
+    GetAllowkeysAt(t)
+    {
+
         return this.allowkeys(t)
     }
-    allowkeys(t, i) {
-        var s = this.J7.__offset(this.z7, 48),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    allowkeys(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 48);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    allowkeysLength() {
+    allowkeysLength()
+    {
+
         var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetAllowmainkeysAt(t) {
+    GetAllowmainkeysAt(t)
+    {
+
         return this.allowmainkeys(t)
     }
-    allowmainkeys(t, i) {
-        var s = this.J7.__offset(this.z7, 50),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    allowmainkeys(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 50);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    allowmainkeysLength() {
+    allowmainkeysLength()
+    {
+
         var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetAllowsecondkeysAt(t) {
+    GetAllowsecondkeysAt(t)
+    {
+
         return this.allowsecondkeys(t)
     }
-    allowsecondkeys(t, i) {
-        var s = this.J7.__offset(this.z7, 52),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    allowsecondkeys(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 52);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    allowsecondkeysLength() {
+    allowsecondkeysLength()
+    {
+
         var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    allowkeyspool(t) {
-        var i = this.J7.__offset(this.z7, 54),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    allowkeyspool(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 54);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    allowmainkeyspool(t) {
-        var i = this.J7.__offset(this.z7, 56),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    allowmainkeyspool(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 56);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    allowsecondkeyspool(t) {
-        var i = this.J7.__offset(this.z7, 58),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    allowsecondkeyspool(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 58);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    detailtextid(t) {
-        var i = this.J7.__offset(this.z7, 60),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    detailtextid(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 60);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    onlyworknotshow() {
+    onlyworknotshow()
+    {
+
         var t = this.J7.__offset(this.z7, 62);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

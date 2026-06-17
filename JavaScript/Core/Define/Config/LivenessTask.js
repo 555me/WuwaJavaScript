@@ -1,94 +1,151 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LivenessTask = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class LivenessTask {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.LivenessTask = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class LivenessTask
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get TaskId() {
+    get TaskId()
+    {
+
         return this.taskid()
     }
-    get TaskName() {
+    get TaskName()
+    {
+
         return this.taskname()
     }
-    get UpdateType() {
+    get UpdateType()
+    {
+
         return this.updatetype()
     }
-    get TaskReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.taskrewardLength(), this.taskrewardKey, this.taskrewardValue, this)
+    get TaskReward()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.taskrewardLength(); this.taskrewardKey; this.taskrewardValue, this)
     }
-    taskrewardKey(t) {
+    taskrewardKey(t)
+    {
+
         return this.taskreward(t)?.key()
     }
-    taskrewardValue(t) {
+    taskrewardValue(t)
+    {
+
         return this.taskreward(t)?.value()
     }
-    get TaskFunc() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.taskfuncLength(), this.taskfunc, this)
+    get TaskFunc()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.taskfuncLength(); this.taskfunc, this)
     }
-    get UnlockCondition() {
+    get UnlockCondition()
+    {
+
         return this.unlockcondition()
     }
-    get SortRank() {
+    get SortRank()
+    {
+
         return this.sortrank()
     }
-    get AccessId() {
+    get AccessId()
+    {
+
         return this.accessid()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsLivenessTask(t, s) {
+    static getRootAsLivenessTask(t, s)
+    {
+
         return (s || new LivenessTask).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    taskid() {
+    taskid()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    taskname(t) {
-        var s = this.J7.__offset(this.z7, 6),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    taskname(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 6);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    updatetype() {
+    updatetype()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetTaskrewardAt(t, s) {
+    GetTaskrewardAt(t, s)
+    {
+
         return this.taskreward(t)
     }
-    taskreward(t, s) {
+    taskreward(t, s)
+    {
+
         var i = this.J7.__offset(this.z7, 10);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    taskrewardLength() {
+    taskrewardLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetTaskfuncAt(t) {
+    GetTaskfuncAt(t)
+    {
+
         return this.taskfunc(t)
     }
-    taskfunc(t, s) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+    taskfunc(t, s)
+    {
+
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    taskfuncLength() {
+    taskfuncLength()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    unlockcondition() {
+    unlockcondition()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sortrank() {
+    sortrank()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    accessid() {
+    accessid()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

@@ -1,48 +1,87 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ChatPlayerData = void 0;
-class ChatPlayerData {
-    constructor(t) {
-        this.j8 = 0, this.ZEt = 0, this.B9e = "", this.kac = 0, this.qac = void 0, this.eEi = 0, this.j8 = t
-    }
-    SetPlayerId(t) {
+});
+exports.ChatPlayerData = void 0;
+class ChatPlayerData
+{
+
+    constructor(t)
+    {
+
+        this.j8 = 0;
+        this.ZEt = 0;
+        this.B9e = "";
+        this.kac = 0;
+        this.qac = void 0;
+        this.eEi = 0;
         this.j8 = t
     }
-    GetPlayerId() {
+    SetPlayerId(t)
+    {
+
+        this.j8 = t
+    }
+    GetPlayerId()
+    {
+
         return this.j8
     }
-    SetPlayerIcon(t) {
+    SetPlayerIcon(t)
+    {
+
         this.ZEt = t ?? 0
     }
-    GetPlayerIcon() {
+    GetPlayerIcon()
+    {
+
         return this.ZEt
     }
-    SetPlayerName(t) {
+    SetPlayerName(t)
+    {
+
         this.B9e = t ?? ""
     }
-    GetPlayerName() {
+    GetPlayerName()
+    {
+
         return this.B9e
     }
-    SetPlayerTitle(t) {
-        0 !== t.length && (t = t.split("_"), this.kac = parseInt(t[0]), t = 2 === t.length ? parseInt(t[1]) : void 0, this.qac = t)
+    SetPlayerTitle(t)
+    {
+
+        0 !== t.length && (t = t.split("_"); this.kac = parseInt(t[0]); t = 2 === t.length ? parseInt(t[1]) : void 0; this.qac = t)
     }
-    SetPlayerTitleId(t) {
+    SetPlayerTitleId(t)
+    {
+
         this.kac = t ?? 0
     }
-    SetPlayerTitleExParam(t) {
+    SetPlayerTitleExParam(t)
+    {
+
         this.qac = t
     }
-    GetPlayerTitleId() {
+    GetPlayerTitleId()
+    {
+
         return this.kac
     }
-    GetPlayerTitleStarLevel() {
+    GetPlayerTitleStarLevel()
+    {
+
         return this.qac
     }
-    SetSex(t) {
+    SetSex(t)
+    {
+
         this.eEi = t
     }
-    GetSex() {
+    GetSex()
+    {
+
         return this.eEi
     }
 }

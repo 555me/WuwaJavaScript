@@ -1,16 +1,25 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionHeadStyleHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbHeadStyleMonsterDisplay_1 = require("./FbHeadStyleMonsterDisplay"),
-    FbHeadStyleNormal_1 = require("./FbHeadStyleNormal"),
-    FbHeadStyleVoiceOnly_1 = require("./FbHeadStyleVoiceOnly"),
-    FbHeadStyleWarning_1 = require("./FbHeadStyleWarning"),
-    FbHeadStyleWeakSignal_1 = require("./FbHeadStyleWeakSignal");
-class UnionHeadStyleHelper {
-    static GetUnionHeadStyleObject(e) {
-        switch (e) {
+});
+exports.UnionHeadStyleHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbHeadStyleMonsterDisplay_1 = require("./FbHeadStyleMonsterDisplay");
+FbHeadStyleNormal_1 = require("./FbHeadStyleNormal");
+FbHeadStyleVoiceOnly_1 = require("./FbHeadStyleVoiceOnly");
+FbHeadStyleWarning_1 = require("./FbHeadStyleWarning");
+FbHeadStyleWeakSignal_1 = require("./FbHeadStyleWeakSignal");
+class UnionHeadStyleHelper
+{
+
+    static GetUnionHeadStyleObject(e)
+    {
+
+        switch (e)
+        {
+
             case fb_action_1.UnionHeadStyle.HeadStyleMonsterDisplay:
                 return new fb_action_1.HeadStyleMonsterDisplay;
             case fb_action_1.UnionHeadStyle.HeadStyleNormal:
@@ -25,8 +34,12 @@ class UnionHeadStyleHelper {
                 return
         }
     }
-    static ReadUnionHeadStyle(e, t) {
-        if (void 0 !== t) switch (e) {
+    static ReadUnionHeadStyle(e, t)
+    {
+
+        if (void 0 !== t) switch (e)
+        {
+
             case fb_action_1.UnionHeadStyle.HeadStyleMonsterDisplay:
                 return FbHeadStyleMonsterDisplay_1.FbHeadStyleMonsterDisplay.Create(t);
             case fb_action_1.UnionHeadStyle.HeadStyleNormal:

@@ -1,11 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.globalConfigTemp = exports.globalConfig = exports.BRANCH_EXTENSIONS_DIR = exports.USE_TEMP_PATH = exports.GLOBAL_CONFIG_PATH = void 0;
+});
+exports.globalConfigTemp = exports.globalConfig = exports.BRANCH_EXTENSIONS_DIR = exports.USE_TEMP_PATH = exports.GLOBAL_CONFIG_PATH = void 0;
 const Init_1 = require("./Init");
 
-function getGlobalConfig() {
-    return (0, Init_1.isUe5)() ? {
+function getGlobalConfig()
+{
+
+    return (0, Init_1.isUe5)() ?
+    {
+
         ActionConfigPath: "Content/Data/Json/Action.json",
         ComponentConfigPath: "Content/Data/Json/Component.json",
         EntityConfigPath: "Content/Data/Json/Entity.json",
@@ -61,7 +68,9 @@ function getGlobalConfig() {
         BrokenRockConfig: "Content/Data/Json/BrokenRockConfig.json",
         FishingRouletteConfig: "Content/Data/Json/FishingRouletteConfig.json",
         AreaQuestTracking: "Content/Data/Json/AreaQuestTracking.json"
-    } : {
+    } :
+    {
+
         FlowListDir: "../Config/Raw/Tables/k.可视化编辑/j.剧情",
         QuestListDir: "../Config/Raw/Tables/k.可视化编辑/r.任务",
         LevelPlayListDir: "../Config/Raw/Tables/k.可视化编辑/w.玩法",
@@ -126,7 +135,12 @@ function getGlobalConfig() {
         GridItemShapeConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/GridItemShapeConfig.json"
     }
 }
-exports.GLOBAL_CONFIG_PATH = (0, Init_1.isUe5)() ? "Content/Aki/Data/Json/Global.json" : "../Config/Raw/Tables/k.可视化编辑/Global.json", exports.USE_TEMP_PATH = "../Config/Raw/Tables/k.可视化编辑/__Temp__/UseTemp", exports.BRANCH_EXTENSIONS_DIR = "../Config/Raw/Tables/k.可视化编辑/b.BranchExtensions", exports.globalConfig = getGlobalConfig(), exports.globalConfigTemp = {
+exports.GLOBAL_CONFIG_PATH = (0, Init_1.isUe5)() ? "Content/Aki/Data/Json/Global.json" : "../Config/Raw/Tables/k.可视化编辑/Global.json";
+exports.USE_TEMP_PATH = "../Config/Raw/Tables/k.可视化编辑/__Temp__/UseTemp";
+exports.BRANCH_EXTENSIONS_DIR = "../Config/Raw/Tables/k.可视化编辑/b.BranchExtensions";
+exports.globalConfig = getGlobalConfig();
+exports.globalConfigTemp = {
+
     ActionConfigPath: "Content/Data/Json/Action.json",
     ComponentConfigPath: "Content/Data/Json/Component.json",
     EntityConfigPath: "Content/Aki/Data/UniverseEditorConfig/Entity.json",

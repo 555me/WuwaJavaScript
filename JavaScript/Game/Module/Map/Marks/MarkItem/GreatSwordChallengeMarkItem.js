@@ -1,23 +1,38 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.GreatSwordChallengeMarkItem = void 0;
-const GreatSwordChallengeMarkItemView_1 = require("../MarkItemView/GreatSwordChallengeMarkItemView"),
-    ConfigMarkItem_1 = require("./ConfigMarkItem");
-class GreatSwordChallengeMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
-    constructor(e, r, t, a, i, o = 1) {
+});
+exports.GreatSwordChallengeMarkItem = void 0;
+const GreatSwordChallengeMarkItemView_1 = require("../MarkItemView/GreatSwordChallengeMarkItemView");
+ConfigMarkItem_1 = require("./ConfigMarkItem");
+class GreatSwordChallengeMarkItem extends ConfigMarkItem_1.ConfigMarkItem
+{
+
+    constructor(e, r, t, a, i; o = 1)
+    {
+
         super(e, r, t, a, i, o)
     }
-    GetMarkItemViewType() {
+    GetMarkItemViewType()
+    {
+
         return 28
     }
-    CreateView() {
+    CreateView()
+    {
+
         return new GreatSwordChallengeMarkItemView_1.GreatSwordChallengeMarkItemView(this)
     }
-    InitIcon() {
+    InitIcon()
+    {
+
         this.UpdateIconPath()
     }
-    UpdateIconPath() {
+    UpdateIconPath()
+    {
+
         this.IconPath = this.MarkConfig.UnlockMarkPic
     }
 }

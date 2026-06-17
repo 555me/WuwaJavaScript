@@ -1,34 +1,57 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SlidingBlocksGlobal = void 0;
-const UE = require("ue"),
-    CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
-    Log_1 = require("../../../Core/Common/Log"),
-    ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem"),
-    SETTING_DA_PATH = "/Game/Aki/Data/Gameplay/Tetris/DA_TetrisSetting.DA_TetrisSetting";
-class SlidingBlocksGlobal {
-    static get Setting() {
+});
+exports.SlidingBlocksGlobal = void 0;
+const UE = require("ue");
+CustomPromise_1 = require("../../../Core/Common/CustomPromise");
+Log_1 = require("../../../Core/Common/Log");
+ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem");
+SETTING_DA_PATH = "/Game/Aki/Data/Gameplay/Tetris/DA_TetrisSetting.DA_TetrisSetting";
+class SlidingBlocksGlobal
+{
+
+    static get Setting()
+    {
+
         if (SlidingBlocksGlobal.kKm) return SlidingBlocksGlobal.kKm;
         Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "SettingDataAsset is undefined")
     }
-    static async LoadSettingData() {
-        if (!this.kKm?.IsValid()) {
+    static async LoadSettingData()
+    {
+
+        if (!this.kKm?.IsValid())
+        {
+
             const l = new CustomPromise_1.CustomPromise;
-            ResourceSystem_1.ResourceSystem.LoadTypeAsync("Bp_Tetris_C", () => {
-                ResourceSystem_1.ResourceSystem.LoadAsync(SETTING_DA_PATH, UE.Bp_Tetris_C, i => {
+            ResourceSystem_1.ResourceSystem.LoadTypeAsync("Bp_Tetris_C", () =>
+            {
+
+                ResourceSystem_1.ResourceSystem.LoadAsync(SETTING_DA_PATH, UE.Bp_Tetris_C; i =>
+                {
+
                     l.SetResult(i)
                 })
-            }), this.kKm = await l.Promise, this.kKm?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "Load Setting Failed", ["Path", SETTING_DA_PATH])
+            });
+            this.kKm = await l.Promise;
+            this.kKm?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "Load Setting Failed", ["Path", SETTING_DA_PATH])
         }
         return this.kKm
     }
-    static ClearSettingData() {
+    static ClearSettingData()
+    {
+
         this.kKm = void 0
     }
-    static GetMoveTrailEffectPath(i) {
+    static GetMoveTrailEffectPath(i)
+    {
+
         let l = void 0;
-        if (SlidingBlocksGlobal.Setting) switch (i) {
+        if (SlidingBlocksGlobal.Setting) switch (i)
+        {
+
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.MainLineModeTetrominoMoveTrailEffect.ToAssetPathName();
                 break;
@@ -38,9 +61,13 @@ class SlidingBlocksGlobal {
         }
         return l
     }
-    static GetLineClearEffectPath(i) {
+    static GetLineClearEffectPath(i)
+    {
+
         let l = void 0;
-        if (SlidingBlocksGlobal.Setting) switch (i) {
+        if (SlidingBlocksGlobal.Setting) switch (i)
+        {
+
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.MainLineModeLineClearEffect.ToAssetPathName();
                 break;
@@ -50,9 +77,13 @@ class SlidingBlocksGlobal {
         }
         return l
     }
-    static GetTetrominoLockEffectPath(i) {
+    static GetTetrominoLockEffectPath(i)
+    {
+
         let l = void 0;
-        if (SlidingBlocksGlobal.Setting) switch (i) {
+        if (SlidingBlocksGlobal.Setting) switch (i)
+        {
+
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.MainLineModeTetrominoLockEffect.ToAssetPathName();
                 break;
@@ -62,9 +93,13 @@ class SlidingBlocksGlobal {
         }
         return l
     }
-    static GetTetrominoSpawnEffectPath(i) {
+    static GetTetrominoSpawnEffectPath(i)
+    {
+
         let l = void 0;
-        if (SlidingBlocksGlobal.Setting) switch (i) {
+        if (SlidingBlocksGlobal.Setting) switch (i)
+        {
+
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.MainLineModeTetrominoSpawnEffect.ToAssetPathName();
                 break;
@@ -74,9 +109,13 @@ class SlidingBlocksGlobal {
         }
         return l
     }
-    static GetPlayerDeadEffectPath(i) {
+    static GetPlayerDeadEffectPath(i)
+    {
+
         let l = void 0;
-        if (SlidingBlocksGlobal.Setting) switch (i) {
+        if (SlidingBlocksGlobal.Setting) switch (i)
+        {
+
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.NormalModePlayerDeadEffect.ToAssetPathName();
                 break;
@@ -86,9 +125,13 @@ class SlidingBlocksGlobal {
         }
         return l
     }
-    static GetPlayerOutlineEffectPath(i) {
+    static GetPlayerOutlineEffectPath(i)
+    {
+
         let l = void 0;
-        if (SlidingBlocksGlobal.Setting) switch (i) {
+        if (SlidingBlocksGlobal.Setting) switch (i)
+        {
+
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.MainLineModePlayerOutlineEffect.ToAssetPathName();
                 break;
@@ -98,9 +141,13 @@ class SlidingBlocksGlobal {
         }
         return l
     }
-    static GetDeadFailEffectPath(i) {
+    static GetDeadFailEffectPath(i)
+    {
+
         let l = void 0;
-        if (SlidingBlocksGlobal.Setting) switch (i) {
+        if (SlidingBlocksGlobal.Setting) switch (i)
+        {
+
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.MainLineModeFailEffect.ToAssetPathName();
                 break;
@@ -110,9 +157,13 @@ class SlidingBlocksGlobal {
         }
         return l
     }
-    static GetMinoDestroyEffectPath(i) {
+    static GetMinoDestroyEffectPath(i)
+    {
+
         let l = void 0;
-        if (SlidingBlocksGlobal.Setting) switch (i) {
+        if (SlidingBlocksGlobal.Setting) switch (i)
+        {
+
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.MainLineModeMinoDestroyEffect.ToAssetPathName();
                 break;

@@ -1,13 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MediumItemGridDisableComponent = void 0;
+});
+exports.MediumItemGridDisableComponent = void 0;
 const MediumItemGridVisibleComponent_1 = require("./MediumItemGridVisibleComponent");
-class MediumItemGridDisableComponent extends MediumItemGridVisibleComponent_1.MediumItemGridVisibleComponent {
-    GetResourceId() {
+class MediumItemGridDisableComponent extends MediumItemGridVisibleComponent_1.MediumItemGridVisibleComponent
+{
+
+    GetResourceId()
+    {
+
         return "UiItem_ItemDark"
     }
-    GetLayoutLevel() {
+    GetLayoutLevel()
+    {
+
         return 1
     }
 }

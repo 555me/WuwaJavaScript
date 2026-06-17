@@ -1,12 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FbStopCameraLookAt = void 0;
-class FbStopCameraLookAt {
-    constructor(t) {
+});
+exports.FbStopCameraLookAt = void 0;
+class FbStopCameraLookAt
+{
+
+    constructor(t)
+    {
+
         this.FbDataInternal = t
     }
-    static Create(t) {
+    static Create(t)
+    {
+
         if (t) return new FbStopCameraLookAt(t)
     }
 }

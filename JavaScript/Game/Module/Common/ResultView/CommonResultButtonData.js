@@ -1,27 +1,51 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CommonResultButtonData = void 0;
-class CommonResultButtonData {
-    constructor() {
-        this.abt = (t, e) => {}, this.hbt = () => {}, this.lbt = t => {}
+});
+exports.CommonResultButtonData = void 0;
+class CommonResultButtonData
+{
+
+    constructor()
+    {
+
+        this.abt = (t, e) =>
+        {};
+        this.hbt = () =>
+        {};
+        this.lbt = t =>
+        {}
     }
-    GetButtonTimerCallBack() {
+    GetButtonTimerCallBack()
+    {
+
         return this.abt
     }
-    GetButtonClickCallBack() {
+    GetButtonClickCallBack()
+    {
+
         return this.hbt
     }
-    GetButtonRefreshCallBack() {
+    GetButtonRefreshCallBack()
+    {
+
         return this.lbt
     }
-    SetTimerCallBack(t) {
+    SetTimerCallBack(t)
+    {
+
         this.abt = t
     }
-    SetClickCallBack(t) {
+    SetClickCallBack(t)
+    {
+
         this.hbt = t
     }
-    SetRefreshCallBack(t) {
+    SetRefreshCallBack(t)
+    {
+
         this.lbt = t
     }
 }

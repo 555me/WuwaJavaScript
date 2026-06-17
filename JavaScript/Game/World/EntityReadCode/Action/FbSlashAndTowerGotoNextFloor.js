@@ -1,12 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FbSlashAndTowerGotoNextFloor = void 0;
-class FbSlashAndTowerGotoNextFloor {
-    constructor(o) {
+});
+exports.FbSlashAndTowerGotoNextFloor = void 0;
+class FbSlashAndTowerGotoNextFloor
+{
+
+    constructor(o)
+    {
+
         this.FbDataInternal = o
     }
-    static Create(o) {
+    static Create(o)
+    {
+
         if (o) return new FbSlashAndTowerGotoNextFloor(o)
     }
 }

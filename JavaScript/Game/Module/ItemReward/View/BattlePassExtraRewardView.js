@@ -1,60 +1,95 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.BattlePassExtraRewardView = void 0;
-const UE = require("ue"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
-    GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew"),
-    RewardSmallItemGrid_1 = require("./RewardSmallItemGrid");
-class BattlePassExtraRewardView extends UiViewBase_1.UiViewBase {
-    constructor() {
-        super(...arguments), this.eZs = void 0, this.Uc1 = void 0, this.Dc1 = void 0, this.OFt = void 0, this.Bc1 = (e, i) => {
-            var t = e.GetDropItemType(),
-                r = i.GetDropItemType();
+});
+exports.BattlePassExtraRewardView = void 0;
+const UE = require("ue");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
+GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew");
+RewardSmallItemGrid_1 = require("./RewardSmallItemGrid");
+class BattlePassExtraRewardView extends UiViewBase_1.UiViewBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.eZs = void 0;
+        this.Uc1 = void 0;
+        this.Dc1 = void 0;
+        this.OFt = void 0;
+        this.Bc1 = (e, i) =>
+        {
+
+            var t = e.GetDropItemType();
+            r = i.GetDropItemType();
             return t !== r ? r - t : (r = e.GetTypeSortIndex()) !== (t = i.GetTypeSortIndex()) ? t - r : (t = e.GetQualityId()) !== (r = i.GetQualityId()) ? r - t : e.ConfigId - i.ConfigId
-        }, this.d2t = () => {
+        };
+        this.d2t = () =>
+        {
+
             var e = new RewardSmallItemGrid_1.RewardSmallItemGrid;
             return e.BindOnCanExecuteChange(() => !1), e.BindOnExtendToggleClicked(this.wYt), e
-        }, this.wYt = e => {
-            this.OFt?.SetSelected(!1, !0), this.OFt = e.MediumItemGrid;
-            var e = e.Data,
-                i = e.ConfigId,
-                e = e.UniqueId;
+        };
+        this.wYt = e =>
+        {
+
+            this.OFt?.SetSelected(!1, !0);
+            this.OFt = e.MediumItemGrid;
+            var e = e.Data;
+            i = e.ConfigId;
+            e = e.UniqueId;
             void 0 !== e && 0 < e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(e, i) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(i)
-        }, this.GLn = () => {
-            this.CloseMe(), this.eZs?.GetRewardInfo().RightAction()
-        }, this.qLn = () => {
-            this.CloseMe(), this.eZs?.GetRewardInfo().LeftAction()
+        };
+        this.GLn = () =>
+        {
+
+            this.CloseMe();
+            this.eZs?.GetRewardInfo().RightAction()
+        };
+        this.qLn = () =>
+        {
+
+            this.CloseMe();
+            this.eZs?.GetRewardInfo().LeftAction()
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIButtonComponent],
-            [1, UE.UIButtonComponent],
-            [2, UE.UIScrollViewWithScrollbarComponent],
-            [3, UE.UIItem],
-            [4, UE.UIScrollViewWithScrollbarComponent],
-            [5, UE.UIItem],
-            [6, UE.UIText]
-        ], this.BtnBindInfo = [
-            [0, this.GLn],
-            [1, this.qLn]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIItem], [4, UE.UIScrollViewWithScrollbarComponent], [5, UE.UIItem], [6, UE.UIText]];
+        this.BtnBindInfo = [[0;
+this.GLn], [1;
+this.qLn]]
     }
-    async OnBeforeStartAsync() {
+    async OnBeforeStartAsync()
+    {
+
         return this.eZs = this.OpenParam, Promise.resolve()
     }
-    OnStart() {
-        this.Uc1 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.d2t), this.Dc1 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this.d2t), this.bl()
+    OnStart()
+    {
+
+        this.Uc1 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this.d2t);
+        this.Dc1 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4); this.d2t);
+        this.bl()
     }
-    OnBeforeDestroy() {
-        this.OFt = void 0, this.Uc1 = void 0, this.Dc1 = void 0
+    OnBeforeDestroy()
+    {
+
+        this.OFt = void 0;
+        this.Uc1 = void 0;
+        this.Dc1 = void 0
     }
-    bl() {
-        var e = this.eZs?.GetRewardInfo().CommonItems,
-            e = (void 0 !== e && (e.sort(this.Bc1), this.Uc1?.RefreshByData(e)), this.eZs?.GetRewardInfo().ExtraItems),
-            e = (void 0 !== e && (e.sort(this.Bc1), this.Dc1?.RefreshByData(e)), this.eZs?.GetRewardInfo().TipsTextId);
+    bl()
+    {
+
+        var e = this.eZs?.GetRewardInfo().CommonItems;
+        e = (void 0 !== e && (e.sort(this.Bc1); this.Uc1?.RefreshByData(e)); this.eZs?.GetRewardInfo().ExtraItems);
+        e = (void 0 !== e && (e.sort(this.Bc1); this.Dc1?.RefreshByData(e)); this.eZs?.GetRewardInfo().TipsTextId);
         e && this.GetText(6)?.ShowTextNew(e)
     }
 }

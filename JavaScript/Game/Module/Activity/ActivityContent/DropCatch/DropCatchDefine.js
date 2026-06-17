@@ -1,10 +1,14 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.inputPriority = exports.TimeCommands = exports.CommandData = exports.commandClass = void 0;
-const Json_1 = require("../../../../../Core/Common/Json"),
-    DropCatchGameplayCommand_1 = require("./Gameplay/Logic/DropCatchGameplayCommand");
+});
+exports.inputPriority = exports.TimeCommands = exports.CommandData = exports.commandClass = void 0;
+const Json_1 = require("../../../../../Core/Common/Json");
+DropCatchGameplayCommand_1 = require("./Gameplay/Logic/DropCatchGameplayCommand");
 exports.commandClass = {
+
     SpawnDropItem: new DropCatchGameplayCommand_1.SpawnDropItemCommand,
     AddEnergy: new DropCatchGameplayCommand_1.AddEnergyCommand,
     FullEnergy: new DropCatchGameplayCommand_1.FullEnergyCommand,
@@ -25,16 +29,29 @@ exports.commandClass = {
     PlayFlow: new DropCatchGameplayCommand_1.PlayFlowCommand,
     SetInputEnabled: new DropCatchGameplayCommand_1.SetInputEnabledCommand
 };
-class CommandData extends Json_1.JsonObjBase {
-    constructor() {
-        super(...arguments), this.CommandName = void 0, this.Params = void 0
+class CommandData extends Json_1.JsonObjBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.CommandName = void 0;
+        this.Params = void 0
     }
 }
 exports.CommandData = CommandData;
-class TimeCommands extends Json_1.JsonObjBase {
-    constructor() {
-        super(...arguments), this.Time = void 0, this.Commands = void 0
+class TimeCommands extends Json_1.JsonObjBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Time = void 0;
+        this.Commands = void 0
     }
 }
-exports.TimeCommands = TimeCommands, exports.inputPriority = [1, 0];
+exports.TimeCommands = TimeCommands;
+exports.inputPriority = [1, 0];
 //# sourceMappingURL=DropCatchDefine.js.map

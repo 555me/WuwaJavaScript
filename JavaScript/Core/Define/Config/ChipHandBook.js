@@ -1,38 +1,63 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ChipHandBook = void 0;
+});
+exports.ChipHandBook = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class ChipHandBook {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class ChipHandBook
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Type() {
+    get Type()
+    {
+
         return this.type()
     }
-    get VoiceDescrtption() {
+    get VoiceDescrtption()
+    {
+
         return this.voicedescrtption()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsChipHandBook(t, i) {
+    static getRootAsChipHandBook(t, i)
+    {
+
         return (i || new ChipHandBook).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    type() {
+    type()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    voicedescrtption(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    voicedescrtption(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }

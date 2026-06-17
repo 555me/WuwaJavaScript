@@ -1,14 +1,23 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionEntityMatchHelper = void 0;
-const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
-    FbEntityMatchAllCharacter_1 = require("./FbEntityMatchAllCharacter"),
-    FbEntityMatchDynamic_1 = require("./FbEntityMatchDynamic"),
-    FbEntityMatchPlayer_1 = require("./FbEntityMatchPlayer");
-class UnionEntityMatchHelper {
-    static GetUnionEntityMatchObject(t) {
-        switch (t) {
+});
+exports.UnionEntityMatchHelper = void 0;
+const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component");
+FbEntityMatchAllCharacter_1 = require("./FbEntityMatchAllCharacter");
+FbEntityMatchDynamic_1 = require("./FbEntityMatchDynamic");
+FbEntityMatchPlayer_1 = require("./FbEntityMatchPlayer");
+class UnionEntityMatchHelper
+{
+
+    static GetUnionEntityMatchObject(t)
+    {
+
+        switch (t)
+        {
+
             case fb_component_1.UnionEntityMatch.EntityMatchAllCharacter:
                 return new fb_component_1.EntityMatchAllCharacter;
             case fb_component_1.UnionEntityMatch.EntityMatchDynamic:
@@ -19,8 +28,12 @@ class UnionEntityMatchHelper {
                 return
         }
     }
-    static ReadUnionEntityMatch(t, e) {
-        if (void 0 !== e) switch (t) {
+    static ReadUnionEntityMatch(t, e)
+    {
+
+        if (void 0 !== e) switch (t)
+        {
+
             case fb_component_1.UnionEntityMatch.EntityMatchAllCharacter:
                 return FbEntityMatchAllCharacter_1.FbEntityMatchAllCharacter.Create(e);
             case fb_component_1.UnionEntityMatch.EntityMatchDynamic:

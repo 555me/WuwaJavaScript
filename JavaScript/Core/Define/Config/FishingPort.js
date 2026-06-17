@@ -1,98 +1,159 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FishingPort = void 0;
-class FishingPort {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.FishingPort = void 0;
+class FishingPort
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get EntityConfigId() {
+    get EntityConfigId()
+    {
+
         return this.entityconfigid()
     }
-    get NpcEntityConfigId() {
+    get NpcEntityConfigId()
+    {
+
         return this.npcentityconfigid()
     }
-    get UnlockCondition() {
+    get UnlockCondition()
+    {
+
         return this.unlockcondition()
     }
-    get SceneConfigId() {
+    get SceneConfigId()
+    {
+
         return this.sceneconfigid()
     }
-    get SailingPoint() {
+    get SailingPoint()
+    {
+
         return this.sailingpoint()
     }
-    get AshorePoint() {
+    get AshorePoint()
+    {
+
         return this.ashorepoint()
     }
-    get MarkId() {
+    get MarkId()
+    {
+
         return this.markid()
     }
-    get ShopId() {
+    get ShopId()
+    {
+
         return this.shopid()
     }
-    get EnterRange() {
+    get EnterRange()
+    {
+
         return this.enterrange()
     }
-    get LeaveRange() {
+    get LeaveRange()
+    {
+
         return this.leaverange()
     }
-    get RangeCenter() {
+    get RangeCenter()
+    {
+
         return this.rangecenter()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsFishingPort(t, i) {
+    static getRootAsFishingPort(t, i)
+    {
+
         return (i || new FishingPort).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    entityconfigid() {
+    entityconfigid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    npcentityconfigid() {
+    npcentityconfigid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unlockcondition() {
+    unlockcondition()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sceneconfigid() {
+    sceneconfigid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 8
     }
-    sailingpoint() {
+    sailingpoint()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    ashorepoint() {
+    ashorepoint()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    markid() {
+    markid()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    shopid() {
+    shopid()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    enterrange() {
+    enterrange()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    leaverange() {
+    leaverange()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rangecenter() {
+    rangecenter()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

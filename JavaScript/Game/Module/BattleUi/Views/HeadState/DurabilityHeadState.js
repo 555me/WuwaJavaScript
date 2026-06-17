@@ -1,60 +1,98 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.DurabilityHeadState = void 0;
-const UE = require("ue"),
-    HeadStateViewBase_1 = require("./HeadStateViewBase");
-class DurabilityHeadState extends HeadStateViewBase_1.HeadStateViewBase {
-    constructor() {
-        super(...arguments), this.pnt = -0, this.Qlt = t => {
+});
+exports.DurabilityHeadState = void 0;
+const UE = require("ue");
+HeadStateViewBase_1 = require("./HeadStateViewBase");
+class DurabilityHeadState extends HeadStateViewBase_1.HeadStateViewBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.pnt = -0;
+        this.Qlt = t =>
+        {
+
             this.Xlt(!0)
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UISprite],
-            [1, UE.UISprite],
-            [2, UE.UISprite]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UISprite]]
     }
-    GetResourceId() {
+    GetResourceId()
+    {
+
         return "UiItem_DestructionState_Prefab"
     }
-    ActiveBattleHeadState(t) {
-        super.ActiveBattleHeadState(t), t.OriginalHp && (this.CurrentBarPercent = t.OriginalHp / this.GetMaxHp()), this.Xlt(!0)
+    ActiveBattleHeadState(t)
+    {
+
+        super.ActiveBattleHeadState(t), t.OriginalHp && (this.CurrentBarPercent = t.OriginalHp / this.GetMaxHp());
+        this.Xlt(!0)
     }
-    OnStart() {
+    OnStart()
+    {
+
         this.pnt = this.GetSprite(2).GetParentAsUIItem().GetWidth()
     }
-    BindCallback() {
-        super.BindCallback(), this.HeadStateData.BindOnSceneItemDurabilityChange(this.Qlt)
+    BindCallback()
+    {
+
+        super.BindCallback();
+        this.HeadStateData.BindOnSceneItemDurabilityChange(this.Qlt)
     }
-    Xlt(t = !1) {
-        var e = this.GetHp(),
-            i = e / this.GetMaxHp();
-        this.Cst(i), t ? this.PlayBarAnimation(i) : this.StopBarLerpAnimation(), this.HeadStateData?.SetOriginalHp(e)
+    Xlt(t = !1)
+    {
+
+        var e = this.GetHp();
+        i = e / this.GetMaxHp();
+        this.Cst(i), t ? this.PlayBarAnimation(i) : this.StopBarLerpAnimation();
+        this.HeadStateData?.SetOriginalHp(e)
     }
-    Cst(t) {
+    Cst(t)
+    {
+
         this.GetSprite(0).SetFillAmount(t)
     }
-    OnBeginBarAnimation(t) {
+    OnBeginBarAnimation(t)
+    {
+
         this.ast(t)
     }
-    StopBarLerpAnimation() {
-        super.StopBarLerpAnimation(), this.GetSprite(1).SetUIActive(!1)
+    StopBarLerpAnimation()
+    {
+
+        super.StopBarLerpAnimation();
+        this.GetSprite(1).SetUIActive(!1)
     }
-    OnLerpBarBufferPercent(t) {
+    OnLerpBarBufferPercent(t)
+    {
+
         this.ast(t)
     }
-    ast(t) {
-        var e = this.GetSprite(1),
-            e = (e.SetFillAmount(t), e.IsUIActiveSelf() || e.SetUIActive(!0), this.GetSprite(2));
-        e.SetStretchLeft(this.pnt * this.CurrentBarPercent - 2), e.SetStretchRight(this.pnt * (1 - t) - 2)
+    ast(t)
+    {
+
+        var e = this.GetSprite(1);
+        e = (e.SetFillAmount(t), e.IsUIActiveSelf() || e.SetUIActive(!0); this.GetSprite(2));
+        e.SetStretchLeft(this.pnt * this.CurrentBarPercent - 2);
+        e.SetStretchRight(this.pnt * (1 - t) - 2)
     }
-    GetMaxHp() {
+    GetMaxHp()
+    {
+
         return this.HeadStateData.GetMaxDurable()
     }
-    GetHp() {
+    GetHp()
+    {
+
         return this.HeadStateData.GetDurable()
     }
 }

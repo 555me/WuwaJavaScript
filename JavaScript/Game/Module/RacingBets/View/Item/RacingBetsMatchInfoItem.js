@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.RacingBetsFinalMatchInfo = exports.RacingBetsFourDangoMatchInfo = exports.RacingBetsSixDangoMatchInfo = void 0;
+        value: !0
+    }), exports.RacingBetsFinalMatchInfo = exports.RacingBetsFourDangoMatchInfo = exports.RacingBetsSixDangoMatchInfo =
+    void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../../Core/Common/Log"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
@@ -61,7 +62,9 @@ class RacingBetsSixDangoMatchInfo extends UiPanelBase_1.UiPanelBase {
         });
         this.RefreshRoleLayout(s), this.RefreshLine(s);
         i = t?.IsGroupMatchFinished() ?? !1;
-        this.GetSprite(0).SetUIActive(!i), this.GetTexture(1).SetUIActive(i)
+        this.GetSprite(0)
+            .SetUIActive(!i), this.GetTexture(1)
+            .SetUIActive(i)
     }
     RefreshRoleLayout(t) {
         this.tFe?.RefreshByData(t)
@@ -70,7 +73,8 @@ class RacingBetsSixDangoMatchInfo extends UiPanelBase_1.UiPanelBase {
         for (let t = 0; t < this._e1.length; ++t) {
             var s = e[t],
                 i = this._e1[t];
-            this.GetItem(i).SetUIActive(s.IsMatchFinished && s.IsPromote)
+            this.GetItem(i)
+                .SetUIActive(s.IsMatchFinished && s.IsPromote)
         }
     }
 }
@@ -124,7 +128,9 @@ class RacingBetsFourDangoMatchInfo extends UiPanelBase_1.UiPanelBase {
         });
         this.RefreshRoleLayout(s), this.RefreshLine(s);
         i = t?.IsGroupMatchFinished() ?? !1;
-        this.GetSprite(0).SetUIActive(!i), this.GetTexture(1).SetUIActive(i)
+        this.GetSprite(0)
+            .SetUIActive(!i), this.GetTexture(1)
+            .SetUIActive(i)
     }
     RefreshRoleLayout(t) {
         this.tFe?.RefreshByData(t)
@@ -133,14 +139,17 @@ class RacingBetsFourDangoMatchInfo extends UiPanelBase_1.UiPanelBase {
         for (let t = 0; t < this._e1.length; ++t) {
             var s = e[t],
                 i = this._e1[t];
-            this.GetItem(i).SetUIActive(s.IsMatchFinished && s.IsPromote)
+            this.GetItem(i)
+                .SetUIActive(s.IsMatchFinished && s.IsPromote)
         }
     }
 }
 exports.RacingBetsFourDangoMatchInfo = RacingBetsFourDangoMatchInfo;
 class RacingBetsFinalMatchInfo extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Ek1 = void 0, this.Ik1 = void 0, this.dF1 = 2, this.Tk1 = [5, 6], this.bk1 = [11, 12], this.ifa = () => {
+        super(...arguments), this.Ek1 = void 0, this.Ik1 = void 0, this.dF1 = 2, this.Tk1 = [5, 6], this.bk1 = [
+            11, 12
+        ], this.ifa = () => {
             return new RacingBetsDangoItemWithName
         }
     }
@@ -164,7 +173,8 @@ class RacingBetsFinalMatchInfo extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Ek1 = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(7), this.ifa), this.Ik1 = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(13), this.ifa)
+        this.Ek1 = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(7), this.ifa), this.Ik1 =
+            new GenericLayout_1.GenericLayout(this.GetVerticalLayout(13), this.ifa)
     }
     SetData(e) {
         var s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(e),
@@ -174,7 +184,9 @@ class RacingBetsFinalMatchInfo extends UiPanelBase_1.UiPanelBase {
         if (s) {
             var o = this.GetTexture(1);
             let t = 0;
-            r && (t = s.GetPromoteDangoList()[0], c = (ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(t))?.Icon ?? "", this.SetTextureShowUntilLoaded(c, o));
+            r && (t = s.GetPromoteDangoList()[0], c = (ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(
+                    t))
+                ?.Icon ?? "", this.SetTextureShowUntilLoaded(c, o));
             var h = [];
             for (const U of s.GetInGameDangoList()) {
                 var n = {
@@ -187,7 +199,8 @@ class RacingBetsFinalMatchInfo extends UiPanelBase_1.UiPanelBase {
                 h.push(n)
             }
             var c = h.length;
-            c <= this.dF1 ? i.push(...h) : (o = Math.floor(c / this.dF1), i.push(...h.slice(0, o)), a.push(...h.slice(o, c)))
+            c <= this.dF1 ? i.push(...h) : (o = Math.floor(c / this.dF1), i.push(...h.slice(0, o)), a.push(...h
+                .slice(o, c)))
         }
         var g = this.Tk1.length,
             u = this.bk1.length;
@@ -205,7 +218,12 @@ class RacingBetsFinalMatchInfo extends UiPanelBase_1.UiPanelBase {
             IsPromote: !1,
             IsBasicGroupMatch: !1
         });
-        this.RefreshRoleLayout(i, this.Ek1), this.RefreshRoleLayout(a, this.Ik1), this.RefreshLine(i, this.Tk1), this.RefreshLine(a, this.bk1), this.GetItem(0).SetUIActive(r), this.GetSprite(2).SetUIActive(!r), this.GetTexture(4).SetUIActive(r), this.GetTexture(10).SetUIActive(r)
+        this.RefreshRoleLayout(i, this.Ek1), this.RefreshRoleLayout(a, this.Ik1), this.RefreshLine(i, this.Tk1),
+            this.RefreshLine(a, this.bk1), this.GetItem(0)
+            .SetUIActive(r), this.GetSprite(2)
+            .SetUIActive(!r), this.GetTexture(4)
+            .SetUIActive(r), this.GetTexture(10)
+            .SetUIActive(r)
     }
     RefreshRoleLayout(t, e) {
         e?.RefreshByData(t)
@@ -214,7 +232,8 @@ class RacingBetsFinalMatchInfo extends UiPanelBase_1.UiPanelBase {
         for (let t = 0; t < s.length; ++t) {
             var i = e[t],
                 a = s[t];
-            this.GetItem(a).SetUIActive(i.IsMatchFinished && i.IsPromote)
+            this.GetItem(a)
+                .SetUIActive(i.IsMatchFinished && i.IsPromote)
         }
     }
 }
@@ -247,19 +266,29 @@ class RacingBetsDangoItemWithName extends GridProxyAbstract_1.GridProxyAbstract 
     RefreshItem(e) {
         var t = e.DangoId,
             s = 0 !== t,
-            i = (this.GetSprite(2).SetUIActive(!s), this.GetText(1).SetUIActive(s && e.IsBasicGroupMatch), e.IsMatchFinished && !e.IsPromote);
-        if (this.GetItem(7).SetUIActive(s && i), this.GetItem(6).SetUIActive(s && !i), s) {
+            i = (this.GetSprite(2)
+                .SetUIActive(!s), this.GetText(1)
+                .SetUIActive(s && e.IsBasicGroupMatch), e.IsMatchFinished && !e.IsPromote);
+        if (this.GetItem(7)
+            .SetUIActive(s && i), this.GetItem(6)
+            .SetUIActive(s && !i), s) {
             i = ConfigManager_1.ConfigManager.DangoConfig.GetDangoById(t);
             if (i) {
                 var s = this.GetTexture(0),
                     a = this.GetTexture(5),
-                    s = (this.SetTextureShowUntilLoaded(i.IconDamage, s), this.SetTextureShowUntilLoaded(i.IconDamage, a), this.GetTexture(3)),
+                    s = (this.SetTextureShowUntilLoaded(i.IconDamage, s), this.SetTextureShowUntilLoaded(i
+                        .IconDamage, a), this.GetTexture(3)),
                     a = (this.SetTextureShowUntilLoaded(i.IconAttack, s), i.Name);
-                this.GetText(1).ShowTextNew(a);
+                this.GetText(1)
+                    .ShowTextNew(a);
                 let t = !1;
-                s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData().GetCurLegMatchData();
-                (t = s && (i = s.GetLegMatchState(), s.ParentGroupMatchData.Id === e.GroupMatchId) && 4 !== i && 0 !== i ? !0 : t) ? this.SequencePlayer.PlayLevelSequenceByName("Hold"): this.SequencePlayer.PlayLevelSequenceByName("Reset")
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "RacingBetsDangoItemWithName RefreshItem dangoConfig is null ", ["dangoId", t])
+                s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData()
+                    .GetCurLegMatchData();
+                (t = s && (i = s.GetLegMatchState(), s.ParentGroupMatchData.Id === e.GroupMatchId) && 4 !== i &&
+                    0 !== i ? !0 : t) ? this.SequencePlayer.PlayLevelSequenceByName("Hold"): this.SequencePlayer
+                    .PlayLevelSequenceByName("Reset")
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78,
+                "RacingBetsDangoItemWithName RefreshItem dangoConfig is null ", ["dangoId", t])
         } else this.SequencePlayer.StopPlayingSequence()
     }
 }

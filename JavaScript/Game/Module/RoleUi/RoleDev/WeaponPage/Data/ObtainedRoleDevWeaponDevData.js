@@ -1,66 +1,108 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ObtainedRoleDevWeaponDevData = void 0;
-const ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../../../Manager/ModelManager"),
-    RoleDevUtils_1 = require("../../RoleDevUtils"),
-    ObtainedRoleDevWeaponDetailItemData_1 = require("./ObtainedRoleDevWeaponDetailItemData"),
-    RoleDevWeaponDevItemDataBase_1 = require("./RoleDevWeaponDevItemDataBase");
-class ObtainedRoleDevWeaponDevData extends RoleDevWeaponDevItemDataBase_1.RoleDevWeaponDevItemDataBase {
-    constructor() {
-        super(...arguments), this.T9d = void 0, this.F7d = new ObtainedRoleDevWeaponDetailItemData_1.ObtainedRoleDevWeaponDetailItemData
+});
+exports.ObtainedRoleDevWeaponDevData = void 0;
+const ConfigManager_1 = require("../../../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../../../Manager/ModelManager");
+RoleDevUtils_1 = require("../../RoleDevUtils");
+ObtainedRoleDevWeaponDetailItemData_1 = require("./ObtainedRoleDevWeaponDetailItemData");
+RoleDevWeaponDevItemDataBase_1 = require("./RoleDevWeaponDevItemDataBase");
+class ObtainedRoleDevWeaponDevData extends RoleDevWeaponDevItemDataBase_1.RoleDevWeaponDevItemDataBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.T9d = void 0;
+        this.F7d = new ObtainedRoleDevWeaponDetailItemData_1.ObtainedRoleDevWeaponDetailItemData
     }
-    InitByRoleType(e) {
-        this.T9d = ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(e), this.N7d()
+    InitByRoleType(e)
+    {
+
+        this.T9d = ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(e);
+        this.N7d()
     }
-    N7d() {
-        this.F7d.InitByWeaponInstance(this.RoleId, this.T9d)
+    N7d()
+    {
+
+        this.F7d.InitByWeaponInstance(this.RoleId; this.T9d)
     }
-    GetWeaponLevel() {
+    GetWeaponLevel()
+    {
+
         return this.T9d.GetLevel()
     }
-    GetWeaponBreachLevel() {
+    GetWeaponBreachLevel()
+    {
+
         return this.T9d.GetBreachLevel()
     }
-    GetWeaponGoalUpgradeLevel() {
+    GetWeaponGoalUpgradeLevel()
+    {
+
         return RoleDevUtils_1.RoleDevUtils.GetCultivateProject(this.RoleId).WeaponLevel
     }
-    GetWeaponGoalBreakLevel() {
+    GetWeaponGoalBreakLevel()
+    {
+
         return RoleDevUtils_1.RoleDevUtils.GetCultivateProject(this.RoleId).WeaponBreachLevel
     }
-    GetMaxLevel() {
+    GetMaxLevel()
+    {
+
         return this.T9d.GetMaxLevel()
     }
-    GetDetailItems() {
+    GetDetailItems()
+    {
+
         return this.F7d.DetailItems
     }
-    GetWeaponName() {
+    GetWeaponName()
+    {
+
         return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(this.T9d.GetItemId()).WeaponName
     }
-    GetIsCanUpgrade() {
+    GetIsCanUpgrade()
+    {
+
         return this.IsCanShowUpgradeItem && this.T9d.GetLevel() < this.T9d.GetCurrentMaxLevel()
     }
-    GetIsCanBreach() {
+    GetIsCanBreach()
+    {
+
         var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponBreachState(this.T9d.GetIncId());
         return this.IsCanShowBreachItem && 2 === e
     }
-    GetIsCall() {
+    GetIsCall()
+    {
+
         var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponIdByRoleDataId(this.RoleId) ?? 0;
         return 0 < RoleDevUtils_1.RoleDevUtils.GetRoleGachaIds(e).length
     }
-    GetGachaId() {
-        var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponIdByRoleDataId(this.RoleId) ?? 0,
-            e = RoleDevUtils_1.RoleDevUtils.GetRoleGachaIds(e);
+    GetGachaId()
+    {
+
+        var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponIdByRoleDataId(this.RoleId) ?? 0;
+        e = RoleDevUtils_1.RoleDevUtils.GetRoleGachaIds(e);
         return 0 < e.length ? e[0] : 0
     }
-    GetWeaponConfigId() {
+    GetWeaponConfigId()
+    {
+
         return ModelManager_1.ModelManager.WeaponModel.GetWeaponIdByRoleDataId(this.RoleId) ?? 0
     }
-    GetIsHighQuality() {
+    GetIsHighQuality()
+    {
+
         return ModelManager_1.ModelManager.WeaponModel.IsWeaponHighQuality(this.T9d)
     }
-    get DetailItemData() {
+    get DetailItemData()
+    {
+
         return this.F7d
     }
 }

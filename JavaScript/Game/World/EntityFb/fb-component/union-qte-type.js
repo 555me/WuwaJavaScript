@@ -1,12 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionQteType = exports.unionToUnionQteType = exports.UnionQteType = void 0;
+});
+exports.unionListToUnionQteType = exports.unionToUnionQteType = exports.UnionQteType = void 0;
 const single_btn_qte_js_1 = require("../fb-component/single-btn-qte.js");
 var UnionQteType;
 
-function unionToUnionQteType(e, n) {
-    switch (UnionQteType[e]) {
+function unionToUnionQteType(e, n)
+{
+
+    switch (UnionQteType[e])
+    {
+
         case "NONE":
             return;
         case "SingleBtnQte":
@@ -16,8 +23,12 @@ function unionToUnionQteType(e, n) {
     }
 }
 
-function unionListToUnionQteType(e, n, t) {
-    switch (UnionQteType[e]) {
+function unionListToUnionQteType(e, n, t)
+{
+
+    switch (UnionQteType[e])
+    {
+
         case "NONE":
             return;
         case "SingleBtnQte":
@@ -25,7 +36,12 @@ function unionListToUnionQteType(e, n, t) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.SingleBtnQte = 1] = "SingleBtnQte"
-}(UnionQteType = exports.UnionQteType || (exports.UnionQteType = {})), exports.unionToUnionQteType = unionToUnionQteType, exports.unionListToUnionQteType = unionListToUnionQteType;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.SingleBtnQte = 1] = "SingleBtnQte"
+}(UnionQteType = exports.UnionQteType || (exports.UnionQteType = {}));
+exports.unionToUnionQteType = unionToUnionQteType;
+exports.unionListToUnionQteType = unionListToUnionQteType;
 //# sourceMappingURL=union-qte-type.js.map

@@ -1,15 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionTeleportConfigHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbFixedPos_1 = require("./FbFixedPos"),
-    FbGravityFlipFixedPos_1 = require("./FbGravityFlipFixedPos"),
-    FbNearestEntity_1 = require("./FbNearestEntity"),
-    FbSafePos_1 = require("./FbSafePos");
-class UnionTeleportConfigHelper {
-    static GetUnionTeleportConfigObject(e) {
-        switch (e) {
+});
+exports.UnionTeleportConfigHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbFixedPos_1 = require("./FbFixedPos");
+FbGravityFlipFixedPos_1 = require("./FbGravityFlipFixedPos");
+FbNearestEntity_1 = require("./FbNearestEntity");
+FbSafePos_1 = require("./FbSafePos");
+class UnionTeleportConfigHelper
+{
+
+    static GetUnionTeleportConfigObject(e)
+    {
+
+        switch (e)
+        {
+
             case fb_action_1.UnionTeleportConfig.FixedPos:
                 return new fb_action_1.FixedPos;
             case fb_action_1.UnionTeleportConfig.GravityFlipFixedPos:
@@ -22,8 +31,12 @@ class UnionTeleportConfigHelper {
                 return
         }
     }
-    static ReadUnionTeleportConfig(e, t) {
-        if (void 0 !== t) switch (e) {
+    static ReadUnionTeleportConfig(e, t)
+    {
+
+        if (void 0 !== t) switch (e)
+        {
+
             case fb_action_1.UnionTeleportConfig.FixedPos:
                 return FbFixedPos_1.FbFixedPos.Create(t);
             case fb_action_1.UnionTeleportConfig.GravityFlipFixedPos:

@@ -1,105 +1,166 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PhantomFetterGroup = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class PhantomFetterGroup {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.PhantomFetterGroup = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class PhantomFetterGroup
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get FetterMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.fettermapLength(), this.fettermapKey, this.fettermapValue, this)
+    get FetterMap()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.fettermapLength(); this.fettermapKey; this.fettermapValue, this)
     }
-    fettermapKey(t) {
+    fettermapKey(t)
+    {
+
         return this.fettermap(t)?.key()
     }
-    fettermapValue(t) {
+    fettermapValue(t)
+    {
+
         return this.fettermap(t)?.value()
     }
-    get FetterType() {
+    get FetterType()
+    {
+
         return this.fettertype()
     }
-    get FetterGroupName() {
+    get FetterGroupName()
+    {
+
         return this.fettergroupname()
     }
-    get AccessId() {
+    get AccessId()
+    {
+
         return this.accessid()
     }
-    get FetterGroupDesc() {
+    get FetterGroupDesc()
+    {
+
         return this.fettergroupdesc()
     }
-    get SortId() {
+    get SortId()
+    {
+
         return this.sortid()
     }
-    get FetterElementColor() {
+    get FetterElementColor()
+    {
+
         return this.fetterelementcolor()
     }
-    get FetterElementPath() {
+    get FetterElementPath()
+    {
+
         return this.fetterelementpath()
     }
-    get AimModelElementPath() {
+    get AimModelElementPath()
+    {
+
         return this.aimmodelelementpath()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsPhantomFetterGroup(t, e) {
+    static getRootAsPhantomFetterGroup(t, e)
+    {
+
         return (e || new PhantomFetterGroup).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetFettermapAt(t, e) {
+    GetFettermapAt(t, e)
+    {
+
         return this.fettermap(t)
     }
-    fettermap(t, e) {
+    fettermap(t, e)
+    {
+
         var r = this.J7.__offset(this.z7, 6);
-        return r ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t); this.J7) : null
     }
-    fettermapLength() {
+    fettermapLength()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    fettertype() {
+    fettertype()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    fettergroupname(t) {
-        var e = this.J7.__offset(this.z7, 10),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    fettergroupname(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 10);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    accessid() {
+    accessid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    fettergroupdesc(t) {
-        var e = this.J7.__offset(this.z7, 14),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    fettergroupdesc(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 14);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    sortid() {
+    sortid()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    fetterelementcolor(t) {
-        var e = this.J7.__offset(this.z7, 18),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    fetterelementcolor(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 18);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    fetterelementpath(t) {
-        var e = this.J7.__offset(this.z7, 20),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    fetterelementpath(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 20);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    aimmodelelementpath(t) {
-        var e = this.J7.__offset(this.z7, 22),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    aimmodelelementpath(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 22);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
 }

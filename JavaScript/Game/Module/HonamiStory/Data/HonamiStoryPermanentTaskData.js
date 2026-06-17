@@ -1,35 +1,64 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.HonamiStoryPermanentTaskData = void 0;
-const ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ActivityCommonDefine_1 = require("../../Activity/ActivityCommonDefine");
-class HonamiStoryPermanentTaskData {
-    constructor(t) {
-        this.ConfigId = 0, this.h0i = 1, this.Current = 0, this.Target = 1, this.ConfigId = t
+});
+exports.HonamiStoryPermanentTaskData = void 0;
+const ConfigManager_1 = require("../../../Manager/ConfigManager");
+ActivityCommonDefine_1 = require("../../Activity/ActivityCommonDefine");
+class HonamiStoryPermanentTaskData
+{
+
+    constructor(t)
+    {
+
+        this.ConfigId = 0;
+        this.h0i = 1;
+        this.Current = 0;
+        this.Target = 1;
+        this.ConfigId = t
     }
-    rTo() {
+    rTo()
+    {
+
         return ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryPermanentTaskConfig(this.ConfigId)
     }
-    UpdateData(t) {
-        this.h0i = ActivityCommonDefine_1.taskStateResolver[t.H6n], this.Current = t.lMs, this.Target = t.j6n
+    UpdateData(t)
+    {
+
+        this.h0i = ActivityCommonDefine_1.taskStateResolver[t.H6n];
+        this.Current = t.lMs;
+        this.Target = t.j6n
     }
-    UpdateState(t) {
+    UpdateState(t)
+    {
+
         this.h0i = t
     }
-    get Id() {
+    get Id()
+    {
+
         return this.rTo().Id
     }
-    get DropId() {
+    get DropId()
+    {
+
         return this.rTo().DropId
     }
-    get JumpId() {
+    get JumpId()
+    {
+
         return this.rTo().JumpId
     }
-    get Status() {
+    get Status()
+    {
+
         return this.h0i
     }
-    get TaskName() {
+    get TaskName()
+    {
+
         return this.rTo().RewardName
     }
 }

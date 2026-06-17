@@ -1,234 +1,367 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.DropCatchRole = void 0;
+});
+exports.DropCatchRole = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class DropCatchRole {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class DropCatchRole
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get MoveSpeed() {
+    get MoveSpeed()
+    {
+
         return this.movespeed()
     }
-    get EnergyGetRate() {
+    get EnergyGetRate()
+    {
+
         return this.energygetrate()
     }
-    get EnergySelfRecover() {
+    get EnergySelfRecover()
+    {
+
         return this.energyselfrecover()
     }
-    get MaxEnergy() {
+    get MaxEnergy()
+    {
+
         return this.maxenergy()
     }
-    get RoleSize() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.rolesizeLength(), this.rolesize, this)
+    get RoleSize()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.rolesizeLength(); this.rolesize, this)
     }
-    get RoleSizeBiasNew() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.rolesizebiasnewLength(), this.rolesizebiasnew, this)
+    get RoleSizeBiasNew()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.rolesizebiasnewLength(); this.rolesizebiasnew, this)
     }
-    get RoleSizeBias() {
+    get RoleSizeBias()
+    {
+
         return this.rolesizebias()
     }
-    get BowlSize() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.bowlsizeLength(), this.bowlsize, this)
+    get BowlSize()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.bowlsizeLength(); this.bowlsize, this)
     }
-    get BowlSizeBiasNew() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.bowlsizebiasnewLength(), this.bowlsizebiasnew, this)
+    get BowlSizeBiasNew()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.bowlsizebiasnewLength(); this.bowlsizebiasnew, this)
     }
-    get BowlSizeBias() {
+    get BowlSizeBias()
+    {
+
         return this.bowlsizebias()
     }
-    get BowlSpineScaleX() {
+    get BowlSpineScaleX()
+    {
+
         return this.bowlspinescalex()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get Desc() {
+    get Desc()
+    {
+
         return this.desc()
     }
-    get SkillReduceEnergy() {
+    get SkillReduceEnergy()
+    {
+
         return this.skillreduceenergy()
     }
-    get SkillReduceEnergyRateInterval() {
+    get SkillReduceEnergyRateInterval()
+    {
+
         return this.skillreduceenergyrateinterval()
     }
-    get SkillReduceEnergyRate() {
+    get SkillReduceEnergyRate()
+    {
+
         return this.skillreduceenergyrate()
     }
-    get ReceiveRange() {
+    get ReceiveRange()
+    {
+
         return this.receiverange()
     }
-    get GuideMoveSpeed() {
+    get GuideMoveSpeed()
+    {
+
         return this.guidemovespeed()
     }
-    get GuideEnergyGetRate() {
+    get GuideEnergyGetRate()
+    {
+
         return this.guideenergygetrate()
     }
-    get SilhouettePath() {
+    get SilhouettePath()
+    {
+
         return this.silhouettepath()
     }
-    get RoleTexturePath() {
+    get RoleTexturePath()
+    {
+
         return this.roletexturepath()
     }
-    get SpineAtlasPath() {
+    get SpineAtlasPath()
+    {
+
         return this.spineatlaspath()
     }
-    get SpineSkeletonDataPath() {
+    get SpineSkeletonDataPath()
+    {
+
         return this.spineskeletondatapath()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsDropCatchRole(t, e) {
+    static getRootAsDropCatchRole(t, e)
+    {
+
         return (e || new DropCatchRole).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    movespeed() {
+    movespeed()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    energygetrate() {
+    energygetrate()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    energyselfrecover() {
+    energyselfrecover()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    maxenergy() {
+    maxenergy()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    GetRolesizeAt(t) {
+    GetRolesizeAt(t)
+    {
+
         return this.rolesize(t)
     }
-    rolesize(t) {
+    rolesize(t)
+    {
+
         var e = this.J7.__offset(this.z7, 14);
         return e ? this.J7.readFloat32(this.J7.__vector(this.z7 + e) + 4 * t) : 0
     }
-    rolesizeLength() {
+    rolesizeLength()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    rolesizeArray() {
+    rolesizeArray()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetRolesizebiasnewAt(t) {
+    GetRolesizebiasnewAt(t)
+    {
+
         return this.rolesizebiasnew(t)
     }
-    rolesizebiasnew(t) {
+    rolesizebiasnew(t)
+    {
+
         var e = this.J7.__offset(this.z7, 16);
         return e ? this.J7.readFloat32(this.J7.__vector(this.z7 + e) + 4 * t) : 0
     }
-    rolesizebiasnewLength() {
+    rolesizebiasnewLength()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    rolesizebiasnewArray() {
+    rolesizebiasnewArray()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    rolesizebias() {
+    rolesizebias()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    GetBowlsizeAt(t) {
+    GetBowlsizeAt(t)
+    {
+
         return this.bowlsize(t)
     }
-    bowlsize(t) {
+    bowlsize(t)
+    {
+
         var e = this.J7.__offset(this.z7, 20);
         return e ? this.J7.readFloat32(this.J7.__vector(this.z7 + e) + 4 * t) : 0
     }
-    bowlsizeLength() {
+    bowlsizeLength()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    bowlsizeArray() {
+    bowlsizeArray()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetBowlsizebiasnewAt(t) {
+    GetBowlsizebiasnewAt(t)
+    {
+
         return this.bowlsizebiasnew(t)
     }
-    bowlsizebiasnew(t) {
+    bowlsizebiasnew(t)
+    {
+
         var e = this.J7.__offset(this.z7, 22);
         return e ? this.J7.readFloat32(this.J7.__vector(this.z7 + e) + 4 * t) : 0
     }
-    bowlsizebiasnewLength() {
+    bowlsizebiasnewLength()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    bowlsizebiasnewArray() {
+    bowlsizebiasnewArray()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    bowlsizebias() {
+    bowlsizebias()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    bowlspinescalex() {
+    bowlspinescalex()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    name(t) {
-        var e = this.J7.__offset(this.z7, 28),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    name(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 28);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    desc(t) {
-        var e = this.J7.__offset(this.z7, 30),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    desc(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 30);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    skillreduceenergy() {
+    skillreduceenergy()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    skillreduceenergyrateinterval() {
+    skillreduceenergyrateinterval()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    skillreduceenergyrate() {
+    skillreduceenergyrate()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    receiverange() {
+    receiverange()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    guidemovespeed() {
+    guidemovespeed()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    guideenergygetrate() {
+    guideenergygetrate()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    silhouettepath(t) {
-        var e = this.J7.__offset(this.z7, 44),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    silhouettepath(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 44);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    roletexturepath(t) {
-        var e = this.J7.__offset(this.z7, 46),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    roletexturepath(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 46);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    spineatlaspath(t) {
-        var e = this.J7.__offset(this.z7, 48),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    spineatlaspath(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 48);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    spineskeletondatapath(t) {
-        var e = this.J7.__offset(this.z7, 50),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    spineskeletondatapath(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 50);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
 }

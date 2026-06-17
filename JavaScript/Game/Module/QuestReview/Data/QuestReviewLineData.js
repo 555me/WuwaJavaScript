@@ -1,40 +1,70 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.QuestReviewLineData = void 0;
-const LocalStorage_1 = require("../../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
-    QuestReviewDefine_1 = require("../QuestReviewDefine");
-class QuestReviewLineData {
-    constructor(e) {
-        this.Lo = e, this.Cbo = 1, this.Alu = !1, this.SkipAnim = !1
+});
+exports.QuestReviewLineData = void 0;
+const LocalStorage_1 = require("../../../Common/LocalStorage");
+LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine");
+QuestReviewDefine_1 = require("../QuestReviewDefine");
+class QuestReviewLineData
+{
+
+    constructor(e)
+    {
+
+        this.Lo = e;
+        this.Cbo = 1;
+        this.Alu = !1;
+        this.SkipAnim = !1
     }
-    get Id() {
+    get Id()
+    {
+
         return this.Lo.Id
     }
-    get DisplayOrder() {
+    get DisplayOrder()
+    {
+
         return this.Lo.DisplayOrder
     }
-    get StartNode() {
+    get StartNode()
+    {
+
         return this.Lo.StartNodeId
     }
-    get LineColorHex() {
+    get LineColorHex()
+    {
+
         return "#" + this.Lo.LineColor
     }
-    get StarIcon() {
+    get StarIcon()
+    {
+
         return this.Lo.StarIcon
     }
-    get RoundIcon() {
+    get RoundIcon()
+    {
+
         return this.Lo.RoundIcon
     }
-    get ShowSeqName() {
+    get ShowSeqName()
+    {
+
         return this.Lo.ShowSeqName
     }
-    get DestroySeqName() {
+    get DestroySeqName()
+    {
+
         return this.Lo.DestroySeqName
     }
-    get NodeFirstActivateSeqName() {
-        switch (this.DisplayOrder) {
+    get NodeFirstActivateSeqName()
+    {
+
+        switch (this.DisplayOrder)
+        {
+
             case 1:
                 return "FristActivate";
             case 2:
@@ -45,45 +75,71 @@ class QuestReviewLineData {
                 return "FristActivate"
         }
     }
-    get State() {
+    get State()
+    {
+
         return this.Cbo
     }
-    get IsShow() {
+    get IsShow()
+    {
+
         return this.Id === QuestReviewDefine_1.NEW_QUEST_LINE ? this.HasFused : 0 !== this.State
     }
-    get IsFirstTimeShow() {
+    get IsFirstTimeShow()
+    {
+
         return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewLineUnlockAnim)?.get(this.Id) ?? !0
     }
-    set IsFirstTimeShow(e) {
+    set IsFirstTimeShow(e)
+    {
+
         let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewLineUnlockAnim);
         (t = t || new Map).set(this.Id, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewLineUnlockAnim, t)
     }
-    get IsDestroy() {
+    get IsDestroy()
+    {
+
         return 2 === this.State
     }
-    get IsFirstTimeDestroy() {
+    get IsFirstTimeDestroy()
+    {
+
         return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewLineDestroyAnim)?.get(this.Id) ?? !0
     }
-    set IsFirstTimeDestroy(e) {
+    set IsFirstTimeDestroy(e)
+    {
+
         let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewLineDestroyAnim);
         (t = t || new Map).set(this.Id, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewLineDestroyAnim, t)
     }
-    get IsFusionLine() {
+    get IsFusionLine()
+    {
+
         return "Change" === this.DestroySeqName
     }
-    get IsTempLine() {
+    get IsTempLine()
+    {
+
         return this.Alu
     }
-    set IsTempLine(e) {
+    set IsTempLine(e)
+    {
+
         this.Alu = e
     }
-    get HasFused() {
+    get HasFused()
+    {
+
         return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewNewLineHasFused) ?? !1
     }
-    set HasFused(e) {
+    set HasFused(e)
+    {
+
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewNewLineHasFused, e)
     }
-    UpdateByServerData(e) {
+    UpdateByServerData(e)
+    {
+
         e.uJ1 ? this.Cbo = 2 : e._J1 ? this.Cbo = 1 : this.Cbo = 0
     }
 }

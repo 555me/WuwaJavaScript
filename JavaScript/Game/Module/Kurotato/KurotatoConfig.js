@@ -1,85 +1,149 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.KurotatoConfig = void 0;
+});
+exports.KurotatoConfig = void 0;
 const ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
-class KurotatoConfig extends ConfigBase_1.ConfigBase {
-    OnInit() {
+class KurotatoConfig extends ConfigBase_1.ConfigBase
+{
+
+    OnInit()
+    {
+
         return !0
     }
-    OnClear() {
+    OnClear()
+    {
+
         return !0
     }
-    GetItemConfigByItemId(e) {}
-    GetQualityByQuality(e) {}
-    GetHelpIdRoleInfo() {
+    GetItemConfigByItemId(e)
+    {}
+    GetQualityByQuality(e)
+    {}
+    GetHelpIdRoleInfo()
+    {
+
         return 0
     }
-    GetHelpIdWeaponInfo() {
+    GetHelpIdWeaponInfo()
+    {
+
         return 0
     }
-    GetHelpIdAttrInfo() {
+    GetHelpIdAttrInfo()
+    {
+
         return 0
     }
-    GetHelpIdAttrSelect() {
+    GetHelpIdAttrSelect()
+    {
+
         return 0
     }
-    GetExpList() {
+    GetExpList()
+    {
+
         return []
     }
-    GetExpByLevel(e, t) {
+    GetExpByLevel(e, t)
+    {
+
         return 0
     }
-    GetMaxLevel(e) {
+    GetMaxLevel(e)
+    {
+
         return 1
     }
-    GetLevelConfig(e) {}
-    GetWeaponBuildById(e) {}
-    GetWeaponGroupById(e) {}
-    GetWeaponConfigByWeaponId(e) {}
-    GetWeaponGroupConfigByWeaponId(e) {}
-    GetEffectById(e) {}
-    GetPropertyById(e) {}
-    GetPropertyByName(e) {}
-    GetAllProperty() {
+    GetLevelConfig(e)
+    {}
+    GetWeaponBuildById(e)
+    {}
+    GetWeaponGroupById(e)
+    {}
+    GetWeaponConfigByWeaponId(e)
+    {}
+    GetWeaponGroupConfigByWeaponId(e)
+    {}
+    GetEffectById(e)
+    {}
+    GetPropertyById(e)
+    {}
+    GetPropertyByName(e)
+    {}
+    GetAllProperty()
+    {
+
         return []
     }
-    GetCharacterById(e) {}
-    GetActivityConfig(e) {}
-    GetAllKurotatoLevelConfig() {
+    GetCharacterById(e)
+    {}
+    GetActivityConfig(e)
+    {}
+    GetAllKurotatoLevelConfig()
+    {
+
         return []
     }
-    GetKurotatoLevelConfig(e) {}
-    GetAllKurotatoLevelGroupConfig() {
+    GetKurotatoLevelConfig(e)
+    {}
+    GetAllKurotatoLevelGroupConfig()
+    {
+
         return []
     }
-    GetKurotatoLevelGroupConfig(e) {}
-    GetAllWaveConfig() {
+    GetKurotatoLevelGroupConfig(e)
+    {}
+    GetAllWaveConfig()
+    {
+
         return []
     }
-    GetWaveByLevelId(e) {
+    GetWaveByLevelId(e)
+    {
+
         return []
     }
-    GetMonsterByLevelIdAndWaveId(e, t) {}
-    GetSpawnById(e) {}
-    GetMonsterConfigById(e) {}
-    GetMonsterTypeById(e) {}
-    GetAllMonsterTagList() {
+    GetMonsterByLevelIdAndWaveId(e, t)
+    {}
+    GetSpawnById(e)
+    {}
+    GetMonsterConfigById(e)
+    {}
+    GetMonsterTypeById(e)
+    {}
+    GetAllMonsterTagList()
+    {
+
         return []
     }
-    GetMonsterTagById(e) {}
-    GetMonsterRiskConfig(e) {}
-    GetBodyTypeConfig(e) {}
-    GetBaseProperty(e) {}
-    GetMonsterAttribute(e) {}
-    GetAllNormalRewardConfig() {
+    GetMonsterTagById(e)
+    {}
+    GetMonsterRiskConfig(e)
+    {}
+    GetBodyTypeConfig(e)
+    {}
+    GetBaseProperty(e)
+    {}
+    GetMonsterAttribute(e)
+    {}
+    GetAllNormalRewardConfig()
+    {
+
         return []
     }
-    GetNormalRewardConfigById(e) {}
-    GetAllLimitRewardConfig() {
+    GetNormalRewardConfigById(e)
+    {}
+    GetAllLimitRewardConfig()
+    {
+
         return []
     }
-    GetLimitRewardConfigById(e) {}
+    GetLimitRewardConfigById(e)
+    {}
 }
 exports.KurotatoConfig = KurotatoConfig;
 //# sourceMappingURL=KurotatoConfig.js.map

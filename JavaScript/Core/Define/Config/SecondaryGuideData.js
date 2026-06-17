@@ -1,95 +1,152 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SecondaryGuideData = void 0;
+});
+exports.SecondaryGuideData = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class SecondaryGuideData {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class SecondaryGuideData
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get SortNumber() {
+    get SortNumber()
+    {
+
         return this.sortnumber()
     }
-    get ConditionGroupId() {
+    get ConditionGroupId()
+    {
+
         return this.conditiongroupid()
     }
-    get Text() {
+    get Text()
+    {
+
         return this.text()
     }
-    get SubText() {
+    get SubText()
+    {
+
         return this.subtext()
     }
-    get Icon() {
+    get Icon()
+    {
+
         return this.icon()
     }
-    get HelpGroupId() {
+    get HelpGroupId()
+    {
+
         return this.helpgroupid()
     }
-    get ShowDropDown() {
+    get ShowDropDown()
+    {
+
         return this.showdropdown()
     }
-    get DropDownTypeId() {
+    get DropDownTypeId()
+    {
+
         return this.dropdowntypeid()
     }
-    get TimeOutDay() {
+    get TimeOutDay()
+    {
+
         return this.timeoutday()
     }
-    get Shield() {
+    get Shield()
+    {
+
         return this.shield()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsSecondaryGuideData(t, i) {
+    static getRootAsSecondaryGuideData(t, i)
+    {
+
         return (i || new SecondaryGuideData).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sortnumber() {
+    sortnumber()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    conditiongroupid() {
+    conditiongroupid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    text(t) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    text(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    subtext(t) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    subtext(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    icon(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    icon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    helpgroupid() {
+    helpgroupid()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    showdropdown() {
+    showdropdown()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    dropdowntypeid() {
+    dropdowntypeid()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    timeoutday() {
+    timeoutday()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    shield() {
+    shield()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

@@ -1,22 +1,33 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
 });
-const UE = require("ue"),
-    Log_1 = require("../../Core/Common/Log"),
-    TsBaseCharacter_1 = require("../Character/TsBaseCharacter"),
-    ControllerHolder_1 = require("../Manager/ControllerHolder");
-class TsAnimNotifyStateDisableCameraCollision extends UE.KuroAnimNotifyState {
-    Constructor() {}
-    K2_NotifyBegin(e, r, o) {
+const UE = require("ue");
+Log_1 = require("../../Core/Common/Log");
+TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+ControllerHolder_1 = require("../Manager/ControllerHolder");
+class TsAnimNotifyStateDisableCameraCollision extends UE.KuroAnimNotifyState
+{
+
+    Constructor()
+    {}
+    K2_NotifyBegin(e, r, o)
+    {
+
         var e = e.GetOwner();
         return e instanceof TsBaseCharacter_1.default && !(!(e = e.CharacterActorComponent)?.Valid || !e?.IsAutonomousProxy || (ControllerHolder_1.ControllerHolder.CameraController.FightCamera?.LogicComponent?.LockCameraCollision(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "关闭相机碰撞"), 0))
     }
-    K2_NotifyEnd(e, r) {
+    K2_NotifyEnd(e, r)
+    {
+
         var e = e?.GetOwner();
         return e instanceof TsBaseCharacter_1.default && !(!(e = e.CharacterActorComponent)?.Valid || !e?.IsAutonomousProxy || (ControllerHolder_1.ControllerHolder.CameraController.FightCamera?.LogicComponent?.UnlockCameraCollision(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "启用相机碰撞"), 0))
     }
-    GetNotifyName() {
+    GetNotifyName()
+    {
+
         return "关闭相机碰撞"
     }
 }

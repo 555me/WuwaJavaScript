@@ -1,141 +1,220 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RhythmShipLevel = void 0;
+});
+exports.RhythmShipLevel = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class RhythmShipLevel {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class RhythmShipLevel
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Planet() {
+    get Planet()
+    {
+
         return this.planet()
     }
-    get BanRole() {
+    get BanRole()
+    {
+
         return this.banrole()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get Music() {
+    get Music()
+    {
+
         return this.music()
     }
-    get PreMusic() {
+    get PreMusic()
+    {
+
         return this.premusic()
     }
-    get IconTexture() {
+    get IconTexture()
+    {
+
         return this.icontexture()
     }
-    get DesName() {
+    get DesName()
+    {
+
         return this.desname()
     }
-    get DesTexture() {
+    get DesTexture()
+    {
+
         return this.destexture()
     }
-    get BgmEvent() {
+    get BgmEvent()
+    {
+
         return this.bgmevent()
     }
-    get SortNumber() {
+    get SortNumber()
+    {
+
         return this.sortnumber()
     }
-    get TimeText() {
+    get TimeText()
+    {
+
         return this.timetext()
     }
-    get Time() {
+    get Time()
+    {
+
         return this.time()
     }
-    get PreQuest() {
+    get PreQuest()
+    {
+
         return this.prequest()
     }
-    get PreQuestArray() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.prequestarrayLength(), this.prequestarray, this)
+    get PreQuestArray()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.prequestarrayLength(); this.prequestarray, this)
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsRhythmShipLevel(t, s) {
+    static getRootAsRhythmShipLevel(t, s)
+    {
+
         return (s || new RhythmShipLevel).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    planet() {
+    planet()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    banrole() {
+    banrole()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    name(t) {
-        var s = this.J7.__offset(this.z7, 10),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    name(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 10);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    music(t) {
-        var s = this.J7.__offset(this.z7, 12),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    music(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 12);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    premusic(t) {
-        var s = this.J7.__offset(this.z7, 14),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    premusic(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 14);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    icontexture(t) {
-        var s = this.J7.__offset(this.z7, 16),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    icontexture(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 16);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    desname(t) {
-        var s = this.J7.__offset(this.z7, 18),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    desname(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 18);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    destexture(t) {
-        var s = this.J7.__offset(this.z7, 20),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    destexture(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 20);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    bgmevent(t) {
-        var s = this.J7.__offset(this.z7, 22),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    bgmevent(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 22);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    sortnumber() {
+    sortnumber()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    timetext(t) {
-        var s = this.J7.__offset(this.z7, 26),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    timetext(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 26);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    time() {
+    time()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    prequest() {
+    prequest()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetPrequestarrayAt(t) {
+    GetPrequestarrayAt(t)
+    {
+
         return this.prequestarray(t)
     }
-    prequestarray(t) {
+    prequestarray(t)
+    {
+
         var s = this.J7.__offset(this.z7, 32);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    prequestarrayLength() {
+    prequestarrayLength()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    prequestarrayArray() {
+    prequestarrayArray()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.RhythmShipLevel = RhythmShipLevel;

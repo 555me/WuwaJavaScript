@@ -1,50 +1,85 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SelectablePropTypeItemVariantSelect = void 0;
-const ItemGridVariantSelect_1 = require("../../ItemGrid/ItemGridVariantSelect"),
-    SelectablePropComponentBase_1 = require("./SelectablePropComponentBase");
-class SelectablePropTypeItemVariantSelect extends SelectablePropComponentBase_1.SelectablePropComponentBase {
-    constructor() {
-        super(...arguments), this.ebt = void 0
+});
+exports.SelectablePropTypeItemVariantSelect = void 0;
+const ItemGridVariantSelect_1 = require("../../ItemGrid/ItemGridVariantSelect");
+SelectablePropComponentBase_1 = require("./SelectablePropComponentBase");
+class SelectablePropTypeItemVariantSelect extends SelectablePropComponentBase_1.SelectablePropComponentBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.ebt = void 0
     }
-    GetSelectableToggle() {
+    GetSelectableToggle()
+    {
+
         return this.ebt.GetClickToggle()
     }
-    GetSelectItem() {
+    GetSelectItem()
+    {
+
         return this.ebt.GetFinishSelectItem()
     }
-    GetReduceButton() {
+    GetReduceButton()
+    {
+
         return this.ebt.GetReduceButton()
     }
-    GetControlItem() {
+    GetControlItem()
+    {
+
         return this.ebt.GetControlItem()
     }
-    GetFinishSelectItem() {}
-    GetSelectNumberText() {
+    GetFinishSelectItem()
+    {}
+    GetSelectNumberText()
+    {
+
         return this.ebt.GetDownText()
     }
-    ShowDefaultDownText() {
+    ShowDefaultDownText()
+    {
+
         this.ebt.ShowDefaultDownText()
     }
-    RefreshRightDownLockSprite(e) {
+    RefreshRightDownLockSprite(e)
+    {
+
         this.ebt.RefreshRightDownLockSprite(e)
     }
-    Refresh(e, t, r) {
-        e = [{
+    Refresh(e, t, r)
+    {
+
+        e = [
+        {
+
             IncId: e.IncId,
             ItemId: e.ItemId
-        }, e.Count];
+}, e.Count];
         this.ebt.Refresh(e, t, r)
     }
-    SetToggleClick(e) {
+    SetToggleClick(e)
+    {
+
         this.ebt.SetToggleClickStateEvent(e)
     }
-    SetRoleIconState() {}
-    OnStart() {
-        this.ebt = new ItemGridVariantSelect_1.ItemGridVariantSelect(this.RootItem.GetOwner()), this.ebt.GetFinishMiddleItem().SetUIActive(!1)
+    SetRoleIconState()
+    {}
+    OnStart()
+    {
+
+        this.ebt = new ItemGridVariantSelect_1.ItemGridVariantSelect(this.RootItem.GetOwner());
+        this.ebt.GetFinishMiddleItem().SetUIActive(!1)
     }
-    OnBeforeDestroy() {
+    OnBeforeDestroy()
+    {
+
         this.ebt.Destroy()
     }
 }

@@ -1,190 +1,299 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CalabashDevelopReward = void 0;
+});
+exports.CalabashDevelopReward = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class CalabashDevelopReward {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class CalabashDevelopReward
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get MonsterId() {
+    get MonsterId()
+    {
+
         return this.monsterid()
     }
-    get InteractAreaId() {
+    get InteractAreaId()
+    {
+
         return this.interactareaid()
     }
-    get DevelopCondition() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.developconditionLength(), this.developcondition, this)
+    get DevelopCondition()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.developconditionLength(); this.developcondition, this)
     }
-    get MonsterInfoId() {
+    get MonsterInfoId()
+    {
+
         return this.monsterinfoid()
     }
-    get AllExp() {
+    get AllExp()
+    {
+
         return this.allexp()
     }
-    get SortId() {
+    get SortId()
+    {
+
         return this.sortid()
     }
-    get MonsterProbeId() {
+    get MonsterProbeId()
+    {
+
         return this.monsterprobeid()
     }
-    get HandBookBp() {
+    get HandBookBp()
+    {
+
         return this.handbookbp()
     }
-    get MonsterBodyType() {
+    get MonsterBodyType()
+    {
+
         return this.monsterbodytype()
     }
-    get HandBookCamera() {
+    get HandBookCamera()
+    {
+
         return this.handbookcamera()
     }
-    get MonsterNumber() {
+    get MonsterNumber()
+    {
+
         return this.monsternumber()
     }
-    get InteractionRadius() {
+    get InteractionRadius()
+    {
+
         return this.interactionradius()
     }
-    get IsShow() {
+    get IsShow()
+    {
+
         return this.isshow()
     }
-    get AllowVision() {
+    get AllowVision()
+    {
+
         return this.allowvision()
     }
-    get IsWorldInteractable() {
+    get IsWorldInteractable()
+    {
+
         return this.isworldinteractable()
     }
-    get SpecialSkillName() {
+    get SpecialSkillName()
+    {
+
         return this.specialskillname()
     }
-    get SpecialSkillDescription() {
+    get SpecialSkillDescription()
+    {
+
         return this.specialskilldescription()
     }
-    get SpecialSkillPicturePath() {
+    get SpecialSkillPicturePath()
+    {
+
         return this.specialskillpicturepath()
     }
-    get VisionCoolDown() {
+    get VisionCoolDown()
+    {
+
         return this.visioncooldown()
     }
-    get InteractAreaList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.interactarealistLength(), this.interactarealist, this)
+    get InteractAreaList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.interactarealistLength(); this.interactarealist, this)
     }
-    get ItemAccess() {
+    get ItemAccess()
+    {
+
         return this.itemaccess()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsCalabashDevelopReward(t, i) {
+    static getRootAsCalabashDevelopReward(t, i)
+    {
+
         return (i || new CalabashDevelopReward).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    monsterid() {
+    monsterid()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    interactareaid() {
+    interactareaid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetDevelopconditionAt(t) {
+    GetDevelopconditionAt(t)
+    {
+
         return this.developcondition(t)
     }
-    developcondition(t) {
+    developcondition(t)
+    {
+
         var i = this.J7.__offset(this.z7, 8);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    developconditionLength() {
+    developconditionLength()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    developconditionArray() {
+    developconditionArray()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    monsterinfoid() {
+    monsterinfoid()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    allexp() {
+    allexp()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sortid() {
+    sortid()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    monsterprobeid() {
+    monsterprobeid()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    handbookbp(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    handbookbp(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    monsterbodytype() {
+    monsterbodytype()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    handbookcamera(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    handbookcamera(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    monsternumber(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    monsternumber(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    interactionradius() {
+    interactionradius()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    isshow() {
+    isshow()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    allowvision() {
+    allowvision()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    isworldinteractable() {
+    isworldinteractable()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    specialskillname(t) {
-        var i = this.J7.__offset(this.z7, 34),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    specialskillname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 34);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    specialskilldescription(t) {
-        var i = this.J7.__offset(this.z7, 36),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    specialskilldescription(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 36);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    specialskillpicturepath(t) {
-        var i = this.J7.__offset(this.z7, 38),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    specialskillpicturepath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 38);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    visioncooldown() {
+    visioncooldown()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetInteractarealistAt(t) {
+    GetInteractarealistAt(t)
+    {
+
         return this.interactarealist(t)
     }
-    interactarealist(t) {
+    interactarealist(t)
+    {
+
         var i = this.J7.__offset(this.z7, 42);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    interactarealistLength() {
+    interactarealistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    interactarealistArray() {
+    interactarealistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    itemaccess() {
+    itemaccess()
+    {
+
         var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

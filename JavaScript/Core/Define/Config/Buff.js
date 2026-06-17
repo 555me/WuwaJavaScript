@@ -1,777 +1,1210 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.Buff = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    IntArray_1 = require("./SubType/IntArray");
-class Buff {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.Buff = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+IntArray_1 = require("./SubType/IntArray");
+class Buff
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get GeDesc() {
+    get GeDesc()
+    {
+
         return this.gedesc()
     }
-    get DurationPolicy() {
+    get DurationPolicy()
+    {
+
         return this.durationpolicy()
     }
-    get DurationCalculationPolicy() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.durationcalculationpolicyLength(), this.durationcalculationpolicy, this)
+    get DurationCalculationPolicy()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.durationcalculationpolicyLength(); this.durationcalculationpolicy, this)
     }
-    get DurationMagnitude() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.durationmagnitudeLength(), this.durationmagnitude, this)
+    get DurationMagnitude()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.durationmagnitudeLength(); this.durationmagnitude, this)
     }
-    get DurationMagnitude2() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.durationmagnitude2Length(), this.durationmagnitude2, this)
+    get DurationMagnitude2()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.durationmagnitude2Length(); this.durationmagnitude2, this)
     }
-    get bDurationAffectedByBulletTime() {
+    get bDurationAffectedByBulletTime()
+    {
+
         return this.bdurationaffectedbybullettime()
     }
-    get FormationPolicy() {
+    get FormationPolicy()
+    {
+
         return this.formationpolicy()
     }
-    get Probability() {
+    get Probability()
+    {
+
         return this.probability()
     }
-    get Period() {
+    get Period()
+    {
+
         return this.period()
     }
-    get bExecutePeriodicEffectOnApplication() {
+    get bExecutePeriodicEffectOnApplication()
+    {
+
         return this.bexecuteperiodiceffectonapplication()
     }
-    get PeriodicInhibitionPolicy() {
+    get PeriodicInhibitionPolicy()
+    {
+
         return this.periodicinhibitionpolicy()
     }
-    get GameAttributeID() {
+    get GameAttributeID()
+    {
+
         return this.gameattributeid()
     }
-    get CalculationPolicy() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.calculationpolicyLength(), this.calculationpolicy, this)
+    get CalculationPolicy()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.calculationpolicyLength(); this.calculationpolicy, this)
     }
-    get ModifierMagnitude() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.modifiermagnitudeLength(), this.modifiermagnitude, this)
+    get ModifierMagnitude()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.modifiermagnitudeLength(); this.modifiermagnitude, this)
     }
-    get ModifierMagnitude2() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.modifiermagnitude2Length(), this.modifiermagnitude2, this)
+    get ModifierMagnitude2()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.modifiermagnitude2Length(); this.modifiermagnitude2, this)
     }
-    get StackingType() {
+    get StackingType()
+    {
+
         return this.stackingtype()
     }
-    get DefaultStackCount() {
+    get DefaultStackCount()
+    {
+
         return this.defaultstackcount()
     }
-    get StackAppendCount() {
+    get StackAppendCount()
+    {
+
         return this.stackappendcount()
     }
-    get StackLimitCount() {
+    get StackLimitCount()
+    {
+
         return this.stacklimitcount()
     }
-    get StackDurationRefreshPolicy() {
+    get StackDurationRefreshPolicy()
+    {
+
         return this.stackdurationrefreshpolicy()
     }
-    get StackPeriodResetPolicy() {
+    get StackPeriodResetPolicy()
+    {
+
         return this.stackperiodresetpolicy()
     }
-    get StackExpirationRemoveNumber() {
+    get StackExpirationRemoveNumber()
+    {
+
         return this.stackexpirationremovenumber()
     }
-    get bDenyOverflowApplication() {
+    get bDenyOverflowApplication()
+    {
+
         return this.bdenyoverflowapplication()
     }
-    get bClearStackOnOverflow() {
+    get bClearStackOnOverflow()
+    {
+
         return this.bclearstackonoverflow()
     }
-    get bRequireModifierSuccessToTriggerCues() {
+    get bRequireModifierSuccessToTriggerCues()
+    {
+
         return this.brequiremodifiersuccesstotriggercues()
     }
-    get bSuppressStackingCues() {
+    get bSuppressStackingCues()
+    {
+
         return this.bsuppressstackingcues()
     }
-    get GameplayCueIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.gameplaycueidsLength(), this.gameplaycueids, this)
+    get GameplayCueIds()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.gameplaycueidsLength(); this.gameplaycueids, this)
     }
-    get GrantedTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.grantedtagsLength(), this.grantedtags, this)
+    get GrantedTags()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.grantedtagsLength(); this.grantedtags, this)
     }
-    get ApplicationSourceTagRequirements() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.applicationsourcetagrequirementsLength(), this.applicationsourcetagrequirements, this)
+    get ApplicationSourceTagRequirements()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.applicationsourcetagrequirementsLength(); this.applicationsourcetagrequirements, this)
     }
-    get ApplicationSourceTagIgnores() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.applicationsourcetagignoresLength(), this.applicationsourcetagignores, this)
+    get ApplicationSourceTagIgnores()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.applicationsourcetagignoresLength(); this.applicationsourcetagignores, this)
     }
-    get ApplicationTagRequirements() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.applicationtagrequirementsLength(), this.applicationtagrequirements, this)
+    get ApplicationTagRequirements()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.applicationtagrequirementsLength(); this.applicationtagrequirements, this)
     }
-    get ApplicationTagIgnores() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.applicationtagignoresLength(), this.applicationtagignores, this)
+    get ApplicationTagIgnores()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.applicationtagignoresLength(); this.applicationtagignores, this)
     }
-    get OngoingTagRequirements() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.ongoingtagrequirementsLength(), this.ongoingtagrequirements, this)
+    get OngoingTagRequirements()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.ongoingtagrequirementsLength(); this.ongoingtagrequirements, this)
     }
-    get OngoingTagIgnores() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.ongoingtagignoresLength(), this.ongoingtagignores, this)
+    get OngoingTagIgnores()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.ongoingtagignoresLength(); this.ongoingtagignores, this)
     }
-    get RemovalTagRequirements() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.removaltagrequirementsLength(), this.removaltagrequirements, this)
+    get RemovalTagRequirements()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.removaltagrequirementsLength(); this.removaltagrequirements, this)
     }
-    get RemovalTagIgnores() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.removaltagignoresLength(), this.removaltagignores, this)
+    get RemovalTagIgnores()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.removaltagignoresLength(); this.removaltagignores, this)
     }
-    get RemoveBuffWithTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.removebuffwithtagsLength(), this.removebuffwithtags, this)
+    get RemoveBuffWithTags()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.removebuffwithtagsLength(); this.removebuffwithtags, this)
     }
-    get GrantedApplicationImmunityTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.grantedapplicationimmunitytagsLength(), this.grantedapplicationimmunitytags, this)
+    get GrantedApplicationImmunityTags()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.grantedapplicationimmunitytagsLength(); this.grantedapplicationimmunitytags, this)
     }
-    get GrantedApplicationImmunityTagIgnores() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.grantedapplicationimmunitytagignoresLength(), this.grantedapplicationimmunitytagignores, this)
+    get GrantedApplicationImmunityTagIgnores()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.grantedapplicationimmunitytagignoresLength(); this.grantedapplicationimmunitytagignores, this)
     }
-    get PrematureExpirationEffects() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.prematureexpirationeffectsLength(), this.prematureexpirationeffects, this)
+    get PrematureExpirationEffects()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.prematureexpirationeffectsLength(); this.prematureexpirationeffects, this)
     }
-    get RoutineExpirationEffects() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.routineexpirationeffectsLength(), this.routineexpirationeffects, this)
+    get RoutineExpirationEffects()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.routineexpirationeffectsLength(); this.routineexpirationeffects, this)
     }
-    get OverflowEffects() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.overfloweffectsLength(), this.overfloweffects, this)
+    get OverflowEffects()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.overfloweffectsLength(); this.overfloweffects, this)
     }
-    get RelatedExtraEffectBuffId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.relatedextraeffectbuffidLength(), this.relatedextraeffectbuffid, this)
+    get RelatedExtraEffectBuffId()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.relatedextraeffectbuffidLength(); this.relatedextraeffectbuffid, this)
     }
-    get ExtraEffectID() {
+    get ExtraEffectID()
+    {
+
         return this.extraeffectid()
     }
-    get ExtraEffectParameters() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectparametersLength(), this.extraeffectparameters, this)
+    get ExtraEffectParameters()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectparametersLength(); this.extraeffectparameters, this)
     }
-    get ExtraEffectParametersGrow1() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectparametersgrow1Length(), this.extraeffectparametersgrow1, this)
+    get ExtraEffectParametersGrow1()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectparametersgrow1Length(); this.extraeffectparametersgrow1, this)
     }
-    get ExtraEffectParametersGrow2() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectparametersgrow2Length(), this.extraeffectparametersgrow2, this)
+    get ExtraEffectParametersGrow2()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectparametersgrow2Length(); this.extraeffectparametersgrow2, this)
     }
-    get ExtraEffectRequirements() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectrequirementsLength(), this.extraeffectrequirements, this)
+    get ExtraEffectRequirements()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectrequirementsLength(); this.extraeffectrequirements, this)
     }
-    get ExtraEffectReqPara() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectreqparaLength(), this.extraeffectreqpara, this)
+    get ExtraEffectReqPara()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectreqparaLength(); this.extraeffectreqpara, this)
     }
-    get ExtraEffectReqSetting() {
+    get ExtraEffectReqSetting()
+    {
+
         return this.extraeffectreqsetting()
     }
-    get ExtraEffectCD() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectcdLength(), this.extraeffectcd, this)
+    get ExtraEffectCD()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectcdLength(); this.extraeffectcd, this)
     }
-    get ExtraEffectRemoveStackNum() {
+    get ExtraEffectRemoveStackNum()
+    {
+
         return this.extraeffectremovestacknum()
     }
-    get ExtraEffectProbability() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectprobabilityLength(), this.extraeffectprobability, this)
+    get ExtraEffectProbability()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectprobabilityLength(); this.extraeffectprobability, this)
     }
-    get BuffAction() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.buffactionLength(), this.buffaction, this)
+    get BuffAction()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.buffactionLength(); this.buffaction, this)
     }
-    get TagLogic() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.taglogicLength(), this.taglogic, this)
+    get TagLogic()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.taglogicLength(); this.taglogic, this)
     }
-    get DeadRemove() {
+    get DeadRemove()
+    {
+
         return this.deadremove()
     }
-    get RelatedAttributeBuffId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.relatedattributebuffidLength(), this.relatedattributebuffid, this)
+    get RelatedAttributeBuffId()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.relatedattributebuffidLength(); this.relatedattributebuffid, this)
     }
-    get bOnlyLocalAdd() {
+    get bOnlyLocalAdd()
+    {
+
         return this.bonlylocaladd()
     }
-    get ReplaceBuffIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.replacebuffidsLength(), this.replacebuffids, this)
+    get ReplaceBuffIds()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.replacebuffidsLength(); this.replacebuffids, this)
     }
-    get ReplaceConditions() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.replaceconditionsLength(), this.replaceconditions, this)
+    get ReplaceConditions()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.replaceconditionsLength(); this.replaceconditions, this)
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsBuff(t, i) {
+    static getRootAsBuff(t, i)
+    {
+
         return (i || new Buff).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readFloat64(this.z7 + t) : 0
     }
-    gedesc(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    gedesc(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    durationpolicy() {
+    durationpolicy()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetDurationcalculationpolicyAt(t) {
+    GetDurationcalculationpolicyAt(t)
+    {
+
         return this.durationcalculationpolicy(t)
     }
-    durationcalculationpolicy(t) {
+    durationcalculationpolicy(t)
+    {
+
         var i = this.J7.__offset(this.z7, 10);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    durationcalculationpolicyLength() {
+    durationcalculationpolicyLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    durationcalculationpolicyArray() {
+    durationcalculationpolicyArray()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetDurationmagnitudeAt(t) {
+    GetDurationmagnitudeAt(t)
+    {
+
         return this.durationmagnitude(t)
     }
-    durationmagnitude(t) {
+    durationmagnitude(t)
+    {
+
         var i = this.J7.__offset(this.z7, 12);
         return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    durationmagnitudeLength() {
+    durationmagnitudeLength()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    durationmagnitudeArray() {
+    durationmagnitudeArray()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetDurationmagnitude2At(t) {
+    GetDurationmagnitude2At(t)
+    {
+
         return this.durationmagnitude2(t)
     }
-    durationmagnitude2(t) {
+    durationmagnitude2(t)
+    {
+
         var i = this.J7.__offset(this.z7, 14);
         return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    durationmagnitude2Length() {
+    durationmagnitude2Length()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    durationmagnitude2Array() {
+    durationmagnitude2Array()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    bdurationaffectedbybullettime() {
+    bdurationaffectedbybullettime()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    formationpolicy() {
+    formationpolicy()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    probability() {
+    probability()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 1e4
     }
-    period() {
+    period()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    bexecuteperiodiceffectonapplication() {
+    bexecuteperiodiceffectonapplication()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    periodicinhibitionpolicy() {
+    periodicinhibitionpolicy()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    gameattributeid() {
+    gameattributeid()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetCalculationpolicyAt(t) {
+    GetCalculationpolicyAt(t)
+    {
+
         return this.calculationpolicy(t)
     }
-    calculationpolicy(t) {
+    calculationpolicy(t)
+    {
+
         var i = this.J7.__offset(this.z7, 30);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    calculationpolicyLength() {
+    calculationpolicyLength()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    calculationpolicyArray() {
+    calculationpolicyArray()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetModifiermagnitudeAt(t) {
+    GetModifiermagnitudeAt(t)
+    {
+
         return this.modifiermagnitude(t)
     }
-    modifiermagnitude(t) {
+    modifiermagnitude(t)
+    {
+
         var i = this.J7.__offset(this.z7, 32);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    modifiermagnitudeLength() {
+    modifiermagnitudeLength()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    modifiermagnitudeArray() {
+    modifiermagnitudeArray()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetModifiermagnitude2At(t) {
+    GetModifiermagnitude2At(t)
+    {
+
         return this.modifiermagnitude2(t)
     }
-    modifiermagnitude2(t) {
+    modifiermagnitude2(t)
+    {
+
         var i = this.J7.__offset(this.z7, 34);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    modifiermagnitude2Length() {
+    modifiermagnitude2Length()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    modifiermagnitude2Array() {
+    modifiermagnitude2Array()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    stackingtype() {
+    stackingtype()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 2
     }
-    defaultstackcount() {
+    defaultstackcount()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    stackappendcount() {
+    stackappendcount()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    stacklimitcount() {
+    stacklimitcount()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    stackdurationrefreshpolicy() {
+    stackdurationrefreshpolicy()
+    {
+
         var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    stackperiodresetpolicy() {
+    stackperiodresetpolicy()
+    {
+
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    stackexpirationremovenumber() {
+    stackexpirationremovenumber()
+    {
+
         var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    bdenyoverflowapplication() {
+    bdenyoverflowapplication()
+    {
+
         var t = this.J7.__offset(this.z7, 50);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    bclearstackonoverflow() {
+    bclearstackonoverflow()
+    {
+
         var t = this.J7.__offset(this.z7, 52);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    brequiremodifiersuccesstotriggercues() {
+    brequiremodifiersuccesstotriggercues()
+    {
+
         var t = this.J7.__offset(this.z7, 54);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    bsuppressstackingcues() {
+    bsuppressstackingcues()
+    {
+
         var t = this.J7.__offset(this.z7, 56);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    GetGameplaycueidsAt(t) {
+    GetGameplaycueidsAt(t)
+    {
+
         return this.gameplaycueids(t)
     }
-    gameplaycueids(t) {
+    gameplaycueids(t)
+    {
+
         var i = this.J7.__offset(this.z7, 58);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
-    gameplaycueidsLength() {
+    gameplaycueidsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    gameplaycueidsArray() {
+    gameplaycueidsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 58);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetGrantedtagsAt(t) {
+    GetGrantedtagsAt(t)
+    {
+
         return this.grantedtags(t)
     }
-    grantedtags(t, i) {
-        var s = this.J7.__offset(this.z7, 60),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    grantedtags(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 60);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    grantedtagsLength() {
+    grantedtagsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 60);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetApplicationsourcetagrequirementsAt(t) {
+    GetApplicationsourcetagrequirementsAt(t)
+    {
+
         return this.applicationsourcetagrequirements(t)
     }
-    applicationsourcetagrequirements(t, i) {
-        var s = this.J7.__offset(this.z7, 62),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    applicationsourcetagrequirements(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 62);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    applicationsourcetagrequirementsLength() {
+    applicationsourcetagrequirementsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 62);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetApplicationsourcetagignoresAt(t) {
+    GetApplicationsourcetagignoresAt(t)
+    {
+
         return this.applicationsourcetagignores(t)
     }
-    applicationsourcetagignores(t, i) {
-        var s = this.J7.__offset(this.z7, 64),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    applicationsourcetagignores(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 64);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    applicationsourcetagignoresLength() {
+    applicationsourcetagignoresLength()
+    {
+
         var t = this.J7.__offset(this.z7, 64);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetApplicationtagrequirementsAt(t) {
+    GetApplicationtagrequirementsAt(t)
+    {
+
         return this.applicationtagrequirements(t)
     }
-    applicationtagrequirements(t, i) {
-        var s = this.J7.__offset(this.z7, 66),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    applicationtagrequirements(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 66);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    applicationtagrequirementsLength() {
+    applicationtagrequirementsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 66);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetApplicationtagignoresAt(t) {
+    GetApplicationtagignoresAt(t)
+    {
+
         return this.applicationtagignores(t)
     }
-    applicationtagignores(t, i) {
-        var s = this.J7.__offset(this.z7, 68),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    applicationtagignores(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 68);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    applicationtagignoresLength() {
+    applicationtagignoresLength()
+    {
+
         var t = this.J7.__offset(this.z7, 68);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetOngoingtagrequirementsAt(t) {
+    GetOngoingtagrequirementsAt(t)
+    {
+
         return this.ongoingtagrequirements(t)
     }
-    ongoingtagrequirements(t, i) {
-        var s = this.J7.__offset(this.z7, 70),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    ongoingtagrequirements(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 70);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    ongoingtagrequirementsLength() {
+    ongoingtagrequirementsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 70);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetOngoingtagignoresAt(t) {
+    GetOngoingtagignoresAt(t)
+    {
+
         return this.ongoingtagignores(t)
     }
-    ongoingtagignores(t, i) {
-        var s = this.J7.__offset(this.z7, 72),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    ongoingtagignores(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 72);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    ongoingtagignoresLength() {
+    ongoingtagignoresLength()
+    {
+
         var t = this.J7.__offset(this.z7, 72);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetRemovaltagrequirementsAt(t) {
+    GetRemovaltagrequirementsAt(t)
+    {
+
         return this.removaltagrequirements(t)
     }
-    removaltagrequirements(t, i) {
-        var s = this.J7.__offset(this.z7, 74),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    removaltagrequirements(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 74);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    removaltagrequirementsLength() {
+    removaltagrequirementsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 74);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetRemovaltagignoresAt(t) {
+    GetRemovaltagignoresAt(t)
+    {
+
         return this.removaltagignores(t)
     }
-    removaltagignores(t, i) {
-        var s = this.J7.__offset(this.z7, 76),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    removaltagignores(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 76);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    removaltagignoresLength() {
+    removaltagignoresLength()
+    {
+
         var t = this.J7.__offset(this.z7, 76);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetRemovebuffwithtagsAt(t) {
+    GetRemovebuffwithtagsAt(t)
+    {
+
         return this.removebuffwithtags(t)
     }
-    removebuffwithtags(t, i) {
-        var s = this.J7.__offset(this.z7, 78),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    removebuffwithtags(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 78);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    removebuffwithtagsLength() {
+    removebuffwithtagsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 78);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetGrantedapplicationimmunitytagsAt(t) {
+    GetGrantedapplicationimmunitytagsAt(t)
+    {
+
         return this.grantedapplicationimmunitytags(t)
     }
-    grantedapplicationimmunitytags(t, i) {
-        var s = this.J7.__offset(this.z7, 80),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    grantedapplicationimmunitytags(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 80);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    grantedapplicationimmunitytagsLength() {
+    grantedapplicationimmunitytagsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 80);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetGrantedapplicationimmunitytagignoresAt(t) {
+    GetGrantedapplicationimmunitytagignoresAt(t)
+    {
+
         return this.grantedapplicationimmunitytagignores(t)
     }
-    grantedapplicationimmunitytagignores(t, i) {
-        var s = this.J7.__offset(this.z7, 82),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    grantedapplicationimmunitytagignores(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 82);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    grantedapplicationimmunitytagignoresLength() {
+    grantedapplicationimmunitytagignoresLength()
+    {
+
         var t = this.J7.__offset(this.z7, 82);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetPrematureexpirationeffectsAt(t) {
+    GetPrematureexpirationeffectsAt(t)
+    {
+
         return this.prematureexpirationeffects(t)
     }
-    prematureexpirationeffects(t) {
+    prematureexpirationeffects(t)
+    {
+
         var i = this.J7.__offset(this.z7, 84);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
-    prematureexpirationeffectsLength() {
+    prematureexpirationeffectsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 84);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    prematureexpirationeffectsArray() {
+    prematureexpirationeffectsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 84);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetRoutineexpirationeffectsAt(t) {
+    GetRoutineexpirationeffectsAt(t)
+    {
+
         return this.routineexpirationeffects(t)
     }
-    routineexpirationeffects(t) {
+    routineexpirationeffects(t)
+    {
+
         var i = this.J7.__offset(this.z7, 86);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
-    routineexpirationeffectsLength() {
+    routineexpirationeffectsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 86);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    routineexpirationeffectsArray() {
+    routineexpirationeffectsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 86);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetOverfloweffectsAt(t) {
+    GetOverfloweffectsAt(t)
+    {
+
         return this.overfloweffects(t)
     }
-    overfloweffects(t) {
+    overfloweffects(t)
+    {
+
         var i = this.J7.__offset(this.z7, 88);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
-    overfloweffectsLength() {
+    overfloweffectsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 88);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    overfloweffectsArray() {
+    overfloweffectsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 88);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetRelatedextraeffectbuffidAt(t) {
+    GetRelatedextraeffectbuffidAt(t)
+    {
+
         return this.relatedextraeffectbuffid(t)
     }
-    relatedextraeffectbuffid(t) {
+    relatedextraeffectbuffid(t)
+    {
+
         var i = this.J7.__offset(this.z7, 90);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
-    relatedextraeffectbuffidLength() {
+    relatedextraeffectbuffidLength()
+    {
+
         var t = this.J7.__offset(this.z7, 90);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    relatedextraeffectbuffidArray() {
+    relatedextraeffectbuffidArray()
+    {
+
         var t = this.J7.__offset(this.z7, 90);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    extraeffectid() {
+    extraeffectid()
+    {
+
         var t = this.J7.__offset(this.z7, 92);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetExtraeffectparametersAt(t) {
+    GetExtraeffectparametersAt(t)
+    {
+
         return this.extraeffectparameters(t)
     }
-    extraeffectparameters(t, i) {
-        var s = this.J7.__offset(this.z7, 94),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    extraeffectparameters(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 94);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    extraeffectparametersLength() {
+    extraeffectparametersLength()
+    {
+
         var t = this.J7.__offset(this.z7, 94);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetExtraeffectparametersgrow1At(t) {
+    GetExtraeffectparametersgrow1At(t)
+    {
+
         return this.extraeffectparametersgrow1(t)
     }
-    extraeffectparametersgrow1(t) {
+    extraeffectparametersgrow1(t)
+    {
+
         var i = this.J7.__offset(this.z7, 96);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    extraeffectparametersgrow1Length() {
+    extraeffectparametersgrow1Length()
+    {
+
         var t = this.J7.__offset(this.z7, 96);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    extraeffectparametersgrow1Array() {
+    extraeffectparametersgrow1Array()
+    {
+
         var t = this.J7.__offset(this.z7, 96);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetExtraeffectparametersgrow2At(t) {
+    GetExtraeffectparametersgrow2At(t)
+    {
+
         return this.extraeffectparametersgrow2(t)
     }
-    extraeffectparametersgrow2(t) {
+    extraeffectparametersgrow2(t)
+    {
+
         var i = this.J7.__offset(this.z7, 98);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    extraeffectparametersgrow2Length() {
+    extraeffectparametersgrow2Length()
+    {
+
         var t = this.J7.__offset(this.z7, 98);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    extraeffectparametersgrow2Array() {
+    extraeffectparametersgrow2Array()
+    {
+
         var t = this.J7.__offset(this.z7, 98);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetExtraeffectrequirementsAt(t) {
+    GetExtraeffectrequirementsAt(t)
+    {
+
         return this.extraeffectrequirements(t)
     }
-    extraeffectrequirements(t) {
+    extraeffectrequirements(t)
+    {
+
         var i = this.J7.__offset(this.z7, 100);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    extraeffectrequirementsLength() {
+    extraeffectrequirementsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 100);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    extraeffectrequirementsArray() {
+    extraeffectrequirementsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 100);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetExtraeffectreqparaAt(t) {
+    GetExtraeffectreqparaAt(t)
+    {
+
         return this.extraeffectreqpara(t)
     }
-    extraeffectreqpara(t, i) {
-        var s = this.J7.__offset(this.z7, 102),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    extraeffectreqpara(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 102);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    extraeffectreqparaLength() {
+    extraeffectreqparaLength()
+    {
+
         var t = this.J7.__offset(this.z7, 102);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    extraeffectreqsetting() {
+    extraeffectreqsetting()
+    {
+
         var t = this.J7.__offset(this.z7, 104);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetExtraeffectcdAt(t) {
+    GetExtraeffectcdAt(t)
+    {
+
         return this.extraeffectcd(t)
     }
-    extraeffectcd(t) {
+    extraeffectcd(t)
+    {
+
         var i = this.J7.__offset(this.z7, 106);
         return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    extraeffectcdLength() {
+    extraeffectcdLength()
+    {
+
         var t = this.J7.__offset(this.z7, 106);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    extraeffectcdArray() {
+    extraeffectcdArray()
+    {
+
         var t = this.J7.__offset(this.z7, 106);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    extraeffectremovestacknum() {
+    extraeffectremovestacknum()
+    {
+
         var t = this.J7.__offset(this.z7, 108);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetExtraeffectprobabilityAt(t) {
+    GetExtraeffectprobabilityAt(t)
+    {
+
         return this.extraeffectprobability(t)
     }
-    extraeffectprobability(t) {
+    extraeffectprobability(t)
+    {
+
         var i = this.J7.__offset(this.z7, 110);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    extraeffectprobabilityLength() {
+    extraeffectprobabilityLength()
+    {
+
         var t = this.J7.__offset(this.z7, 110);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    extraeffectprobabilityArray() {
+    extraeffectprobabilityArray()
+    {
+
         var t = this.J7.__offset(this.z7, 110);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetBuffactionAt(t) {
+    GetBuffactionAt(t)
+    {
+
         return this.buffaction(t)
     }
-    buffaction(t, i) {
-        var s = this.J7.__offset(this.z7, 112),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    buffaction(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 112);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    buffactionLength() {
+    buffactionLength()
+    {
+
         var t = this.J7.__offset(this.z7, 112);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetTaglogicAt(t, i) {
+    GetTaglogicAt(t, i)
+    {
+
         return this.taglogic(t)
     }
-    taglogic(t, i) {
+    taglogic(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 114);
-        return s ? (i || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    taglogicLength() {
+    taglogicLength()
+    {
+
         var t = this.J7.__offset(this.z7, 114);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    deadremove() {
+    deadremove()
+    {
+
         var t = this.J7.__offset(this.z7, 116);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    GetRelatedattributebuffidAt(t) {
+    GetRelatedattributebuffidAt(t)
+    {
+
         return this.relatedattributebuffid(t)
     }
-    relatedattributebuffid(t) {
+    relatedattributebuffid(t)
+    {
+
         var i = this.J7.__offset(this.z7, 118);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
-    relatedattributebuffidLength() {
+    relatedattributebuffidLength()
+    {
+
         var t = this.J7.__offset(this.z7, 118);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    relatedattributebuffidArray() {
+    relatedattributebuffidArray()
+    {
+
         var t = this.J7.__offset(this.z7, 118);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    bonlylocaladd() {
+    bonlylocaladd()
+    {
+
         var t = this.J7.__offset(this.z7, 120);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    GetReplacebuffidsAt(t) {
+    GetReplacebuffidsAt(t)
+    {
+
         return this.replacebuffids(t)
     }
-    replacebuffids(t) {
+    replacebuffids(t)
+    {
+
         var i = this.J7.__offset(this.z7, 122);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
-    replacebuffidsLength() {
+    replacebuffidsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 122);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    replacebuffidsArray() {
+    replacebuffidsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 122);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetReplaceconditionsAt(t) {
+    GetReplaceconditionsAt(t)
+    {
+
         return this.replaceconditions(t)
     }
-    replaceconditions(t, i) {
-        var s = this.J7.__offset(this.z7, 124),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    replaceconditions(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 124);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    replaceconditionsLength() {
+    replaceconditionsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 124);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }

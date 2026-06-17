@@ -1,28 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ItemExchangeLimit = void 0;
-class ItemExchangeLimit {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.ItemExchangeLimit = void 0;
+class ItemExchangeLimit
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get ItemId() {
+    get ItemId()
+    {
+
         return this.itemid()
     }
-    get AddBtnTime() {
+    get AddBtnTime()
+    {
+
         return this.addbtntime()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsItemExchangeLimit(t, i) {
+    static getRootAsItemExchangeLimit(t, i)
+    {
+
         return (i || new ItemExchangeLimit).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    itemid() {
+    itemid()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    addbtntime() {
+    addbtntime()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 100
     }

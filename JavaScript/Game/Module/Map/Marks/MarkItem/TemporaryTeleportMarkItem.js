@@ -1,70 +1,117 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TemporaryTeleportMarkItem = void 0;
-const MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang"),
-    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    TemporaryTeleportMarkItemView_1 = require("../MarkItemView/TemporaryTeleportMarkItemView"),
-    ServerMarkItem_1 = require("./ServerMarkItem");
-class TemporaryTeleportMarkItem extends ServerMarkItem_1.ServerMarkItem {
-    constructor(e, t, r, i) {
-        super(e, t, r, i), this.NDi = !1
+});
+exports.TemporaryTeleportMarkItem = void 0;
+const MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang");
+ConfigManager_1 = require("../../../../Manager/ConfigManager");
+TemporaryTeleportMarkItemView_1 = require("../MarkItemView/TemporaryTeleportMarkItemView");
+ServerMarkItem_1 = require("./ServerMarkItem");
+class TemporaryTeleportMarkItem extends ServerMarkItem_1.ServerMarkItem
+{
+
+    constructor(e, t, r, i)
+    {
+
+        super(e, t, r, i);
+        this.NDi = !1
     }
-    get TeleportId() {
+    get TeleportId()
+    {
+
         return this.ServerMarkInfo?.TeleportId ?? 0
     }
-    get MarkType() {
+    get MarkType()
+    {
+
         return 15
     }
-    get IsNewCustomMarkItem() {
+    get IsNewCustomMarkItem()
+    {
+
         return this.NDi
     }
-    OnUpdate(e) {
-        super.OnUpdate(e), 1 === this.MapType && this.UpdateMultiMapFloorSelectedState()
+    OnUpdate(e)
+    {
+
+        super.OnUpdate(e);
+        1 === this.MapType && this.UpdateMultiMapFloorSelectedState()
     }
-    _il() {
+    _il()
+    {
+
         var e;
         this.InnerView && !this.IsDestroy && (e = this.InnerView) && e.UpdateIcon()
     }
-    UpdateMultiMapFloorSelectedState() {
+    UpdateMultiMapFloorSelectedState()
+    {
+
         var e = this.IsSelectThisFloor;
         this.IsSelectThisFloor = this.GetIsSelectThisFloor(), e !== this.IsSelectThisFloor && this._il()
     }
-    ShowSecondaryUiMultiMapIcon() {
+    ShowSecondaryUiMultiMapIcon()
+    {
+
         return this.IsMultiMap()
     }
-    GetMultiMapId() {
+    GetMultiMapId()
+    {
+
         return this.TrackAreaId ? this.GetMultiMapIdSub() : 0
     }
-    get TrackAreaId() {
+    get TrackAreaId()
+    {
+
         return this.ServerMarkInfo?.AreaId ?? 0
     }
-    OnInitialize() {
+    OnInitialize()
+    {
+
         super.OnInitialize();
         var e = this.ServerMarkInfo;
-        this.SetTrackData(e.TrackTarget), this.SetConfigId(this.ConfigId), this.UpdateVisibleRelativeState(), this.UpdateMultiMapFloorSelectedState()
+        this.SetTrackData(e.TrackTarget);
+        this.SetConfigId(this.ConfigId);
+        this.UpdateVisibleRelativeState();
+        this.UpdateMultiMapFloorSelectedState()
     }
-    GetMarkItemViewType() {
+    GetMarkItemViewType()
+    {
+
         return 25
     }
-    CreateView() {
+    CreateView()
+    {
+
         return new TemporaryTeleportMarkItemView_1.TemporaryTeleportMarkItemView(this)
     }
-    SetConfigId(e) {
-        this.ServerMarkInfo.MarkConfigId = e, this.OnSetConfigId(e)
+    SetConfigId(e)
+    {
+
+        this.ServerMarkInfo.MarkConfigId = e;
+        this.OnSetConfigId(e)
     }
-    OnSetConfigId(e) {
+    OnSetConfigId(e)
+    {
+
         e = ConfigManager_1.ConfigManager.MapConfig.GetTemporaryTeleportMarkConfigById(e);
         this.OnAfterSetConfigId(e)
     }
-    SetIsNew(e) {
+    SetIsNew(e)
+    {
+
         this.NDi = e
     }
-    GetTitleText() {
+    GetTitleText()
+    {
+
         var e = ConfigManager_1.ConfigManager.MapConfig.GetTemporaryTeleportMarkConfigById(this.ConfigId);
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.MarkTitle)
     }
-    GetDescText() {
+    GetDescText()
+    {
+
         var e = ConfigManager_1.ConfigManager.MapConfig.GetTemporaryTeleportMarkConfigById(this.ConfigId);
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.MarkDesc)
     }

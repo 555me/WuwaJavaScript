@@ -1,122 +1,193 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RhythmSubLevel = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class RhythmSubLevel {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.RhythmSubLevel = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class RhythmSubLevel
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get LevelId() {
+    get LevelId()
+    {
+
         return this.levelid()
     }
-    get InstId() {
+    get InstId()
+    {
+
         return this.instid()
     }
-    get PreLevel() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.prelevelLength(), this.prelevelKey, this.prelevelValue, this)
+    get PreLevel()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.prelevelLength(); this.prelevelKey; this.prelevelValue, this)
     }
-    prelevelKey(t) {
+    prelevelKey(t)
+    {
+
         return this.prelevel(t)?.key()
     }
-    prelevelValue(t) {
+    prelevelValue(t)
+    {
+
         return this.prelevel(t)?.value()
     }
-    get Difficulty() {
+    get Difficulty()
+    {
+
         return this.difficulty()
     }
-    get StarLevel() {
+    get StarLevel()
+    {
+
         return this.starlevel()
     }
-    get JsonId() {
+    get JsonId()
+    {
+
         return this.jsonid()
     }
-    get RatingJud1() {
+    get RatingJud1()
+    {
+
         return this.ratingjud1()
     }
-    get RatingJud2() {
+    get RatingJud2()
+    {
+
         return this.ratingjud2()
     }
-    get LockTips() {
+    get LockTips()
+    {
+
         return this.locktips()
     }
-    get Guide() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.guideLength(), this.guide, this)
+    get Guide()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.guideLength(); this.guide, this)
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsRhythmSubLevel(t, i) {
+    static getRootAsRhythmSubLevel(t, i)
+    {
+
         return (i || new RhythmSubLevel).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    levelid() {
+    levelid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    instid() {
+    instid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetPrelevelAt(t, i) {
+    GetPrelevelAt(t, i)
+    {
+
         return this.prelevel(t)
     }
-    prelevel(t, i) {
+    prelevel(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    prelevelLength() {
+    prelevelLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    difficulty() {
+    difficulty()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    starlevel() {
+    starlevel()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    jsonid() {
+    jsonid()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    ratingjud1(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    ratingjud1(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    ratingjud2(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    ratingjud2(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    locktips(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    locktips(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetGuideAt(t) {
+    GetGuideAt(t)
+    {
+
         return this.guide(t)
     }
-    guide(t) {
+    guide(t)
+    {
+
         var i = this.J7.__offset(this.z7, 24);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    guideLength() {
+    guideLength()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    guideArray() {
+    guideArray()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.RhythmSubLevel = RhythmSubLevel;

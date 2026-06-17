@@ -1,49 +1,82 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MoonPhaseReward = void 0;
-class MoonPhaseReward {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.MoonPhaseReward = void 0;
+class MoonPhaseReward
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get Reward() {
+    get Reward()
+    {
+
         return this.reward()
     }
-    get NeedMoonNum() {
+    get NeedMoonNum()
+    {
+
         return this.needmoonnum()
     }
-    get ItemId() {
+    get ItemId()
+    {
+
         return this.itemid()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsMoonPhaseReward(t, s) {
+    static getRootAsMoonPhaseReward(t, s)
+    {
+
         return (s || new MoonPhaseReward).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    reward() {
+    reward()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    needmoonnum() {
+    needmoonnum()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    itemid() {
+    itemid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

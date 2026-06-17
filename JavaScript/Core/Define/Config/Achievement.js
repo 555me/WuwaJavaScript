@@ -1,120 +1,189 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.Achievement = void 0;
+});
+exports.Achievement = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class Achievement {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class Achievement
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get GroupId() {
+    get GroupId()
+    {
+
         return this.groupid()
     }
-    get Level() {
+    get Level()
+    {
+
         return this.level()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get Desc() {
+    get Desc()
+    {
+
         return this.desc()
     }
-    get IconPath() {
+    get IconPath()
+    {
+
         return this.iconpath()
     }
-    get OverrideDropId() {
+    get OverrideDropId()
+    {
+
         return this.overridedropid()
     }
-    get Hidden() {
+    get Hidden()
+    {
+
         return this.hidden()
     }
-    get NextLink() {
+    get NextLink()
+    {
+
         return this.nextlink()
     }
-    get ClientTrigger() {
+    get ClientTrigger()
+    {
+
         return this.clienttrigger()
     }
-    get ThirdPartyTrophyId() {
+    get ThirdPartyTrophyId()
+    {
+
         return this.thirdpartytrophyid()
     }
-    get ExternalTrophyId() {
+    get ExternalTrophyId()
+    {
+
         return this.externaltrophyid()
     }
-    get GPExternalTrophyId() {
+    get GPExternalTrophyId()
+    {
+
         return this.gpexternaltrophyid()
     }
-    get XSXExternalTrophyId() {
+    get XSXExternalTrophyId()
+    {
+
         return this.xsxexternaltrophyid()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsAchievement(t, i) {
+    static getRootAsAchievement(t, i)
+    {
+
         return (i || new Achievement).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    groupid() {
+    groupid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    level() {
+    level()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    name(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    desc(t) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    desc(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    iconpath(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    iconpath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    overridedropid() {
+    overridedropid()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    hidden() {
+    hidden()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    nextlink() {
+    nextlink()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : -1
     }
-    clienttrigger() {
+    clienttrigger()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    thirdpartytrophyid() {
+    thirdpartytrophyid()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : -1
     }
-    externaltrophyid(t) {
-        var i = this.J7.__offset(this.z7, 26),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    externaltrophyid(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 26);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    gpexternaltrophyid(t) {
-        var i = this.J7.__offset(this.z7, 28),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    gpexternaltrophyid(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    xsxexternaltrophyid(t) {
-        var i = this.J7.__offset(this.z7, 30),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    xsxexternaltrophyid(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 30);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }

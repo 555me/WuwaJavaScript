@@ -1,16 +1,25 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionPrefabConfigHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbPrefabConfig_1 = require("./FbPrefabConfig"),
-    FbRandomPrefabConfig_1 = require("./FbRandomPrefabConfig"),
-    FbRoguePrefabConfig_1 = require("./FbRoguePrefabConfig"),
-    FbSlashTowerPrefabConfig_1 = require("./FbSlashTowerPrefabConfig"),
-    FbTowerDungeonPrefabConfig_1 = require("./FbTowerDungeonPrefabConfig");
-class UnionPrefabConfigHelper {
-    static GetUnionPrefabConfigObject(e) {
-        switch (e) {
+});
+exports.UnionPrefabConfigHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbPrefabConfig_1 = require("./FbPrefabConfig");
+FbRandomPrefabConfig_1 = require("./FbRandomPrefabConfig");
+FbRoguePrefabConfig_1 = require("./FbRoguePrefabConfig");
+FbSlashTowerPrefabConfig_1 = require("./FbSlashTowerPrefabConfig");
+FbTowerDungeonPrefabConfig_1 = require("./FbTowerDungeonPrefabConfig");
+class UnionPrefabConfigHelper
+{
+
+    static GetUnionPrefabConfigObject(e)
+    {
+
+        switch (e)
+        {
+
             case fb_action_1.UnionPrefabConfig.PrefabConfig:
                 return new fb_action_1.PrefabConfig;
             case fb_action_1.UnionPrefabConfig.RandomPrefabConfig:
@@ -25,8 +34,12 @@ class UnionPrefabConfigHelper {
                 return
         }
     }
-    static ReadUnionPrefabConfig(e, n) {
-        if (void 0 !== n) switch (e) {
+    static ReadUnionPrefabConfig(e, n)
+    {
+
+        if (void 0 !== n) switch (e)
+        {
+
             case fb_action_1.UnionPrefabConfig.PrefabConfig:
                 return FbPrefabConfig_1.FbPrefabConfig.Create(n);
             case fb_action_1.UnionPrefabConfig.RandomPrefabConfig:

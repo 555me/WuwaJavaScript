@@ -1,59 +1,96 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RacingBetsRuleTextPool = void 0;
+});
+exports.RacingBetsRuleTextPool = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class RacingBetsRuleTextPool {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class RacingBetsRuleTextPool
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get SeasonId() {
+    get SeasonId()
+    {
+
         return this.seasonid()
     }
-    get LegMatchId() {
+    get LegMatchId()
+    {
+
         return this.legmatchid()
     }
-    get MatchState() {
+    get MatchState()
+    {
+
         return this.matchstate()
     }
-    get Type() {
+    get Type()
+    {
+
         return this.type()
     }
-    get RuleText() {
+    get RuleText()
+    {
+
         return this.ruletext()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsRacingBetsRuleTextPool(t, e) {
+    static getRootAsRacingBetsRuleTextPool(t, e)
+    {
+
         return (e || new RacingBetsRuleTextPool).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    seasonid() {
+    seasonid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    legmatchid() {
+    legmatchid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    matchstate() {
+    matchstate()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    type() {
+    type()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    ruletext(t) {
-        var e = this.J7.__offset(this.z7, 14),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    ruletext(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 14);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
 }

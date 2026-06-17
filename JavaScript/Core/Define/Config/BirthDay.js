@@ -1,90 +1,143 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.BirthDay = void 0;
+});
+exports.BirthDay = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class BirthDay {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class BirthDay
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get LimitYear() {
+    get LimitYear()
+    {
+
         return this.limityear()
     }
-    get BirthDayCardItemId() {
+    get BirthDayCardItemId()
+    {
+
         return this.birthdaycarditemid()
     }
-    get SendShortMessage() {
+    get SendShortMessage()
+    {
+
         return this.sendshortmessage()
     }
-    get BirthDayReward() {
+    get BirthDayReward()
+    {
+
         return this.birthdayreward()
     }
-    get ValidDay() {
+    get ValidDay()
+    {
+
         return this.validday()
     }
-    get CakePic() {
+    get CakePic()
+    {
+
         return this.cakepic()
     }
-    get PhoneMsgCakeIcon() {
+    get PhoneMsgCakeIcon()
+    {
+
         return this.phonemsgcakeicon()
     }
-    get PhoneMsgCakeBg() {
+    get PhoneMsgCakeBg()
+    {
+
         return this.phonemsgcakebg()
     }
-    get PhoneMsgHighLightCakeBg() {
+    get PhoneMsgHighLightCakeBg()
+    {
+
         return this.phonemsghighlightcakebg()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsBirthDay(t, i) {
+    static getRootAsBirthDay(t, i)
+    {
+
         return (i || new BirthDay).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    limityear() {
+    limityear()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    birthdaycarditemid() {
+    birthdaycarditemid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sendshortmessage() {
+    sendshortmessage()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    birthdayreward() {
+    birthdayreward()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    validday() {
+    validday()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    cakepic(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    cakepic(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    phonemsgcakeicon(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    phonemsgcakeicon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    phonemsgcakebg(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    phonemsgcakebg(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    phonemsghighlightcakebg(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    phonemsghighlightcakebg(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }

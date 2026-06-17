@@ -1,37 +1,64 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.HonamiStoryMascotData = void 0;
+});
+exports.HonamiStoryMascotData = void 0;
 const ConfigManager_1 = require("../../../Manager/ConfigManager");
-class HonamiStoryMascotData {
-    constructor(t) {
-        this.FFe = 0, this.Cbo = 0, this.FFe = t
+class HonamiStoryMascotData
+{
+
+    constructor(t)
+    {
+
+        this.FFe = 0;
+        this.Cbo = 0;
+        this.FFe = t
     }
-    get Config() {
+    get Config()
+    {
+
         return ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryMascotConfig(this.FFe)
     }
-    UpdateState(t) {
+    UpdateState(t)
+    {
+
         this.Cbo = t
     }
-    get State() {
+    get State()
+    {
+
         return this.Cbo
     }
-    get Id() {
+    get Id()
+    {
+
         return this.FFe
     }
-    get Name() {
+    get Name()
+    {
+
         return this.Config.Name
     }
-    get FeatureDesc() {
+    get FeatureDesc()
+    {
+
         return this.Config.FeatureDesc
     }
-    get ClueDesc() {
+    get ClueDesc()
+    {
+
         return this.Config.ClueDesc
     }
-    get DropId() {
+    get DropId()
+    {
+
         return this.Config.DropId
     }
-    get AreaId() {
+    get AreaId()
+    {
+
         return this.Config.AreaId
     }
 }

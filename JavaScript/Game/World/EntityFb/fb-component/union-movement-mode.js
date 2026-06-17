@@ -1,12 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionMovementMode = exports.unionToUnionMovementMode = exports.UnionMovementMode = void 0;
+});
+exports.unionListToUnionMovementMode = exports.unionToUnionMovementMode = exports.UnionMovementMode = void 0;
 const spline_move_js_1 = require("../fb-component/spline-move.js");
 var UnionMovementMode;
 
-function unionToUnionMovementMode(e, n) {
-    switch (UnionMovementMode[e]) {
+function unionToUnionMovementMode(e, n)
+{
+
+    switch (UnionMovementMode[e])
+    {
+
         case "NONE":
             return;
         case "SplineMove":
@@ -16,8 +23,12 @@ function unionToUnionMovementMode(e, n) {
     }
 }
 
-function unionListToUnionMovementMode(e, n, o) {
-    switch (UnionMovementMode[e]) {
+function unionListToUnionMovementMode(e, n, o)
+{
+
+    switch (UnionMovementMode[e])
+    {
+
         case "NONE":
             return;
         case "SplineMove":
@@ -25,7 +36,12 @@ function unionListToUnionMovementMode(e, n, o) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.SplineMove = 1] = "SplineMove"
-}(UnionMovementMode = exports.UnionMovementMode || (exports.UnionMovementMode = {})), exports.unionToUnionMovementMode = unionToUnionMovementMode, exports.unionListToUnionMovementMode = unionListToUnionMovementMode;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.SplineMove = 1] = "SplineMove"
+}(UnionMovementMode = exports.UnionMovementMode || (exports.UnionMovementMode = {}));
+exports.unionToUnionMovementMode = unionToUnionMovementMode;
+exports.unionListToUnionMovementMode = unionListToUnionMovementMode;
 //# sourceMappingURL=union-movement-mode.js.map

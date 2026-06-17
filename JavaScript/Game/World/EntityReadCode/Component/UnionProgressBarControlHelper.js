@@ -1,15 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionProgressBarControlHelper = void 0;
-const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
-    FbCaptureStrategicPoint_1 = require("./FbCaptureStrategicPoint"),
-    FbCaptureStrategicPoint2_1 = require("./FbCaptureStrategicPoint2"),
-    FbChargingDevice_1 = require("./FbChargingDevice"),
-    FbTimedStrikeDevice_1 = require("./FbTimedStrikeDevice");
-class UnionProgressBarControlHelper {
-    static GetUnionProgressBarControlObject(e) {
-        switch (e) {
+});
+exports.UnionProgressBarControlHelper = void 0;
+const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component");
+FbCaptureStrategicPoint_1 = require("./FbCaptureStrategicPoint");
+FbCaptureStrategicPoint2_1 = require("./FbCaptureStrategicPoint2");
+FbChargingDevice_1 = require("./FbChargingDevice");
+FbTimedStrikeDevice_1 = require("./FbTimedStrikeDevice");
+class UnionProgressBarControlHelper
+{
+
+    static GetUnionProgressBarControlObject(e)
+    {
+
+        switch (e)
+        {
+
             case fb_component_1.UnionProgressBarControl.CaptureStrategicPoint:
                 return new fb_component_1.CaptureStrategicPoint;
             case fb_component_1.UnionProgressBarControl.CaptureStrategicPoint2:
@@ -22,8 +31,12 @@ class UnionProgressBarControlHelper {
                 return
         }
     }
-    static ReadUnionProgressBarControl(e, t) {
-        if (void 0 !== t) switch (e) {
+    static ReadUnionProgressBarControl(e, t)
+    {
+
+        if (void 0 !== t) switch (e)
+        {
+
             case fb_component_1.UnionProgressBarControl.CaptureStrategicPoint:
                 return FbCaptureStrategicPoint_1.FbCaptureStrategicPoint.Create(t);
             case fb_component_1.UnionProgressBarControl.CaptureStrategicPoint2:

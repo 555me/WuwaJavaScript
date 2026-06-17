@@ -1,65 +1,113 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SpecialSkillKatixiya = void 0;
-const TimerSystem_1 = require("../../../../../../../Core/Timer/TimerSystem"),
-    EventDefine_1 = require("../../../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../../../Common/Event/EventSystem"),
-    SpecialSkillMorphBase_1 = require("./SpecialSkillMorphBase"),
-    UPDATE_MATERIAL_DELAY = 500;
-class SpecialSkillKatixiya extends SpecialSkillMorphBase_1.SpecialSkillMorphBase {
-    constructor() {
-        super(...arguments), this.yqu = void 0, this.wqu = void 0, this.OnCharacterMorphTypeChanged = (e, i, t) => {
-            0 === i && this.ActorComp?.IsRoleAndCtrlByMe && (this.jm(), this.wqu = TimerSystem_1.TimerSystem.Delay(() => {
-                this.yqu?.RefreshStarScarMaterial(), this.wqu = void 0
-            }, UPDATE_MATERIAL_DELAY)), this.RefreshNoUpdateMeshes(i)
-        }, this.G5u = (e, i, t) => {
+});
+exports.SpecialSkillKatixiya = void 0;
+const TimerSystem_1 = require("../../../../../../../Core/Timer/TimerSystem");
+EventDefine_1 = require("../../../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../../../Common/Event/EventSystem");
+SpecialSkillMorphBase_1 = require("./SpecialSkillMorphBase");
+UPDATE_MATERIAL_DELAY = 500;
+class SpecialSkillKatixiya extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.yqu = void 0;
+        this.wqu = void 0;
+        this.OnCharacterMorphTypeChanged = (e, i, t) =>
+        {
+
+            0 === i && this.ActorComp?.IsRoleAndCtrlByMe && (this.jm(); this.wqu = TimerSystem_1.TimerSystem.Delay(() =>
+            {
+
+                this.yqu?.RefreshStarScarMaterial();
+                this.wqu = void 0
+            }, UPDATE_MATERIAL_DELAY));
+            this.RefreshNoUpdateMeshes(i)
+        };
+        this.G5u = (e, i, t) =>
+        {
+
             this.ActorComp?.IsRoleAndCtrlByMe && (this.F5u(), 1 !== this.ActorComp.Actor.DitherEffectController?.CurrentDitherValue) && this.ActorComp.Actor.CharRenderingComponent?.SetDitherEffect(1, 1)
         }
     }
-    get MorphBuffsConfigKey() {
+    get MorphBuffsConfigKey()
+    {
+
         return "KatixiyaMorphBuffs"
     }
-    get MorphCueIdConfigKey() {
+    get MorphCueIdConfigKey()
+    {
+
         return "KatixiyaMorphCues"
     }
-    get ResetMorphSkillsConfigKey() {
+    get ResetMorphSkillsConfigKey()
+    {
+
         return "KatixiyaResetMorphSkills"
     }
-    get NotResetMorphSkillsConfigKey() {
+    get NotResetMorphSkillsConfigKey()
+    {
+
         return "KatixiyaNotResetMorphSkills"
     }
-    get ChangeRoleResetMorphTagsConfigKey() {
+    get ChangeRoleResetMorphTagsConfigKey()
+    {
+
         return "KatixiyaChangeRoleResetMorphTags"
     }
-    get Morph0SubMeshConfigKey() {
+    get Morph0SubMeshConfigKey()
+    {
+
         return "KatixiyaMorph0SubMeshList"
     }
-    get Morph1SubMeshConfigKey() {
+    get Morph1SubMeshConfigKey()
+    {
+
         return "KatixiyaMorph1SubMeshList"
     }
-    OnStart() {
+    OnStart()
+    {
+
         super.OnStart();
         var e = this.SpecialSkillComponent.Entity;
-        this.yqu = e.GetComponent(102), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnBeforeCharacterMorphTypeChanged, this.G5u)
+        this.yqu = e.GetComponent(102), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnBeforeCharacterMorphTypeChanged; this.G5u)
     }
-    OnEnd() {
+    OnEnd()
+    {
+
         super.OnEnd();
         var e = this.SpecialSkillComponent.Entity;
-        EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnBeforeCharacterMorphTypeChanged, this.G5u), this.jm()
+        EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnBeforeCharacterMorphTypeChanged; this.G5u);
+        this.jm()
     }
-    jm() {
-        this.wqu && (TimerSystem_1.TimerSystem.Remove(this.wqu), this.wqu = void 0)
+    jm()
+    {
+
+        this.wqu && (TimerSystem_1.TimerSystem.Remove(this.wqu); this.wqu = void 0)
     }
-    F5u() {
+    F5u()
+    {
+
         var e = this.SkillComp?.CurrentSkill;
-        if (e) {
+        if (e)
+        {
+
             e = e.GetLoadedMontages();
-            if (e) {
+            if (e)
+            {
+
                 var i = this.AnimComp?.MainAnimInstance;
                 if (i)
                     for (const t of e)
-                        if (i.Montage_IsPlaying(t)) {
+                        if (i.Montage_IsPlaying(t))
+                        {
+
                             this.SkillComp?.StopGroup1Skill("形态变化时存在正在播放的技能动画");
                             break
                         }

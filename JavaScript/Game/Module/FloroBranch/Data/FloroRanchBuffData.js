@@ -1,34 +1,65 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FloroRanchBuffData = void 0;
+});
+exports.FloroRanchBuffData = void 0;
 const ConfigManager_1 = require("../../../Manager/ConfigManager");
-class FloroRanchBuffData {
-    constructor() {
-        this.NUe = 0, this.Mne = 0, this.hma = 0, this.Adu = 0, this.Pdu = void 0
+class FloroRanchBuffData
+{
+
+    constructor()
+    {
+
+        this.NUe = 0;
+        this.Mne = 0;
+        this.hma = 0;
+        this.Adu = 0;
+        this.Pdu = void 0
     }
-    RefreshBuffData(t) {
-        this.NUe = t.Tru, this.Mne = t.s5n, this.hma = t.Fru, this.Adu = t.xru, this.Pdu = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchBuffById(this.Mne)
+    RefreshBuffData(t)
+    {
+
+        this.NUe = t.Tru;
+        this.Mne = t.s5n;
+        this.hma = t.Fru;
+        this.Adu = t.xru;
+        this.Pdu = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchBuffById(this.Mne)
     }
-    GetBuffName() {
+    GetBuffName()
+    {
+
         return this.Pdu?.Name ?? ""
     }
-    get RemindDay() {
+    get RemindDay()
+    {
+
         return this.hma
     }
-    GetPlies() {
+    GetPlies()
+    {
+
         return this.Adu
     }
-    GetInstanceId() {
+    GetInstanceId()
+    {
+
         return this.NUe
     }
-    GetConfigId() {
+    GetConfigId()
+    {
+
         return this.Mne
     }
-    get IsShowOnTip() {
+    get IsShowOnTip()
+    {
+
         return this.Pdu.IsShowOnTip
     }
-    get IsShowEffect() {
+    get IsShowEffect()
+    {
+
         return this.Pdu.IsShowEffect
     }
 }

@@ -1,138 +1,224 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MenuData = void 0;
-const UE = require("ue"),
-    Log_1 = require("../../../Core/Common/Log"),
-    StringUtils_1 = require("../../../Core/Utils/StringUtils"),
-    GameSettingsDefine_1 = require("../../GameSettings/GameSettingsDefine"),
-    GameSettingsDeviceRender_1 = require("../../GameSettings/GameSettingsDeviceRender"),
-    ConfigManager_1 = require("../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    MenuDefine_1 = require("./MenuDefine");
-class MenuData {
-    constructor(e) {
-        this.rSl = e, this.aHa = !1, this.gac = new Map
+});
+exports.MenuData = void 0;
+const UE = require("ue");
+Log_1 = require("../../../Core/Common/Log");
+StringUtils_1 = require("../../../Core/Utils/StringUtils");
+GameSettingsDefine_1 = require("../../GameSettings/GameSettingsDefine");
+GameSettingsDeviceRender_1 = require("../../GameSettings/GameSettingsDeviceRender");
+ConfigManager_1 = require("../../Manager/ConfigManager");
+ModelManager_1 = require("../../Manager/ModelManager");
+MenuDefine_1 = require("./MenuDefine");
+class MenuData
+{
+
+    constructor(e)
+    {
+
+        this.rSl = e;
+        this.aHa = !1;
+        this.gac = new Map
     }
-    get ConfigId() {
+    get ConfigId()
+    {
+
         return this.rSl.Id
     }
-    get SubType() {
+    get SubType()
+    {
+
         return this.rSl.SubType
     }
-    get SubName() {
+    get SubName()
+    {
+
         return this.rSl.SubName
     }
-    get FunctionName() {
+    get FunctionName()
+    {
+
         return this.rSl.Name
     }
-    get FunctionSort() {
+    get FunctionSort()
+    {
+
         return this.rSl.FunctionSort
     }
-    get SubSort() {
+    get SubSort()
+    {
+
         return this.rSl.SubSort
     }
-    get FunctionId() {
+    get FunctionId()
+    {
+
         return this.rSl.FunctionId
     }
-    get NeedScale() {
+    get NeedScale()
+    {
+
         return this.rSl.NeedScale
     }
-    get SetType() {
+    get SetType()
+    {
+
         return this.rSl.SetType
     }
-    get SliderRange() {
+    get SliderRange()
+    {
+
         return this.rSl.SliderRange
     }
-    get SliderRangeDisplay() {
+    get SliderRangeDisplay()
+    {
+
         return 0 < this.rSl.SliderRangeDisplay?.length ? this.rSl.SliderRangeDisplay : this.rSl.SliderRange
     }
-    get SliderDefault() {
+    get SliderDefault()
+    {
+
         return this.rSl.SliderDefault
     }
-    get SliderDigits() {
+    get SliderDigits()
+    {
+
         return this.rSl.Digits
     }
-    get OptionsDefault() {
+    get OptionsDefault()
+    {
+
         return this.rSl.OptionsDefault
     }
-    get BtnDisableTipsEnable() {
+    get BtnDisableTipsEnable()
+    {
+
         return this.rSl.BtnDisableTipsEnable
     }
-    get CanShowInLogin() {
+    get CanShowInLogin()
+    {
+
         return this.rSl.CanShowInLogin
     }
-    get OptionsNameListInternal() {
+    get OptionsNameListInternal()
+    {
+
         return this.rSl.OptionsName
     }
-    get OptionsValueListInternal() {
+    get OptionsValueListInternal()
+    {
+
         return this.rSl.OptionsValue
     }
-    get SubImage() {
+    get SubImage()
+    {
+
         return this.rSl.SubImage
     }
-    get FunctionImage() {
+    get FunctionImage()
+    {
+
         return this.rSl.FunctionImage
     }
-    get ButtonTextId() {
+    get ButtonTextId()
+    {
+
         return this.rSl.ButtonText
     }
-    get ButtonViewName() {
+    get ButtonViewName()
+    {
+
         return this.rSl.OpenView
     }
-    get RelationFuncIds() {
+    get RelationFuncIds()
+    {
+
         return this.rSl.RelationFunction
     }
-    get AffectedValue() {
+    get AffectedValue()
+    {
+
         return this.rSl.AffectedValue
     }
-    get AffectedFunction() {
+    get AffectedFunction()
+    {
+
         return this.rSl.AffectedFunction
     }
-    get DisableValue() {
+    get DisableValue()
+    {
+
         return this.rSl.DisableValue
     }
-    get DisableFunction() {
+    get DisableFunction()
+    {
+
         return this.rSl.DisableFunction
     }
-    get DisableOverrideText() {
+    get DisableOverrideText()
+    {
+
         return this.rSl.DisableOverrideText
     }
-    get BtnDisableTips() {
+    get BtnDisableTips()
+    {
+
         return this.rSl.BtnDisableTips
     }
-    get ValueTipsMap() {
+    get ValueTipsMap()
+    {
+
         return this.rSl.ValueTipsMap
     }
-    get ClickedTipsMap() {
+    get ClickedTipsMap()
+    {
+
         return this.rSl.ClickedTipsMap
     }
-    get IsDataCache() {
+    get IsDataCache()
+    {
+
         return this.rSl.IsDataCache
     }
-    get ClickedTips() {
+    get ClickedTips()
+    {
+
         return this.rSl.ClickedTips
     }
-    get hHa() {
+    get hHa()
+    {
+
         return this.rSl.DetailText
     }
-    get CanClickWhenDisable() {
+    get CanClickWhenDisable()
+    {
+
         return this.rSl.CanDisableDetailShow
     }
-    get CustomTitleArgs() {}
-    GetEnable() {
+    get CustomTitleArgs()
+    {}
+    GetEnable()
+    {
+
         if (this.FunctionId === GameSettingsDefine_1.EFunction.MobileGamepadMode) return 1 === ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.MobileGamepadMode);
         if (this.FunctionId === GameSettingsDefine_1.EFunction.Filter) return 1 === ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.ImageDisplayMode);
         if (this.FunctionId === GameSettingsDefine_1.EFunction.EyeProtection) return 2 === ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.ImageDisplayMode);
         if (this.FunctionId === GameSettingsDefine_1.EFunction.HDR) return UE.KuroGISystem.CheckWindowsSupportHDR();
         if (this.RHg()) return !1;
-        for (var [e, t] of this.gac) {
+        for (var [e, t] of this.gac)
+        {
+
             e = ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(e);
             if (void 0 !== e && t.includes(e)) return !1
         }
         return !0
     }
-    RHg() {
+    RHg()
+    {
+
         var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
         if (0 === e) return !1;
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e);
@@ -140,33 +226,54 @@ class MenuData {
         let t = void 0;
         return !!(t = 12 !== e.InstSubType ? MenuDefine_1.disableSettingsInstMap.get(e.InstSubType) : MenuDefine_1.disableSettingsWorldInstMap.get(e.WorldDungeonSubType)) && t.includes(this.FunctionId)
     }
-    get EnableRedDot() {
+    get EnableRedDot()
+    {
+
         return !1
     }
-    OnRefresh() {}
-    GetButtonEnable() {
+    OnRefresh()
+    {}
+    GetButtonEnable()
+    {
+
         return !0
     }
-    CacheDisableState(e, t) {
+    CacheDisableState(e, t)
+    {
+
         this.gac.set(e, t)
     }
-    ResetDisableStateCache() {
+    ResetDisableStateCache()
+    {
+
         this.gac.clear()
     }
-    CanAffectedFunction(e) {
+    CanAffectedFunction(e)
+    {
+
         return !!this.AffectedValue.includes(e) && 0 < this.AffectedFunction.size
     }
-    HasDisableFunction() {
+    HasDisableFunction()
+    {
+
         return 0 < this.DisableFunction.length
     }
-    GetDisableOverrideText() {
+    GetDisableOverrideText()
+    {
+
         if (!this.GetEnable())
-            for (var [e, t] of this.gac) {
+            for (var [e, t] of this.gac)
+            {
+
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "检查禁用覆写文本", ["sourceFunctionId", e]);
                 var i = ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(e);
-                if (void 0 !== i && t.includes(i)) {
+                if (void 0 !== i && t.includes(i))
+                {
+
                     t = ModelManager_1.ModelManager.MenuModel?.GetMenuDataByFunctionId(e);
-                    if (void 0 !== t) {
+                    if (void 0 !== t)
+                    {
+
                         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "检查禁用覆写文本-找到源菜单数据", ["sourceMenuData", t.FunctionId]);
                         i = t.DisableOverrideText?.get(this.FunctionId);
                         if (void 0 !== i) return i
@@ -174,39 +281,60 @@ class MenuData {
                 }
             }
     }
-    get OptionsNameList() {
+    get OptionsNameList()
+    {
+
         return this.OptionsNameListInternal
     }
-    get OptionsValueList() {
+    get OptionsValueList()
+    {
+
         return this.OptionsValueListInternal
     }
-    HasDetailText() {
+    HasDetailText()
+    {
+
         var e = this.hHa;
         return !!e && !StringUtils_1.StringUtils.IsBlank(e)
     }
-    GetDetailPopId() {
+    GetDetailPopId()
+    {
+
         return this.rSl.DetailPop
     }
-    ShowHelpBtn() {
+    ShowHelpBtn()
+    {
+
         return 0 < this.rSl.DetailPop || this.HasDetailText()
     }
-    GetDetailTextId() {
+    GetDetailTextId()
+    {
+
         return this.hHa
     }
-    SetDetailTextVisible(e) {
+    SetDetailTextVisible(e)
+    {
+
         this.aHa = e
     }
-    GetIsDetailTextVisible() {
+    GetIsDetailTextVisible()
+    {
+
         return this.aHa
     }
-    IsRecommendIndex(e) {
+    IsRecommendIndex(e)
+    {
+
         var t;
         return this.FunctionId === GameSettingsDefine_1.EFunction.IMAGEQUALITY && !ModelManager_1.ModelManager.MenuModel.IsImageQualityCustom && void 0 !== (t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv()) && this.OptionsValueList.indexOf(t) === e
     }
-    GetDetailSpritePath() {
+    GetDetailSpritePath()
+    {
+
         var e;
         let t = void 0;
-        return e = 0 < this.GetDetailPopId() ? MenuDefine_1.MENU_DETAIL_SPRITE_POP : MenuDefine_1.MENU_DETAIL_SPRITE_TEXT, t = this.CanClickWhenDisable ? e : MenuDefine_1.MENU_DETAIL_SPRITE_LOCK, [(e ? ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(e) : void 0) ?? "", (t ? ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(t) : void 0) ?? ""]
+        return e = 0 < this.GetDetailPopId() ? MenuDefine_1.MENU_DETAIL_SPRITE_POP : MenuDefine_1.MENU_DETAIL_SPRITE_TEXT;
+        t = this.CanClickWhenDisable ? e : MenuDefine_1.MENU_DETAIL_SPRITE_LOCK, [(e ? ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(e) : void 0) ?? "", (t ? ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(t) : void 0) ?? ""]
     }
 }
 exports.MenuData = MenuData;

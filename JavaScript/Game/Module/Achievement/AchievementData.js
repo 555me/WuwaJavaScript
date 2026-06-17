@@ -1,77 +1,133 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.AchievementSearchGroupData = exports.AchievementSearchData = exports.AchievementGroupData = exports.AchievementCategoryData = exports.AchievementData = void 0;
-const Info_1 = require("../../../Core/Common/Info"),
-    CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
-    StringBuilder_1 = require("../../../Core/Utils/StringBuilder"),
-    PlatformSdkManagerNew_1 = require("../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
-    ConfigManager_1 = require("../../Manager/ConfigManager"),
-    ControllerHolder_1 = require("../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../Manager/ModelManager");
-class AchievementData {
-    constructor(t) {
-        this._be = void 0, this.gbe = 0, this.ube = -1, this.cbe = new Array, this.mbe = !1, this.dbe = void 0, this.Cbe = void 0, this.xe = 0, this.nba = "-1", this.xe = t, this.gbe = ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementNextLink(this.xe)
+});
+exports.AchievementSearchGroupData = exports.AchievementSearchData = exports.AchievementGroupData = exports.AchievementCategoryData = exports.AchievementData = void 0;
+const Info_1 = require("../../../Core/Common/Info");
+CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById");
+StringBuilder_1 = require("../../../Core/Utils/StringBuilder");
+PlatformSdkManagerNew_1 = require("../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew");
+ConfigManager_1 = require("../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../Manager/ControllerHolder");
+ModelManager_1 = require("../../Manager/ModelManager");
+class AchievementData
+{
+
+    constructor(t)
+    {
+
+        this._be = void 0;
+        this.gbe = 0;
+        this.ube = -1;
+        this.cbe = new Array;
+        this.mbe = !1;
+        this.dbe = void 0;
+        this.Cbe = void 0;
+        this.xe = 0;
+        this.nba = "-1";
+        this.xe = t;
+        this.gbe = ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementNextLink(this.xe)
     }
-    SetLastLink(t) {
+    SetLastLink(t)
+    {
+
         this.ube = t
     }
-    Phrase(t) {
-        this._be = t.rvs, this.mbe = t.ovs, this.dbe = t.nvs.tvs, this.Cbe = t.nvs.ivs, this.NYd(), this.sba()
+    Phrase(t)
+    {
+
+        this._be = t.rvs;
+        this.mbe = t.ovs;
+        this.dbe = t.nvs.tvs;
+        this.Cbe = t.nvs.ivs;
+        this.NYd();
+        this.sba()
     }
-    sba() {
+    sba()
+    {
+
         var t = this.GetThirdPartyTrophyId();
         0 !== this.GetFinishState() && "-1" !== t && ControllerHolder_1.ControllerHolder.KuroSdkController.UnlockSdkTrophy(t)
     }
-    GetId() {
+    GetId()
+    {
+
         return this.xe
     }
-    NYd() {
+    NYd()
+    {
+
         "-1" === this.nba && (PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? this.nba = ConfigManager_1.ConfigManager.AchievementConfig.GetThirdPartyTrophyId(this.xe).toString() : Info_1.Info.IsIosPlatform() ? this.nba = ConfigManager_1.ConfigManager.AchievementConfig.GetExternalTrophyId(this.xe) : Info_1.Info.IsXboxPlatform() ? this.nba = ConfigManager_1.ConfigManager.AchievementConfig.GetXSXExternalTrophyId(this.xe) : this.nba = ConfigManager_1.ConfigManager.AchievementConfig.GetGPExternalTrophyId(this.xe))
     }
-    GetThirdPartyTrophyId() {
+    GetThirdPartyTrophyId()
+    {
+
         return this.nba
     }
-    RedPoint() {
+    RedPoint()
+    {
+
         return 1 === this.GetFinishState() && !!this.GetShowState()
     }
-    GetIconPath() {
+    GetIconPath()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementIcon(this.xe)
     }
-    IfSingleAchievement() {
+    IfSingleAchievement()
+    {
+
         return -1 === this.gbe
     }
-    GetShowState() {
+    GetShowState()
+    {
+
         if (void 0 === this.Cbe) return !1;
         if (this.GetHiddenState() && 0 === this.GetFinishState()) return !1;
         if (-1 !== this.ube && 2 !== ModelManager_1.ModelManager.AchievementModel.GetAchievementData(this.ube).GetFinishState()) return !1;
         return !(2 === this.GetFinishState() && 0 < this.gbe)
     }
-    GetHiddenState() {
+    GetHiddenState()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementHiddenState(this.xe)
     }
-    GetReplaceDesc(t) {
+    GetReplaceDesc(t)
+    {
+
         let e = this.GetDesc();
-        var r = new StringBuilder_1.StringBuilder,
-            i = CommonParamById_1.configCommonParamById.GetStringConfig("TutorialSearchColor"),
-            i = (r.Append("<color="), r.Append(i?.toLowerCase() + ">"), r.Append(t), r.Append("</color>"), "" + t);
+        var r = new StringBuilder_1.StringBuilder;
+        i = CommonParamById_1.configCommonParamById.GetStringConfig("TutorialSearchColor");
+        i = (r.Append("<color="), r.Append(i?.toLowerCase() + ">"), r.Append(t), r.Append("</color>"), "" + t);
         return e = e.replace(i, r.ToString())
     }
-    GetReplaceTitle(t) {
+    GetReplaceTitle(t)
+    {
+
         let e = this.GetTitle();
-        var r = new StringBuilder_1.StringBuilder,
-            i = CommonParamById_1.configCommonParamById.GetStringConfig("TutorialSearchColor"),
-            i = (r.Append("<color="), r.Append(i?.toLowerCase() + ">"), r.Append(t), r.Append("</color>"), "" + t);
+        var r = new StringBuilder_1.StringBuilder;
+        i = CommonParamById_1.configCommonParamById.GetStringConfig("TutorialSearchColor");
+        i = (r.Append("<color="), r.Append(i?.toLowerCase() + ">"), r.Append(t), r.Append("</color>"), "" + t);
         return e = e.replace(i, r.ToString())
     }
-    GetDesc() {
+    GetDesc()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementDesc(this.xe)
     }
-    GetTitle() {
+    GetTitle()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementTitle(this.xe)
     }
-    GetMaxStar() {
-        if (this.IfSingleAchievement()) {
+    GetMaxStar()
+    {
+
+        if (this.IfSingleAchievement())
+        {
+
             const e = ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementLevel(this.xe);
             return e
         }
@@ -80,100 +136,162 @@ class AchievementData {
         const e = ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementLevel(t.GetId());
         return e
     }
-    GetFinishedStar() {
+    GetFinishedStar()
+    {
+
         var t, e;
-        return this.GetShowState() ? (t = ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementLevel(this.xe), this.IfSingleAchievement() ? 2 === this.GetFinishState() || 1 === this.GetFinishState() ? t : 0 : (e = this.fbe(), 2 === this.GetFinishState() || 1 === this.GetFinishState() ? t + e : 0 === this.GetFinishState() ? e : (0 <= t - 1 ? t - 1 : 0) + e)) : 0
+        return this.GetShowState() ? (t = ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementLevel(this.xe); this.IfSingleAchievement() ? 2 === this.GetFinishState() || 1 === this.GetFinishState() ? t : 0 : (e = this.fbe(); 2 === this.GetFinishState() || 1 === this.GetFinishState() ? t + e : 0 === this.GetFinishState() ? e : (0 <= t - 1 ? t - 1 : 0) + e)) : 0
     }
-    fbe() {
-        let t = 0,
-            e = this.ube;
-        for (; - 1 !== e;) {
+    fbe()
+    {
+
+        let t = 0;
+        e = this.ube;
+        for (; -
+            1 !== e;
+        )
+        {
+
             var r = ModelManager_1.ModelManager.AchievementModel.GetAchievementData(e);
-            t += ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementLevel(e), e = r.ube
+            t += ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementLevel(e);
+            e = r.ube
         }
         return t
     }
-    GetAchievementShowStar() {
+    GetAchievementShowStar()
+    {
+
         var t;
-        return this.GetShowState() ? (t = ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementLevel(this.xe), this.IfSingleAchievement() || 2 === this.GetFinishState() || 1 === this.GetFinishState() ? t : 0 <= t - 1 ? t - 1 : 0) : 0
+        return this.GetShowState() ? (t = ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementLevel(this.xe); this.IfSingleAchievement() || 2 === this.GetFinishState() || 1 === this.GetFinishState() ? t : 0 <= t - 1 ? t - 1 : 0) : 0
     }
-    GetAchievementConfigStar() {
+    GetAchievementConfigStar()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementLevel(this.GetId())
     }
-    GetCurrentProgress() {
+    GetCurrentProgress()
+    {
+
         return this.dbe
     }
-    GetMaxProgress() {
+    GetMaxProgress()
+    {
+
         return this.Cbe
     }
-    GetRewards() {
-        if (0 === this.cbe.length) {
+    GetRewards()
+    {
+
+        if (0 === this.cbe.length)
+        {
+
             this.cbe = new Array;
             var t = ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementReward(this.xe);
             if (t)
-                for (var [e, r] of t) {
-                    e = [{
+                for (var [e, r] of t)
+                {
+
+                    e = [
+                    {
+
                         IncId: 0,
                         ItemId: e
-                    }, r];
+}, r];
                     this.cbe.push(e)
                 }
         }
         return this.cbe
     }
-    GetAllFinishState() {
+    GetAllFinishState()
+    {
+
         return (0 === this.gbe || -1 === this.gbe) && 1 === this.GetFinishState()
     }
-    GetNextLink() {
+    GetNextLink()
+    {
+
         return this.gbe
     }
-    GetIfLastAchievement() {
+    GetIfLastAchievement()
+    {
+
         return !!this.IfSingleAchievement() || 0 === this.gbe
     }
-    CanShowStarState() {
+    CanShowStarState()
+    {
+
         return 2 === this.GetFinishState() || 1 === this.GetFinishState()
     }
-    GetFinishState() {
+    GetFinishState()
+    {
+
         return this.mbe ? 2 : 0 < this._be ? 1 : 0
     }
-    GetFinishSort() {
+    GetFinishSort()
+    {
+
         return 2 === this.GetFinishState() ? 0 : 1 === this.GetFinishState() ? 2 : 1
     }
-    GetFinishTime() {
+    GetFinishTime()
+    {
+
         return this._be
     }
-    GetGroupId() {
+    GetGroupId()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementGroup(this.xe)
     }
 }
 exports.AchievementData = AchievementData;
-class AchievementCategoryData {
-    constructor(t) {
-        this.xe = 0, this.xe = t
+class AchievementCategoryData
+{
+
+    constructor(t)
+    {
+
+        this.xe = 0;
+        this.xe = t
     }
-    GetId() {
+    GetId()
+    {
+
         return this.xe
     }
-    GetFunctionType() {
+    GetFunctionType()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetCategoryFunctionType(this.xe)
     }
-    GetOrignalTitle() {
+    GetOrignalTitle()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetCategoryOriginalTitle(this.xe)
     }
-    GetTitle() {
+    GetTitle()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetCategoryTitle(this.xe)
     }
-    GetTexture() {
+    GetTexture()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetCategoryTexture(this.xe)
     }
-    GetSprite() {
+    GetSprite()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetCategorySprite(this.xe)
     }
-    GetAchievementCategoryProgress() {
-        let t = 0,
-            e = 0;
+    GetAchievementCategoryProgress()
+    {
+
+        let t = 0;
+        e = 0;
         for (const i of ModelManager_1.ModelManager.AchievementModel.GetAchievementCategoryGroups(this.xe))
-            for (const n of ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(i.GetId(), !1)) {
+            for (const n of ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(i.GetId(), !1))
+            {
+
                 var r = n.GetFinishState();
                 n.GetHiddenState() && 0 === r || void 0 === n.GetMaxProgress() || (t++, 0 !== r && e++)
             }
@@ -181,86 +299,146 @@ class AchievementCategoryData {
     }
 }
 exports.AchievementCategoryData = AchievementCategoryData;
-class AchievementGroupData {
-    constructor(t) {
-        this.xe = 0, this.mbe = !1, this._be = 0, this.cbe = new Array, this.pbe = !1, this.vbe = !1, this.xe = t
+class AchievementGroupData
+{
+
+    constructor(t)
+    {
+
+        this.xe = 0;
+        this.mbe = !1;
+        this._be = 0;
+        this.cbe = new Array;
+        this.pbe = !1;
+        this.vbe = !1;
+        this.xe = t
     }
-    Phrase(t) {
-        this.mbe = t.ovs, this._be = t.rvs, this.vbe = !0
+    Phrase(t)
+    {
+
+        this.mbe = t.ovs;
+        this._be = t.rvs;
+        this.vbe = !0
     }
-    GetId() {
+    GetId()
+    {
+
         return this.xe
     }
-    GetSort() {
+    GetSort()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementGroupSort(this.xe)
     }
-    GetTitle() {
+    GetTitle()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementGroupTitle(this.xe)
     }
-    GetTitleId() {
+    GetTitleId()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementGroupTitleId(this.xe)
     }
-    GetTexture() {
+    GetTexture()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementGroupIcon(this.xe)
     }
-    GetSmallIcon() {
+    GetSmallIcon()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementGroupSmallIcon(this.xe)
     }
-    GetBackgroundIcon() {
+    GetBackgroundIcon()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementGroupBackgroundIcon(this.xe)
     }
-    GetCategory() {
+    GetCategory()
+    {
+
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementGroupCategory(this.xe)
     }
-    GetFinishTime() {
+    GetFinishTime()
+    {
+
         return this._be
     }
-    GetShowState() {
+    GetShowState()
+    {
+
         return !!this.vbe && !!ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementGroupEnable(this.xe)
     }
-    GetRewards() {
-        if (!this.pbe) {
+    GetRewards()
+    {
+
+        if (!this.pbe)
+        {
+
             this.cbe = new Array;
             var t = ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementGroupReward(this.xe);
             if (t)
-                for (var [e, r] of t) {
-                    e = [{
+                for (var [e, r] of t)
+                {
+
+                    e = [
+                    {
+
                         IncId: 0,
                         ItemId: e
-                    }, r];
+}, r];
                     this.cbe.push(e)
                 }
             this.pbe = !0
         }
         return this.cbe
     }
-    SmallItemRedPoint() {
+    SmallItemRedPoint()
+    {
+
         return !!this.RedPoint() || ModelManager_1.ModelManager.AchievementModel.GetGroupAchievementsIsRedDot(this.xe)
     }
-    RedPoint() {
+    RedPoint()
+    {
+
         return 1 === this.GetFinishState() && !(!this.GetShowState() || this.GetRewards().length <= 0)
     }
-    GetCurrentProgress() {
+    GetCurrentProgress()
+    {
+
         var t = ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.xe);
         let e = 0;
-        return t.forEach(t => {
+        return t.forEach(t =>
+        {
+
             0 !== t.GetFinishState() && e++
         }), e
     }
-    GetMaxProgress() {
+    GetMaxProgress()
+    {
+
         var t = ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.xe);
         let e = 0;
-        return t.forEach(t => {
+        return t.forEach(t =>
+        {
+
             t.GetShowState() && e++
         }), e
     }
-    GetFinishState() {
+    GetFinishState()
+    {
+
         return this.mbe ? 2 : 0 < this._be ? 1 : 0
     }
-    GetAchievementGroupProgress() {
-        let t = 0,
-            e = 0;
-        for (const i of ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.xe, !1)) {
+    GetAchievementGroupProgress()
+    {
+
+        let t = 0;
+        e = 0;
+        for (const i of ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.xe, !1))
+        {
+
             var r = i.GetFinishState();
             i.GetHiddenState() && 0 === r || void 0 === i.GetMaxProgress() || (t++, 0 !== r && e++)
         }
@@ -268,15 +446,26 @@ class AchievementGroupData {
     }
 }
 exports.AchievementGroupData = AchievementGroupData;
-class AchievementSearchData {
-    constructor() {
-        this.AchievementCategoryData = void 0, this.AchievementSearchGroupData = void 0, this.AchievementData = void 0
+class AchievementSearchData
+{
+
+    constructor()
+    {
+
+        this.AchievementCategoryData = void 0;
+        this.AchievementSearchGroupData = void 0;
+        this.AchievementData = void 0
     }
 }
 exports.AchievementSearchData = AchievementSearchData;
-class AchievementSearchGroupData {
-    constructor() {
-        this.AchievementGroupData = void 0, this.AchievementDataLength = 0
+class AchievementSearchGroupData
+{
+
+    constructor()
+    {
+
+        this.AchievementGroupData = void 0;
+        this.AchievementDataLength = 0
     }
 }
 exports.AchievementSearchGroupData = AchievementSearchGroupData;

@@ -1,78 +1,119 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RouletteConfig = void 0;
-const CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById"),
-    ExploreRouletteAll_1 = require("../../../../Core/Define/ConfigQuery/ExploreRouletteAll"),
-    ExploreRouletteReplaceAll_1 = require("../../../../Core/Define/ConfigQuery/ExploreRouletteReplaceAll"),
-    ExploreRouletteReplaceById_1 = require("../../../../Core/Define/ConfigQuery/ExploreRouletteReplaceById"),
-    ExploreRouletteTypeAll_1 = require("../../../../Core/Define/ConfigQuery/ExploreRouletteTypeAll"),
-    ExploreRouletteTypeById_1 = require("../../../../Core/Define/ConfigQuery/ExploreRouletteTypeById"),
-    ExploreToolsAll_1 = require("../../../../Core/Define/ConfigQuery/ExploreToolsAll"),
-    ExploreToolsByPhantomSkillId_1 = require("../../../../Core/Define/ConfigQuery/ExploreToolsByPhantomSkillId"),
-    FuncMenuReplaceAll_1 = require("../../../../Core/Define/ConfigQuery/FuncMenuReplaceAll"),
-    FuncMenuReplaceId_1 = require("../../../../Core/Define/ConfigQuery/FuncMenuReplaceId"),
-    FuncMenuReplaceInstSubType_1 = require("../../../../Core/Define/ConfigQuery/FuncMenuReplaceInstSubType"),
-    FuncMenuWheelAll_1 = require("../../../../Core/Define/ConfigQuery/FuncMenuWheelAll"),
-    FuncMenuWheelByFuncId_1 = require("../../../../Core/Define/ConfigQuery/FuncMenuWheelByFuncId"),
-    MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
-    ConfigBase_1 = require("../../../../Core/Framework/ConfigBase"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager");
-class RouletteConfig extends ConfigBase_1.ConfigBase {
-    GetExploreConfigById(e) {
+});
+exports.RouletteConfig = void 0;
+const CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById");
+ExploreRouletteAll_1 = require("../../../../Core/Define/ConfigQuery/ExploreRouletteAll");
+ExploreRouletteReplaceAll_1 = require("../../../../Core/Define/ConfigQuery/ExploreRouletteReplaceAll");
+ExploreRouletteReplaceById_1 = require("../../../../Core/Define/ConfigQuery/ExploreRouletteReplaceById");
+ExploreRouletteTypeAll_1 = require("../../../../Core/Define/ConfigQuery/ExploreRouletteTypeAll");
+ExploreRouletteTypeById_1 = require("../../../../Core/Define/ConfigQuery/ExploreRouletteTypeById");
+ExploreToolsAll_1 = require("../../../../Core/Define/ConfigQuery/ExploreToolsAll");
+ExploreToolsByPhantomSkillId_1 = require("../../../../Core/Define/ConfigQuery/ExploreToolsByPhantomSkillId");
+FuncMenuReplaceAll_1 = require("../../../../Core/Define/ConfigQuery/FuncMenuReplaceAll");
+FuncMenuReplaceId_1 = require("../../../../Core/Define/ConfigQuery/FuncMenuReplaceId");
+FuncMenuReplaceInstSubType_1 = require("../../../../Core/Define/ConfigQuery/FuncMenuReplaceInstSubType");
+FuncMenuWheelAll_1 = require("../../../../Core/Define/ConfigQuery/FuncMenuWheelAll");
+FuncMenuWheelByFuncId_1 = require("../../../../Core/Define/ConfigQuery/FuncMenuWheelByFuncId");
+MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
+ConfigBase_1 = require("../../../../Core/Framework/ConfigBase");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+class RouletteConfig extends ConfigBase_1.ConfigBase
+{
+
+    GetExploreConfigById(e)
+    {
+
         return ExploreToolsByPhantomSkillId_1.configExploreToolsByPhantomSkillId.GetConfig(e)
     }
-    GetExploreRouletteConfig() {
+    GetExploreRouletteConfig()
+    {
+
         return ExploreRouletteAll_1.configExploreRouletteAll.GetConfigList() ?? []
     }
-    GetAllReplaceConfig() {
+    GetAllReplaceConfig()
+    {
+
         return ExploreRouletteReplaceAll_1.configExploreRouletteReplaceAll.GetConfigList() ?? []
     }
-    GetReplaceConfigById(e) {
+    GetReplaceConfigById(e)
+    {
+
         return ExploreRouletteReplaceById_1.configExploreRouletteReplaceById.GetConfig(e)
     }
-    GetFuncConfigById(e) {
+    GetFuncConfigById(e)
+    {
+
         return FuncMenuWheelByFuncId_1.configFuncMenuWheelByFuncId.GetConfig(e)
     }
-    GetAllExploreConfig() {
+    GetAllExploreConfig()
+    {
+
         return ExploreToolsAll_1.configExploreToolsAll.GetConfigList()
     }
-    GetAllFuncConfig() {
+    GetAllFuncConfig()
+    {
+
         return FuncMenuWheelAll_1.configFuncMenuWheelAll.GetConfigList()
     }
-    GetFuncMenuIconPathByConfig(e) {
+    GetFuncMenuIconPathByConfig(e)
+    {
+
         return 10001 !== e.UnlockCondition ? e.FuncMenuIconPath : ConfigManager_1.ConfigManager.FunctionConfig.GetRoleFunctionIconPath()
     }
-    GetFuncReplaceConfig(e) {
+    GetFuncReplaceConfig(e)
+    {
+
         return FuncMenuReplaceInstSubType_1.configFuncMenuReplaceInstSubType.GetConfig(e)
     }
-    GetFuncReplaceConfigById(e) {
+    GetFuncReplaceConfigById(e)
+    {
+
         return FuncMenuReplaceId_1.configFuncMenuReplaceId.GetConfig(e)
     }
-    GetAllFuncReplaceConfig() {
+    GetAllFuncReplaceConfig()
+    {
+
         return FuncMenuReplaceAll_1.configFuncMenuReplaceAll.GetConfigList() ?? []
     }
-    GetNameByPhantomSkillId(e) {
+    GetNameByPhantomSkillId(e)
+    {
+
         e = ExploreToolsByPhantomSkillId_1.configExploreToolsByPhantomSkillId.GetConfig(e);
         if (e) return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name)
     }
-    GetCostByPhantomSkillId(e) {
+    GetCostByPhantomSkillId(e)
+    {
+
         e = ExploreToolsByPhantomSkillId_1.configExploreToolsByPhantomSkillId.GetConfig(e);
         if (e) return e.Cost
     }
-    GetExploreRouletteTypeById(e) {
+    GetExploreRouletteTypeById(e)
+    {
+
         return ExploreRouletteTypeById_1.configExploreRouletteTypeById.GetConfig(e)
     }
-    GetAllRouletteTypeConfig() {
+    GetAllRouletteTypeConfig()
+    {
+
         return ExploreRouletteTypeAll_1.configExploreRouletteTypeAll.GetConfigList() ?? []
     }
-    GetTreasureBoxDetectorPlaceLimit() {
+    GetTreasureBoxDetectorPlaceLimit()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("TreasureBoxDetectionMaxNum") ?? 0
     }
-    GetTempTeleporterPlaceLimit() {
+    GetTempTeleporterPlaceLimit()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("TemporaryTeleportCountLimit") ?? 0
     }
-    GetSoundBoxPlaceLimit() {
+    GetSoundBoxPlaceLimit()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("SoundBoxUseTimes") ?? 0
     }
 }

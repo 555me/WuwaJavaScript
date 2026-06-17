@@ -1,7 +1,12 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.keyMappings = exports.touchIdMappings = exports.axisMappings = exports.actionMappings = void 0, exports.actionMappings = {
+});
+exports.keyMappings = exports.touchIdMappings = exports.axisMappings = exports.actionMappings = void 0;
+exports.actionMappings = {
+
     "跳跃": "跳跃",
     "攀爬": "攀爬",
     "走跑切换": "走跑切换",
@@ -182,7 +187,9 @@ Object.defineProperty(exports, "__esModule", {
     "弹珠挡板": "弹珠挡板",
     "弹珠冲刺": "弹珠冲刺",
     "全量点击继续": "全量点击继续"
-}, exports.axisMappings = {
+};
+exports.axisMappings = {
+
     LookUp: "LookUp",
     LookUpRate: "LookUpRate",
     MoveForward: "MoveForward",
@@ -230,7 +237,9 @@ Object.defineProperty(exports, "__esModule", {
     MotorMoveRight: "MotorMoveRight",
     MotorSoarMoveForward: "MotorSoarMoveForward",
     UiLookInOut: "UiLookInOut"
-}, exports.touchIdMappings = {
+};
+exports.touchIdMappings = {
+
     Touch1: 0,
     Touch2: 1,
     Touch3: 2,
@@ -241,7 +250,9 @@ Object.defineProperty(exports, "__esModule", {
     Touch8: 7,
     Touch9: 8,
     Touch10: 9
-}, exports.keyMappings = {
+};
+exports.keyMappings = {
+
     AndroidBack: "Android_Back",
     C: "C"
 };

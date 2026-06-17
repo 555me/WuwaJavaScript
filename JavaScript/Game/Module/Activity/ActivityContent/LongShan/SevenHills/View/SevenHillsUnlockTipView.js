@@ -1,10 +1,17 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SevenHillsUnlockTipView = void 0;
+});
+exports.SevenHillsUnlockTipView = void 0;
 const UiViewBase_1 = require("../../../../../../Ui/Base/UiViewBase");
-class SevenHillsUnlockTipView extends UiViewBase_1.UiViewBase {
-    OnAfterShow() {
+class SevenHillsUnlockTipView extends UiViewBase_1.UiViewBase
+{
+
+    OnAfterShow()
+    {
+
         this.CloseMe()
     }
 }

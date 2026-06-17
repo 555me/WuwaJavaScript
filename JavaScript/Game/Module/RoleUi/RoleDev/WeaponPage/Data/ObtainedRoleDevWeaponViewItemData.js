@@ -1,36 +1,63 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ObtainedRoleDevWeaponViewItemData = void 0;
-const ModelManager_1 = require("../../../../../Manager/ModelManager"),
-    RoleDevWeaponDevItemDataFactory_1 = require("./RoleDevWeaponDevItemDataFactory"),
-    RoleDevWeaponRecommendItemDataFactory_1 = require("./RoleDevWeaponRecommendItemDataFactory"),
-    RoleDevWeaponViewItemDataBase_1 = require("./RoleDevWeaponViewItemDataBase");
-class ObtainedRoleDevWeaponViewItemData extends RoleDevWeaponViewItemDataBase_1.RoleDevWeaponViewItemDataBase {
-    constructor() {
-        super(...arguments), this.tSd = void 0, this.iSd = void 0, this.jPd = !1
+});
+exports.ObtainedRoleDevWeaponViewItemData = void 0;
+const ModelManager_1 = require("../../../../../Manager/ModelManager");
+RoleDevWeaponDevItemDataFactory_1 = require("./RoleDevWeaponDevItemDataFactory");
+RoleDevWeaponRecommendItemDataFactory_1 = require("./RoleDevWeaponRecommendItemDataFactory");
+RoleDevWeaponViewItemDataBase_1 = require("./RoleDevWeaponViewItemDataBase");
+class ObtainedRoleDevWeaponViewItemData extends RoleDevWeaponViewItemDataBase_1.RoleDevWeaponViewItemDataBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.tSd = void 0;
+        this.iSd = void 0;
+        this.jPd = !1
     }
-    InitByRoleType(e) {
+    InitByRoleType(e)
+    {
+
         var t;
-        this.pie(e), this.lSd(e), this.RoleDevViewModelInternal?.CheckRoleIdIsCreated(e) ? this.jPd || this.RoleDevViewModelInternal.SetRoleWeaponTabType(e, 2) : (t = this.jPd ? 1 : 2, this.RoleDevViewModelInternal.SetRoleWeaponTabType(e, t))
+        this.pie(e);
+        this.lSd(e);
+        this.RoleDevViewModelInternal?.CheckRoleIdIsCreated(e) ? this.jPd || this.RoleDevViewModelInternal.SetRoleWeaponTabType(e, 2) : (t = this.jPd ? 1 : 2; this.RoleDevViewModelInternal.SetRoleWeaponTabType(e, t))
     }
-    pie(e) {
+    pie(e)
+    {
+
         e = ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(e);
         this.jPd = !e || ModelManager_1.ModelManager.WeaponModel.IsWeaponHighQuality(e)
     }
-    lSd(e) {
-        this.tSd = RoleDevWeaponDevItemDataFactory_1.RoleDevWeaponDevItemDataFactory.Create(e), this.iSd = RoleDevWeaponRecommendItemDataFactory_1.RoleDevWeaponRecommendItemDataFactory.Create(e)
+    lSd(e)
+    {
+
+        this.tSd = RoleDevWeaponDevItemDataFactory_1.RoleDevWeaponDevItemDataFactory.Create(e);
+        this.iSd = RoleDevWeaponRecommendItemDataFactory_1.RoleDevWeaponRecommendItemDataFactory.Create(e)
     }
-    GetIsRoleObtained() {
+    GetIsRoleObtained()
+    {
+
         return !0
     }
-    GetDevItemData() {
+    GetDevItemData()
+    {
+
         return this.tSd
     }
-    GetRecommendItemData() {
+    GetRecommendItemData()
+    {
+
         return this.iSd
     }
-    GetIsWeaponHighQuality() {
+    GetIsWeaponHighQuality()
+    {
+
         return this.jPd
     }
 }

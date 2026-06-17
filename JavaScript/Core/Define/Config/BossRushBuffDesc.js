@@ -1,28 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.BossRushBuffDesc = void 0;
-class BossRushBuffDesc {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.BossRushBuffDesc = void 0;
+class BossRushBuffDesc
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get SoundAreaInfoConfigId() {
+    get SoundAreaInfoConfigId()
+    {
+
         return this.soundareainfoconfigid()
     }
-    __init(s, t) {
-        return this.z7 = s, this.J7 = t, this
+    __init(s, t)
+    {
+
+        return this.z7 = s;
+        this.J7 = t, this
     }
-    static getRootAsBossRushBuffDesc(s, t) {
+    static getRootAsBossRushBuffDesc(s, t)
+    {
+
         return (t || new BossRushBuffDesc).__init(s.readInt32(s.position()) + s.position(), s)
     }
-    id() {
+    id()
+    {
+
         var s = this.J7.__offset(this.z7, 4);
         return s ? this.J7.readInt32(this.z7 + s) : 0
     }
-    soundareainfoconfigid() {
+    soundareainfoconfigid()
+    {
+
         var s = this.J7.__offset(this.z7, 6);
         return s ? this.J7.readInt32(this.z7 + s) : 0
     }

@@ -1,64 +1,105 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ConditionListener = void 0;
-class ConditionListener {
-    constructor() {
-        this.nK = new Map, this.BCu = new Map, this.sK = void 0, this.aK = void 0
+});
+exports.ConditionListener = void 0;
+class ConditionListener
+{
+
+    constructor()
+    {
+
+        this.nK = new Map;
+        this.BCu = new Map;
+        this.sK = void 0;
+        this.aK = void 0
     }
-    get PendingAddHandles() {
+    get PendingAddHandles()
+    {
+
         return this.sK
     }
-    get PendingRemoveHandles() {
+    get PendingRemoveHandles()
+    {
+
         return this.aK
     }
-    IsHandlesEmpty() {
+    IsHandlesEmpty()
+    {
+
         return 0 === this.nK.size
     }
-    Has(e, t) {
+    Has(e, t)
+    {
+
         e = this.nK.get(e);
         return !!e && e.has(t)
     }
-    IsInPendingAdd(e, t) {
+    IsInPendingAdd(e, t)
+    {
+
         return !!this.sK && !!(e = this.sK.get(e)) && e.has(t)
     }
-    IsInPendingRemove(e, t) {
+    IsInPendingRemove(e, t)
+    {
+
         return !!this.aK && !!(e = this.aK.get(e)) && e.has(t)
     }
-    GetHandlesByParam(e) {
+    GetHandlesByParam(e)
+    {
+
         return this.nK.get(e)
     }
-    DeleteHandlesByParam(e) {
+    DeleteHandlesByParam(e)
+    {
+
         return this.nK.delete(e)
     }
-    GetHandleListenCount(e) {
+    GetHandleListenCount(e)
+    {
+
         return this.BCu.get(e) ?? 0
     }
-    Add(e, t, n) {
+    Add(e, t, n)
+    {
+
         let s = this.nK.get(e);
-        if (s || (s = new Map, this.nK.set(e, s)), s.has(t)) return !1;
+        if (s || (s = new Map; this.nK.set(e, s)), s.has(t)) return !1;
         s.set(t, n);
         e = this.BCu.get(t) ?? 0;
         return this.BCu.set(t, ++e), !0
     }
-    Remove(e, t) {
-        var n, e = this.nK.get(e);
+    Remove(e, t)
+    {
+
+        var n;
+        e = this.nK.get(e);
         return !!e && (e = e.delete(t), (n = this.BCu.get(t)) && (0 < --n ? this.BCu.set(t, n) : this.BCu.delete(t)), e)
     }
-    AddToPendingAddHandles(e, t, n) {
+    AddToPendingAddHandles(e, t, n)
+    {
+
         this.sK || (this.sK = new Map);
         let s = this.sK.get(e);
-        return !s?.has(t) && (s || (s = new Map, this.sK.set(e, s)), s.set(t, n), !0)
+        return !s?.has(t) && (s || (s = new Map; this.sK.set(e, s)), s.set(t, n), !0)
     }
-    AddToPendingRemoveHandles(e, t) {
+    AddToPendingRemoveHandles(e, t)
+    {
+
         this.aK || (this.aK = new Map);
         let n = this.aK.get(e);
-        return !n?.has(t) && (n || (n = new Set, this.aK.set(e, n)), n.add(t), !0)
+        return !n?.has(t) && (n || (n = new Set; this.aK.set(e, n)), n.add(t), !0)
     }
-    RemoveFromPendingAddHandles(e, t) {
+    RemoveFromPendingAddHandles(e, t)
+    {
+
         return !!this.sK && !!(e = this.sK.get(e)) && e.delete(t)
     }
-    RemoveFromPendingMoveHandles(e, t) {
+    RemoveFromPendingMoveHandles(e, t)
+    {
+
         return !!this.aK && !!(e = this.aK.get(e)) && e.delete(t)
     }
 }

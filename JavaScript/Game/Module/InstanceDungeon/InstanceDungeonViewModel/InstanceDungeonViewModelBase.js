@@ -1,105 +1,175 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.InstanceDungeonViewModelBase = void 0;
-const ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    LguiUtil_1 = require("../../Util/LguiUtil"),
-    InstanceDungeonMapDefine_1 = require("../Define/InstanceDungeonMapDefine");
-class InstanceDungeonViewModelBase {
-    constructor() {
-        this.View = void 0, this.EntranceId = 0, this.InstanceIdList = [], this.InstanceByTitleMap = new Map, this.aH_ = void 0, this.RankItemModel = void 0, this.EntranceId = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId, this.Onc(), this.Jfc()
+});
+exports.InstanceDungeonViewModelBase = void 0;
+const ConfigManager_1 = require("../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../Manager/ModelManager");
+LguiUtil_1 = require("../../Util/LguiUtil");
+InstanceDungeonMapDefine_1 = require("../Define/InstanceDungeonMapDefine");
+class InstanceDungeonViewModelBase
+{
+
+    constructor()
+    {
+
+        this.View = void 0;
+        this.EntranceId = 0;
+        this.InstanceIdList = [];
+        this.InstanceByTitleMap = new Map;
+        this.aH_ = void 0;
+        this.RankItemModel = void 0;
+        this.EntranceId = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId;
+        this.Onc();
+        this.Jfc()
     }
-    Onc() {
+    Onc()
+    {
+
         this.InstanceByTitleMap = this.GetInstanceByTitleMap();
         for (var [, e] of this.InstanceByTitleMap)
             for (const t of e) this.InstanceIdList.push(t)
     }
-    Jfc() {
+    Jfc()
+    {
+
         var e = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(this.EntranceId).FlowId;
         this.aH_ = (0, InstanceDungeonMapDefine_1.getInstanceDungeonEntranceViewGetterDataMap)()[e]
     }
-    RegisterView(e) {
+    RegisterView(e)
+    {
+
         this.View = e
     }
-    async OnBeforeStartAsync() {}
-    OnBeforeHide() {}
-    OnBeforeDestroy() {}
-    async RequestServerData() {
+    async OnBeforeStartAsync()
+    {}
+    OnBeforeHide()
+    {}
+    OnBeforeDestroy()
+    {}
+    async RequestServerData()
+    {
+
         await this.OnRequestServerData()
     }
-    SortInstanceArray(e) {
+    SortInstanceArray(e)
+    {
+
         this.OnSortInstanceArray(e)
     }
-    GetDiyInstanceDetectionDynamicData(e, t) {
-        return [
-            [], 0
-        ]
+    GetDiyInstanceDetectionDynamicData(e, t)
+    {
+
+        return [[], 0]
     }
-    GetInstanceItemTextureBg(e) {
+    GetInstanceItemTextureBg(e)
+    {
+
         return this.OnGetInstanceItemTextureBg(e)
     }
-    CheckInstanceUnlock(e) {
+    CheckInstanceUnlock(e)
+    {
+
         return this.OnCheckInstanceUnlock(e)
     }
-    GetUnlockConditionTextId(e) {
+    GetUnlockConditionTextId(e)
+    {
+
         return this.OnGetUnlockConditionTextId(e)
     }
-    IsFinishInstance(e) {
+    IsFinishInstance(e)
+    {
+
         return this.OnIsFinishInstance(e)
     }
-    GetInstanceDetectItemIcon(e) {
+    GetInstanceDetectItemIcon(e)
+    {
+
         return this.OnGetInstanceDetectItemIcon(e)
     }
-    GetDefaultSelectData() {
+    GetDefaultSelectData()
+    {
+
         return this.OnGetDefaultSelectData()
     }
-    CheckNeedOnTimer(e) {
+    CheckNeedOnTimer(e)
+    {
+
         return this.OnCheckNeedOnTimer(e)
     }
-    TimerRefreshFunction(e) {
+    TimerRefreshFunction(e)
+    {
+
         this.OnTimerRefreshFunction(e)
     }
-    CheckInstanceItemHasRedDot(e) {
+    CheckInstanceItemHasRedDot(e)
+    {
+
         return this.OnCheckInstanceHasRedDot(e)
     }
-    OnSortInstanceArray(e) {}
-    OnGetInstanceItemTextureBg(e) {
+    OnSortInstanceArray(e)
+    {}
+    OnGetInstanceItemTextureBg(e)
+    {
+
         return "T_TogListNor"
     }
-    GetInstanceByTitleMap() {
-        var t, n, e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetSortedByTitleEntranceInstanceIdList(this.EntranceId),
-            r = new Map;
-        for ([t, n] of e) {
+    GetInstanceByTitleMap()
+    {
+
+        var t, n;
+        e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetSortedByTitleEntranceInstanceIdList(this.EntranceId);
+        r = new Map;
+        for ([t, n] of e)
+        {
+
             let e = r.get(n);
             e || (e = [], r.set(n, e)), e.push(t)
         }
         return r
     }
-    OnCheckInstanceUnlock(e) {
+    OnCheckInstanceUnlock(e)
+    {
+
         return ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceUnlock(e)
     }
-    OnGetUnlockConditionTextId(e) {
+    OnGetUnlockConditionTextId(e)
+    {
+
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetUnlockConditionGroupHintText(e);
         if (e) return new LguiUtil_1.TableTextArgNew(e)
     }
-    OnIsFinishInstance(e) {
+    OnIsFinishInstance(e)
+    {
+
         return ModelManager_1.ModelManager.ExchangeRewardModel.IsFinishInstance(e)
     }
-    OnGetInstanceDetectItemIcon(e) {
+    OnGetInstanceDetectItemIcon(e)
+    {
+
         return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e).DifficultyIcon
     }
-    OnGetDefaultSelectData() {
+    OnGetDefaultSelectData()
+    {
+
         if (this.InstanceByTitleMap && this.aH_?.DefaultSelectDataGetter) return this.aH_.DefaultSelectDataGetter(this.InstanceByTitleMap)
     }
-    OnCheckNeedOnTimer(e) {
+    OnCheckNeedOnTimer(e)
+    {
+
         return !1
     }
-    OnTimerRefreshFunction(e) {}
-    OnCheckInstanceHasRedDot(e) {
+    OnTimerRefreshFunction(e)
+    {}
+    OnCheckInstanceHasRedDot(e)
+    {
+
         return !1
     }
-    async OnRequestServerData() {}
+    async OnRequestServerData()
+    {}
 }
 exports.InstanceDungeonViewModelBase = InstanceDungeonViewModelBase;
 //# sourceMappingURL=InstanceDungeonViewModelBase.js.map

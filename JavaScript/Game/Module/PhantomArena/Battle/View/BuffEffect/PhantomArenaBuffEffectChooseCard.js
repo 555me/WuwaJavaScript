@@ -1,12 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PhantomArenaBuffEffectChooseCard = void 0;
-class PhantomArenaBuffEffectChooseCard {
-    constructor(o, s) {
-        this.Data = o, this.Manager = s
+});
+exports.PhantomArenaBuffEffectChooseCard = void 0;
+class PhantomArenaBuffEffectChooseCard
+{
+
+    constructor(o, s)
+    {
+
+        this.Data = o;
+        this.Manager = s
     }
-    ShowChooseCard() {
+    ShowChooseCard()
+    {
+
         var o = this.Data.Effect.EG1;
         this.Manager.Proxy.ServerActionQueue.PushChooseCardAction(o)
     }

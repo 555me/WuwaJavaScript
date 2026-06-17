@@ -1,9 +1,16 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.DockyardInteractFinishTipsViewModel = void 0;
-class DockyardInteractFinishTipsViewModel {
-    constructor() {
+});
+exports.DockyardInteractFinishTipsViewModel = void 0;
+class DockyardInteractFinishTipsViewModel
+{
+
+    constructor()
+    {
+
         this.CloseCallback = void 0
     }
 }

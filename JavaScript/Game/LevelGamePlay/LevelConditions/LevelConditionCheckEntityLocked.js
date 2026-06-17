@@ -1,21 +1,33 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LevelConditionCheckEntityLocked = void 0;
-const ModelManager_1 = require("../../Manager/ModelManager"),
-    LevelGeneralBase_1 = require("../LevelGeneralBase");
-class LevelConditionCheckEntityLocked extends LevelGeneralBase_1.LevelConditionBase {
-    CheckNew(e, r) {
+});
+exports.LevelConditionCheckEntityLocked = void 0;
+const ModelManager_1 = require("../../Manager/ModelManager");
+LevelGeneralBase_1 = require("../LevelGeneralBase");
+class LevelConditionCheckEntityLocked extends LevelGeneralBase_1.LevelConditionBase
+{
+
+    CheckNew(e, r)
+    {
+
         if (!e) return !1;
         var n = e;
-        for (const a of n.Entities) {
+        for (const a of n.Entities)
+        {
+
             var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a);
             if (!t?.Valid) return !1;
             t = t.Entity.GetComponent(211);
             if (!t) return !1;
-            if (t.HasTag(-662723379)) {
+            if (t.HasTag(-662723379))
+            {
+
                 if (!n.IsLocked) return !1
-            } else if (n.IsLocked) return !1
+            }
+            else if (n.IsLocked) return !1
         }
         return !0
     }

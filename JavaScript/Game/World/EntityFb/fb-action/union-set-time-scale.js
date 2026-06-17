@@ -1,12 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionSetTimeScale = exports.unionToUnionSetTimeScale = exports.UnionSetTimeScale = void 0;
+});
+exports.unionListToUnionSetTimeScale = exports.unionToUnionSetTimeScale = exports.UnionSetTimeScale = void 0;
 const set_global_time_scale_js_1 = require("../fb-action/set-global-time-scale.js");
 var UnionSetTimeScale;
 
-function unionToUnionSetTimeScale(e, t) {
-    switch (UnionSetTimeScale[e]) {
+function unionToUnionSetTimeScale(e, t)
+{
+
+    switch (UnionSetTimeScale[e])
+    {
+
         case "NONE":
             return;
         case "SetGlobalTimeScale":
@@ -16,8 +23,12 @@ function unionToUnionSetTimeScale(e, t) {
     }
 }
 
-function unionListToUnionSetTimeScale(e, t, n) {
-    switch (UnionSetTimeScale[e]) {
+function unionListToUnionSetTimeScale(e, t, n)
+{
+
+    switch (UnionSetTimeScale[e])
+    {
+
         case "NONE":
             return;
         case "SetGlobalTimeScale":
@@ -25,7 +36,12 @@ function unionListToUnionSetTimeScale(e, t, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.SetGlobalTimeScale = 1] = "SetGlobalTimeScale"
-}(UnionSetTimeScale = exports.UnionSetTimeScale || (exports.UnionSetTimeScale = {})), exports.unionToUnionSetTimeScale = unionToUnionSetTimeScale, exports.unionListToUnionSetTimeScale = unionListToUnionSetTimeScale;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.SetGlobalTimeScale = 1] = "SetGlobalTimeScale"
+}(UnionSetTimeScale = exports.UnionSetTimeScale || (exports.UnionSetTimeScale = {}));
+exports.unionToUnionSetTimeScale = unionToUnionSetTimeScale;
+exports.unionListToUnionSetTimeScale = unionListToUnionSetTimeScale;
 //# sourceMappingURL=union-set-time-scale.js.map

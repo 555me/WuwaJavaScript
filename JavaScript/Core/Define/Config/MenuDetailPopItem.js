@@ -1,61 +1,98 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MenuDetailPopItem = void 0;
+});
+exports.MenuDetailPopItem = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class MenuDetailPopItem {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class MenuDetailPopItem
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ShowType() {
+    get ShowType()
+    {
+
         return this.showtype()
     }
-    get Title() {
+    get Title()
+    {
+
         return this.title()
     }
-    get WideVideoTitleList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.widevideotitlelistLength(), this.widevideotitlelist, this)
+    get WideVideoTitleList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.widevideotitlelistLength(); this.widevideotitlelist, this)
     }
-    get ResourcePath() {
+    get ResourcePath()
+    {
+
         return this.resourcepath()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsMenuDetailPopItem(t, i) {
+    static getRootAsMenuDetailPopItem(t, i)
+    {
+
         return (i || new MenuDetailPopItem).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    showtype() {
+    showtype()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    title(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    title(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetWidevideotitlelistAt(t) {
+    GetWidevideotitlelistAt(t)
+    {
+
         return this.widevideotitlelist(t)
     }
-    widevideotitlelist(t, i) {
-        var e = this.J7.__offset(this.z7, 10),
-            e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
+    widevideotitlelist(t, i)
+    {
+
+        var e = this.J7.__offset(this.z7, 10);
+        e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    widevideotitlelistLength() {
+    widevideotitlelistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    resourcepath(t) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    resourcepath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }

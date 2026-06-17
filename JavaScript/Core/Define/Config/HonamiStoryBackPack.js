@@ -1,68 +1,111 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.HonamiStoryBackPack = void 0;
+});
+exports.HonamiStoryBackPack = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class HonamiStoryBackPack {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class HonamiStoryBackPack
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Type() {
+    get Type()
+    {
+
         return this.type()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get Wide() {
+    get Wide()
+    {
+
         return this.wide()
     }
-    get Size() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.sizeLength(), this.size, this)
+    get Size()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.sizeLength(); this.size, this)
     }
-    get CanOrganize() {
+    get CanOrganize()
+    {
+
         return this.canorganize()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsHonamiStoryBackPack(t, i) {
+    static getRootAsHonamiStoryBackPack(t, i)
+    {
+
         return (i || new HonamiStoryBackPack).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    type() {
+    type()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    wide() {
+    wide()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetSizeAt(t) {
+    GetSizeAt(t)
+    {
+
         return this.size(t)
     }
-    size(t) {
+    size(t)
+    {
+
         var i = this.J7.__offset(this.z7, 12);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    sizeLength() {
+    sizeLength()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    sizeArray() {
+    sizeArray()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    canorganize() {
+    canorganize()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

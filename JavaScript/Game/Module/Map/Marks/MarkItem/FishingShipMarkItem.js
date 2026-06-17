@@ -1,50 +1,87 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FishingShipMarkItem = void 0;
-const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../../Manager/ModelManager"),
-    FishingShipMarkItemView_1 = require("../MarkItemView/FishingShipMarkItemView"),
-    ServerMarkItem_1 = require("./ServerMarkItem");
-class FishingShipMarkItem extends ServerMarkItem_1.ServerMarkItem {
-    constructor(e, r, i, t) {
-        super(e, r, i, t), this.gNa = void 0
+});
+exports.FishingShipMarkItem = void 0;
+const ConfigManager_1 = require("../../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+FishingShipMarkItemView_1 = require("../MarkItemView/FishingShipMarkItemView");
+ServerMarkItem_1 = require("./ServerMarkItem");
+class FishingShipMarkItem extends ServerMarkItem_1.ServerMarkItem
+{
+
+    constructor(e, r, i, t)
+    {
+
+        super(e, r, i, t);
+        this.gNa = void 0
     }
-    get MarkConfig() {
+    get MarkConfig()
+    {
+
         return this.gNa
     }
-    set MarkConfig(e) {
+    set MarkConfig(e)
+    {
+
         this.gNa = e
     }
-    get MapId() {
+    get MapId()
+    {
+
         return this.ServerMarkInfo.MapId
     }
-    get InstanceDungeonId() {
+    get InstanceDungeonId()
+    {
+
         return this.ServerMarkInfo.InstanceDungeonId
     }
-    GetMultiMapId() {
+    GetMultiMapId()
+    {
+
         return 0
     }
-    GetTitleText() {
+    GetTitleText()
+    {
+
         return ConfigManager_1.ConfigManager.TextConfig.GetMultiText(this.MarkConfig.MarkTitle)
     }
-    GetMarkItemViewType() {
+    GetMarkItemViewType()
+    {
+
         return 11
     }
-    CreateView() {
+    CreateView()
+    {
+
         return new FishingShipMarkItemView_1.FishingShipMarkItemView(this)
     }
-    OnInitialize() {
-        super.OnInitialize(), this.EnableCachePosition = !1;
+    OnInitialize()
+    {
+
+        super.OnInitialize();
+        this.EnableCachePosition = !1;
         var e = this.ServerMarkInfo;
-        this.SetTrackData(e.TrackTarget), this.SetConfigId(e.MarkConfigId), this.UpdateVisibleRelativeState()
+        this.SetTrackData(e.TrackTarget);
+        this.SetConfigId(e.MarkConfigId);
+        this.UpdateVisibleRelativeState()
     }
-    SetConfigId(e) {
+    SetConfigId(e)
+    {
+
         this.OnSetConfigId(e)
     }
-    OnSetConfigId(e) {
+    OnSetConfigId(e)
+    {
+
         e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
-        this.gNa = e, this.MarkItemEntity.GetComponent(15).MapMarkConfig = e, this.OnAfterSetConfigId({
+        this.gNa = e;
+        this.MarkItemEntity.GetComponent(15).MapMarkConfig = e;
+        this.OnAfterSetConfigId(
+        {
+
             ShowRange: e.ShowRange,
             MarkPic: e.UnlockMarkPic,
             ShowPriority: e.ShowPriority,
@@ -52,7 +89,9 @@ class FishingShipMarkItem extends ServerMarkItem_1.ServerMarkItem {
             CornerScale: e.CornerScale
         })
     }
-    CheckCanShowView() {
+    CheckCanShowView()
+    {
+
         var e = ModelManager_1.ModelManager.FishingModel.IsOnShipVehicle();
         return super.CheckCanShowView() && !e
     }

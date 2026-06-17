@@ -1,14 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionAkEventType = exports.unionToUnionAkEventType = exports.UnionAkEventType = void 0;
-const box_ak_event_js_1 = require("../fb-component/box-ak-event.js"),
-    default_ak_event_js_1 = require("../fb-component/default-ak-event.js"),
-    point_ak_event_js_1 = require("../fb-component/point-ak-event.js");
+});
+exports.unionListToUnionAkEventType = exports.unionToUnionAkEventType = exports.UnionAkEventType = void 0;
+const box_ak_event_js_1 = require("../fb-component/box-ak-event.js");
+default_ak_event_js_1 = require("../fb-component/default-ak-event.js");
+point_ak_event_js_1 = require("../fb-component/point-ak-event.js");
 var UnionAkEventType;
 
-function unionToUnionAkEventType(e, n) {
-    switch (UnionAkEventType[e]) {
+function unionToUnionAkEventType(e, n)
+{
+
+    switch (UnionAkEventType[e])
+    {
+
         case "NONE":
             return;
         case "BoxAkEvent":
@@ -22,8 +29,12 @@ function unionToUnionAkEventType(e, n) {
     }
 }
 
-function unionListToUnionAkEventType(e, n, t) {
-    switch (UnionAkEventType[e]) {
+function unionListToUnionAkEventType(e, n, t)
+{
+
+    switch (UnionAkEventType[e])
+    {
+
         case "NONE":
             return;
         case "BoxAkEvent":
@@ -35,7 +46,14 @@ function unionListToUnionAkEventType(e, n, t) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.BoxAkEvent = 1] = "BoxAkEvent", e[e.DefaultAkEvent = 2] = "DefaultAkEvent", e[e.PointAkEvent = 3] = "PointAkEvent"
-}(UnionAkEventType = exports.UnionAkEventType || (exports.UnionAkEventType = {})), exports.unionToUnionAkEventType = unionToUnionAkEventType, exports.unionListToUnionAkEventType = unionListToUnionAkEventType;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.BoxAkEvent = 1] = "BoxAkEvent";
+    e[e.DefaultAkEvent = 2] = "DefaultAkEvent";
+    e[e.PointAkEvent = 3] = "PointAkEvent"
+}(UnionAkEventType = exports.UnionAkEventType || (exports.UnionAkEventType = {}));
+exports.unionToUnionAkEventType = unionToUnionAkEventType;
+exports.unionListToUnionAkEventType = unionListToUnionAkEventType;
 //# sourceMappingURL=union-ak-event-type.js.map

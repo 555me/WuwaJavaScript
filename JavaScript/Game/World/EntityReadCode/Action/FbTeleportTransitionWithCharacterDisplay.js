@@ -1,19 +1,38 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FbTeleportTransitionWithCharacterDisplay = void 0;
-class FbTeleportTransitionWithCharacterDisplay {
-    constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.fc1 = !1, this.gc1 = 0
+});
+exports.FbTeleportTransitionWithCharacterDisplay = void 0;
+class FbTeleportTransitionWithCharacterDisplay
+{
+
+    constructor(t)
+    {
+
+        this.FbDataInternal = t;
+        this.u_h = !1;
+        this.f8o = void 0;
+        this.fc1 = !1;
+        this.gc1 = 0
     }
-    static Create(t) {
+    static Create(t)
+    {
+
         if (t) return new FbTeleportTransitionWithCharacterDisplay(t)
     }
-    get Type() {
-        return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
+    get Type()
+    {
+
+        return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
+        this.f8o
     }
-    get StyleId() {
-        return this.fc1 || (this.fc1 = !0, this.gc1 = this.FbDataInternal.styleId()), this.gc1
+    get StyleId()
+    {
+
+        return this.fc1 || (this.fc1 = !0; this.gc1 = this.FbDataInternal.styleId());
+        this.gc1
     }
 }
 exports.FbTeleportTransitionWithCharacterDisplay = FbTeleportTransitionWithCharacterDisplay;

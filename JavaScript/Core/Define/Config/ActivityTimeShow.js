@@ -1,78 +1,125 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ActivityTimeShow = void 0;
+});
+exports.ActivityTimeShow = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class ActivityTimeShow {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class ActivityTimeShow
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get RedInterval() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.redintervalLength(), this.redinterval, this)
+    get RedInterval()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.redintervalLength(); this.redinterval, this)
     }
-    get YellowInterval() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.yellowintervalLength(), this.yellowinterval, this)
+    get YellowInterval()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.yellowintervalLength(); this.yellowinterval, this)
     }
-    get WhiteInterval() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.whiteintervalLength(), this.whiteinterval, this)
+    get WhiteInterval()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.whiteintervalLength(); this.whiteinterval, this)
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsActivityTimeShow(t, i) {
+    static getRootAsActivityTimeShow(t, i)
+    {
+
         return (i || new ActivityTimeShow).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetRedintervalAt(t) {
+    GetRedintervalAt(t)
+    {
+
         return this.redinterval(t)
     }
-    redinterval(t) {
+    redinterval(t)
+    {
+
         var i = this.J7.__offset(this.z7, 6);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    redintervalLength() {
+    redintervalLength()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    redintervalArray() {
+    redintervalArray()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetYellowintervalAt(t) {
+    GetYellowintervalAt(t)
+    {
+
         return this.yellowinterval(t)
     }
-    yellowinterval(t) {
+    yellowinterval(t)
+    {
+
         var i = this.J7.__offset(this.z7, 8);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    yellowintervalLength() {
+    yellowintervalLength()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    yellowintervalArray() {
+    yellowintervalArray()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetWhiteintervalAt(t) {
+    GetWhiteintervalAt(t)
+    {
+
         return this.whiteinterval(t)
     }
-    whiteinterval(t) {
+    whiteinterval(t)
+    {
+
         var i = this.J7.__offset(this.z7, 10);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    whiteintervalLength() {
+    whiteintervalLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    whiteintervalArray() {
+    whiteintervalArray()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.ActivityTimeShow = ActivityTimeShow;

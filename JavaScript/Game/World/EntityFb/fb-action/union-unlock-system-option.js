@@ -1,16 +1,23 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionUnlockSystemOption = exports.unionToUnionUnlockSystemOption = exports.UnionUnlockSystemOption = void 0;
-const un_lock_cook_system_item_js_1 = require("../fb-action/un-lock-cook-system-item.js"),
-    un_lock_dango_collect_system_item_js_1 = require("../fb-action/un-lock-dango-collect-system-item.js"),
-    unlock_achievement_system_item_js_1 = require("../fb-action/unlock-achievement-system-item.js"),
-    unlock_atlas_system_item_js_1 = require("../fb-action/unlock-atlas-system-item.js"),
-    unlock_photo_memory_collect_system_item_js_1 = require("../fb-action/unlock-photo-memory-collect-system-item.js");
+});
+exports.unionListToUnionUnlockSystemOption = exports.unionToUnionUnlockSystemOption = exports.UnionUnlockSystemOption = void 0;
+const un_lock_cook_system_item_js_1 = require("../fb-action/un-lock-cook-system-item.js");
+un_lock_dango_collect_system_item_js_1 = require("../fb-action/un-lock-dango-collect-system-item.js");
+unlock_achievement_system_item_js_1 = require("../fb-action/unlock-achievement-system-item.js");
+unlock_atlas_system_item_js_1 = require("../fb-action/unlock-atlas-system-item.js");
+unlock_photo_memory_collect_system_item_js_1 = require("../fb-action/unlock-photo-memory-collect-system-item.js");
 var UnionUnlockSystemOption;
 
-function unionToUnionUnlockSystemOption(e, t) {
-    switch (UnionUnlockSystemOption[e]) {
+function unionToUnionUnlockSystemOption(e, t)
+{
+
+    switch (UnionUnlockSystemOption[e])
+    {
+
         case "NONE":
             return;
         case "UnlockAchievementSystemItem":
@@ -28,8 +35,12 @@ function unionToUnionUnlockSystemOption(e, t) {
     }
 }
 
-function unionListToUnionUnlockSystemOption(e, t, o) {
-    switch (UnionUnlockSystemOption[e]) {
+function unionListToUnionUnlockSystemOption(e, t, o)
+{
+
+    switch (UnionUnlockSystemOption[e])
+    {
+
         case "NONE":
             return;
         case "UnlockAchievementSystemItem":
@@ -45,7 +56,16 @@ function unionListToUnionUnlockSystemOption(e, t, o) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.UnlockAchievementSystemItem = 1] = "UnlockAchievementSystemItem", e[e.UnlockAtlasSystemItem = 2] = "UnlockAtlasSystemItem", e[e.UnLockCookSystemItem = 3] = "UnLockCookSystemItem", e[e.UnLockDangoCollectSystemItem = 4] = "UnLockDangoCollectSystemItem", e[e.UnlockPhotoMemoryCollectSystemItem = 5] = "UnlockPhotoMemoryCollectSystemItem"
-}(UnionUnlockSystemOption = exports.UnionUnlockSystemOption || (exports.UnionUnlockSystemOption = {})), exports.unionToUnionUnlockSystemOption = unionToUnionUnlockSystemOption, exports.unionListToUnionUnlockSystemOption = unionListToUnionUnlockSystemOption;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.UnlockAchievementSystemItem = 1] = "UnlockAchievementSystemItem";
+    e[e.UnlockAtlasSystemItem = 2] = "UnlockAtlasSystemItem";
+    e[e.UnLockCookSystemItem = 3] = "UnLockCookSystemItem";
+    e[e.UnLockDangoCollectSystemItem = 4] = "UnLockDangoCollectSystemItem";
+    e[e.UnlockPhotoMemoryCollectSystemItem = 5] = "UnlockPhotoMemoryCollectSystemItem"
+}(UnionUnlockSystemOption = exports.UnionUnlockSystemOption || (exports.UnionUnlockSystemOption = {}));
+exports.unionToUnionUnlockSystemOption = unionToUnionUnlockSystemOption;
+exports.unionListToUnionUnlockSystemOption = unionListToUnionUnlockSystemOption;
 //# sourceMappingURL=union-unlock-system-option.js.map

@@ -1,28 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TrapDefenseMonsterMarkItem = void 0;
+});
+exports.TrapDefenseMonsterMarkItem = void 0;
 const TrapDefenseMarkItem_1 = require("./TrapDefenseMarkItem");
-class TrapDefenseMonsterMarkItem extends TrapDefenseMarkItem_1.TrapDefenseMarkItem {
-    constructor(e, t) {
-        super(e, t), this.tJu = 1, this.tJu = t ?? 1
+class TrapDefenseMonsterMarkItem extends TrapDefenseMarkItem_1.TrapDefenseMarkItem
+{
+
+    constructor(e, t)
+    {
+
+        super(e, t);
+        this.tJu = 1;
+        this.tJu = t ?? 1
     }
-    get MarkType() {
+    get MarkType()
+    {
+
         return 3
     }
-    get WorldPosition() {
+    get WorldPosition()
+    {
+
         return this.WorldPositionVector
     }
-    get EnemyType() {
+    get EnemyType()
+    {
+
         return this.tJu
     }
-    set EnemyType(e) {
+    set EnemyType(e)
+    {
+
         this.tJu = e
     }
-    OnInitialize() {
+    OnInitialize()
+    {
+
         this.EnableCachePosition = !1
     }
-    SetWorldPosition(e, t, r) {
+    SetWorldPosition(e, t, r)
+    {
+
         this.WorldPositionVector.Set(e, t, r)
     }
 }

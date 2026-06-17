@@ -1,109 +1,174 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PhantomRoleConfig = void 0;
+});
+exports.PhantomRoleConfig = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class PhantomRoleConfig {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class PhantomRoleConfig
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get GeDesc() {
+    get GeDesc()
+    {
+
         return this.gedesc()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get MeshId() {
+    get MeshId()
+    {
+
         return this.meshid()
     }
-    get SkillId() {
+    get SkillId()
+    {
+
         return this.skillid()
     }
-    get SkillTreeGroupId() {
+    get SkillTreeGroupId()
+    {
+
         return this.skilltreegroupid()
     }
-    get CameraConfig() {
+    get CameraConfig()
+    {
+
         return this.cameraconfig()
     }
-    get CameraFloatHeight() {
+    get CameraFloatHeight()
+    {
+
         return this.camerafloatheight()
     }
-    get PropertyId() {
+    get PropertyId()
+    {
+
         return this.propertyid()
     }
-    get RoleHeadIcon() {
+    get RoleHeadIcon()
+    {
+
         return this.roleheadicon()
     }
-    get CameraId() {
+    get CameraId()
+    {
+
         return this.cameraid()
     }
-    get SearchId() {
+    get SearchId()
+    {
+
         return this.searchid()
     }
-    get HUDId() {
+    get HUDId()
+    {
+
         return this.hudid()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsPhantomRoleConfig(t, i) {
+    static getRootAsPhantomRoleConfig(t, i)
+    {
+
         return (i || new PhantomRoleConfig).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    gedesc(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    gedesc(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    name(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    meshid() {
+    meshid()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    skillid() {
+    skillid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    skilltreegroupid() {
+    skilltreegroupid()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    cameraconfig() {
+    cameraconfig()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    camerafloatheight() {
+    camerafloatheight()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    propertyid() {
+    propertyid()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    roleheadicon(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    roleheadicon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    cameraid() {
+    cameraid()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    searchid() {
+    searchid()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    hudid() {
+    hudid()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

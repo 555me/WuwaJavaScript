@@ -1,13 +1,20 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionSetTeleControlConfig = exports.unionToUnionSetTeleControlConfig = exports.UnionSetTeleControlConfig = void 0;
-const open_gravity_js_1 = require("../fb-action/open-gravity.js"),
-    set_reset_position_js_1 = require("../fb-action/set-reset-position.js");
+});
+exports.unionListToUnionSetTeleControlConfig = exports.unionToUnionSetTeleControlConfig = exports.UnionSetTeleControlConfig = void 0;
+const open_gravity_js_1 = require("../fb-action/open-gravity.js");
+set_reset_position_js_1 = require("../fb-action/set-reset-position.js");
 var UnionSetTeleControlConfig;
 
-function unionToUnionSetTeleControlConfig(e, n) {
-    switch (UnionSetTeleControlConfig[e]) {
+function unionToUnionSetTeleControlConfig(e, n)
+{
+
+    switch (UnionSetTeleControlConfig[e])
+    {
+
         case "NONE":
             return;
         case "OpenGravity":
@@ -19,8 +26,12 @@ function unionToUnionSetTeleControlConfig(e, n) {
     }
 }
 
-function unionListToUnionSetTeleControlConfig(e, n, t) {
-    switch (UnionSetTeleControlConfig[e]) {
+function unionListToUnionSetTeleControlConfig(e, n, t)
+{
+
+    switch (UnionSetTeleControlConfig[e])
+    {
+
         case "NONE":
             return;
         case "OpenGravity":
@@ -30,7 +41,13 @@ function unionListToUnionSetTeleControlConfig(e, n, t) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.OpenGravity = 1] = "OpenGravity", e[e.SetResetPosition = 2] = "SetResetPosition"
-}(UnionSetTeleControlConfig = exports.UnionSetTeleControlConfig || (exports.UnionSetTeleControlConfig = {})), exports.unionToUnionSetTeleControlConfig = unionToUnionSetTeleControlConfig, exports.unionListToUnionSetTeleControlConfig = unionListToUnionSetTeleControlConfig;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.OpenGravity = 1] = "OpenGravity";
+    e[e.SetResetPosition = 2] = "SetResetPosition"
+}(UnionSetTeleControlConfig = exports.UnionSetTeleControlConfig || (exports.UnionSetTeleControlConfig = {}));
+exports.unionToUnionSetTeleControlConfig = unionToUnionSetTeleControlConfig;
+exports.unionListToUnionSetTeleControlConfig = unionListToUnionSetTeleControlConfig;
 //# sourceMappingURL=union-set-tele-control-config.js.map

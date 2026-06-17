@@ -1,13 +1,20 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionInhalationPerformance = exports.unionToUnionInhalationPerformance = exports.UnionInhalationPerformance = void 0;
-const role_inhalation_js_1 = require("../fb-component/role-inhalation.js"),
-    scene_item_inhalation_js_1 = require("../fb-component/scene-item-inhalation.js");
+});
+exports.unionListToUnionInhalationPerformance = exports.unionToUnionInhalationPerformance = exports.UnionInhalationPerformance = void 0;
+const role_inhalation_js_1 = require("../fb-component/role-inhalation.js");
+scene_item_inhalation_js_1 = require("../fb-component/scene-item-inhalation.js");
 var UnionInhalationPerformance;
 
-function unionToUnionInhalationPerformance(n, e) {
-    switch (UnionInhalationPerformance[n]) {
+function unionToUnionInhalationPerformance(n, e)
+{
+
+    switch (UnionInhalationPerformance[n])
+    {
+
         case "NONE":
             return;
         case "RoleInhalation":
@@ -19,8 +26,12 @@ function unionToUnionInhalationPerformance(n, e) {
     }
 }
 
-function unionListToUnionInhalationPerformance(n, e, o) {
-    switch (UnionInhalationPerformance[n]) {
+function unionListToUnionInhalationPerformance(n, e, o)
+{
+
+    switch (UnionInhalationPerformance[n])
+    {
+
         case "NONE":
             return;
         case "RoleInhalation":
@@ -30,7 +41,13 @@ function unionListToUnionInhalationPerformance(n, e, o) {
         default:
             return
     }
-}! function(n) {
-    n[n.NONE = 0] = "NONE", n[n.RoleInhalation = 1] = "RoleInhalation", n[n.SceneItemInhalation = 2] = "SceneItemInhalation"
-}(UnionInhalationPerformance = exports.UnionInhalationPerformance || (exports.UnionInhalationPerformance = {})), exports.unionToUnionInhalationPerformance = unionToUnionInhalationPerformance, exports.unionListToUnionInhalationPerformance = unionListToUnionInhalationPerformance;
+}! function (n)
+{
+
+    n[n.NONE = 0] = "NONE";
+    n[n.RoleInhalation = 1] = "RoleInhalation";
+    n[n.SceneItemInhalation = 2] = "SceneItemInhalation"
+}(UnionInhalationPerformance = exports.UnionInhalationPerformance || (exports.UnionInhalationPerformance = {}));
+exports.unionToUnionInhalationPerformance = unionToUnionInhalationPerformance;
+exports.unionListToUnionInhalationPerformance = unionListToUnionInhalationPerformance;
 //# sourceMappingURL=union-inhalation-performance.js.map

@@ -1,50 +1,91 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CiacconaGalChapterData = void 0;
-class CiacconaGalChapterData {
-    constructor(t) {
-        this.Lo = t, this.Xbc = [], this.jqc = !1, this.kja = !1, this.Xbc = [this.Lo.SubEnding1, this.Lo.SubEnding2, this.Lo.SubEnding3]
+});
+exports.CiacconaGalChapterData = void 0;
+class CiacconaGalChapterData
+{
+
+    constructor(t)
+    {
+
+        this.Lo = t;
+        this.Xbc = [];
+        this.jqc = !1;
+        this.kja = !1;
+        this.Xbc = [this.Lo.SubEnding1;
+this.Lo.SubEnding2;
+this.Lo.SubEnding3]
     }
-    get Id() {
+    get Id()
+    {
+
         return this.Lo.Id
     }
-    get Title() {
+    get Title()
+    {
+
         return this.Lo.Title
     }
-    get Desc() {
+    get Desc()
+    {
+
         return this.Lo.Desc
     }
-    get StepIds() {
+    get StepIds()
+    {
+
         return this.Lo.Steps
     }
-    get ImageSmallPath() {
+    get ImageSmallPath()
+    {
+
         return this.Lo.ChapterImageSmall
     }
-    get ImageLargePath() {
+    get ImageLargePath()
+    {
+
         return this.Lo.ChapterImageLarge
     }
-    get SubEndingIds() {
+    get SubEndingIds()
+    {
+
         return this.Xbc
     }
-    get BranchingStepId() {
+    get BranchingStepId()
+    {
+
         return this.Lo.BranchPoint
     }
-    get IsFinished() {
+    get IsFinished()
+    {
+
         return this.jqc
     }
-    get IsUnlocked() {
+    get IsUnlocked()
+    {
+
         return this.kja
     }
-    get MusicEvent() {
+    get MusicEvent()
+    {
+
         return this.Lo.MusicEvent
     }
-    GetSubEndingId(t) {
+    GetSubEndingId(t)
+    {
+
         return this.Xbc[t]
     }
-    UpdateByServerData(t) {
+    UpdateByServerData(t)
+    {
+
         for (const e of t.a4c)
-            if (e.a3_) {
+            if (e.a3_)
+            {
+
                 this.jqc = !0;
                 break
             } this.kja = t.CMs

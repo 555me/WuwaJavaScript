@@ -1,12 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FbSettlementDungeon = void 0;
-class FbSettlementDungeon {
-    constructor(e) {
+});
+exports.FbSettlementDungeon = void 0;
+class FbSettlementDungeon
+{
+
+    constructor(e)
+    {
+
         this.FbDataInternal = e
     }
-    static Create(e) {
+    static Create(e)
+    {
+
         if (e) return new FbSettlementDungeon(e)
     }
 }

@@ -1,15 +1,26 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LevelConditionCheckDrinksPreferenceLevel = void 0;
-const ModelManager_1 = require("../../Manager/ModelManager"),
-    LevelGeneralBase_1 = require("../LevelGeneralBase");
-class LevelConditionCheckDrinksPreferenceLevel extends LevelGeneralBase_1.LevelConditionBase {
-    CheckNew(e, r) {
+});
+exports.LevelConditionCheckDrinksPreferenceLevel = void 0;
+const ModelManager_1 = require("../../Manager/ModelManager");
+LevelGeneralBase_1 = require("../LevelGeneralBase");
+class LevelConditionCheckDrinksPreferenceLevel extends LevelGeneralBase_1.LevelConditionBase
+{
+
+    CheckNew(e, r)
+    {
+
         var a = e;
-        if (a) {
+        if (a)
+        {
+
             var n = ModelManager_1.ModelManager.DrinksModel.GetCurPreferenceLevel();
-            switch (a.Compare) {
+            switch (a.Compare)
+            {
+
                 case "Eq":
                     return n === a.Level;
                 case "Ne":

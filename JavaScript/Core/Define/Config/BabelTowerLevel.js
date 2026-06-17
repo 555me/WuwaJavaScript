@@ -1,217 +1,340 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.BabelTowerLevel = void 0;
+});
+exports.BabelTowerLevel = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class BabelTowerLevel {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class BabelTowerLevel
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get InstId() {
+    get InstId()
+    {
+
         return this.instid()
     }
-    get DifficultyType() {
+    get DifficultyType()
+    {
+
         return this.difficultytype()
     }
-    get IsDifficult() {
+    get IsDifficult()
+    {
+
         return this.isdifficult()
     }
-    get NameText() {
+    get NameText()
+    {
+
         return this.nametext()
     }
-    get DesText() {
+    get DesText()
+    {
+
         return this.destext()
     }
-    get LevelDesText() {
+    get LevelDesText()
+    {
+
         return this.leveldestext()
     }
-    get Texture() {
+    get Texture()
+    {
+
         return this.texture()
     }
-    get BossTexture() {
+    get BossTexture()
+    {
+
         return this.bosstexture()
     }
-    get OpenDay() {
+    get OpenDay()
+    {
+
         return this.openday()
     }
-    get FixBabelDeTermds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.fixbabeldetermdsLength(), this.fixbabeldetermds, this)
+    get FixBabelDeTermds()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.fixbabeldetermdsLength(); this.fixbabeldetermds, this)
     }
-    get OptionalBabelBuff() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.optionalbabelbuffLength(), this.optionalbabelbuff, this)
+    get OptionalBabelBuff()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.optionalbabelbuffLength(); this.optionalbabelbuff, this)
     }
-    get OptionalBabelBuffNum() {
+    get OptionalBabelBuffNum()
+    {
+
         return this.optionalbabelbuffnum()
     }
-    get PassStar() {
+    get PassStar()
+    {
+
         return this.passstar()
     }
-    get ReviveStar() {
+    get ReviveStar()
+    {
+
         return this.revivestar()
     }
-    get ReviveBuffId() {
+    get ReviveBuffId()
+    {
+
         return this.revivebuffid()
     }
-    get BabelTowerDeTermMutexArray() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.babeltowerdetermmutexarrayLength(), this.babeltowerdetermmutexarray, this)
+    get BabelTowerDeTermMutexArray()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.babeltowerdetermmutexarrayLength(); this.babeltowerdetermmutexarray, this)
     }
-    get UnRecommendRoleList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.unrecommendrolelistLength(), this.unrecommendrolelist, this)
+    get UnRecommendRoleList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.unrecommendrolelistLength(); this.unrecommendrolelist, this)
     }
-    get RecommendBuff() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.recommendbuffLength(), this.recommendbuff, this)
+    get RecommendBuff()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.recommendbuffLength(); this.recommendbuff, this)
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsBabelTowerLevel(t, i) {
+    static getRootAsBabelTowerLevel(t, i)
+    {
+
         return (i || new BabelTowerLevel).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    instid() {
+    instid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    difficultytype() {
+    difficultytype()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    isdifficult() {
+    isdifficult()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    nametext(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    nametext(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    destext(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    destext(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    leveldestext(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    leveldestext(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    texture(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    texture(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    bosstexture(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    bosstexture(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    openday() {
+    openday()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetFixbabeldetermdsAt(t) {
+    GetFixbabeldetermdsAt(t)
+    {
+
         return this.fixbabeldetermds(t)
     }
-    fixbabeldetermds(t) {
+    fixbabeldetermds(t)
+    {
+
         var i = this.J7.__offset(this.z7, 26);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    fixbabeldetermdsLength() {
+    fixbabeldetermdsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    fixbabeldetermdsArray() {
+    fixbabeldetermdsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetOptionalbabelbuffAt(t) {
+    GetOptionalbabelbuffAt(t)
+    {
+
         return this.optionalbabelbuff(t)
     }
-    optionalbabelbuff(t) {
+    optionalbabelbuff(t)
+    {
+
         var i = this.J7.__offset(this.z7, 28);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    optionalbabelbuffLength() {
+    optionalbabelbuffLength()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    optionalbabelbuffArray() {
+    optionalbabelbuffArray()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    optionalbabelbuffnum() {
+    optionalbabelbuffnum()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    passstar() {
+    passstar()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    revivestar() {
+    revivestar()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    revivebuffid() {
+    revivebuffid()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetBabeltowerdetermmutexarrayAt(t) {
+    GetBabeltowerdetermmutexarrayAt(t)
+    {
+
         return this.babeltowerdetermmutexarray(t)
     }
-    babeltowerdetermmutexarray(t) {
+    babeltowerdetermmutexarray(t)
+    {
+
         var i = this.J7.__offset(this.z7, 38);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    babeltowerdetermmutexarrayLength() {
+    babeltowerdetermmutexarrayLength()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    babeltowerdetermmutexarrayArray() {
+    babeltowerdetermmutexarrayArray()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetUnrecommendrolelistAt(t) {
+    GetUnrecommendrolelistAt(t)
+    {
+
         return this.unrecommendrolelist(t)
     }
-    unrecommendrolelist(t) {
+    unrecommendrolelist(t)
+    {
+
         var i = this.J7.__offset(this.z7, 40);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    unrecommendrolelistLength() {
+    unrecommendrolelistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    unrecommendrolelistArray() {
+    unrecommendrolelistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetRecommendbuffAt(t) {
+    GetRecommendbuffAt(t)
+    {
+
         return this.recommendbuff(t)
     }
-    recommendbuff(t) {
+    recommendbuff(t)
+    {
+
         var i = this.J7.__offset(this.z7, 42);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    recommendbuffLength() {
+    recommendbuffLength()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    recommendbuffArray() {
+    recommendbuffArray()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.BabelTowerLevel = BabelTowerLevel;

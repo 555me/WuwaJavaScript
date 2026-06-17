@@ -1,29 +1,68 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MotorcycleDiyModel = void 0;
-const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
-    Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
-    ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
-    MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
-    StringBuilder_1 = require("../../../../Core/Utils/StringBuilder"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    TimeUtil_1 = require("../../../Common/TimeUtil"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    MotorcycleDiyDefine_1 = require("./MotorcycleDiyDefine");
-class MotorcycleDiyModel extends ModelBase_1.ModelBase {
-    constructor() {
-        super(...arguments), this.sEg = [], this.aEg = [], this.hEg = [], this.k3C = new Map, this._Eg = [], this.uEg = [], this.cEg = [], this.dEg = [], this.mEg = 0, this.fEg = 0, this.Dtg = new Map, this.gEg = new Map, this.dwp = [], this.CEg = 0, this.Utg = new Map, this.pEg = new Map, this.vEg = 0, this.yEg = new Set, this.toC = void 0, this.MEg = !1, this.yZg = new Set
+});
+exports.MotorcycleDiyModel = void 0;
+const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
+Protocol_1 = require("../../../../Core/Define/Net/Protocol");
+ModelBase_1 = require("../../../../Core/Framework/ModelBase");
+MathUtils_1 = require("../../../../Core/Utils/MathUtils");
+StringBuilder_1 = require("../../../../Core/Utils/StringBuilder");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+TimeUtil_1 = require("../../../Common/TimeUtil");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../Manager/ModelManager");
+MotorcycleDiyDefine_1 = require("./MotorcycleDiyDefine");
+class MotorcycleDiyModel extends ModelBase_1.ModelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.sEg = [];
+        this.aEg = [];
+        this.hEg = [];
+        this.k3C = new Map;
+        this._Eg = [];
+        this.uEg = [];
+        this.cEg = [];
+        this.dEg = [];
+        this.mEg = 0;
+        this.fEg = 0;
+        this.Dtg = new Map;
+        this.gEg = new Map;
+        this.dwp = [];
+        this.CEg = 0;
+        this.Utg = new Map;
+        this.pEg = new Map;
+        this.vEg = 0;
+        this.yEg = new Set;
+        this.toC = void 0;
+        this.MEg = !1;
+        this.yZg = new Set
     }
-    OnInit() {
-        return this.Dtg.set(1, 0), this.Dtg.set(2, 0), this.Dtg.set(3, 0), this.gEg.set(1, 0), !0
+    OnInit()
+    {
+
+        return this.Dtg.set(1, 0);
+        this.Dtg.set(2, 0);
+        this.Dtg.set(3, 0);
+        this.gEg.set(1, 0), !0
     }
-    dCg(t) {
-        var e, i, r = [];
-        for ([e, i] of t) {
+    dCg(t)
+    {
+
+        var e, i;
+        r = [];
+        for ([e, i] of t)
+        {
+
             var s = {
+
                 s5n: e,
                 m9n: i,
                 b9n: 0
@@ -32,75 +71,114 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
         }
         ModelManager_1.ModelManager.ItemHintModel.MainInterfaceInsertItemRewardInfo(r)
     }
-    ioC() {
+    ioC()
+    {
+
         this.toC || (this.toC = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_MotorDiyNewUnlockId))
     }
-    EEg(t, e) {
-        let i = void 0,
-            r = void 0;
-        for (const o of e) {
+    EEg(t, e)
+    {
+
+        let i = void 0;
+        r = void 0;
+        for (const o of e)
+        {
+
             var s;
-            this.yEg.has(o) || 0 === o || (1 === t ? (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(o), r = i && i.DefaultFlag) : 2 === t ? (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(o), r = i && i.FreeFlag) : 3 === t && (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(o), r = i && i.FreeFlag), i && (this.yEg.add(o), s = this.toC.Has(o), r ? s && this.toC.Remove(o) : s || this.toC.Add(o)))
+            this.yEg.has(o) || 0 === o || (1 === t ? (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(o); r = i && i.DefaultFlag) : 2 === t ? (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(o); r = i && i.FreeFlag) : 3 === t && (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(o); r = i && i.FreeFlag), i && (this.yEg.add(o); s = this.toC.Has(o), r ? s && this.toC.Remove(o) : s || this.toC.Add(o)))
         }
     }
-    IEg(t) {
+    IEg(t)
+    {
+
         t.Wpf && (this._Eg = [...t.Wpf]), t.Qpf && (this.uEg = [...t.Qpf]), t.Pvg && (this.cEg = [...t.Pvg]), t.wvg && (this.dEg = [...t.wvg])
     }
-    roC(t, e, i) {
+    roC(t, e, i)
+    {
+
         t && this.EEg(2, t), e && this.EEg(1, e), i && this.EEg(3, i)
     }
-    TEg(t) {
+    TEg(t)
+    {
+
         this.mEg = t.$pf;
         var e = t.Gpf;
         if (e)
-            for (let t = 0; t < e.length; t++) {
-                var i = e[t],
-                    r = t + 1;
+            for (let t = 0; t < e.length; t++)
+            {
+
+                var i = e[t];
+                r = t + 1;
                 this.Dtg.set(r, i)
             }
         this.fEg = t.bvg;
         var s = t.Tvg;
         if (s)
-            for (let t = 0; t < s.length; t++) {
-                var o = s[t],
-                    n = t + 1;
+            for (let t = 0; t < s.length; t++)
+            {
+
+                var o = s[t];
+                n = t + 1;
                 this.gEg.set(n, o)
             }
-        this.MEg || (this.ResetSelectedItemInfo(), this.MEg = !0)
+        this.MEg || (this.ResetSelectedItemInfo(); this.MEg = !0)
     }
-    InitCustomPresetInfo(t) {
-        this.dwp.length = 0, this.UpdateCustomPresetInfo(t)
+    InitCustomPresetInfo(t)
+    {
+
+        this.dwp.length = 0;
+        this.UpdateCustomPresetInfo(t)
     }
-    UpdateCustomPresetInfo(t) {
+    UpdateCustomPresetInfo(t)
+    {
+
         for (const e of t.Qzg) this.UpdateSingleCustomPresetInfo(e)
     }
-    RemoveSingleCustomPresetInfo(e) {
+    RemoveSingleCustomPresetInfo(e)
+    {
+
         this.dwp = this.dwp.filter(t => t.CustomId !== e)
     }
-    UpdateSingleCustomPresetInfo(t) {
+    UpdateSingleCustomPresetInfo(t)
+    {
+
         const e = t.s5n;
         let i = this.dwp.find(t => t.CustomId === e);
-        i || ((i = new MotorcycleDiyDefine_1.MotorcycleDiyPresetData).CustomId = e, this.dwp.push(i)), i.Name = t.H8n;
+        i || ((i = new MotorcycleDiyDefine_1.MotorcycleDiyPresetData).CustomId = e; this.dwp.push(i));
+        i.Name = t.H8n;
         t = t.KRp;
-        t && (i.SkinId = t.$pf, i.StickerIds = t.Gpf, i.DecorateIds = t.Tvg, i.FrameId = t.bvg)
+        t && (i.SkinId = t.$pf; i.StickerIds = t.Gpf; i.DecorateIds = t.Tvg; i.FrameId = t.bvg)
     }
-    UpdateMotorCanUseOutlookInfo(t) {
-        if (t && t.jpf) {
+    UpdateMotorCanUseOutlookInfo(t)
+    {
+
+        if (t && t.jpf)
+        {
+
             t = t.jpf;
-            if (this.aEg = [], this.sEg = [], this.hEg = [], t.Lvg)
-                for (const e of t.Lvg) this.aEg.push(e.s5n), this.k3C.set(e.s5n, MathUtils_1.MathUtils.LongToNumber(e.pDs));
+            if (this.aEg = []; this.sEg = []; this.hEg = [], t.Lvg)
+                for (const e of t.Lvg) this.aEg.push(e.s5n);
+            this.k3C.set(e.s5n, MathUtils_1.MathUtils.LongToNumber(e.pDs));
             if (t.Hpf)
-                for (const i of t.Hpf) this.sEg.push(i.s5n), this.k3C.set(i.s5n, MathUtils_1.MathUtils.LongToNumber(i.pDs));
+                for (const i of t.Hpf) this.sEg.push(i.s5n);
+            this.k3C.set(i.s5n, MathUtils_1.MathUtils.LongToNumber(i.pDs));
             if (t.Rvg)
-                for (const r of t.Rvg) this.hEg.push(r.s5n), this.k3C.set(r.s5n, MathUtils_1.MathUtils.LongToNumber(r.pDs))
+                for (const r of t.Rvg) this.hEg.push(r.s5n);
+            this.k3C.set(r.s5n, MathUtils_1.MathUtils.LongToNumber(r.pDs))
         }
     }
-    UpdateMotorOutlookInfo(t) {
+    UpdateMotorOutlookInfo(t)
+    {
+
         var e, i;
-        t && t.Opf && (e = (t = t.Opf)?.Fpf, i = t?.Npf, t = t?.QRp, e && (this.ioC(), this.IEg(e)), i && this.TEg(i), t) && this.InitCustomPresetInfo(t)
+        t && t.Opf && (e = (t = t.Opf)?.Fpf; i = t?.Npf; t = t?.QRp, e && (this.ioC(); this.IEg(e)), i && this.TEg(i), t) && this.InitCustomPresetInfo(t)
     }
-    AddMotorOutlookInfo(t) {
-        if (t) {
+    AddMotorOutlookInfo(t)
+    {
+
+        if (t)
+        {
+
             var e = new Map;
             if (t.Vpf)
                 for (const i of t.Vpf) this.IsRegionItemInOpenTime(i) && e.set(i, 1);
@@ -110,130 +188,199 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
                 for (const s of t.Lvg) this.IsRegionItemInOpenTime(s) && e.set(s, 1);
             if (t.Rvg)
                 for (const o of t.Rvg) this.IsRegionItemInOpenTime(o) && e.set(o, 1);
-            this.dCg(e), this.ioC(), this.roC(t.Hpf, t.Lvg, t.Rvg)
+            this.dCg(e);
+            this.ioC();
+            this.roC(t.Hpf, t.Lvg, t.Rvg)
         }
     }
-    UpdateMotorOutlookOwnedChange(t) {
+    UpdateMotorOutlookOwnedChange(t)
+    {
+
         t = t.Fpf;
         t && this.IEg(t)
     }
-    UpdateMotorOutlookEquippedChange(t) {
+    UpdateMotorOutlookEquippedChange(t)
+    {
+
         t = t.Npf;
         t && this.TEg(t)
     }
-    UpdateMotorOutlookFullChange(t) {
+    UpdateMotorOutlookFullChange(t)
+    {
+
         t = t.Opf;
         t && (t.Npf && this.TEg(t.Npf), t.Fpf && this.IEg(t.Fpf), t.QRp) && this.InitCustomPresetInfo(t.QRp)
     }
-    GetMotorDiyTabList(t) {
-        var e = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList(t),
-            i = e.length,
-            r = [];
-        for (let t = 0; t < i; t++) {
+    GetMotorDiyTabList(t)
+    {
+
+        var e = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList(t);
+        i = e.length;
+        r = [];
+        for (let t = 0; t < i; t++)
+        {
+
             var s = e[t];
             ModelManager_1.ModelManager.FunctionModel.IsOpen(s.FunctionId) && r.push(s)
         }
         return r
     }
-    GetDefaultFrameId() {
+    GetDefaultFrameId()
+    {
+
         if (0 === this.vEg)
-            for (const e of this.cEg) {
+            for (const e of this.cEg)
+            {
+
                 var t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e);
-                if (t && t.DefaultFlag) {
+                if (t && t.DefaultFlag)
+                {
+
                     this.vEg = e;
                     break
                 }
             }
         return this.vEg
     }
-    GetDefaultStickerIdList() {
+    GetDefaultStickerIdList()
+    {
+
         const i = [];
-        return MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART.forEach((t, e) => {
+        return MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART.forEach((t, e) =>
+        {
+
             i.push(0)
         }), i
     }
-    GetDefaultDecorationIdList() {
+    GetDefaultDecorationIdList()
+    {
+
         const i = [];
-        return MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART.forEach((t, e) => {
+        return MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART.forEach((t, e) =>
+        {
+
             i.push(0)
         }), i
     }
-    GetAllPresetDataList(t = !1) {
+    GetAllPresetDataList(t = !1)
+    {
+
         var r = [];
         if (t) r.push(...this.dwp);
         else
             for (const n of ConfigManager_1.ConfigManager.MotorDiyConfig.GetAllMotorPresetList())
-                if (n.Show) {
-                    var s, o = n.Frame;
-                    let e = n.Sticker,
-                        i = n.Decorations;
-                    if (0 === e.length && (e = this.GetDefaultStickerIdList()), 0 === i.length && (i = this.GetDefaultDecorationIdList()), this.HasFrame(o)) {
+                if (n.Show)
+                {
+
+                    var s;
+                    o = n.Frame;
+                    let e = n.Sticker;
+                    i = n.Decorations;
+                    if (0 === e.length && (e = this.GetDefaultStickerIdList()); 0 === i.length && (i = this.GetDefaultDecorationIdList()); this.HasFrame(o))
+                    {
+
                         let t = !0;
                         for (const a of e)
-                            if (!this.HasSticker(a)) {
+                            if (!this.HasSticker(a))
+                            {
+
                                 t = !1;
                                 break
-                            } if (t) {
+                            } if (t)
+                        {
+
                             let t = !0;
                             for (const h of i)
-                                if (!this.HasDecoration(h)) {
+                                if (!this.HasDecoration(h))
+                                {
+
                                     t = !1;
                                     break
-                                } t && ((s = new MotorcycleDiyDefine_1.MotorcycleDiyPresetData).OfficialId = n.Id, s.CustomId = 0, s.Name = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n.Name) ?? "", s.StickerIds = e, s.DecorateIds = i, s.FrameId = o, r.push(s))
+                                } t && ((s = new MotorcycleDiyDefine_1.MotorcycleDiyPresetData).OfficialId = n.Id; s.CustomId = 0; s.Name = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n.Name) ?? ""; s.StickerIds = e; s.DecorateIds = i; s.FrameId = o, r.push(s))
                         }
                     }
                 } return r
     }
-    GetItemState(t, e) {
-        let i = [],
-            r = 0,
-            s = new Map,
-            o = [],
-            n = t => !1;
-        switch (t) {
+    GetItemState(t, e)
+    {
+
+        let i = [];
+        r = 0;
+        s = new Map;
+        o = [];
+        n = t => !1;
+        switch (t)
+        {
+
             case 2:
-                i = this.sEg, s = this.Dtg, o = this.uEg, n = () => this.IsBanSticker(e);
+                i = this.sEg;
+                s = this.Dtg;
+                o = this.uEg;
+                n = () => this.IsBanSticker(e);
                 break;
             case 3:
-                i = this.hEg, s = this.gEg, o = this.dEg, n = () => this.IsBanDecoration(e);
+                i = this.hEg;
+                s = this.gEg;
+                o = this.dEg;
+                n = () => this.IsBanDecoration(e);
                 break;
             case 1:
-                i = this.aEg, r = this.fEg, o = this.cEg, n = () => this.IsBanFrame(e)
+                i = this.aEg;
+                r = this.fEg;
+                o = this.cEg;
+                n = () => this.IsBanFrame(e)
         }
         return i.includes(e) && this.IsRegionItemInOpenTime(e) ? n(e) ? 4 : Array.from(s.values()).includes(e) || r === e ? 1 : o.includes(e) ? 2 : 3 : 0
     }
-    CollectRedDotOnViewOpen(t, e) {
+    CollectRedDotOnViewOpen(t, e)
+    {
+
         this.yZg.clear();
         let i = [];
         if (1 === t) i = this.cEg;
         else if (2 === t)
-            for (const o of this.uEg) {
+            for (const o of this.uEg)
+            {
+
                 var r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(o);
                 r && r.PartId === e && i.push(o)
-            } else if (3 === t)
-                for (const n of this.dEg) {
-                    var s = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(n);
-                    s && s.PartId === e && i.push(n)
-                }
-        for (const a of i) this.toC.Has(a) && (this.yZg.add(a), this.toC.Remove(a));
+            }
+        else if (3 === t)
+            for (const n of this.dEg)
+            {
+
+                var s = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(n);
+                s && s.PartId === e && i.push(n)
+            }
+        for (const a of i) this.toC.Has(a) && (this.yZg.add(a); this.toC.Remove(a));
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoRedDotUpdate)
     }
-    CheckRedDotInViewOpenCache(t) {
+    CheckRedDotInViewOpenCache(t)
+    {
+
         return this.yZg.has(t)
     }
-    RemoveRedDotInViewOpenCache(t) {
+    RemoveRedDotInViewOpenCache(t)
+    {
+
         this.yZg.delete(t)
     }
-    bEg(t, e) {
+    bEg(t, e)
+    {
+
         var i = {};
-        if (0 !== e) switch (t) {
+        if (0 !== e) switch (t)
+        {
+
             case 2:
                 var r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e);
-                i.GroupId = r?.GroupId, i.PartId = r?.PartId;
+                i.GroupId = r?.GroupId;
+                i.PartId = r?.PartId;
                 break;
             case 3:
                 r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(e);
-                i.GroupId = r?.GroupId, i.PartId = r?.PartId;
+                i.GroupId = r?.GroupId;
+                i.PartId = r?.PartId;
                 break;
             case 1:
                 r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e);
@@ -241,98 +388,140 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
         }
         return i
     }
-    REg(r, t) {
-        var t = this.bEg(r, t),
-            e = t.GroupId;
+    REg(r, t)
+    {
+
+        var t = this.bEg(r, t);
+        e = t.GroupId;
         const s = t.PartId;
         if (void 0 === e) return !1;
         t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorComponentGroupConfig(e);
         if (!t || !t.ConflictGroup) return !1;
         const o = t.ConflictGroup;
-        var i, n, a, h, f = (t, e, i) => {
+        var i, n, a, h;
+        f = (t, e, i) =>
+        {
+
             return 0 !== e && (t !== r || i !== s) && void 0 !== (i = this.bEg(t, e).GroupId) && o.includes(i)
         };
         for ([i, n] of this.Utg)
             if (f(2, n, i)) return !0;
         for ([a, h] of this.pEg)
             if (f(3, h, a)) return !0;
-        return !!f(1, this.CEg)
+        return !!f(1; this.CEg)
     }
-    GetBanTips(r, t) {
-        var e = this.bEg(r, t),
-            i = e.GroupId;
+    GetBanTips(r, t)
+    {
+
+        var e = this.bEg(r, t);
+        i = e.GroupId;
         const s = e.PartId;
-        if (void 0 !== i) {
+        if (void 0 !== i)
+        {
+
             e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorComponentGroupConfig(i);
-            if (e && e.ConflictGroup) {
-                const c = e.ConflictGroup,
-                    u = (t, e) => {
-                        let i = "";
-                        switch (t) {
-                            case 2:
-                                i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e)?.Title ?? "";
-                                break;
-                            case 3:
-                                i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(e)?.Title ?? "";
-                                break;
-                            case 1:
-                                i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e)?.Title ?? ""
-                        }
-                        return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i) ?? ""
-                    };
+            if (e && e.ConflictGroup)
+            {
+
+                const c = e.ConflictGroup;
+                u = (t, e) =>
+                {
+
+                    let i = "";
+                    switch (t)
+                    {
+
+                        case 2:
+                            i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e)?.Title ?? "";
+                            break;
+                        case 3:
+                            i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(e)?.Title ?? "";
+                            break;
+                        case 1:
+                            i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e)?.Title ?? ""
+                    }
+                    return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i) ?? ""
+                };
                 e = new StringBuilder_1.StringBuilder;
                 const l = new StringBuilder_1.StringBuilder;
                 t = u(r, t);
                 e.Append('"'), e.Append(t), e.Append('"');
                 const d = [i];
-                var o, n, a, h, f = (t, e, i) => {
-                    0 === e || t === r && i === s || void 0 !== (i = this.bEg(t, e)).GroupId && c.includes(i.GroupId) && !d.includes(i.GroupId) && (d.push(i.GroupId), i = u(t, e)) && (l.Append('"'), l.Append(i), l.Append('"'))
+                var o, n, a, h;
+                f = (t, e, i) =>
+                {
+
+                    0 === e || t === r && i === s || void 0 !== (i = this.bEg(t, e)).GroupId && c.includes(i.GroupId) && !d.includes(i.GroupId) && (d.push(i.GroupId); i = u(t, e)) && (l.Append('"'), l.Append(i), l.Append('"'))
                 };
                 for ([o, n] of this.Utg) f(2, n, o);
                 for ([a, h] of this.pEg) f(3, h, a);
-                return f(1, this.CEg), [e.ToString(), l.ToString()]
+                return f(1; this.CEg), [e.ToString(), l.ToString()]
             }
         }
     }
-    GetSelectedItemIdList(t, e = !1) {
+    GetSelectedItemIdList(t; e = !1)
+    {
+
         var i = [];
-        let r = [],
-            s = new Map,
-            o = new Map,
-            n = t => !1;
-        switch (t) {
+        let r = [];
+        s = new Map;
+        o = new Map;
+        n = t => !1;
+        switch (t)
+        {
+
             case 2:
-                r = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART, s = this.Utg, o = this.Dtg, n = t => this.HasSticker(t);
+                r = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART;
+                s = this.Utg;
+                o = this.Dtg;
+                n = t => this.HasSticker(t);
                 break;
             case 3:
-                r = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART, s = this.pEg, o = this.gEg, n = t => this.HasDecoration(t)
+                r = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART;
+                s = this.pEg;
+                o = this.gEg;
+                n = t => this.HasDecoration(t)
         }
-        for (const h of r) {
+        for (const h of r)
+        {
+
             var a = s.get(h) ?? 0;
             !e || n(a) ? i.push(a) : i.push(o.get(h) ?? 0)
         }
         return i
     }
-    wEg(t) {
+    wEg(t)
+    {
+
         var e = [];
-        let i = [],
-            r = new Map;
-        switch (t) {
+        let i = [];
+        r = new Map;
+        switch (t)
+        {
+
             case 2:
-                i = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART, r = this.Dtg;
+                i = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART;
+                r = this.Dtg;
                 break;
             case 3:
-                i = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART, r = this.gEg
+                i = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART;
+                r = this.gEg
         }
-        for (const o of i) {
+        for (const o of i)
+        {
+
             var s = r.get(o) ?? 0;
             e.push(s)
         }
         return e
     }
-    GetSelectedItemId(t, e) {
+    GetSelectedItemId(t, e)
+    {
+
         let i = 0;
-        switch (t) {
+        switch (t)
+        {
+
             case 2:
                 i = e ? this.Utg.get(e) ?? 0 : 0;
                 break;
@@ -344,9 +533,13 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
         }
         return i
     }
-    GetEquippedItemId(t, e) {
+    GetEquippedItemId(t, e)
+    {
+
         let i = 0;
-        switch (t) {
+        switch (t)
+        {
+
             case 2:
                 i = this.Dtg.get(e) ?? 0;
                 break;
@@ -355,15 +548,22 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
         }
         return i
     }
-    ResetSelectedItemInfo() {
-        this.Utg.clear(), this.pEg.clear();
+    ResetSelectedItemInfo()
+    {
+
+        this.Utg.clear();
+        this.pEg.clear();
         for (var [t, e] of this.Dtg) this.Utg.set(t, e);
         for (var [i, r] of this.gEg) this.pEg.set(i, r);
         this.CEg = this.fEg
     }
-    RedDotHasNewItemByAnyPart(t) {
+    RedDotHasNewItemByAnyPart(t)
+    {
+
         let e = [];
-        switch (t) {
+        switch (t)
+        {
+
             case 2:
                 e = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART;
                 break;
@@ -374,160 +574,250 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
             if (this.RedDotHasNewItemByPart(t, i)) return !0;
         return !1
     }
-    RedDotHasNewItemByPart(e, i) {
-        let t = [],
-            r = t => !1;
-        switch (e) {
+    RedDotHasNewItemByPart(e, i)
+    {
+
+        let t = [];
+        r = t => !1;
+        switch (e)
+        {
+
             case 2:
-                t = this.sEg, r = t => this.HasSticker(t);
+                t = this.sEg;
+                r = t => this.HasSticker(t);
                 break;
             case 3:
-                t = this.hEg, r = t => this.HasDecoration(t)
+                t = this.hEg;
+                r = t => this.HasDecoration(t)
         }
-        for (const a of t) {
+        for (const a of t)
+        {
+
             let t = void 0;
             2 === e ? t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(a) : 3 === e && (t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(a));
-            var s = this.GetItemState(e, a),
-                o = t && t.PartId === i,
-                n = r(a),
-                s = 2 === s || 1 === s;
+            var s = this.GetItemState(e, a);
+            o = t && t.PartId === i;
+            n = r(a);
+            s = 2 === s || 1 === s;
             if (o && n && s)
                 if (this.RedDotHasNewItem(a)) return !0
         }
         return !1
     }
-    GetCanUseStickerIdsInRegion() {
+    GetCanUseStickerIdsInRegion()
+    {
+
         return this.sEg
     }
-    GetCanUseFrameIdsInRegion() {
+    GetCanUseFrameIdsInRegion()
+    {
+
         return this.aEg
     }
-    GetCanUseDecorationsIdsInRegion() {
+    GetCanUseDecorationsIdsInRegion()
+    {
+
         return this.hEg
     }
-    IsRegionItemInOpenTime(t) {
+    IsRegionItemInOpenTime(t)
+    {
+
         return (this.k3C.get(t) ?? 0) <= TimeUtil_1.TimeUtil.GetServerTime()
     }
-    GetEquippedSkinId() {
+    GetEquippedSkinId()
+    {
+
         return this.mEg
     }
-    IsEquipDefaultSkin() {
+    IsEquipDefaultSkin()
+    {
+
         let t = !1;
         var e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorSkinConfig(this.mEg);
         return t = e && e.DefaultFlag ? !0 : t
     }
-    HasSkin(t) {
+    HasSkin(t)
+    {
+
         return this._Eg.includes(t)
     }
-    GetFrameState(t) {
+    GetFrameState(t)
+    {
+
         return this.GetItemState(1, t)
     }
-    GetSelectedFrameId() {
+    GetSelectedFrameId()
+    {
+
         return this.CEg
     }
-    GetEquippedFrameId() {
+    GetEquippedFrameId()
+    {
+
         return this.fEg
     }
-    SetSelectFrame(t) {
+    SetSelectFrame(t)
+    {
+
         this.CEg = t
     }
-    HasFrame(t) {
+    HasFrame(t)
+    {
+
         return this.cEg.includes(t)
     }
-    IsBanFrame(t) {
+    IsBanFrame(t)
+    {
+
         return this.REg(1, t)
     }
-    IsEquipFrameLockedByPlayer() {
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220),
-            e = t.HasTag(346080557),
-            t = t.HasTag(229891237) || t.HasTag(959024484);
+    IsEquipFrameLockedByPlayer()
+    {
+
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220);
+        e = t.HasTag(346080557);
+        t = t.HasTag(229891237) || t.HasTag(959024484);
         return e || t
     }
-    GetStickerState(t) {
+    GetStickerState(t)
+    {
+
         return this.GetItemState(2, t)
     }
-    GetSelectedStickerIdList(t = !1) {
+    GetSelectedStickerIdList(t = !1)
+    {
+
         return this.GetSelectedItemIdList(2, t)
     }
-    GetSelectedStickerId(t) {
+    GetSelectedStickerId(t)
+    {
+
         return this.Utg.get(t) ?? 0
     }
-    GetEquippedStickerIdList() {
+    GetEquippedStickerIdList()
+    {
+
         return this.wEg(2)
     }
-    GetEquippedStickerId(t) {
+    GetEquippedStickerId(t)
+    {
+
         return this.Dtg.get(t) ?? 0
     }
-    SetSelectStickerInfo(t, e) {
+    SetSelectStickerInfo(t, e)
+    {
+
         this.Utg.set(t, e)
     }
-    IsEquipDefaultSticker(t) {
+    IsEquipDefaultSticker(t)
+    {
+
         return 0 === this.Dtg.get(t)
     }
-    IsBanSticker(t) {
+    IsBanSticker(t)
+    {
+
         return this.REg(2, t)
     }
-    HasSticker(t) {
+    HasSticker(t)
+    {
+
         return t <= 0 || this.uEg.includes(t)
     }
-    GetDecorationState(t) {
+    GetDecorationState(t)
+    {
+
         return this.GetItemState(3, t)
     }
-    GetSelectedDecorationIdList(t = !1) {
+    GetSelectedDecorationIdList(t = !1)
+    {
+
         return this.GetSelectedItemIdList(3, t)
     }
-    GetSelectedDecorationId(t) {
+    GetSelectedDecorationId(t)
+    {
+
         return this.pEg.get(t) ?? 0
     }
-    GetEquippedDecorationIdList() {
+    GetEquippedDecorationIdList()
+    {
+
         return this.wEg(3)
     }
-    GetEquippedDecorationId(t) {
+    GetEquippedDecorationId(t)
+    {
+
         return this.gEg.get(t) ?? 0
     }
-    SetSelectDecorationInfo(t, e) {
+    SetSelectDecorationInfo(t, e)
+    {
+
         this.pEg.set(t, e)
     }
-    IsEquipDefaultDecoration(t) {
+    IsEquipDefaultDecoration(t)
+    {
+
         return 0 === this.gEg.get(t)
     }
-    IsBanDecoration(t) {
+    IsBanDecoration(t)
+    {
+
         return this.REg(3, t)
     }
-    HasDecoration(t) {
+    HasDecoration(t)
+    {
+
         return t <= 0 || this.dEg.includes(t)
     }
-    RedDotHasAnyNewItem() {
+    RedDotHasAnyNewItem()
+    {
+
         return this.RedDotHasNewFrame() || this.RedDotHasNewStickerByAnyPart() || this.RedDotHasNewDecorationByAnyPart()
     }
-    RedDotHasNewFrame() {
+    RedDotHasNewFrame()
+    {
+
         for (const t of this.cEg)
             if (this.RedDotHasNewItem(t)) return !0;
         return !1
     }
-    RedDotHasNewStickerByAnyPart() {
+    RedDotHasNewStickerByAnyPart()
+    {
+
         return this.RedDotHasNewItemByAnyPart(2)
     }
-    RedDotHasNewStickerByPart(t) {
+    RedDotHasNewStickerByPart(t)
+    {
+
         return this.RedDotHasNewItemByPart(2, t)
     }
-    RedDotHasNewDecorationByAnyPart() {
+    RedDotHasNewDecorationByAnyPart()
+    {
+
         return this.RedDotHasNewItemByAnyPart(3)
     }
-    RedDotHasNewDecorationByPart(t) {
+    RedDotHasNewDecorationByPart(t)
+    {
+
         return this.RedDotHasNewItemByPart(3, t)
     }
-    RedDotHasNewItem(t) {
+    RedDotHasNewItem(t)
+    {
+
         return this.toC?.Has(t) ?? !1
     }
-    RedDotIsPreviewInAnyPart(t) {
+    RedDotIsPreviewInAnyPart(t)
+    {
+
         let e = [];
         2 === t ? e = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART : 3 === t && (e = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART);
         for (const i of e)
             if (this.RedDotIsPreview(t, i)) return !0;
         return !1
     }
-    RedDotIsPreview(t, e) {
+    RedDotIsPreview(t, e)
+    {
+
         e = this.GetSelectedItemId(t, e);
         return 3 === this.GetItemState(t, e)
     }

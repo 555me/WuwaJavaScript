@@ -1,108 +1,173 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.Sort = void 0;
+});
+exports.Sort = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class Sort {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class Sort
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get FrontSortList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.frontsortlistLength(), this.frontsortlist, this)
+    get FrontSortList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.frontsortlistLength(); this.frontsortlist, this)
     }
-    get BaseSortList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.basesortlistLength(), this.basesortlist, this)
+    get BaseSortList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.basesortlistLength(); this.basesortlist, this)
     }
-    get AttributeSortList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.attributesortlistLength(), this.attributesortlist, this)
+    get AttributeSortList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.attributesortlistLength(); this.attributesortlist, this)
     }
-    get LastSortList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.lastsortlistLength(), this.lastsortlist, this)
+    get LastSortList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.lastsortlistLength(); this.lastsortlist, this)
     }
-    get LimitNum() {
+    get LimitNum()
+    {
+
         return this.limitnum()
     }
-    get DataId() {
+    get DataId()
+    {
+
         return this.dataid()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsSort(t, s) {
+    static getRootAsSort(t, s)
+    {
+
         return (s || new Sort).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetFrontsortlistAt(t) {
+    GetFrontsortlistAt(t)
+    {
+
         return this.frontsortlist(t)
     }
-    frontsortlist(t) {
+    frontsortlist(t)
+    {
+
         var s = this.J7.__offset(this.z7, 6);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    frontsortlistLength() {
+    frontsortlistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    frontsortlistArray() {
+    frontsortlistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetBasesortlistAt(t) {
+    GetBasesortlistAt(t)
+    {
+
         return this.basesortlist(t)
     }
-    basesortlist(t) {
+    basesortlist(t)
+    {
+
         var s = this.J7.__offset(this.z7, 8);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    basesortlistLength() {
+    basesortlistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    basesortlistArray() {
+    basesortlistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetAttributesortlistAt(t) {
+    GetAttributesortlistAt(t)
+    {
+
         return this.attributesortlist(t)
     }
-    attributesortlist(t) {
+    attributesortlist(t)
+    {
+
         var s = this.J7.__offset(this.z7, 10);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    attributesortlistLength() {
+    attributesortlistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    attributesortlistArray() {
+    attributesortlistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetLastsortlistAt(t) {
+    GetLastsortlistAt(t)
+    {
+
         return this.lastsortlist(t)
     }
-    lastsortlist(t) {
+    lastsortlist(t)
+    {
+
         var s = this.J7.__offset(this.z7, 12);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    lastsortlistLength() {
+    lastsortlistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    lastsortlistArray() {
+    lastsortlistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    limitnum() {
+    limitnum()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dataid() {
+    dataid()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

@@ -1,52 +1,57 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.getUiModelCreateDataPreDefine = void 0;
-const UIDecorationLoadComponent_1 = require("../UiModelComponent/Common/UIDecorationLoadComponent"),
-    UiModelActorComponent_1 = require("../UiModelComponent/Common/UiModelActorComponent"),
-    UiModelAnimationComponent_1 = require("../UiModelComponent/Common/UiModelAnimationComponent"),
-    UiModelAnsControllerComponent_1 = require("../UiModelComponent/Common/UiModelAns/UiModelAnsControllerComponent"),
-    UiModelBuffComponent_1 = require("../UiModelComponent/Common/UiModelBuffComponent"),
-    UiModelDataComponent_1 = require("../UiModelComponent/Common/UiModelDataComponent"),
-    UiModelEffectComponent_1 = require("../UiModelComponent/Common/UiModelEffectComponent"),
-    UiModelFadeComponent_1 = require("../UiModelComponent/Common/UiModelFadeComponent"),
-    UiModelLoadComponent_1 = require("../UiModelComponent/Common/UiModelLoadComponent"),
-    UiModelLoadingIconComponent_1 = require("../UiModelComponent/Common/UiModelLoadingIconComponent"),
-    UiModelRenderingMaterialComponent_1 = require("../UiModelComponent/Common/UiModelRenderingMaterialComponent"),
-    UiModelRotateComponent_1 = require("../UiModelComponent/Common/UiModelRotateComponent"),
-    UiModelTagComponent_1 = require("../UiModelComponent/Common/UiModelTagComponent"),
-    UiAbyssDangoLoadComponent_1 = require("../UiModelComponent/Dango/Abyss/UiAbyssDangoLoadComponent"),
-    UiDangoCollisionComponent_1 = require("../UiModelComponent/Dango/UiDangoCollisionComponent"),
-    UiDangoDataComponent_1 = require("../UiModelComponent/Dango/UiDangoDataComponent"),
-    UiDangoLoadComponent_1 = require("../UiModelComponent/Dango/UiDangoLoadComponent"),
-    UiDangoMaterialChangeComponent_1 = require("../UiModelComponent/Dango/UiDangoMaterialChangeComponent"),
-    UiDangoOddsComponent_1 = require("../UiModelComponent/Dango/UiDangoOddsComponent"),
-    UiDangoStateMachineComponent_1 = require("../UiModelComponent/Dango/UiDangoStateMachineComponent"),
-    UiHuluSkinDataComponent_1 = require("../UiModelComponent/Hulu/UiHuluSkinDataComponent"),
-    UiMotorDataComponent_1 = require("../UiModelComponent/Motor/UiMotorDataComponent"),
-    UiMotorDecorationComponent_1 = require("../UiModelComponent/Motor/UiMotorDecorationComponent"),
-    UiMotorLoadComponent_1 = require("../UiModelComponent/Motor/UiMotorLoadComponent"),
-    UiMotorRoleComponent_1 = require("../UiModelComponent/Motor/UiMotorRoleComponent"),
-    UiMotorStickerComponent_1 = require("../UiModelComponent/Motor/UiMotorStickerComponent"),
-    UiFormationRoleDataComponent_1 = require("../UiModelComponent/Role/UiFormationRoleDataComponent"),
-    UiFormationRoleLoadComponent_1 = require("../UiModelComponent/Role/UiFormationRoleLoadComponent"),
-    UiRoleBuffComponent_1 = require("../UiModelComponent/Role/UiRoleBuffComponent"),
-    UiRoleBuffPreviewComponent_1 = require("../UiModelComponent/Role/UiRoleBuffPreviewComponent"),
-    UiRoleDataComponent_1 = require("../UiModelComponent/Role/UiRoleDataComponent"),
-    UiRoleEyeHighLightComponent_1 = require("../UiModelComponent/Role/UiRoleEyeHighLightComponent"),
-    UiRoleHuluComponent_1 = require("../UiModelComponent/Role/UiRoleHuluComponent"),
-    UiRoleHuluLightSequenceComponent_1 = require("../UiModelComponent/Role/UiRoleHuluLightSequenceComponent"),
-    UiRoleLoadComponent_1 = require("../UiModelComponent/Role/UiRoleLoadComponent"),
-    UiRoleMorphComponent_1 = require("../UiModelComponent/Role/UiRoleMorphComponent"),
-    UiRoleOrnamentComponent_1 = require("../UiModelComponent/Role/UiRoleOrnamentComponent"),
-    UiRoleStateMachineComponent_1 = require("../UiModelComponent/Role/UiRoleStateMachineComponent"),
-    UiRoleWeaponComponent_1 = require("../UiModelComponent/Role/UiRoleWeaponComponent"),
-    UiWeaponBreachDaComponent_1 = require("../UiModelComponent/Weapon/UiWeaponBreachDaComponent"),
-    UiWeaponDataComponent_1 = require("../UiModelComponent/Weapon/UiWeaponDataComponent"),
-    UiModelCreateData_1 = require("../UiModelCreateData/UiModelCreateData");
+});
+exports.getUiModelCreateDataPreDefine = void 0;
+const UIDecorationLoadComponent_1 = require("../UiModelComponent/Common/UIDecorationLoadComponent");
+UiModelActorComponent_1 = require("../UiModelComponent/Common/UiModelActorComponent");
+UiModelAnimationComponent_1 = require("../UiModelComponent/Common/UiModelAnimationComponent");
+UiModelAnsControllerComponent_1 = require("../UiModelComponent/Common/UiModelAns/UiModelAnsControllerComponent");
+UiModelBuffComponent_1 = require("../UiModelComponent/Common/UiModelBuffComponent");
+UiModelDataComponent_1 = require("../UiModelComponent/Common/UiModelDataComponent");
+UiModelEffectComponent_1 = require("../UiModelComponent/Common/UiModelEffectComponent");
+UiModelFadeComponent_1 = require("../UiModelComponent/Common/UiModelFadeComponent");
+UiModelLoadComponent_1 = require("../UiModelComponent/Common/UiModelLoadComponent");
+UiModelLoadingIconComponent_1 = require("../UiModelComponent/Common/UiModelLoadingIconComponent");
+UiModelRenderingMaterialComponent_1 = require("../UiModelComponent/Common/UiModelRenderingMaterialComponent");
+UiModelRotateComponent_1 = require("../UiModelComponent/Common/UiModelRotateComponent");
+UiModelTagComponent_1 = require("../UiModelComponent/Common/UiModelTagComponent");
+UiAbyssDangoLoadComponent_1 = require("../UiModelComponent/Dango/Abyss/UiAbyssDangoLoadComponent");
+UiDangoCollisionComponent_1 = require("../UiModelComponent/Dango/UiDangoCollisionComponent");
+UiDangoDataComponent_1 = require("../UiModelComponent/Dango/UiDangoDataComponent");
+UiDangoLoadComponent_1 = require("../UiModelComponent/Dango/UiDangoLoadComponent");
+UiDangoMaterialChangeComponent_1 = require("../UiModelComponent/Dango/UiDangoMaterialChangeComponent");
+UiDangoOddsComponent_1 = require("../UiModelComponent/Dango/UiDangoOddsComponent");
+UiDangoStateMachineComponent_1 = require("../UiModelComponent/Dango/UiDangoStateMachineComponent");
+UiHuluSkinDataComponent_1 = require("../UiModelComponent/Hulu/UiHuluSkinDataComponent");
+UiMotorDataComponent_1 = require("../UiModelComponent/Motor/UiMotorDataComponent");
+UiMotorDecorationComponent_1 = require("../UiModelComponent/Motor/UiMotorDecorationComponent");
+UiMotorLoadComponent_1 = require("../UiModelComponent/Motor/UiMotorLoadComponent");
+UiMotorRoleComponent_1 = require("../UiModelComponent/Motor/UiMotorRoleComponent");
+UiMotorStickerComponent_1 = require("../UiModelComponent/Motor/UiMotorStickerComponent");
+UiFormationRoleDataComponent_1 = require("../UiModelComponent/Role/UiFormationRoleDataComponent");
+UiFormationRoleLoadComponent_1 = require("../UiModelComponent/Role/UiFormationRoleLoadComponent");
+UiRoleBuffComponent_1 = require("../UiModelComponent/Role/UiRoleBuffComponent");
+UiRoleBuffPreviewComponent_1 = require("../UiModelComponent/Role/UiRoleBuffPreviewComponent");
+UiRoleDataComponent_1 = require("../UiModelComponent/Role/UiRoleDataComponent");
+UiRoleEyeHighLightComponent_1 = require("../UiModelComponent/Role/UiRoleEyeHighLightComponent");
+UiRoleHuluComponent_1 = require("../UiModelComponent/Role/UiRoleHuluComponent");
+UiRoleHuluLightSequenceComponent_1 = require("../UiModelComponent/Role/UiRoleHuluLightSequenceComponent");
+UiRoleLoadComponent_1 = require("../UiModelComponent/Role/UiRoleLoadComponent");
+UiRoleMorphComponent_1 = require("../UiModelComponent/Role/UiRoleMorphComponent");
+UiRoleOrnamentComponent_1 = require("../UiModelComponent/Role/UiRoleOrnamentComponent");
+UiRoleStateMachineComponent_1 = require("../UiModelComponent/Role/UiRoleStateMachineComponent");
+UiRoleWeaponComponent_1 = require("../UiModelComponent/Role/UiRoleWeaponComponent");
+UiWeaponBreachDaComponent_1 = require("../UiModelComponent/Weapon/UiWeaponBreachDaComponent");
+UiWeaponDataComponent_1 = require("../UiModelComponent/Weapon/UiWeaponDataComponent");
+UiModelCreateData_1 = require("../UiModelCreateData/UiModelCreateData");
 let uiModelCreateDataPreDefine = void 0;
-const getUiModelCreateDataPreDefine = () => uiModelCreateDataPreDefine = uiModelCreateDataPreDefine || {
-    [0]: new UiModelCreateData_1.UiModelCreateData(0, 0, 0, [UiModelDataComponent_1.UiModelDataComponent, UiModelActorComponent_1.UiModelActorComponent, UiModelEffectComponent_1.UiModelEffectComponent, UiModelRenderingMaterialComponent_1.UiModelRenderingMaterialComponent, UiModelAnsControllerComponent_1.UiModelAnsControllerComponent, UiRoleDataComponent_1.UiRoleDataComponent, UiRoleHuluComponent_1.UiRoleHuluComponent, UiRoleLoadComponent_1.UiRoleLoadComponent, UiRoleStateMachineComponent_1.UiRoleStateMachineComponent, UiModelTagComponent_1.UiModelTagComponent]),
+const getUiModelCreateDataPreDefine = () => uiModelCreateDataPreDefine = uiModelCreateDataPreDefine ||
+{
+
+[0]: new UiModelCreateData_1.UiModelCreateData(0, 0, 0, [UiModelDataComponent_1.UiModelDataComponent, UiModelActorComponent_1.UiModelActorComponent, UiModelEffectComponent_1.UiModelEffectComponent, UiModelRenderingMaterialComponent_1.UiModelRenderingMaterialComponent, UiModelAnsControllerComponent_1.UiModelAnsControllerComponent, UiRoleDataComponent_1.UiRoleDataComponent, UiRoleHuluComponent_1.UiRoleHuluComponent, UiRoleLoadComponent_1.UiRoleLoadComponent, UiRoleStateMachineComponent_1.UiRoleStateMachineComponent, UiModelTagComponent_1.UiModelTagComponent]),
     1: new UiModelCreateData_1.UiModelCreateData(0, 0, 1, [UiModelDataComponent_1.UiModelDataComponent, UiModelActorComponent_1.UiModelActorComponent, UiModelLoadingIconComponent_1.UiModelLoadingIconComponent, UiModelEffectComponent_1.UiModelEffectComponent, UiModelRenderingMaterialComponent_1.UiModelRenderingMaterialComponent, UiModelAnsControllerComponent_1.UiModelAnsControllerComponent, UiModelFadeComponent_1.UiModelFadeComponent, UiModelTagComponent_1.UiModelTagComponent, UiRoleDataComponent_1.UiRoleDataComponent, UiRoleLoadComponent_1.UiRoleLoadComponent, UiRoleStateMachineComponent_1.UiRoleStateMachineComponent, UiRoleWeaponComponent_1.UiRoleWeaponComponent, UiRoleHuluComponent_1.UiRoleHuluComponent, UiRoleEyeHighLightComponent_1.UiRoleEyeHighLightComponent, UiRoleHuluLightSequenceComponent_1.UiRoleHuluLightSequenceComponent, UiRoleBuffComponent_1.UiRoleBuffComponent, UiRoleMorphComponent_1.UiRoleMorphComponent, UiRoleOrnamentComponent_1.UiRoleOrnamentComponent]),
     2: new UiModelCreateData_1.UiModelCreateData(1, 1, 2, [UiModelDataComponent_1.UiModelDataComponent, UiModelActorComponent_1.UiModelActorComponent, UiModelLoadComponent_1.UiModelLoadComponent, UiModelEffectComponent_1.UiModelEffectComponent, UiModelRenderingMaterialComponent_1.UiModelRenderingMaterialComponent, UiModelAnsControllerComponent_1.UiModelAnsControllerComponent, UiWeaponDataComponent_1.UiWeaponDataComponent, UiWeaponBreachDaComponent_1.UiWeaponBreachDaComponent]),
     3: new UiModelCreateData_1.UiModelCreateData(1, 1, 3, [UiModelDataComponent_1.UiModelDataComponent, UiModelActorComponent_1.UiModelActorComponent, UiModelLoadComponent_1.UiModelLoadComponent, UiModelEffectComponent_1.UiModelEffectComponent, UiModelRenderingMaterialComponent_1.UiModelRenderingMaterialComponent, UiModelAnsControllerComponent_1.UiModelAnsControllerComponent, UiModelRotateComponent_1.UiModelRotateComponent, UiWeaponDataComponent_1.UiWeaponDataComponent, UiWeaponBreachDaComponent_1.UiWeaponBreachDaComponent]),

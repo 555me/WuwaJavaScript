@@ -1,51 +1,75 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SurvivorsRogueLvNode = void 0;
-const UE = require("ue"),
-    CustomPromise_1 = require("../../../../../../Core/Common/CustomPromise"),
-    LevelSequencePlayer_1 = require("../../../../Common/LevelSequencePlayer"),
-    GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract"),
-    SEQ_LIGHT = "Start",
-    SEQ_CLOSE = "Close",
-    SEQ_EVOLVE = "LevelUp";
-class SurvivorsRogueLvNode extends GridProxyAbstract_1.GridProxyAbstract {
-    constructor() {
-        super(...arguments), this.Data = void 0, this.LevelSequencePlayer = void 0, this.U0n = !1
+});
+exports.SurvivorsRogueLvNode = void 0;
+const UE = require("ue");
+CustomPromise_1 = require("../../../../../../Core/Common/CustomPromise");
+LevelSequencePlayer_1 = require("../../../../Common/LevelSequencePlayer");
+GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract");
+SEQ_LIGHT = "Start";
+SEQ_CLOSE = "Close";
+SEQ_EVOLVE = "LevelUp";
+class SurvivorsRogueLvNode extends GridProxyAbstract_1.GridProxyAbstract
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Data = void 0;
+        this.LevelSequencePlayer = void 0;
+        this.U0n = !1
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UIItem],
-            [2, UE.UIItem],
-            [3, UE.UIItem],
-            [4, UE.UIItem],
-            [5, UE.UIItem],
-            [6, UE.UIItem],
-            [7, UE.UIItem]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem]]
     }
-    OnStart() {
+    OnStart()
+    {
+
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
     }
-    Refresh(e, t, s) {
-        this.Data = e, this.iw1(e.IsImportant), this.RefreshState(e.State)
+    Refresh(e, t, s)
+    {
+
+        this.Data = e;
+        this.iw1(e.IsImportant);
+        this.RefreshState(e.State)
     }
-    iw1(e) {
-        this.GetItem(0).SetUIActive(e), this.GetItem(4).SetUIActive(!e)
+    iw1(e)
+    {
+
+        this.GetItem(0).SetUIActive(e);
+        this.GetItem(4).SetUIActive(!e)
     }
-    RefreshState(e) {
-        var t = 1 === e,
-            e = 2 === e;
-        this.GetItem(2).SetUIActive(e), this.GetItem(3).SetUIActive(t), this.GetItem(6).SetUIActive(e), this.GetItem(7).SetUIActive(t), this.SetAnimOn(e)
+    RefreshState(e)
+    {
+
+        var t = 1 === e;
+        e = 2 === e;
+        this.GetItem(2).SetUIActive(e);
+        this.GetItem(3).SetUIActive(t);
+        this.GetItem(6).SetUIActive(e);
+        this.GetItem(7).SetUIActive(t);
+        this.SetAnimOn(e)
     }
-    SetAnimOn(e) {
-        e !== this.U0n && (this.U0n = e, this.LevelSequencePlayer?.IsPlayingSequence(SEQ_LIGHT) && this.LevelSequencePlayer.StopSequenceByKey(SEQ_LIGHT, !1, !0), this.LevelSequencePlayer?.IsPlayingSequence(SEQ_CLOSE) && this.LevelSequencePlayer.StopSequenceByKey(SEQ_CLOSE, !1, !0), this.LevelSequencePlayer.PlayLevelSequenceByName(e ? SEQ_LIGHT : SEQ_CLOSE))
+    SetAnimOn(e)
+    {
+
+        e !== this.U0n && (this.U0n = e; this.LevelSequencePlayer?.IsPlayingSequence(SEQ_LIGHT) && this.LevelSequencePlayer.StopSequenceByKey(SEQ_LIGHT, !1, !0); this.LevelSequencePlayer?.IsPlayingSequence(SEQ_CLOSE) && this.LevelSequencePlayer.StopSequenceByKey(SEQ_CLOSE, !1, !0); this.LevelSequencePlayer.PlayLevelSequenceByName(e ? SEQ_LIGHT : SEQ_CLOSE))
     }
-    async PlayImportantNodeAnim() {
+    async PlayImportantNodeAnim()
+    {
+
         this.SetAnimOn(!0), await this.LevelSequencePlayer.PlaySequenceAsync(SEQ_EVOLVE, new CustomPromise_1.CustomPromise, !0)
     }
-    GetKey(e, t) {
+    GetKey(e, t)
+    {
+
         return e.Lv
     }
 }

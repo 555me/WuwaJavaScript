@@ -1,22 +1,38 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.DangoGlobalModel = void 0;
+});
+exports.DangoGlobalModel = void 0;
 const ModelBase_1 = require("../../../../Core/Framework/ModelBase");
-class DangoGlobalModel extends ModelBase_1.ModelBase {
-    constructor() {
-        super(...arguments), this.Config = void 0
+class DangoGlobalModel extends ModelBase_1.ModelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Config = void 0
     }
-    OnClear() {
+    OnClear()
+    {
+
         return this.qFt(), !0
     }
-    OnLeaveLevel() {
+    OnLeaveLevel()
+    {
+
         return this.qFt(), !0
     }
-    OnChangeMode() {
+    OnChangeMode()
+    {
+
         return this.qFt(), !0
     }
-    qFt() {
+    qFt()
+    {
+
         this.Config = void 0
     }
 }

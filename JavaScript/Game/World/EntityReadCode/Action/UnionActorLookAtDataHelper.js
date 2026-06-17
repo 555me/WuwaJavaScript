@@ -1,18 +1,27 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionActorLookAtDataHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbActorLookAtEmptyData_1 = require("./FbActorLookAtEmptyData"),
-    FbActorLookAtEntityData_1 = require("./FbActorLookAtEntityData"),
-    FbActorLookAtOtherActor_1 = require("./FbActorLookAtOtherActor"),
-    FbActorLookAtPlayerData_1 = require("./FbActorLookAtPlayerData"),
-    FbActorLookAtPositionData_1 = require("./FbActorLookAtPositionData"),
-    FbActorLookAtTalkerData_1 = require("./FbActorLookAtTalkerData"),
-    FbActorLookAtUnLock_1 = require("./FbActorLookAtUnLock");
-class UnionActorLookAtDataHelper {
-    static GetUnionActorLookAtDataObject(t) {
-        switch (t) {
+});
+exports.UnionActorLookAtDataHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbActorLookAtEmptyData_1 = require("./FbActorLookAtEmptyData");
+FbActorLookAtEntityData_1 = require("./FbActorLookAtEntityData");
+FbActorLookAtOtherActor_1 = require("./FbActorLookAtOtherActor");
+FbActorLookAtPlayerData_1 = require("./FbActorLookAtPlayerData");
+FbActorLookAtPositionData_1 = require("./FbActorLookAtPositionData");
+FbActorLookAtTalkerData_1 = require("./FbActorLookAtTalkerData");
+FbActorLookAtUnLock_1 = require("./FbActorLookAtUnLock");
+class UnionActorLookAtDataHelper
+{
+
+    static GetUnionActorLookAtDataObject(t)
+    {
+
+        switch (t)
+        {
+
             case fb_action_1.UnionActorLookAtData.ActorLookAtEmptyData:
                 return new fb_action_1.ActorLookAtEmptyData;
             case fb_action_1.UnionActorLookAtData.ActorLookAtEntityData:
@@ -31,8 +40,12 @@ class UnionActorLookAtDataHelper {
                 return
         }
     }
-    static ReadUnionActorLookAtData(t, o) {
-        if (void 0 !== o) switch (t) {
+    static ReadUnionActorLookAtData(t, o)
+    {
+
+        if (void 0 !== o) switch (t)
+        {
+
             case fb_action_1.UnionActorLookAtData.ActorLookAtEmptyData:
                 return FbActorLookAtEmptyData_1.FbActorLookAtEmptyData.Create(o);
             case fb_action_1.UnionActorLookAtData.ActorLookAtEntityData:

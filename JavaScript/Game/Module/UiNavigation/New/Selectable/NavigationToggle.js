@@ -1,60 +1,102 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.NavigationToggle = void 0;
-const ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
-    UiNavigationViewManager_1 = require("../UiNavigationViewManager"),
-    NavigationSelectableBase_1 = require("./NavigationSelectableBase");
-class NavigationToggle extends NavigationSelectableBase_1.NavigationSelectableBase {
-    constructor() {
-        super(...arguments), this.gBo = e => {
+});
+exports.NavigationToggle = void 0;
+const ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+UiNavigationViewManager_1 = require("../UiNavigationViewManager");
+NavigationSelectableBase_1 = require("./NavigationSelectableBase");
+class NavigationToggle extends NavigationSelectableBase_1.NavigationSelectableBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.gBo = e =>
+        {
+
             UiNavigationViewManager_1.UiNavigationViewManager.RefreshCurrentHotKeyTextId()
-        }, this.Bke = e => {
+        };
+        this.Bke = e =>
+        {
+
             this.OnToggleClick(e)
         }
     }
-    OnInit() {
-        this.fBo(), this.pBo()
+    OnInit()
+    {
+
+        this.fBo();
+        this.pBo()
     }
-    OnClear() {
-        this.vBo(), this.MBo()
+    OnClear()
+    {
+
+        this.vBo();
+        this.MBo()
     }
-    fBo() {
+    fBo()
+    {
+
         var e = this.Selectable;
         0 < this.Listener.HotKeyTipsTextIdMap.Num() && e.OnStateChange.Add(this.gBo)
     }
-    vBo() {
+    vBo()
+    {
+
         var e = this.Selectable;
         0 < this.Listener.HotKeyTipsTextIdMap.Num() && e.OnStateChange.Remove(this.gBo)
     }
-    pBo() {
+    pBo()
+    {
+
         this.NeedAddToggleClick() && this.Selectable.OnStateChange.Add(this.Bke)
     }
-    MBo() {
+    MBo()
+    {
+
         this.NeedAddToggleClick() && this.Selectable.OnStateChange.Remove(this.Bke)
     }
-    OnToggleClick(e) {}
-    ScrollToSelectableComponent(e) {
+    OnToggleClick(e)
+    {}
+    ScrollToSelectableComponent(e)
+    {
+
         this.Listener.HasDynamicScrollView() || this.Listener.HasMultiTemplateScrollView() || this.Listener.ScrollProxy?.ScrollView && this.Listener.ScrollProxy.ScrollView.ScrollToSelectableComponent(e)
     }
-    NeedAddToggleClick() {
+    NeedAddToggleClick()
+    {
+
         return "Toggle" !== this.GetType()
     }
-    OnCanFocusInScrollOrLayout() {
+    OnCanFocusInScrollOrLayout()
+    {
+
         var e;
         return !!this.IsInteractive && !(1 !== (e = this.Selectable).ToggleState && e.bCheckToggleSelected || !this.Selectable.RootUIComp.IsUIActiveInHierarchy())
     }
-    OnGetTipsTextId() {
+    OnGetTipsTextId()
+    {
+
         return 1 === this.Selectable.ToggleState ? this.Listener.HotKeyTipsTextIdMap.Get(2) : this.Listener.HotKeyTipsTextIdMap.Get(1)
     }
-    OnHandlePointerEnter(e) {
+    OnHandlePointerEnter(e)
+    {
+
         return !this.Selectable.bToggleOnSelect
     }
-    OnHandlePointerSelect(e) {
+    OnHandlePointerSelect(e)
+    {
+
         var t;
-        return !!this.OnHandlePointerSelectInheritance(e) && (0 === (t = this.Selectable).ToggleState ? (e && 1 === e.inputType && t.bToggleOnSelect && t.SetToggleState(1, !0), this.ScrollToSelectableComponent(t)) : 2 === t.ToggleState ? (this.ScrollToSelectableComponent(t), e && 1 === e.inputType && t.bToggleOnSelect && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SimulateClickItem(t.RootUIComp)) : this.ScrollToSelectableComponent(t), !!this.IsAllowNavigationByGroup())
+        return !!this.OnHandlePointerSelectInheritance(e) && (0 === (t = this.Selectable).ToggleState ? (e && 1 === e.inputType && t.bToggleOnSelect && t.SetToggleState(1, !0); this.ScrollToSelectableComponent(t)) : 2 === t.ToggleState ? (this.ScrollToSelectableComponent(t), e && 1 === e.inputType && t.bToggleOnSelect && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SimulateClickItem(t.RootUIComp)) : this.ScrollToSelectableComponent(t), !!this.IsAllowNavigationByGroup())
     }
-    OnHandlePointerSelectInheritance(e) {
+    OnHandlePointerSelectInheritance(e)
+    {
+
         return !0
     }
 }

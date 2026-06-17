@@ -1,229 +1,360 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.EncircleMap = void 0;
+});
+exports.EncircleMap = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class EncircleMap {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class EncircleMap
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get MapID() {
+    get MapID()
+    {
+
         return this.mapid()
     }
-    get Column1() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.column1Length(), this.column1, this)
+    get Column1()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.column1Length(); this.column1, this)
     }
-    get Column2() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.column2Length(), this.column2, this)
+    get Column2()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.column2Length(); this.column2, this)
     }
-    get Column3() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.column3Length(), this.column3, this)
+    get Column3()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.column3Length(); this.column3, this)
     }
-    get Column4() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.column4Length(), this.column4, this)
+    get Column4()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.column4Length(); this.column4, this)
     }
-    get Column5() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.column5Length(), this.column5, this)
+    get Column5()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.column5Length(); this.column5, this)
     }
-    get Column6() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.column6Length(), this.column6, this)
+    get Column6()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.column6Length(); this.column6, this)
     }
-    get Column7() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.column7Length(), this.column7, this)
+    get Column7()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.column7Length(); this.column7, this)
     }
-    get Column8() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.column8Length(), this.column8, this)
+    get Column8()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.column8Length(); this.column8, this)
     }
-    get Column9() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.column9Length(), this.column9, this)
+    get Column9()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.column9Length(); this.column9, this)
     }
-    get Column10() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.column10Length(), this.column10, this)
+    get Column10()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.column10Length(); this.column10, this)
     }
-    get Column11() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.column11Length(), this.column11, this)
+    get Column11()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.column11Length(); this.column11, this)
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsEncircleMap(t, i) {
+    static getRootAsEncircleMap(t, i)
+    {
+
         return (i || new EncircleMap).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mapid() {
+    mapid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetColumn1At(t) {
+    GetColumn1At(t)
+    {
+
         return this.column1(t)
     }
-    column1(t) {
+    column1(t)
+    {
+
         var i = this.J7.__offset(this.z7, 8);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    column1Length() {
+    column1Length()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    column1Array() {
+    column1Array()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetColumn2At(t) {
+    GetColumn2At(t)
+    {
+
         return this.column2(t)
     }
-    column2(t) {
+    column2(t)
+    {
+
         var i = this.J7.__offset(this.z7, 10);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    column2Length() {
+    column2Length()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    column2Array() {
+    column2Array()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetColumn3At(t) {
+    GetColumn3At(t)
+    {
+
         return this.column3(t)
     }
-    column3(t) {
+    column3(t)
+    {
+
         var i = this.J7.__offset(this.z7, 12);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    column3Length() {
+    column3Length()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    column3Array() {
+    column3Array()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetColumn4At(t) {
+    GetColumn4At(t)
+    {
+
         return this.column4(t)
     }
-    column4(t) {
+    column4(t)
+    {
+
         var i = this.J7.__offset(this.z7, 14);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    column4Length() {
+    column4Length()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    column4Array() {
+    column4Array()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetColumn5At(t) {
+    GetColumn5At(t)
+    {
+
         return this.column5(t)
     }
-    column5(t) {
+    column5(t)
+    {
+
         var i = this.J7.__offset(this.z7, 16);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    column5Length() {
+    column5Length()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    column5Array() {
+    column5Array()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetColumn6At(t) {
+    GetColumn6At(t)
+    {
+
         return this.column6(t)
     }
-    column6(t) {
+    column6(t)
+    {
+
         var i = this.J7.__offset(this.z7, 18);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    column6Length() {
+    column6Length()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    column6Array() {
+    column6Array()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetColumn7At(t) {
+    GetColumn7At(t)
+    {
+
         return this.column7(t)
     }
-    column7(t) {
+    column7(t)
+    {
+
         var i = this.J7.__offset(this.z7, 20);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    column7Length() {
+    column7Length()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    column7Array() {
+    column7Array()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetColumn8At(t) {
+    GetColumn8At(t)
+    {
+
         return this.column8(t)
     }
-    column8(t) {
+    column8(t)
+    {
+
         var i = this.J7.__offset(this.z7, 22);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    column8Length() {
+    column8Length()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    column8Array() {
+    column8Array()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetColumn9At(t) {
+    GetColumn9At(t)
+    {
+
         return this.column9(t)
     }
-    column9(t) {
+    column9(t)
+    {
+
         var i = this.J7.__offset(this.z7, 24);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    column9Length() {
+    column9Length()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    column9Array() {
+    column9Array()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetColumn10At(t) {
+    GetColumn10At(t)
+    {
+
         return this.column10(t)
     }
-    column10(t) {
+    column10(t)
+    {
+
         var i = this.J7.__offset(this.z7, 26);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    column10Length() {
+    column10Length()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    column10Array() {
+    column10Array()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetColumn11At(t) {
+    GetColumn11At(t)
+    {
+
         return this.column11(t)
     }
-    column11(t) {
+    column11(t)
+    {
+
         var i = this.J7.__offset(this.z7, 28);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    column11Length() {
+    column11Length()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    column11Array() {
+    column11Array()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.EncircleMap = EncircleMap;

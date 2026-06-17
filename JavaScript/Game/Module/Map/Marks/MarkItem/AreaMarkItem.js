@@ -1,17 +1,28 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.AreaMarkItem = void 0;
-const AreaMarkItemView_1 = require("../MarkItemView/AreaMarkItemView"),
-    ConfigMarkItem_1 = require("./ConfigMarkItem");
-class AreaMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
-    GetMarkItemViewType() {
+});
+exports.AreaMarkItem = void 0;
+const AreaMarkItemView_1 = require("../MarkItemView/AreaMarkItemView");
+ConfigMarkItem_1 = require("./ConfigMarkItem");
+class AreaMarkItem extends ConfigMarkItem_1.ConfigMarkItem
+{
+
+    GetMarkItemViewType()
+    {
+
         return 1
     }
-    CreateView() {
+    CreateView()
+    {
+
         return new AreaMarkItemView_1.AreaMarkItemView(this)
     }
-    GetInteractiveFlag() {
+    GetInteractiveFlag()
+    {
+
         return !1
     }
 }

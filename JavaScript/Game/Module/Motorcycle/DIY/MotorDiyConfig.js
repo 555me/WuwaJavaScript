@@ -1,57 +1,86 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MotorDiyConfig = void 0;
-const Log_1 = require("../../../../Core/Common/Log"),
-    MotorComponentGroupById_1 = require("../../../../Core/Define/ConfigQuery/MotorComponentGroupById"),
-    MotorDecorationsById_1 = require("../../../../Core/Define/ConfigQuery/MotorDecorationsById"),
-    MotorDecorationsPartById_1 = require("../../../../Core/Define/ConfigQuery/MotorDecorationsPartById"),
-    MotorFrameById_1 = require("../../../../Core/Define/ConfigQuery/MotorFrameById"),
-    MotorFramePartById_1 = require("../../../../Core/Define/ConfigQuery/MotorFramePartById"),
-    MotorGeneralPreviewById_1 = require("../../../../Core/Define/ConfigQuery/MotorGeneralPreviewById"),
-    MotorLoadProjectAll_1 = require("../../../../Core/Define/ConfigQuery/MotorLoadProjectAll"),
-    MotorLoadProjectById_1 = require("../../../../Core/Define/ConfigQuery/MotorLoadProjectById"),
-    MotorQualityByQualityId_1 = require("../../../../Core/Define/ConfigQuery/MotorQualityByQualityId"),
-    MotorSkinById_1 = require("../../../../Core/Define/ConfigQuery/MotorSkinById"),
-    MotorStickerById_1 = require("../../../../Core/Define/ConfigQuery/MotorStickerById"),
-    MotorStickerPartById_1 = require("../../../../Core/Define/ConfigQuery/MotorStickerPartById"),
-    ConfigBase_1 = require("../../../../Core/Framework/ConfigBase");
-class MotorDiyConfig extends ConfigBase_1.ConfigBase {
-    GetMotorSkinConfig(o) {
+});
+exports.MotorDiyConfig = void 0;
+const Log_1 = require("../../../../Core/Common/Log");
+MotorComponentGroupById_1 = require("../../../../Core/Define/ConfigQuery/MotorComponentGroupById");
+MotorDecorationsById_1 = require("../../../../Core/Define/ConfigQuery/MotorDecorationsById");
+MotorDecorationsPartById_1 = require("../../../../Core/Define/ConfigQuery/MotorDecorationsPartById");
+MotorFrameById_1 = require("../../../../Core/Define/ConfigQuery/MotorFrameById");
+MotorFramePartById_1 = require("../../../../Core/Define/ConfigQuery/MotorFramePartById");
+MotorGeneralPreviewById_1 = require("../../../../Core/Define/ConfigQuery/MotorGeneralPreviewById");
+MotorLoadProjectAll_1 = require("../../../../Core/Define/ConfigQuery/MotorLoadProjectAll");
+MotorLoadProjectById_1 = require("../../../../Core/Define/ConfigQuery/MotorLoadProjectById");
+MotorQualityByQualityId_1 = require("../../../../Core/Define/ConfigQuery/MotorQualityByQualityId");
+MotorSkinById_1 = require("../../../../Core/Define/ConfigQuery/MotorSkinById");
+MotorStickerById_1 = require("../../../../Core/Define/ConfigQuery/MotorStickerById");
+MotorStickerPartById_1 = require("../../../../Core/Define/ConfigQuery/MotorStickerPartById");
+ConfigBase_1 = require("../../../../Core/Framework/ConfigBase");
+class MotorDiyConfig extends ConfigBase_1.ConfigBase
+{
+
+    GetMotorSkinConfig(o)
+    {
+
         return MotorSkinById_1.configMotorSkinById.GetConfig(o)
     }
-    GetMotorStickerPartConfig(o) {
+    GetMotorStickerPartConfig(o)
+    {
+
         return MotorStickerPartById_1.configMotorStickerPartById.GetConfig(o)
     }
-    GetMotorDecorationPartConfig(o) {
+    GetMotorDecorationPartConfig(o)
+    {
+
         return MotorDecorationsPartById_1.configMotorDecorationsPartById.GetConfig(o)
     }
-    GetMotorFramePartConfig() {
+    GetMotorFramePartConfig()
+    {
+
         return MotorFramePartById_1.configMotorFramePartById.GetConfig(1)
     }
-    GetMotorQualityConfig(o) {
+    GetMotorQualityConfig(o)
+    {
+
         return MotorQualityByQualityId_1.configMotorQualityByQualityId.GetConfig(o)
     }
-    GetMotorStickerConfig(o) {
+    GetMotorStickerConfig(o)
+    {
+
         return MotorStickerById_1.configMotorStickerById.GetConfig(o)
     }
-    GetMotorFrameConfig(o) {
+    GetMotorFrameConfig(o)
+    {
+
         return MotorFrameById_1.configMotorFrameById.GetConfig(o)
     }
-    GetMotorDecorationConfig(o) {
+    GetMotorDecorationConfig(o)
+    {
+
         return MotorDecorationsById_1.configMotorDecorationsById.GetConfig(o)
     }
-    GetMotorComponentGroupConfig(o) {
+    GetMotorComponentGroupConfig(o)
+    {
+
         return MotorComponentGroupById_1.configMotorComponentGroupById.GetConfig(o)
     }
-    GetAllMotorPresetList() {
+    GetAllMotorPresetList()
+    {
+
         var o = MotorLoadProjectAll_1.configMotorLoadProjectAll.GetConfigList();
         return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorLoadProject表无效All"), []) : o
     }
-    GetMotorPresetConfig(o) {
+    GetMotorPresetConfig(o)
+    {
+
         return MotorLoadProjectById_1.configMotorLoadProjectById.GetConfig(o)
     }
-    GetMotorGeneralPreviewConfig(o) {
+    GetMotorGeneralPreviewConfig(o)
+    {
+
         return MotorGeneralPreviewById_1.configMotorGeneralPreviewById.GetConfig(o)
     }
 }

@@ -1,12 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionWindSource = exports.unionToUnionWindSource = exports.UnionWindSource = void 0;
+});
+exports.unionListToUnionWindSource = exports.unionToUnionWindSource = exports.UnionWindSource = void 0;
 const wind_directional_js_1 = require("../fb-component/wind-directional.js");
 var UnionWindSource;
 
-function unionToUnionWindSource(n, i) {
-    switch (UnionWindSource[n]) {
+function unionToUnionWindSource(n, i)
+{
+
+    switch (UnionWindSource[n])
+    {
+
         case "NONE":
             return;
         case "WindDirectional":
@@ -16,8 +23,12 @@ function unionToUnionWindSource(n, i) {
     }
 }
 
-function unionListToUnionWindSource(n, i, o) {
-    switch (UnionWindSource[n]) {
+function unionListToUnionWindSource(n, i, o)
+{
+
+    switch (UnionWindSource[n])
+    {
+
         case "NONE":
             return;
         case "WindDirectional":
@@ -25,7 +36,12 @@ function unionListToUnionWindSource(n, i, o) {
         default:
             return
     }
-}! function(n) {
-    n[n.NONE = 0] = "NONE", n[n.WindDirectional = 1] = "WindDirectional"
-}(UnionWindSource = exports.UnionWindSource || (exports.UnionWindSource = {})), exports.unionToUnionWindSource = unionToUnionWindSource, exports.unionListToUnionWindSource = unionListToUnionWindSource;
+}! function (n)
+{
+
+    n[n.NONE = 0] = "NONE";
+    n[n.WindDirectional = 1] = "WindDirectional"
+}(UnionWindSource = exports.UnionWindSource || (exports.UnionWindSource = {}));
+exports.unionToUnionWindSource = unionToUnionWindSource;
+exports.unionListToUnionWindSource = unionListToUnionWindSource;
 //# sourceMappingURL=union-wind-source.js.map

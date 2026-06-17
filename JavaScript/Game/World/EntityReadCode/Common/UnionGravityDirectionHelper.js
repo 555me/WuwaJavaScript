@@ -1,15 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionGravityDirectionHelper = void 0;
-const fb_common_1 = require("../../../../Game/World/EntityFb/fb-common"),
-    FbGravityDirectionByEntityGravity_1 = require("./FbGravityDirectionByEntityGravity"),
-    FbGravityDirectionSelfRotation_1 = require("./FbGravityDirectionSelfRotation"),
-    FbGravityDirectionVectorInfo_1 = require("./FbGravityDirectionVectorInfo"),
-    FbGravityDirectionWorldAxis_1 = require("./FbGravityDirectionWorldAxis");
-class UnionGravityDirectionHelper {
-    static GetUnionGravityDirectionObject(t) {
-        switch (t) {
+});
+exports.UnionGravityDirectionHelper = void 0;
+const fb_common_1 = require("../../../../Game/World/EntityFb/fb-common");
+FbGravityDirectionByEntityGravity_1 = require("./FbGravityDirectionByEntityGravity");
+FbGravityDirectionSelfRotation_1 = require("./FbGravityDirectionSelfRotation");
+FbGravityDirectionVectorInfo_1 = require("./FbGravityDirectionVectorInfo");
+FbGravityDirectionWorldAxis_1 = require("./FbGravityDirectionWorldAxis");
+class UnionGravityDirectionHelper
+{
+
+    static GetUnionGravityDirectionObject(t)
+    {
+
+        switch (t)
+        {
+
             case fb_common_1.UnionGravityDirection.GravityDirectionByEntityGravity:
                 return new fb_common_1.GravityDirectionByEntityGravity;
             case fb_common_1.UnionGravityDirection.GravityDirectionSelfRotation:
@@ -22,8 +31,12 @@ class UnionGravityDirectionHelper {
                 return
         }
     }
-    static ReadUnionGravityDirection(t, i) {
-        if (void 0 !== i) switch (t) {
+    static ReadUnionGravityDirection(t, i)
+    {
+
+        if (void 0 !== i) switch (t)
+        {
+
             case fb_common_1.UnionGravityDirection.GravityDirectionByEntityGravity:
                 return FbGravityDirectionByEntityGravity_1.FbGravityDirectionByEntityGravity.Create(i);
             case fb_common_1.UnionGravityDirection.GravityDirectionSelfRotation:

@@ -1,13 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
 });
 const KscBpDataBase_1 = require("./KscBpDataBase");
-class KscSkillData extends KscBpDataBase_1.default {
-    constructor() {
-        super(...arguments), this.SkillIndex = 0
+class KscSkillData extends KscBpDataBase_1.default
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.SkillIndex = 0
     }
-    Constructor() {
+    Constructor()
+    {
+
         super.Constructor()
     }
 }

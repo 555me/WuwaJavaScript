@@ -1,112 +1,179 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.NewTowerParam = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class NewTowerParam {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.NewTowerParam = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class NewTowerParam
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get CycleId() {
+    get CycleId()
+    {
+
         return this.cycleid()
     }
-    get SeasonId() {
+    get SeasonId()
+    {
+
         return this.seasonid()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get TimerId() {
+    get TimerId()
+    {
+
         return this.timerid()
     }
-    get ShowTimerId() {
+    get ShowTimerId()
+    {
+
         return this.showtimerid()
     }
-    get RoleCount() {
+    get RoleCount()
+    {
+
         return this.rolecount()
     }
-    get DefaultCostEnergy() {
+    get DefaultCostEnergy()
+    {
+
         return this.defaultcostenergy()
     }
-    get CostEnergy() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.costenergyLength(), this.costenergyKey, this.costenergyValue, this)
+    get CostEnergy()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.costenergyLength(); this.costenergyKey; this.costenergyValue, this)
     }
-    costenergyKey(t) {
+    costenergyKey(t)
+    {
+
         return this.costenergy(t)?.key()
     }
-    costenergyValue(t) {
+    costenergyValue(t)
+    {
+
         return this.costenergy(t)?.value()
     }
-    get EnhanceRoleIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.enhanceroleidsLength(), this.enhanceroleids, this)
+    get EnhanceRoleIds()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.enhanceroleidsLength(); this.enhanceroleids, this)
     }
-    get CycleName() {
+    get CycleName()
+    {
+
         return this.cyclename()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsNewTowerParam(t, e) {
+    static getRootAsNewTowerParam(t, e)
+    {
+
         return (e || new NewTowerParam).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    cycleid() {
+    cycleid()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    seasonid() {
+    seasonid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    timerid() {
+    timerid()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    showtimerid() {
+    showtimerid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rolecount() {
+    rolecount()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 3
     }
-    defaultcostenergy() {
+    defaultcostenergy()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 10
     }
-    GetCostenergyAt(t, e) {
+    GetCostenergyAt(t, e)
+    {
+
         return this.costenergy(t)
     }
-    costenergy(t, e) {
+    costenergy(t, e)
+    {
+
         var s = this.J7.__offset(this.z7, 18);
-        return s ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    costenergyLength() {
+    costenergyLength()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetEnhanceroleidsAt(t) {
+    GetEnhanceroleidsAt(t)
+    {
+
         return this.enhanceroleids(t)
     }
-    enhanceroleids(t) {
+    enhanceroleids(t)
+    {
+
         var e = this.J7.__offset(this.z7, 20);
         return e ? this.J7.readInt32(this.J7.__vector(this.z7 + e) + 4 * t) : 0
     }
-    enhanceroleidsLength() {
+    enhanceroleidsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    enhanceroleidsArray() {
+    enhanceroleidsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    cyclename(t) {
-        var e = this.J7.__offset(this.z7, 22),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    cyclename(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 22);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
 }

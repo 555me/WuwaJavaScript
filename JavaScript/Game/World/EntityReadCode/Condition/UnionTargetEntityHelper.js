@@ -1,15 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionTargetEntityHelper = void 0;
-const fb_condition_1 = require("../../../../Game/World/EntityFb/fb-condition"),
-    FbPlayerEntity_1 = require("./FbPlayerEntity"),
-    FbSelfEntity_1 = require("./FbSelfEntity"),
-    FbTargetEntity_1 = require("./FbTargetEntity"),
-    FbTriggeredEntity_1 = require("./FbTriggeredEntity");
-class UnionTargetEntityHelper {
-    static GetUnionTargetEntityObject(t) {
-        switch (t) {
+});
+exports.UnionTargetEntityHelper = void 0;
+const fb_condition_1 = require("../../../../Game/World/EntityFb/fb-condition");
+FbPlayerEntity_1 = require("./FbPlayerEntity");
+FbSelfEntity_1 = require("./FbSelfEntity");
+FbTargetEntity_1 = require("./FbTargetEntity");
+FbTriggeredEntity_1 = require("./FbTriggeredEntity");
+class UnionTargetEntityHelper
+{
+
+    static GetUnionTargetEntityObject(t)
+    {
+
+        switch (t)
+        {
+
             case fb_condition_1.UnionTargetEntity.PlayerEntity:
                 return new fb_condition_1.PlayerEntity;
             case fb_condition_1.UnionTargetEntity.SelfEntity:
@@ -22,8 +31,12 @@ class UnionTargetEntityHelper {
                 return
         }
     }
-    static ReadUnionTargetEntity(t, e) {
-        if (void 0 !== e) switch (t) {
+    static ReadUnionTargetEntity(t, e)
+    {
+
+        if (void 0 !== e) switch (t)
+        {
+
             case fb_condition_1.UnionTargetEntity.PlayerEntity:
                 return FbPlayerEntity_1.FbPlayerEntity.Create(e);
             case fb_condition_1.UnionTargetEntity.SelfEntity:

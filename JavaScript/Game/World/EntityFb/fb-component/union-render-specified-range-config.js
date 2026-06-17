@@ -1,14 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionRenderSpecifiedRangeConfig = exports.unionToUnionRenderSpecifiedRangeConfig = exports.UnionRenderSpecifiedRangeConfig = void 0;
-const render_book_page_js_1 = require("../fb-component/render-book-page.js"),
-    render_flower_bridge_js_1 = require("../fb-component/render-flower-bridge.js"),
-    render_fog_barrier_js_1 = require("../fb-component/render-fog-barrier.js");
+});
+exports.unionListToUnionRenderSpecifiedRangeConfig = exports.unionToUnionRenderSpecifiedRangeConfig = exports.UnionRenderSpecifiedRangeConfig = void 0;
+const render_book_page_js_1 = require("../fb-component/render-book-page.js");
+render_flower_bridge_js_1 = require("../fb-component/render-flower-bridge.js");
+render_fog_barrier_js_1 = require("../fb-component/render-fog-barrier.js");
 var UnionRenderSpecifiedRangeConfig;
 
-function unionToUnionRenderSpecifiedRangeConfig(e, r) {
-    switch (UnionRenderSpecifiedRangeConfig[e]) {
+function unionToUnionRenderSpecifiedRangeConfig(e, r)
+{
+
+    switch (UnionRenderSpecifiedRangeConfig[e])
+    {
+
         case "NONE":
             return;
         case "RenderBookPage":
@@ -22,8 +29,12 @@ function unionToUnionRenderSpecifiedRangeConfig(e, r) {
     }
 }
 
-function unionListToUnionRenderSpecifiedRangeConfig(e, r, n) {
-    switch (UnionRenderSpecifiedRangeConfig[e]) {
+function unionListToUnionRenderSpecifiedRangeConfig(e, r, n)
+{
+
+    switch (UnionRenderSpecifiedRangeConfig[e])
+    {
+
         case "NONE":
             return;
         case "RenderBookPage":
@@ -35,7 +46,14 @@ function unionListToUnionRenderSpecifiedRangeConfig(e, r, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.RenderBookPage = 1] = "RenderBookPage", e[e.RenderFlowerBridge = 2] = "RenderFlowerBridge", e[e.RenderFogBarrier = 3] = "RenderFogBarrier"
-}(UnionRenderSpecifiedRangeConfig = exports.UnionRenderSpecifiedRangeConfig || (exports.UnionRenderSpecifiedRangeConfig = {})), exports.unionToUnionRenderSpecifiedRangeConfig = unionToUnionRenderSpecifiedRangeConfig, exports.unionListToUnionRenderSpecifiedRangeConfig = unionListToUnionRenderSpecifiedRangeConfig;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.RenderBookPage = 1] = "RenderBookPage";
+    e[e.RenderFlowerBridge = 2] = "RenderFlowerBridge";
+    e[e.RenderFogBarrier = 3] = "RenderFogBarrier"
+}(UnionRenderSpecifiedRangeConfig = exports.UnionRenderSpecifiedRangeConfig || (exports.UnionRenderSpecifiedRangeConfig = {}));
+exports.unionToUnionRenderSpecifiedRangeConfig = unionToUnionRenderSpecifiedRangeConfig;
+exports.unionListToUnionRenderSpecifiedRangeConfig = unionListToUnionRenderSpecifiedRangeConfig;
 //# sourceMappingURL=union-render-specified-range-config.js.map

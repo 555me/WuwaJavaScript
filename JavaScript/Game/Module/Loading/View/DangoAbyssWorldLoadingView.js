@@ -1,33 +1,47 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.DangoAbyssWorldLoadingView = void 0;
-const UE = require("ue"),
-    LoadingViewBase_1 = require("./LoadingViewBase");
-class DangoAbyssWorldLoadingView extends LoadingViewBase_1.LoadingViewBase {
-    constructor() {
-        super(...arguments), this.wt1 = 0
+});
+exports.DangoAbyssWorldLoadingView = void 0;
+const UE = require("ue");
+LoadingViewBase_1 = require("./LoadingViewBase");
+class DangoAbyssWorldLoadingView extends LoadingViewBase_1.LoadingViewBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.wt1 = 0
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UITexture],
-            [1, UE.UIItem],
-            [2, UE.UIItem],
-            [3, UE.UIText]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText]]
     }
-    OnStart() {
-        super.OnStart(), this.wt1 = this.GetItem(1)?.Width ?? 0
+    OnStart()
+    {
+
+        super.OnStart();
+        this.wt1 = this.GetItem(1)?.Width ?? 0
     }
-    UpdateProgressRate(e) {
+    UpdateProgressRate(e)
+    {
+
         this.SetTextureProgressRate(0, e);
         e = this.wt1 * e;
         this.GetItem(2)?.SetAnchorOffsetX(e)
     }
-    UpdateProgressValue(e) {
+    UpdateProgressValue(e)
+    {
+
         this.SetTextProgressValue(3, e, "%")
     }
-    OnLevelSequencePlayerBandStateChange(e) {
+    OnLevelSequencePlayerBandStateChange(e)
+    {
+
         this.PlaySequence("Loop")
     }
 }

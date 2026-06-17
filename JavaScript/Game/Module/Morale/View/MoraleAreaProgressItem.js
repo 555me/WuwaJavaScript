@@ -1,28 +1,45 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MoraleAreaProgressItem = void 0;
-const UE = require("ue"),
-    GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
-class MoraleAreaProgressItem extends GridProxyAbstract_1.GridProxyAbstract {
-    constructor() {
-        super(...arguments), this.ItemData = void 0
+});
+exports.MoraleAreaProgressItem = void 0;
+const UE = require("ue");
+GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
+class MoraleAreaProgressItem extends GridProxyAbstract_1.GridProxyAbstract
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.ItemData = void 0
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UISprite]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UISprite]]
     }
-    Refresh(r) {
-        this.ItemData = r, this.SetUiProgressByScore(r.StartScore)
+    Refresh(r)
+    {
+
+        this.ItemData = r;
+        this.SetUiProgressByScore(r.StartScore)
     }
-    pje(r) {
+    pje(r)
+    {
+
         return r >= this.ItemData.TargetScore ? 1 : (r - this.ItemData.LastTargetScore) / (this.ItemData.TargetScore - this.ItemData.LastTargetScore)
     }
-    aiu(r) {
+    aiu(r)
+    {
+
         this.GetSprite(0)?.SetFillAmount(r)
     }
-    SetUiProgressByScore(r) {
+    SetUiProgressByScore(r)
+    {
+
         this.aiu(this.pje(r))
     }
 }

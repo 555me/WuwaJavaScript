@@ -1,119 +1,190 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.AchievementConfig = void 0;
-const AchievementByGroupId_1 = require("../../../Core/Define/ConfigQuery/AchievementByGroupId"),
-    AchievementById_1 = require("../../../Core/Define/ConfigQuery/AchievementById"),
-    AchievementCategoryAll_1 = require("../../../Core/Define/ConfigQuery/AchievementCategoryAll"),
-    AchievementCategoryById_1 = require("../../../Core/Define/ConfigQuery/AchievementCategoryById"),
-    AchievementGroupByCategory_1 = require("../../../Core/Define/ConfigQuery/AchievementGroupByCategory"),
-    AchievementGroupById_1 = require("../../../Core/Define/ConfigQuery/AchievementGroupById"),
-    AchievementStarLevelByLevel_1 = require("../../../Core/Define/ConfigQuery/AchievementStarLevelByLevel"),
-    MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
-    ConfigBase_1 = require("../../../Core/Framework/ConfigBase"),
-    ConfigManager_1 = require("../../Manager/ConfigManager");
-class AchievementConfig extends ConfigBase_1.ConfigBase {
-    GetAchievementConfig(e) {
+});
+exports.AchievementConfig = void 0;
+const AchievementByGroupId_1 = require("../../../Core/Define/ConfigQuery/AchievementByGroupId");
+AchievementById_1 = require("../../../Core/Define/ConfigQuery/AchievementById");
+AchievementCategoryAll_1 = require("../../../Core/Define/ConfigQuery/AchievementCategoryAll");
+AchievementCategoryById_1 = require("../../../Core/Define/ConfigQuery/AchievementCategoryById");
+AchievementGroupByCategory_1 = require("../../../Core/Define/ConfigQuery/AchievementGroupByCategory");
+AchievementGroupById_1 = require("../../../Core/Define/ConfigQuery/AchievementGroupById");
+AchievementStarLevelByLevel_1 = require("../../../Core/Define/ConfigQuery/AchievementStarLevelByLevel");
+MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang");
+ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
+ConfigManager_1 = require("../../Manager/ConfigManager");
+class AchievementConfig extends ConfigBase_1.ConfigBase
+{
+
+    GetAchievementConfig(e)
+    {
+
         return AchievementById_1.configAchievementById.GetConfig(e)
     }
-    GetAchievementGroupAchievementList(e) {
+    GetAchievementGroupAchievementList(e)
+    {
+
         return AchievementByGroupId_1.configAchievementByGroupId.GetConfigList(e)
     }
-    GetAchievementStarLevelConfig(e) {
+    GetAchievementStarLevelConfig(e)
+    {
+
         return AchievementStarLevelByLevel_1.configAchievementStarLevelByLevel.GetConfig(e)
     }
-    GetAchievementGroupConfig(e) {
+    GetAchievementGroupConfig(e)
+    {
+
         return AchievementGroupById_1.configAchievementGroupById.GetConfig(e)
     }
-    GetAchievementCategory(e) {
+    GetAchievementCategory(e)
+    {
+
         return AchievementCategoryById_1.configAchievementCategoryById.GetConfig(e)
     }
-    GetAllAchievementCategory() {
+    GetAllAchievementCategory()
+    {
+
         return AchievementCategoryAll_1.configAchievementCategoryAll.GetConfigList()
     }
-    GetAchievementCategoryGroups(e) {
+    GetAchievementCategoryGroups(e)
+    {
+
         return AchievementGroupByCategory_1.configAchievementGroupByCategory.GetConfigList(e)
     }
-    GetAchievementTitle(e) {
+    GetAchievementTitle(e)
+    {
+
         e = this.GetAchievementConfig(e);
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name)
     }
-    GetAchievementDesc(e) {
+    GetAchievementDesc(e)
+    {
+
         e = this.GetAchievementConfig(e);
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Desc)
     }
-    GetAchievementHiddenState(e) {
+    GetAchievementHiddenState(e)
+    {
+
         return this.GetAchievementConfig(e).Hidden
     }
-    GetAchievementNextLink(e) {
+    GetAchievementNextLink(e)
+    {
+
         return this.GetAchievementConfig(e).NextLink
     }
-    GetThirdPartyTrophyId(e) {
+    GetThirdPartyTrophyId(e)
+    {
+
         return this.GetAchievementConfig(e).ThirdPartyTrophyId
     }
-    GetExternalTrophyId(e) {
+    GetExternalTrophyId(e)
+    {
+
         return this.GetAchievementConfig(e).ExternalTrophyId
     }
-    GetGPExternalTrophyId(e) {
+    GetGPExternalTrophyId(e)
+    {
+
         return this.GetAchievementConfig(e).GPExternalTrophyId
     }
-    GetXSXExternalTrophyId(e) {
+    GetXSXExternalTrophyId(e)
+    {
+
         return this.GetAchievementConfig(e).XSXExternalTrophyId
     }
-    GetAchievementLevel(e) {
+    GetAchievementLevel(e)
+    {
+
         return this.GetAchievementConfig(e).Level
     }
-    GetAchievementGroup(e) {
+    GetAchievementGroup(e)
+    {
+
         return this.GetAchievementConfig(e).GroupId
     }
-    GetAchievementIcon(e) {
+    GetAchievementIcon(e)
+    {
+
         return this.GetAchievementConfig(e).IconPath
     }
-    GetAchievementReward(e) {
+    GetAchievementReward(e)
+    {
+
         var t;
         return 0 < (t = this.GetAchievementConfig(e).OverrideDropId) ? ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t)?.DropPreview : (t = this.GetAchievementStarLevelConfig(this.GetAchievementLevel(e)).DropId, ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t).DropPreview)
     }
-    GetAchievementGroupTitleId(e) {
+    GetAchievementGroupTitleId(e)
+    {
+
         return this.GetAchievementGroupConfig(e)?.Name ?? ""
     }
-    GetAchievementGroupTitle(e) {
+    GetAchievementGroupTitle(e)
+    {
+
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.GetAchievementGroupTitleId(e))
     }
-    GetAchievementGroupSort(e) {
+    GetAchievementGroupSort(e)
+    {
+
         return this.GetAchievementGroupConfig(e).Sort
     }
-    GetAchievementGroupIcon(e) {
+    GetAchievementGroupIcon(e)
+    {
+
         return this.GetAchievementGroupConfig(e).Icon
     }
-    GetAchievementGroupSmallIcon(e) {
+    GetAchievementGroupSmallIcon(e)
+    {
+
         return this.GetAchievementGroupConfig(e).SmallIcon
     }
-    GetAchievementGroupBackgroundIcon(e) {
+    GetAchievementGroupBackgroundIcon(e)
+    {
+
         return this.GetAchievementGroupConfig(e).BackgroundIcon
     }
-    GetAchievementGroupEnable(e) {
+    GetAchievementGroupEnable(e)
+    {
+
         return this.GetAchievementGroupConfig(e).Enable
     }
-    GetAchievementGroupReward(e) {
+    GetAchievementGroupReward(e)
+    {
+
         e = this.GetAchievementGroupConfig(e);
         if (e.DropId) return ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e.DropId)?.DropPreview
     }
-    GetAchievementGroupCategory(e) {
+    GetAchievementGroupCategory(e)
+    {
+
         return this.GetAchievementGroupConfig(e).Category
     }
-    GetCategoryOriginalTitle(e) {
+    GetCategoryOriginalTitle(e)
+    {
+
         return this.GetAchievementCategory(e)?.Name ?? ""
     }
-    GetCategoryTitle(e) {
+    GetCategoryTitle(e)
+    {
+
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.GetCategoryOriginalTitle(e))
     }
-    GetCategoryTexture(e) {
+    GetCategoryTexture(e)
+    {
+
         return this.GetAchievementCategory(e)?.TexturePath ?? ""
     }
-    GetCategorySprite(e) {
+    GetCategorySprite(e)
+    {
+
         return this.GetAchievementCategory(e)?.SpritePath ?? ""
     }
-    GetCategoryFunctionType(e) {
+    GetCategoryFunctionType(e)
+    {
+
         return this.GetAchievementCategory(e).FunctionType
     }
 }

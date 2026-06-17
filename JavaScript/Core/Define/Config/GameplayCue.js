@@ -1,264 +1,415 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.GameplayCue = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    Vector_1 = require("./SubType/Vector");
-class GameplayCue {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.GameplayCue = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+Vector_1 = require("./SubType/Vector");
+class GameplayCue
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Path() {
+    get Path()
+    {
+
         return this.path()
     }
-    get CueType() {
+    get CueType()
+    {
+
         return this.cuetype()
     }
-    get Comp() {
+    get Comp()
+    {
+
         return this.comp()
     }
-    get CompName() {
+    get CompName()
+    {
+
         return this.compname()
     }
-    get Socket() {
+    get Socket()
+    {
+
         return this.socket()
     }
-    get Location() {
+    get Location()
+    {
+
         return this.location()
     }
-    get Rotation() {
+    get Rotation()
+    {
+
         return this.rotation()
     }
-    get Scale() {
+    get Scale()
+    {
+
         return this.scale()
     }
-    get LocRule() {
+    get LocRule()
+    {
+
         return this.locrule()
     }
-    get RotaRule() {
+    get RotaRule()
+    {
+
         return this.rotarule()
     }
-    get SclRule() {
+    get SclRule()
+    {
+
         return this.sclrule()
     }
-    get EndRule() {
+    get EndRule()
+    {
+
         return this.endrule()
     }
-    get Magni() {
+    get Magni()
+    {
+
         return this.magni()
     }
-    get AttrId() {
+    get AttrId()
+    {
+
         return this.attrid()
     }
-    get Tag() {
+    get Tag()
+    {
+
         return this.tag()
     }
-    get Max() {
+    get Max()
+    {
+
         return this.max()
     }
-    get Min() {
+    get Min()
+    {
+
         return this.min()
     }
-    get bListenAttr() {
+    get bListenAttr()
+    {
+
         return this.blistenattr()
     }
-    get bSoftFollow() {
+    get bSoftFollow()
+    {
+
         return this.bsoftfollow()
     }
-    get bLockRevolution() {
+    get bLockRevolution()
+    {
+
         return this.blockrevolution()
     }
-    get LockRotation() {
+    get LockRotation()
+    {
+
         return this.lockrotation()
     }
-    get LockCamera() {
+    get LockCamera()
+    {
+
         return this.lockcamera()
     }
-    get InterpSpeed() {
+    get InterpSpeed()
+    {
+
         return this.interpspeed()
     }
-    get FarthestDistance() {
+    get FarthestDistance()
+    {
+
         return this.farthestdistance()
     }
-    get FaultTolerance() {
+    get FaultTolerance()
+    {
+
         return this.faulttolerance()
     }
-    get TargetScaleUp() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.targetscaleupLength(), this.targetscaleup, this)
+    get TargetScaleUp()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.targetscaleupLength(); this.targetscaleup, this)
     }
-    get Resources() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.resourcesLength(), this.resources, this)
+    get Resources()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.resourcesLength(); this.resources, this)
     }
-    get Parameters() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.parametersLength(), this.parameters, this)
+    get Parameters()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.parametersLength(); this.parameters, this)
     }
-    get Group() {
+    get Group()
+    {
+
         return this.group()
     }
-    get Priority() {
+    get Priority()
+    {
+
         return this.priority()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsGameplayCue(t, s) {
+    static getRootAsGameplayCue(t, s)
+    {
+
         return (s || new GameplayCue).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readFloat64(this.z7 + t) : 0
     }
-    path(t) {
-        var s = this.J7.__offset(this.z7, 6),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    path(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 6);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    cuetype() {
+    cuetype()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    comp() {
+    comp()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    compname(t) {
-        var s = this.J7.__offset(this.z7, 12),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    compname(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 12);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    socket(t) {
-        var s = this.J7.__offset(this.z7, 14),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    socket(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 14);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    location(t) {
+    location(t)
+    {
+
         var s = this.J7.__offset(this.z7, 16);
-        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s); this.J7) : null
     }
-    rotation(t) {
+    rotation(t)
+    {
+
         var s = this.J7.__offset(this.z7, 18);
-        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s); this.J7) : null
     }
-    scale(t) {
+    scale(t)
+    {
+
         var s = this.J7.__offset(this.z7, 20);
-        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s); this.J7) : null
     }
-    locrule() {
+    locrule()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rotarule() {
+    rotarule()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sclrule() {
+    sclrule()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    endrule() {
+    endrule()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    magni() {
+    magni()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    attrid() {
+    attrid()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    tag(t) {
-        var s = this.J7.__offset(this.z7, 34),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    tag(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 34);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    max() {
+    max()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 1e4
     }
-    min() {
+    min()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    blistenattr() {
+    blistenattr()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    bsoftfollow() {
+    bsoftfollow()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    blockrevolution() {
+    blockrevolution()
+    {
+
         var t = this.J7.__offset(this.z7, 44);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    lockrotation(t) {
+    lockrotation(t)
+    {
+
         var s = this.J7.__offset(this.z7, 46);
-        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s); this.J7) : null
     }
-    lockcamera() {
+    lockcamera()
+    {
+
         var t = this.J7.__offset(this.z7, 48);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    interpspeed() {
+    interpspeed()
+    {
+
         var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.readInt32(this.z7 + t) : 5
     }
-    farthestdistance() {
+    farthestdistance()
+    {
+
         var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.readInt32(this.z7 + t) : 100
     }
-    faulttolerance(t) {
+    faulttolerance(t)
+    {
+
         var s = this.J7.__offset(this.z7, 54);
-        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s); this.J7) : null
     }
-    GetTargetscaleupAt(t) {
+    GetTargetscaleupAt(t)
+    {
+
         return this.targetscaleup(t)
     }
-    targetscaleup(t) {
+    targetscaleup(t)
+    {
+
         var s = this.J7.__offset(this.z7, 56);
         return s ? this.J7.readFloat32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    targetscaleupLength() {
+    targetscaleupLength()
+    {
+
         var t = this.J7.__offset(this.z7, 56);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    targetscaleupArray() {
+    targetscaleupArray()
+    {
+
         var t = this.J7.__offset(this.z7, 56);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetResourcesAt(t) {
+    GetResourcesAt(t)
+    {
+
         return this.resources(t)
     }
-    resources(t, s) {
-        var i = this.J7.__offset(this.z7, 58),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+    resources(t, s)
+    {
+
+        var i = this.J7.__offset(this.z7, 58);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    resourcesLength() {
+    resourcesLength()
+    {
+
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetParametersAt(t) {
+    GetParametersAt(t)
+    {
+
         return this.parameters(t)
     }
-    parameters(t, s) {
-        var i = this.J7.__offset(this.z7, 60),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+    parameters(t, s)
+    {
+
+        var i = this.J7.__offset(this.z7, 60);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    parametersLength() {
+    parametersLength()
+    {
+
         var t = this.J7.__offset(this.z7, 60);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    group() {
+    group()
+    {
+
         var t = this.J7.__offset(this.z7, 62);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    priority() {
+    priority()
+    {
+
         var t = this.J7.__offset(this.z7, 64);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

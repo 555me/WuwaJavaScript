@@ -1,185 +1,292 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.Tetris = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt"),
-    IntIntMap_1 = require("./SubType/IntIntMap");
-class Tetris {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.Tetris = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+IntIntMap_1 = require("./SubType/IntIntMap");
+class Tetris
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get GroupId() {
+    get GroupId()
+    {
+
         return this.groupid()
     }
-    get UnlockId() {
+    get UnlockId()
+    {
+
         return this.unlockid()
     }
-    get Mode() {
+    get Mode()
+    {
+
         return this.mode()
     }
-    get TargetResult() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.targetresultLength(), this.targetresultKey, this.targetresultValue, this)
+    get TargetResult()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.targetresultLength(); this.targetresultKey; this.targetresultValue, this)
     }
-    targetresultKey(t) {
+    targetresultKey(t)
+    {
+
         return this.targetresult(t)?.key()
     }
-    targetresultValue(t) {
+    targetresultValue(t)
+    {
+
         return this.targetresult(t)?.value()
     }
-    get TargetResults() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.targetresultsLength(), this.targetresults, this)
+    get TargetResults()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.targetresultsLength(); this.targetresults, this)
     }
-    get OpenDay() {
+    get OpenDay()
+    {
+
         return this.openday()
     }
-    get DropId() {
+    get DropId()
+    {
+
         return this.dropid()
     }
-    get BlockNum() {
+    get BlockNum()
+    {
+
         return this.blocknum()
     }
-    get TotalLevelName() {
+    get TotalLevelName()
+    {
+
         return this.totallevelname()
     }
-    get LevelName() {
+    get LevelName()
+    {
+
         return this.levelname()
     }
-    get LevelDes() {
+    get LevelDes()
+    {
+
         return this.leveldes()
     }
-    get ReduceDiffCnt() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.reducediffcntLength(), this.reducediffcnt, this)
+    get ReduceDiffCnt()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.reducediffcntLength(); this.reducediffcnt, this)
     }
-    get TakeBackCnt() {
+    get TakeBackCnt()
+    {
+
         return this.takebackcnt()
     }
-    get HelpId() {
+    get HelpId()
+    {
+
         return this.helpid()
     }
-    get FlowId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.flowidLength(), this.flowid, this)
+    get FlowId()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.flowidLength(); this.flowid, this)
     }
-    get ConditionGroup() {
+    get ConditionGroup()
+    {
+
         return this.conditiongroup()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsTetris(t, i) {
+    static getRootAsTetris(t, i)
+    {
+
         return (i || new Tetris).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    groupid() {
+    groupid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unlockid() {
+    unlockid()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mode() {
+    mode()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetTargetresultAt(t, i) {
+    GetTargetresultAt(t, i)
+    {
+
         return this.targetresult(t)
     }
-    targetresult(t, i) {
+    targetresult(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 14);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    targetresultLength() {
+    targetresultLength()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetTargetresultsAt(t, i) {
+    GetTargetresultsAt(t, i)
+    {
+
         return this.targetresults(t)
     }
-    targetresults(t, i) {
+    targetresults(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 16);
-        return s ? (i || new IntIntMap_1.IntIntMap).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new IntIntMap_1.IntIntMap).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    targetresultsLength() {
+    targetresultsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    openday() {
+    openday()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dropid() {
+    dropid()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    blocknum() {
+    blocknum()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    totallevelname(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    totallevelname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    levelname(t) {
-        var i = this.J7.__offset(this.z7, 26),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    levelname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 26);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    leveldes(t) {
-        var i = this.J7.__offset(this.z7, 28),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    leveldes(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetReducediffcntAt(t) {
+    GetReducediffcntAt(t)
+    {
+
         return this.reducediffcnt(t)
     }
-    reducediffcnt(t) {
+    reducediffcnt(t)
+    {
+
         var i = this.J7.__offset(this.z7, 30);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    reducediffcntLength() {
+    reducediffcntLength()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    reducediffcntArray() {
+    reducediffcntArray()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    takebackcnt() {
+    takebackcnt()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    helpid() {
+    helpid()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetFlowidAt(t) {
+    GetFlowidAt(t)
+    {
+
         return this.flowid(t)
     }
-    flowid(t, i) {
-        var s = this.J7.__offset(this.z7, 36),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    flowid(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 36);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    flowidLength() {
+    flowidLength()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    conditiongroup() {
+    conditiongroup()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

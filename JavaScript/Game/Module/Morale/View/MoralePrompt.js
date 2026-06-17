@@ -1,31 +1,36 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MoralePrompt = void 0;
-const UE = require("ue"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    GenericPromptFloatTipsBase_1 = require("../../GenericPrompt/View/GenericPromptFloatTipsBase");
-class MoralePrompt extends GenericPromptFloatTipsBase_1.GenericPromptFloatTipsBase {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIText],
-            [1, UE.UIText],
-            [2, UE.UIItem],
-            [3, UE.UIItem],
-            [4, UE.UIItem],
-            [5, UE.UIItem],
-            [6, UE.UIItem]
-        ]
+});
+exports.MoralePrompt = void 0;
+const UE = require("ue");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+GenericPromptFloatTipsBase_1 = require("../../GenericPrompt/View/GenericPromptFloatTipsBase");
+class MoralePrompt extends GenericPromptFloatTipsBase_1.GenericPromptFloatTipsBase
+{
+
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem]]
     }
-    OnStart() {
+    OnStart()
+    {
+
         super.OnStart();
         var e = this.OpenParam;
         this.udu(e.AreaId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMoralePromptShow)
     }
-    udu(e) {
+    udu(e)
+    {
+
         let r = void 0;
-        switch (e) {
+        switch (e)
+        {
+
             case "MoraleArea1":
                 r = 2;
                 break;

@@ -1,76 +1,121 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CloudTime = void 0;
+});
+exports.CloudTime = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class CloudTime {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class CloudTime
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Day() {
+    get Day()
+    {
+
         return this.day()
     }
-    get Amount() {
+    get Amount()
+    {
+
         return this.amount()
     }
-    get Timeout() {
+    get Timeout()
+    {
+
         return this.timeout()
     }
-    get StageImage() {
+    get StageImage()
+    {
+
         return this.stageimage()
     }
-    get ShowStageImage() {
+    get ShowStageImage()
+    {
+
         return this.showstageimage()
     }
-    get Icon() {
+    get Icon()
+    {
+
         return this.icon()
     }
-    get Desc() {
+    get Desc()
+    {
+
         return this.desc()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsCloudTime(t, s) {
+    static getRootAsCloudTime(t, s)
+    {
+
         return (s || new CloudTime).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    day() {
+    day()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    amount() {
+    amount()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    timeout() {
+    timeout()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    stageimage(t) {
-        var s = this.J7.__offset(this.z7, 12),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    stageimage(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 12);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    showstageimage(t) {
-        var s = this.J7.__offset(this.z7, 14),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    showstageimage(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 14);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    icon(t) {
-        var s = this.J7.__offset(this.z7, 16),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    icon(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 16);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    desc(t) {
-        var s = this.J7.__offset(this.z7, 18),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    desc(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 18);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }

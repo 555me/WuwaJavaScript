@@ -1,13 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PinballAvgUtils = void 0;
+});
+exports.PinballAvgUtils = void 0;
 const PinballPlotDefine_1 = require("./PinballPlotDefine");
-class PinballAvgUtils {
-    static GetSpineAnimation(e, t) {
-        switch (e) {
+class PinballAvgUtils
+{
+
+    static GetSpineAnimation(e, t)
+    {
+
+        switch (e)
+        {
+
             case 0:
-                switch (t) {
+                switch (t)
+                {
+
                     case "Idle":
                         return "Idle_Fight_B";
                     case "Victory":
@@ -19,7 +30,9 @@ class PinballAvgUtils {
                 }
                 break;
             case 1:
-                switch (t) {
+                switch (t)
+                {
+
                     case "Idle":
                         return "Idle_Fight";
                     case "Victory":
@@ -40,8 +53,12 @@ class PinballAvgUtils {
         }
         return "Idle_Fight_B"
     }
-    static GetSpineAnimationAkEvent(e) {
-        switch (e) {
+    static GetSpineAnimationAkEvent(e)
+    {
+
+        switch (e)
+        {
+
             case "victor_B":
             case "victor":
                 return "play_ui_catapultstory_avg_role_win";
@@ -59,7 +76,9 @@ class PinballAvgUtils {
                 return ""
         }
     }
-    static GetMoveAkEvent(e) {
+    static GetMoveAkEvent(e)
+    {
+
         return e < PinballPlotDefine_1.PINBALL_PLOT_AVG_CHARACTER_QUICK_MOVE_MIN_SPEED ? "play_ui_catapultstory_avg_role_move_slow" : "play_ui_catapultstory_avg_role_move_fast"
     }
 }

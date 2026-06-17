@@ -1,193 +1,298 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.EntrustRole = void 0;
+});
+exports.EntrustRole = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class EntrustRole {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class EntrustRole
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Icon() {
+    get Icon()
+    {
+
         return this.icon()
     }
-    get HeadIcon() {
+    get HeadIcon()
+    {
+
         return this.headicon()
     }
-    get SmallHeadIcon() {
+    get SmallHeadIcon()
+    {
+
         return this.smallheadicon()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get UnLockCondition() {
+    get UnLockCondition()
+    {
+
         return this.unlockcondition()
     }
-    get JumpType() {
+    get JumpType()
+    {
+
         return this.jumptype()
     }
-    get JumpParam() {
+    get JumpParam()
+    {
+
         return this.jumpparam()
     }
-    get ExPropertyCurve() {
+    get ExPropertyCurve()
+    {
+
         return this.expropertycurve()
     }
-    get Type() {
+    get Type()
+    {
+
         return this.type()
     }
-    get MapSortId() {
+    get MapSortId()
+    {
+
         return this.mapsortid()
     }
-    get FailDialog() {
+    get FailDialog()
+    {
+
         return this.faildialog()
     }
-    get SuccessDialog() {
+    get SuccessDialog()
+    {
+
         return this.successdialog()
     }
-    get InvestDialog() {
+    get InvestDialog()
+    {
+
         return this.investdialog()
     }
-    get InvestSuccessDialog() {
+    get InvestSuccessDialog()
+    {
+
         return this.investsuccessdialog()
     }
-    get InvestFailDialog() {
+    get InvestFailDialog()
+    {
+
         return this.investfaildialog()
     }
-    get JoinDialog() {
+    get JoinDialog()
+    {
+
         return this.joindialog()
     }
-    get BuildSuccessDialog() {
+    get BuildSuccessDialog()
+    {
+
         return this.buildsuccessdialog()
     }
-    get SpineAtlas() {
+    get SpineAtlas()
+    {
+
         return this.spineatlas()
     }
-    get SpineSkeletonData() {
+    get SpineSkeletonData()
+    {
+
         return this.spineskeletondata()
     }
-    get SmallSpineAtlas() {
+    get SmallSpineAtlas()
+    {
+
         return this.smallspineatlas()
     }
-    get SmallSpineSkeletonData() {
+    get SmallSpineSkeletonData()
+    {
+
         return this.smallspineskeletondata()
     }
-    get Portrait() {
+    get Portrait()
+    {
+
         return this.portrait()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsEntrustRole(t, s) {
+    static getRootAsEntrustRole(t, s)
+    {
+
         return (s || new EntrustRole).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    icon(t) {
-        var s = this.J7.__offset(this.z7, 6),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    icon(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 6);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    headicon(t) {
-        var s = this.J7.__offset(this.z7, 8),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    headicon(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 8);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    smallheadicon(t) {
-        var s = this.J7.__offset(this.z7, 10),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    smallheadicon(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 10);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    name(t) {
-        var s = this.J7.__offset(this.z7, 12),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    name(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 12);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    unlockcondition() {
+    unlockcondition()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    jumptype() {
+    jumptype()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    jumpparam() {
+    jumpparam()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    expropertycurve() {
+    expropertycurve()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    type() {
+    type()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mapsortid() {
+    mapsortid()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    faildialog(t) {
-        var s = this.J7.__offset(this.z7, 26),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    faildialog(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 26);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    successdialog(t) {
-        var s = this.J7.__offset(this.z7, 28),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    successdialog(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 28);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    investdialog(t) {
-        var s = this.J7.__offset(this.z7, 30),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    investdialog(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 30);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    investsuccessdialog(t) {
-        var s = this.J7.__offset(this.z7, 32),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    investsuccessdialog(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 32);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    investfaildialog(t) {
-        var s = this.J7.__offset(this.z7, 34),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    investfaildialog(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 34);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    joindialog(t) {
-        var s = this.J7.__offset(this.z7, 36),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    joindialog(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 36);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    buildsuccessdialog(t) {
-        var s = this.J7.__offset(this.z7, 38),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    buildsuccessdialog(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 38);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    spineatlas(t) {
-        var s = this.J7.__offset(this.z7, 40),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    spineatlas(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 40);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    spineskeletondata(t) {
-        var s = this.J7.__offset(this.z7, 42),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    spineskeletondata(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 42);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    smallspineatlas(t) {
-        var s = this.J7.__offset(this.z7, 44),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    smallspineatlas(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 44);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    smallspineskeletondata(t) {
-        var s = this.J7.__offset(this.z7, 46),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    smallspineskeletondata(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 46);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    portrait(t) {
-        var s = this.J7.__offset(this.z7, 48),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    portrait(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 48);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }

@@ -1,96 +1,153 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SurvivorsCombo = void 0;
+});
+exports.SurvivorsCombo = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class SurvivorsCombo {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class SurvivorsCombo
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ComboNum() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.combonumLength(), this.combonum, this)
+    get ComboNum()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.combonumLength(); this.combonum, this)
     }
-    get ComboDuration() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.combodurationLength(), this.comboduration, this)
+    get ComboDuration()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.combodurationLength(); this.comboduration, this)
     }
-    get PlayerBuffIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.playerbuffidsLength(), this.playerbuffids, this)
+    get PlayerBuffIds()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.playerbuffidsLength(); this.playerbuffids, this)
     }
-    get WeaponBuffIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.weaponbuffidsLength(), this.weaponbuffids, this)
+    get WeaponBuffIds()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.weaponbuffidsLength(); this.weaponbuffids, this)
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsSurvivorsCombo(t, s) {
+    static getRootAsSurvivorsCombo(t, s)
+    {
+
         return (s || new SurvivorsCombo).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetCombonumAt(t) {
+    GetCombonumAt(t)
+    {
+
         return this.combonum(t)
     }
-    combonum(t) {
+    combonum(t)
+    {
+
         var s = this.J7.__offset(this.z7, 6);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    combonumLength() {
+    combonumLength()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    combonumArray() {
+    combonumArray()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetCombodurationAt(t) {
+    GetCombodurationAt(t)
+    {
+
         return this.comboduration(t)
     }
-    comboduration(t) {
+    comboduration(t)
+    {
+
         var s = this.J7.__offset(this.z7, 8);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    combodurationLength() {
+    combodurationLength()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    combodurationArray() {
+    combodurationArray()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetPlayerbuffidsAt(t) {
+    GetPlayerbuffidsAt(t)
+    {
+
         return this.playerbuffids(t)
     }
-    playerbuffids(t) {
+    playerbuffids(t)
+    {
+
         var s = this.J7.__offset(this.z7, 10);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    playerbuffidsLength() {
+    playerbuffidsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    playerbuffidsArray() {
+    playerbuffidsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetWeaponbuffidsAt(t) {
+    GetWeaponbuffidsAt(t)
+    {
+
         return this.weaponbuffids(t)
     }
-    weaponbuffids(t) {
+    weaponbuffids(t)
+    {
+
         var s = this.J7.__offset(this.z7, 12);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    weaponbuffidsLength() {
+    weaponbuffidsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    weaponbuffidsArray() {
+    weaponbuffidsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.SurvivorsCombo = SurvivorsCombo;

@@ -1,15 +1,27 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FloroRanchAudioData = void 0;
-class FloroRanchAudioData {
-    constructor(t) {
-        this.Lo = void 0, this.Lo = t
+});
+exports.FloroRanchAudioData = void 0;
+class FloroRanchAudioData
+{
+
+    constructor(t)
+    {
+
+        this.Lo = void 0;
+        this.Lo = t
     }
-    GetAudioText() {
+    GetAudioText()
+    {
+
         return this.Lo.Text
     }
-    GetAudioEvent() {
+    GetAudioEvent()
+    {
+
         return this.Lo.AudioEvent
     }
 }

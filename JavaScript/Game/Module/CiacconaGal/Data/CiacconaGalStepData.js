@@ -1,61 +1,101 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CiacconaGalStepData = void 0;
-const PublicUtil_1 = require("../../../Common/PublicUtil"),
-    ModelManager_1 = require("../../../Manager/ModelManager");
-class CiacconaGalStepData {
-    constructor(t) {
-        this.Lo = t, this.Zbc = 0
+});
+exports.CiacconaGalStepData = void 0;
+const PublicUtil_1 = require("../../../Common/PublicUtil");
+ModelManager_1 = require("../../../Manager/ModelManager");
+class CiacconaGalStepData
+{
+
+    constructor(t)
+    {
+
+        this.Lo = t;
+        this.Zbc = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.Lo.Id
     }
-    get Type() {
+    get Type()
+    {
+
         return this.Lo.Type
     }
-    get TalkTid() {
+    get TalkTid()
+    {
+
         return this.Lo.Content
     }
-    get Content() {
+    get Content()
+    {
+
         var t = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(this.Lo.Content);
         return ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Replace(t)
     }
-    get ImagePath() {
+    get ImagePath()
+    {
+
         var t;
         return this.Lo.ImageMale ? !this.Lo.ImageFemale || 1 === (t = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender()) ? this.Lo.ImageMale : 0 === t ? this.Lo.ImageFemale : "" : this.Lo.ImageFemale
     }
-    get AudioEvent() {
+    get AudioEvent()
+    {
+
         return this.Lo.Audio
     }
-    get MusicState() {
+    get MusicState()
+    {
+
         return this.Lo.MusicState
     }
-    get AnimPath() {
+    get AnimPath()
+    {
+
         return this.Lo.Anim
     }
-    get TriggerSubEndingId() {
+    get TriggerSubEndingId()
+    {
+
         return this.Lo.TriggerSubEnding
     }
-    get ChoiceIds() {
+    get ChoiceIds()
+    {
+
         return this.Lo.Choices
     }
-    get NextStepId() {
+    get NextStepId()
+    {
+
         return this.Lo.Id + 1
     }
-    get SubEndingId() {
+    get SubEndingId()
+    {
+
         return this.Lo.TriggerSubEnding
     }
-    get TextAnimDefaultDuration() {
+    get TextAnimDefaultDuration()
+    {
+
         return 3
     }
-    set ChosenId(t) {
+    set ChosenId(t)
+    {
+
         this.Zbc = t
     }
-    get ChosenId() {
+    get ChosenId()
+    {
+
         return this.Zbc
     }
-    get HasText() {
+    get HasText()
+    {
+
         return !!this.Lo.Content
     }
 }

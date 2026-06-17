@@ -1,18 +1,29 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LevelConditionCheckEntityReward = void 0;
-const ModelManager_1 = require("../../Manager/ModelManager"),
-    LevelGeneralBase_1 = require("../LevelGeneralBase");
-class LevelConditionCheckEntityReward extends LevelGeneralBase_1.LevelConditionBase {
-    CheckNew(e, r, a) {
+});
+exports.LevelConditionCheckEntityReward = void 0;
+const ModelManager_1 = require("../../Manager/ModelManager");
+LevelGeneralBase_1 = require("../LevelGeneralBase");
+class LevelConditionCheckEntityReward extends LevelGeneralBase_1.LevelConditionBase
+{
+
+    CheckNew(e, r, a)
+    {
+
         if (!e) return !1;
-        let t = 0,
-            n = void 0;
+        let t = 0;
+        n = void 0;
         if (e.EntityId) n = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e.EntityId);
-        else {
+        else
+        {
+
             if (!a) return !1;
-            switch (a.Type) {
+            switch (a.Type)
+            {
+
                 case 1:
                     t = a?.EntityId || 0;
                     break;

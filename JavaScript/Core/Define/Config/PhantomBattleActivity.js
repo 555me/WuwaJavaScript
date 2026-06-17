@@ -1,386 +1,611 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PhantomBattleActivity = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class PhantomBattleActivity {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.PhantomBattleActivity = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class PhantomBattleActivity
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get TimeQuantumId() {
+    get TimeQuantumId()
+    {
+
         return this.timequantumid()
     }
-    get ShopId() {
+    get ShopId()
+    {
+
         return this.shopid()
     }
-    get ShopItemId() {
+    get ShopItemId()
+    {
+
         return this.shopitemid()
     }
-    get DustItemId() {
+    get DustItemId()
+    {
+
         return this.dustitemid()
     }
-    get ExpItemId() {
+    get ExpItemId()
+    {
+
         return this.expitemid()
     }
-    get Integration() {
+    get Integration()
+    {
+
         return this.integration()
     }
-    get AttackFactor() {
+    get AttackFactor()
+    {
+
         return this.attackfactor()
     }
-    get LifeFactor() {
+    get LifeFactor()
+    {
+
         return this.lifefactor()
     }
-    get CardGroupNeedNum() {
+    get CardGroupNeedNum()
+    {
+
         return this.cardgroupneednum()
     }
-    get CanBattlePhantomNum() {
+    get CanBattlePhantomNum()
+    {
+
         return this.canbattlephantomnum()
     }
-    get BattleSlotNum() {
+    get BattleSlotNum()
+    {
+
         return this.battleslotnum()
     }
-    get FourCostCardCount() {
+    get FourCostCardCount()
+    {
+
         return this.fourcostcardcount()
     }
-    get AreaCardCount() {
+    get AreaCardCount()
+    {
+
         return this.areacardcount()
     }
-    get ItemCardMaxCount() {
+    get ItemCardMaxCount()
+    {
+
         return this.itemcardmaxcount()
     }
-    get NormalCardCount() {
+    get NormalCardCount()
+    {
+
         return this.normalcardcount()
     }
-    get DeckLimit() {
+    get DeckLimit()
+    {
+
         return this.decklimit()
     }
-    get CardMinRequired() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.cardminrequiredLength(), this.cardminrequiredKey, this.cardminrequiredValue, this)
+    get CardMinRequired()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.cardminrequiredLength(); this.cardminrequiredKey; this.cardminrequiredValue, this)
     }
-    cardminrequiredKey(t) {
+    cardminrequiredKey(t)
+    {
+
         return this.cardminrequired(t)?.key()
     }
-    cardminrequiredValue(t) {
+    cardminrequiredValue(t)
+    {
+
         return this.cardminrequired(t)?.value()
     }
-    get CardMaxLimit() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.cardmaxlimitLength(), this.cardmaxlimitKey, this.cardmaxlimitValue, this)
+    get CardMaxLimit()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.cardmaxlimitLength(); this.cardmaxlimitKey; this.cardmaxlimitValue, this)
     }
-    cardmaxlimitKey(t) {
+    cardmaxlimitKey(t)
+    {
+
         return this.cardmaxlimit(t)?.key()
     }
-    cardmaxlimitValue(t) {
+    cardmaxlimitValue(t)
+    {
+
         return this.cardmaxlimit(t)?.value()
     }
-    get GroupNameLimit() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.groupnamelimitLength(), this.groupnamelimit, this)
+    get GroupNameLimit()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.groupnamelimitLength(); this.groupnamelimit, this)
     }
-    get ElementMax() {
+    get ElementMax()
+    {
+
         return this.elementmax()
     }
-    get WeeklyExpLimit() {
+    get WeeklyExpLimit()
+    {
+
         return this.weeklyexplimit()
     }
-    get MaxItemLimit() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.maxitemlimitLength(), this.maxitemlimitKey, this.maxitemlimitValue, this)
+    get MaxItemLimit()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.maxitemlimitLength(); this.maxitemlimitKey; this.maxitemlimitValue, this)
     }
-    maxitemlimitKey(t) {
+    maxitemlimitKey(t)
+    {
+
         return this.maxitemlimit(t)?.key()
     }
-    maxitemlimitValue(t) {
+    maxitemlimitValue(t)
+    {
+
         return this.maxitemlimit(t)?.value()
     }
-    get QuicklyBuild() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.quicklybuildLength(), this.quicklybuild, this)
+    get QuicklyBuild()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.quicklybuildLength(); this.quicklybuild, this)
     }
-    get BadgeGroupEffects() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.badgegroupeffectsLength(), this.badgegroupeffects, this)
+    get BadgeGroupEffects()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.badgegroupeffectsLength(); this.badgegroupeffects, this)
     }
-    get FuncOpenChallenge() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.funcopenchallengeLength(), this.funcopenchallengeKey, this.funcopenchallengeValue, this)
+    get FuncOpenChallenge()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.funcopenchallengeLength(); this.funcopenchallengeKey; this.funcopenchallengeValue, this)
     }
-    funcopenchallengeKey(t) {
+    funcopenchallengeKey(t)
+    {
+
         return this.funcopenchallenge(t)?.key()
     }
-    funcopenchallengeValue(t) {
+    funcopenchallengeValue(t)
+    {
+
         return this.funcopenchallenge(t)?.value()
     }
-    get MainRoleList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.mainrolelistLength(), this.mainrolelist, this)
+    get MainRoleList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.mainrolelistLength(); this.mainrolelist, this)
     }
-    get MainRoleSexChange() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.mainrolesexchangeLength(), this.mainrolesexchangeKey, this.mainrolesexchangeValue, this)
+    get MainRoleSexChange()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.mainrolesexchangeLength(); this.mainrolesexchangeKey; this.mainrolesexchangeValue, this)
     }
-    mainrolesexchangeKey(t) {
+    mainrolesexchangeKey(t)
+    {
+
         return this.mainrolesexchange(t)?.key()
     }
-    mainrolesexchangeValue(t) {
+    mainrolesexchangeValue(t)
+    {
+
         return this.mainrolesexchange(t)?.value()
     }
-    get CopyUidPlayer() {
+    get CopyUidPlayer()
+    {
+
         return this.copyuidplayer()
     }
-    get CopyUidNpc() {
+    get CopyUidNpc()
+    {
+
         return this.copyuidnpc()
     }
-    get CopyUidDifference() {
+    get CopyUidDifference()
+    {
+
         return this.copyuiddifference()
     }
-    get SlotLongPressTime() {
+    get SlotLongPressTime()
+    {
+
         return this.slotlongpresstime()
     }
-    get SlotLongPressStartTime() {
+    get SlotLongPressStartTime()
+    {
+
         return this.slotlongpressstarttime()
     }
-    get SlotLongPressEndTime() {
+    get SlotLongPressEndTime()
+    {
+
         return this.slotlongpressendtime()
     }
-    get RewardItemId() {
+    get RewardItemId()
+    {
+
         return this.rewarditemid()
     }
-    get RecommendQuestId() {
+    get RecommendQuestId()
+    {
+
         return this.recommendquestid()
     }
-    get RecommendQuestTips() {
+    get RecommendQuestTips()
+    {
+
         return this.recommendquesttips()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsPhantomBattleActivity(t, i) {
+    static getRootAsPhantomBattleActivity(t, i)
+    {
+
         return (i || new PhantomBattleActivity).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    timequantumid() {
+    timequantumid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    shopid() {
+    shopid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    shopitemid() {
+    shopitemid()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dustitemid() {
+    dustitemid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    expitemid() {
+    expitemid()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    integration() {
+    integration()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    attackfactor() {
+    attackfactor()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    lifefactor() {
+    lifefactor()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    cardgroupneednum() {
+    cardgroupneednum()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    canbattlephantomnum() {
+    canbattlephantomnum()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    battleslotnum() {
+    battleslotnum()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    fourcostcardcount() {
+    fourcostcardcount()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    areacardcount() {
+    areacardcount()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    itemcardmaxcount() {
+    itemcardmaxcount()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    normalcardcount() {
+    normalcardcount()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    decklimit() {
+    decklimit()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetCardminrequiredAt(t, i) {
+    GetCardminrequiredAt(t, i)
+    {
+
         return this.cardminrequired(t)
     }
-    cardminrequired(t, i) {
+    cardminrequired(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 38);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    cardminrequiredLength() {
+    cardminrequiredLength()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetCardmaxlimitAt(t, i) {
+    GetCardmaxlimitAt(t, i)
+    {
+
         return this.cardmaxlimit(t)
     }
-    cardmaxlimit(t, i) {
+    cardmaxlimit(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 40);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    cardmaxlimitLength() {
+    cardmaxlimitLength()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetGroupnamelimitAt(t) {
+    GetGroupnamelimitAt(t)
+    {
+
         return this.groupnamelimit(t)
     }
-    groupnamelimit(t) {
+    groupnamelimit(t)
+    {
+
         var i = this.J7.__offset(this.z7, 42);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    groupnamelimitLength() {
+    groupnamelimitLength()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    groupnamelimitArray() {
+    groupnamelimitArray()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    elementmax() {
+    elementmax()
+    {
+
         var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    weeklyexplimit() {
+    weeklyexplimit()
+    {
+
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetMaxitemlimitAt(t, i) {
+    GetMaxitemlimitAt(t, i)
+    {
+
         return this.maxitemlimit(t)
     }
-    maxitemlimit(t, i) {
+    maxitemlimit(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 48);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    maxitemlimitLength() {
+    maxitemlimitLength()
+    {
+
         var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetQuicklybuildAt(t) {
+    GetQuicklybuildAt(t)
+    {
+
         return this.quicklybuild(t)
     }
-    quicklybuild(t) {
+    quicklybuild(t)
+    {
+
         var i = this.J7.__offset(this.z7, 50);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    quicklybuildLength() {
+    quicklybuildLength()
+    {
+
         var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    quicklybuildArray() {
+    quicklybuildArray()
+    {
+
         var t = this.J7.__offset(this.z7, 50);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetBadgegroupeffectsAt(t) {
+    GetBadgegroupeffectsAt(t)
+    {
+
         return this.badgegroupeffects(t)
     }
-    badgegroupeffects(t) {
+    badgegroupeffects(t)
+    {
+
         var i = this.J7.__offset(this.z7, 52);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    badgegroupeffectsLength() {
+    badgegroupeffectsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    badgegroupeffectsArray() {
+    badgegroupeffectsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 52);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFuncopenchallengeAt(t, i) {
+    GetFuncopenchallengeAt(t, i)
+    {
+
         return this.funcopenchallenge(t)
     }
-    funcopenchallenge(t, i) {
+    funcopenchallenge(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 54);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    funcopenchallengeLength() {
+    funcopenchallengeLength()
+    {
+
         var t = this.J7.__offset(this.z7, 54);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetMainrolelistAt(t) {
+    GetMainrolelistAt(t)
+    {
+
         return this.mainrolelist(t)
     }
-    mainrolelist(t) {
+    mainrolelist(t)
+    {
+
         var i = this.J7.__offset(this.z7, 56);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    mainrolelistLength() {
+    mainrolelistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 56);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    mainrolelistArray() {
+    mainrolelistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 56);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetMainrolesexchangeAt(t, i) {
+    GetMainrolesexchangeAt(t, i)
+    {
+
         return this.mainrolesexchange(t)
     }
-    mainrolesexchange(t, i) {
+    mainrolesexchange(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 58);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    mainrolesexchangeLength() {
+    mainrolesexchangeLength()
+    {
+
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    copyuidplayer() {
+    copyuidplayer()
+    {
+
         var t = this.J7.__offset(this.z7, 60);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    copyuidnpc() {
+    copyuidnpc()
+    {
+
         var t = this.J7.__offset(this.z7, 62);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    copyuiddifference() {
+    copyuiddifference()
+    {
+
         var t = this.J7.__offset(this.z7, 64);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    slotlongpresstime() {
+    slotlongpresstime()
+    {
+
         var t = this.J7.__offset(this.z7, 66);
         return t ? this.J7.readInt32(this.z7 + t) : 1e3
     }
-    slotlongpressstarttime() {
+    slotlongpressstarttime()
+    {
+
         var t = this.J7.__offset(this.z7, 68);
         return t ? this.J7.readInt32(this.z7 + t) : 250
     }
-    slotlongpressendtime() {
+    slotlongpressendtime()
+    {
+
         var t = this.J7.__offset(this.z7, 70);
         return t ? this.J7.readInt32(this.z7 + t) : 750
     }
-    rewarditemid() {
+    rewarditemid()
+    {
+
         var t = this.J7.__offset(this.z7, 72);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    recommendquestid() {
+    recommendquestid()
+    {
+
         var t = this.J7.__offset(this.z7, 74);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    recommendquesttips(t) {
-        var i = this.J7.__offset(this.z7, 76),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    recommendquesttips(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 76);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }

@@ -1,57 +1,85 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FloroRanchDayProgressItem = void 0;
-const UE = require("ue"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
-    LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
-    GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract"),
-    GenericLayout_1 = require("../../../Util/Layout/GenericLayout"),
-    LguiUtil_1 = require("../../../Util/LguiUtil");
-class FloroRanchDayProgressItem extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.Tot = void 0, this.l_u = () => {
+});
+exports.FloroRanchDayProgressItem = void 0;
+const UE = require("ue");
+UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
+GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
+GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
+LguiUtil_1 = require("../../../Util/LguiUtil");
+class FloroRanchDayProgressItem extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Tot = void 0;
+        this.l_u = () =>
+        {
+
             return new PointItem
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIText],
-            [1, UE.UISprite],
-            [2, UE.UIHorizontalLayout],
-            [3, UE.UIItem]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UISprite], [2, UE.UIHorizontalLayout], [3, UE.UIItem]]
     }
-    OnStart() {
-        this.Tot = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.l_u, this.GetItem(3).GetOwner())
+    OnStart()
+    {
+
+        this.Tot = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.l_u; this.GetItem(3).GetOwner())
     }
-    RefreshDay(t, s) {
+    RefreshDay(t, s)
+    {
+
         var i = [];
-        for (let e = 1; e <= s; e++) i.push({
+        for (let e = 1; e <= s; e++) i.push(
+        {
+
             DayIndex: e,
             IsPassed: e < s - t + 1
         });
-        this.Tot?.RefreshByData(i, () => {
+        this.Tot?.RefreshByData(i, () =>
+        {
+
             var e = 100 / (s - 1) * (t - 1) / 100;
             this.GetSprite(1)?.SetFillAmount(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Farm_DayLast", t)
         })
     }
 }
 exports.FloroRanchDayProgressItem = FloroRanchDayProgressItem;
-class PointItem extends GridProxyAbstract_1.GridProxyAbstract {
-    constructor() {
-        super(...arguments), this.SPe = void 0, this.cju = !1
+class PointItem extends GridProxyAbstract_1.GridProxyAbstract
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.SPe = void 0;
+        this.cju = !1
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UISprite]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UISprite]]
     }
-    Refresh(e, t, s) {
-        this.GetSprite(0)?.SetUIActive(!e.IsPassed), !this.cju && e.IsPassed && this.ShowPassAnim(), this.cju = e.IsPassed
+    Refresh(e, t, s)
+    {
+
+        this.GetSprite(0)?.SetUIActive(!e.IsPassed), !this.cju && e.IsPassed && this.ShowPassAnim();
+        this.cju = e.IsPassed
     }
-    ShowPassAnim() {
-        this.SPe || (this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())), this.SPe.PlayLevelSequenceByName("DayGone")
+    ShowPassAnim()
+    {
+
+        this.SPe || (this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()));
+        this.SPe.PlayLevelSequenceByName("DayGone")
     }
 }
 //# sourceMappingURL=FloroRanchDayProgressItem.js.map

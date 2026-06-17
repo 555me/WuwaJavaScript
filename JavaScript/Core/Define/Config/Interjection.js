@@ -1,45 +1,74 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.Interjection = void 0;
+});
+exports.Interjection = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class Interjection {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class Interjection
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get TimberId() {
+    get TimberId()
+    {
+
         return this.timberid()
     }
-    get UniversalToneId() {
+    get UniversalToneId()
+    {
+
         return this.universaltoneid()
     }
-    get AkEvent() {
+    get AkEvent()
+    {
+
         return this.akevent()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsInterjection(t, e) {
+    static getRootAsInterjection(t, e)
+    {
+
         return (e || new Interjection).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    timberid() {
+    timberid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    universaltoneid() {
+    universaltoneid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    akevent(t) {
-        var e = this.J7.__offset(this.z7, 10),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    akevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 10);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
 }

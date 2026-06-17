@@ -1,63 +1,90 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.AutoPilotMobileView = void 0;
-const UE = require("ue"),
-    ConfigManager_1 = require("../../Manager/ConfigManager"),
-    ControllerHolder_1 = require("../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine"),
-    AutoPilotView_1 = require("./AutoPilotView");
-class AutoPilotMobileView extends AutoPilotView_1.AutoPilotView {
-    constructor() {
-        super(...arguments), this.Yxf = void 0, this.nRf = !0, this.Cke = e => {
+});
+exports.AutoPilotMobileView = void 0;
+const UE = require("ue");
+ConfigManager_1 = require("../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../Manager/ControllerHolder");
+ModelManager_1 = require("../../Manager/ModelManager");
+ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine");
+AutoPilotView_1 = require("./AutoPilotView");
+class AutoPilotMobileView extends AutoPilotView_1.AutoPilotView
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Yxf = void 0;
+        this.nRf = !0;
+        this.Cke = e =>
+        {
+
             this.nRf = !e
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIButtonComponent],
-            [1, UE.UIButtonComponent],
-            [2, UE.UIButtonComponent],
-            [3, UE.UITexture],
-            [4, UE.UIButtonComponent],
-            [5, UE.UISpriteTransition],
-            [6, UE.UIButtonComponent],
-            [7, UE.UIItem],
-            [8, UE.UITexture]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UITexture], [4, UE.UIButtonComponent], [5, UE.UISpriteTransition], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UITexture]]
     }
-    GetSkipBtnCompId() {
+    GetSkipBtnCompId()
+    {
+
         return 0
     }
-    GetRideShareBtnCompId() {
+    GetRideShareBtnCompId()
+    {
+
         return 6
     }
-    GetExitBtnCompId() {
+    GetExitBtnCompId()
+    {
+
         return 1
     }
-    GetPhotoBtnCompId() {
+    GetPhotoBtnCompId()
+    {
+
         return 4
     }
-    GetMovieBtnCompId() {
+    GetMovieBtnCompId()
+    {
+
         return 2
     }
-    GetMovieBtnProgressCompId() {
+    GetMovieBtnProgressCompId()
+    {
+
         return 3
     }
-    InitUi() {
-        super.InitUi(), this.Wkf()
+    InitUi()
+    {
+
+        super.InitUi();
+        this.Wkf()
     }
-    HandleClickSkipBtn() {
+    HandleClickSkipBtn()
+    {
+
         var e;
-        ModelManager_1.ModelManager.AutoPilotModel?.IsSkipConfirmBoxShow ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(180)).HasToggle = !0, e.ToggleText = ConfigManager_1.ConfigManager.TextConfig.GetTextById("PlotSkipConfirmToggle"), e.SetToggleFunction(this.Cke), e.FunctionMap.set(2, () => {
+        ModelManager_1.ModelManager.AutoPilotModel?.IsSkipConfirmBoxShow ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(180)).HasToggle = !0; e.ToggleText = ConfigManager_1.ConfigManager.TextConfig.GetTextById("PlotSkipConfirmToggle"); e.SetToggleFunction(this.Cke), e.FunctionMap.set(2, () =>
+        {
+
             ModelManager_1.ModelManager.AutoPilotModel.IsSkipConfirmBoxShow = this.nRf, ControllerHolder_1.ControllerHolder.AutoPilotController.SkipToTarget()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : ControllerHolder_1.ControllerHolder.AutoPilotController.SkipToTarget()
     }
-    Wkf() {
+    Wkf()
+    {
+
         this.Yxf = this.GetTexture(8)
     }
-    UpdateRideShareProgress(e) {
+    UpdateRideShareProgress(e)
+    {
+
         this.Yxf?.SetFillAmount(e)
     }
 }

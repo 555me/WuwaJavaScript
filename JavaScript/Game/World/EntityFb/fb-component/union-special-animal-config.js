@@ -1,12 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionSpecialAnimalConfig = exports.unionToUnionSpecialAnimalConfig = exports.UnionSpecialAnimalConfig = void 0;
+});
+exports.unionListToUnionSpecialAnimalConfig = exports.unionToUnionSpecialAnimalConfig = exports.UnionSpecialAnimalConfig = void 0;
 const collect_animal_config_js_1 = require("../fb-component/collect-animal-config.js");
 var UnionSpecialAnimalConfig;
 
-function unionToUnionSpecialAnimalConfig(n, i) {
-    switch (UnionSpecialAnimalConfig[n]) {
+function unionToUnionSpecialAnimalConfig(n, i)
+{
+
+    switch (UnionSpecialAnimalConfig[n])
+    {
+
         case "NONE":
             return;
         case "CollectAnimalConfig":
@@ -16,8 +23,12 @@ function unionToUnionSpecialAnimalConfig(n, i) {
     }
 }
 
-function unionListToUnionSpecialAnimalConfig(n, i, o) {
-    switch (UnionSpecialAnimalConfig[n]) {
+function unionListToUnionSpecialAnimalConfig(n, i, o)
+{
+
+    switch (UnionSpecialAnimalConfig[n])
+    {
+
         case "NONE":
             return;
         case "CollectAnimalConfig":
@@ -25,7 +36,12 @@ function unionListToUnionSpecialAnimalConfig(n, i, o) {
         default:
             return
     }
-}! function(n) {
-    n[n.NONE = 0] = "NONE", n[n.CollectAnimalConfig = 1] = "CollectAnimalConfig"
-}(UnionSpecialAnimalConfig = exports.UnionSpecialAnimalConfig || (exports.UnionSpecialAnimalConfig = {})), exports.unionToUnionSpecialAnimalConfig = unionToUnionSpecialAnimalConfig, exports.unionListToUnionSpecialAnimalConfig = unionListToUnionSpecialAnimalConfig;
+}! function (n)
+{
+
+    n[n.NONE = 0] = "NONE";
+    n[n.CollectAnimalConfig = 1] = "CollectAnimalConfig"
+}(UnionSpecialAnimalConfig = exports.UnionSpecialAnimalConfig || (exports.UnionSpecialAnimalConfig = {}));
+exports.unionToUnionSpecialAnimalConfig = unionToUnionSpecialAnimalConfig;
+exports.unionListToUnionSpecialAnimalConfig = unionListToUnionSpecialAnimalConfig;
 //# sourceMappingURL=union-special-animal-config.js.map

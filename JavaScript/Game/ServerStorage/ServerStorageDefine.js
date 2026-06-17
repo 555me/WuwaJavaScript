@@ -1,17 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.serverStorageEntryRegistry = exports.SERVER_STORAGE_SAVE_DELAY = void 0;
-const Protocol_1 = require("../../Core/Define/Net/Protocol"),
-    ServerStorageBoolean_1 = require("./Container/ServerStorageBoolean"),
-    ServerStorageLong_1 = require("./Container/ServerStorageLong"),
-    ServerStorageMap_1 = require("./Container/ServerStorageMap"),
-    ServerStorageMapMap_1 = require("./Container/ServerStorageMapMap"),
-    ServerStorageNumber_1 = require("./Container/ServerStorageNumber"),
-    ServerStorageSet_1 = require("./Container/ServerStorageSet"),
-    ServerStorageString_1 = require("./Container/ServerStorageString");
-exports.SERVER_STORAGE_SAVE_DELAY = 3e3, exports.serverStorageEntryRegistry = {
-    [Protocol_1.Aki.Protocol.Wjg.Proto_Default]: ServerStorageBoolean_1.ServerStorageBoolean,
+});
+exports.serverStorageEntryRegistry = exports.SERVER_STORAGE_SAVE_DELAY = void 0;
+const Protocol_1 = require("../../Core/Define/Net/Protocol");
+ServerStorageBoolean_1 = require("./Container/ServerStorageBoolean");
+ServerStorageLong_1 = require("./Container/ServerStorageLong");
+ServerStorageMap_1 = require("./Container/ServerStorageMap");
+ServerStorageMapMap_1 = require("./Container/ServerStorageMapMap");
+ServerStorageNumber_1 = require("./Container/ServerStorageNumber");
+ServerStorageSet_1 = require("./Container/ServerStorageSet");
+ServerStorageString_1 = require("./Container/ServerStorageString");
+exports.SERVER_STORAGE_SAVE_DELAY = 3e3;
+exports.serverStorageEntryRegistry = {
+
+[Protocol_1.Aki.Protocol.Wjg.Proto_Default]: ServerStorageBoolean_1.ServerStorageBoolean,
     [Protocol_1.Aki.Protocol.Wjg.XU1]: ServerStorageMapMap_1.ServerStorageMapMap,
     [Protocol_1.Aki.Protocol.Wjg.Proto_VisionSkin]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_LoopTowerIsClickSeason]: ServerStorageNumber_1.ServerStorageNumber,

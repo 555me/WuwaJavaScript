@@ -1,44 +1,75 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.AttributeItemData = void 0;
-const ModelManager_1 = require("../../../Manager/ModelManager"),
-    ItemDataBase_1 = require("./ItemDataBase"),
-    ATTRIBUTE_ITEM_DEFAULT_COUNT = 1;
-class AttributeItemData extends ItemDataBase_1.ItemDataBase {
-    constructor(t, e, r, a) {
-        super(t, ATTRIBUTE_ITEM_DEFAULT_COUNT, a), this.UniqueId = e, this.Smi = r
+});
+exports.AttributeItemData = void 0;
+const ModelManager_1 = require("../../../Manager/ModelManager");
+ItemDataBase_1 = require("./ItemDataBase");
+ATTRIBUTE_ITEM_DEFAULT_COUNT = 1;
+class AttributeItemData extends ItemDataBase_1.ItemDataBase
+{
+
+    constructor(t, e, r, a)
+    {
+
+        super(t, ATTRIBUTE_ITEM_DEFAULT_COUNT, a);
+        this.UniqueId = e;
+        this.Smi = r
     }
-    GetUniqueId() {
+    GetUniqueId()
+    {
+
         return this.UniqueId
     }
-    SetFunctionValue(t) {
-        this.Smi = t, this.OnSetFunctionValue(t)
+    SetFunctionValue(t)
+    {
+
+        this.Smi = t;
+        this.OnSetFunctionValue(t)
     }
-    OnSetFunctionValue(t) {}
-    IsFunctionValue(t) {
+    OnSetFunctionValue(t)
+    {}
+    IsFunctionValue(t)
+    {
+
         return 0 < (this.Smi & 1 << t)
     }
-    GetIsLock() {
+    GetIsLock()
+    {
+
         return this.IsFunctionValue(0)
     }
-    GetIsDeprecated() {
+    GetIsDeprecated()
+    {
+
         return this.IsFunctionValue(1)
     }
-    GetFunctionValueType() {
+    GetFunctionValueType()
+    {
+
         return this.Smi
     }
-    GetDefaultDownText() {
+    GetDefaultDownText()
+    {
+
         return ""
     }
-    GetUseCountLimit() {
+    GetUseCountLimit()
+    {
+
         return 1
     }
-    HasRedDot() {
+    HasRedDot()
+    {
+
         var t = this.GetUniqueId();
         return ModelManager_1.ModelManager.InventoryModel.IsAttributeItemHasRedDot(t)
     }
-    IsValid() {
+    IsValid()
+    {
+
         return !0
     }
 }

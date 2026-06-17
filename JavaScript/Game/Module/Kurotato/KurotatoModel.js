@@ -1,137 +1,246 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.KurotatoModel = void 0;
-const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
-    EventDefine_1 = require("../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../Common/Event/EventSystem"),
-    ConfigManager_1 = require("../../Manager/ConfigManager"),
-    KurotatoBattleData_1 = require("./Data/KurotatoBattleData");
-class KurotatoModel extends ModelBase_1.ModelBase {
-    constructor() {
-        super(...arguments), this.RcC = -1, this.yxd = 0, this.nbp = 0, this.BattleData = KurotatoBattleData_1.KurotatoBattleData.Create(), this.bcC = 0, this.LcC = !1, this.wcC = [], this.PcC = 0, this.AcC = 0, this.DcC = 0, this.UcC = 0, this.TAu = [], this.xcC = new Map, this.BcC = [], this.kcC = 0, this.dFe = 10001, this.Lyp = void 0
+});
+exports.KurotatoModel = void 0;
+const ModelBase_1 = require("../../../Core/Framework/ModelBase");
+EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
+ConfigManager_1 = require("../../Manager/ConfigManager");
+KurotatoBattleData_1 = require("./Data/KurotatoBattleData");
+class KurotatoModel extends ModelBase_1.ModelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.RcC = -1;
+        this.yxd = 0;
+        this.nbp = 0;
+        this.BattleData = KurotatoBattleData_1.KurotatoBattleData.Create();
+        this.bcC = 0;
+        this.LcC = !1;
+        this.wcC = [];
+        this.PcC = 0;
+        this.AcC = 0;
+        this.DcC = 0;
+        this.UcC = 0;
+        this.TAu = [];
+        this.xcC = new Map;
+        this.BcC = [];
+        this.kcC = 0;
+        this.dFe = 10001;
+        this.Lyp = void 0
     }
-    SetStepData(t) {
-        switch (t._wd && (this.RcC = 0), t.fJg && (this.RcC = 1), t.gJg && (this.RcC = 2), t.CJg && (this.RcC = 3), t.pJg && (this.RcC = 4), this.RcC) {
+    SetStepData(t)
+    {
+
+        switch (t._wd && (this.RcC = 0), t.fJg && (this.RcC = 1), t.gJg && (this.RcC = 2), t.CJg && (this.RcC = 3), t.pJg && (this.RcC = 4); this.RcC)
+        {
+
             case 0:
-                this.bcC = t._wd.SJg, this.nbp = this.BattleData.GetRoleLevel();
+                this.bcC = t._wd.SJg;
+                this.nbp = this.BattleData.GetRoleLevel();
                 break;
             case 1:
                 break;
             case 2:
                 this.LcC = t.gJg.TJg
         }
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnStepChanged, this.RcC)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnStepChanged; this.RcC)
     }
-    GetStep() {
+    GetStep()
+    {
+
         return this.RcC
     }
-    SetCurLevelId(t) {
+    SetCurLevelId(t)
+    {
+
         this.yxd = t
     }
-    GetCurLevelId() {
+    GetCurLevelId()
+    {
+
         return this.yxd
     }
-    SetCurWaveStartLevel(t) {
+    SetCurWaveStartLevel(t)
+    {
+
         this.nbp = t
     }
-    GetCurWaveStartLevel() {
+    GetCurWaveStartLevel()
+    {
+
         return this.nbp
     }
-    GetIsEndlessWave() {
+    GetIsEndlessWave()
+    {
+
         return 2 === this.BattleData.GetBatchType()
     }
-    get CurWaveNum() {
+    get CurWaveNum()
+    {
+
         return this.BattleData.GetBatch()
     }
-    GetWaveDuration() {
+    GetWaveDuration()
+    {
+
         return this.bcC
     }
-    GetHasEndlessModeSelection() {
+    GetHasEndlessModeSelection()
+    {
+
         return this.LcC
     }
-    GetRefreshCost() {
+    GetRefreshCost()
+    {
+
         return this.kcC
     }
-    GetRoleId() {
+    GetRoleId()
+    {
+
         return this.dFe
     }
-    GetUpgradeRewardData() {
+    GetUpgradeRewardData()
+    {
+
         return this.wcC
     }
-    GetChestItemId() {
+    GetChestItemId()
+    {
+
         return this.PcC
     }
-    GetChestSoldPrice() {
+    GetChestSoldPrice()
+    {
+
         return this.AcC
     }
-    GetChestRewardIndex() {
+    GetChestRewardIndex()
+    {
+
         return this.DcC
     }
-    GetChestRewardCount() {
+    GetChestRewardCount()
+    {
+
         return this.UcC
     }
-    GetShopData() {
+    GetShopData()
+    {
+
         return this.TAu
     }
-    GetHoldItemData() {
-        return [...this.xcC.keys()].map(t => ({
+    GetHoldItemData()
+    {
+
+        return [...this.xcC.keys()].map(t => (
+        {
+
             ItemId: t,
             Count: this.xcC.get(t)
         })).filter(t => 0 < t.Count)
     }
-    GetHoldItemCount(t) {
+    GetHoldItemCount(t)
+    {
+
         return this.xcC.get(t) ?? 0
     }
-    GetHoldWeaponData() {
+    GetHoldWeaponData()
+    {
+
         return this.BcC
     }
-    GetWeaponDataByIncId(e) {
+    GetWeaponDataByIncId(e)
+    {
+
         return this.BcC.find(t => t.IncId === e)
     }
-    GetWeaponBuildLevelByBuildId(s) {
+    GetWeaponBuildLevelByBuildId(s)
+    {
+
         const i = ConfigManager_1.ConfigManager.KurotatoConfig;
-        return this.BcC.reduce((t, e) => {
+        return this.BcC.reduce((t, e) =>
+        {
+
             e = i.GetWeaponConfigByWeaponId(e.WeaponId).GroupId;
             return i.GetWeaponGroupById(e).WeaponBuildIds.includes(s) ? t + 1 : t
         }, 0)
     }
-    SetRoleId(t) {
+    SetRoleId(t)
+    {
+
         this.dFe = t
     }
-    SetUpgradeRewardData(t) {
-        this.wcC = t.MJg, this.kcC = t.fm1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnUpgradeRewardDataChanged)
+    SetUpgradeRewardData(t)
+    {
+
+        this.wcC = t.MJg;
+        this.kcC = t.fm1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnUpgradeRewardDataChanged)
     }
-    SetChestRewardData(t, e, s, i) {
-        this.PcC = t, this.AcC = e, this.DcC = s, this.UcC = i, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnChestRewardDataChanged)
+    SetChestRewardData(t, e, s, i)
+    {
+
+        this.PcC = t;
+        this.AcC = e;
+        this.DcC = s;
+        this.UcC = i, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnChestRewardDataChanged)
     }
-    SetShopData(t) {
-        this.TAu = t.RJg, this.kcC = t.fm1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnShopDataChanged)
+    SetShopData(t)
+    {
+
+        this.TAu = t.RJg;
+        this.kcC = t.fm1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnShopDataChanged)
     }
-    UpdateItem(t, e) {
+    UpdateItem(t, e)
+    {
+
         0 === t.Count ? this.xcC.delete(t.ItemId) : this.xcC.set(t.ItemId, t.Count), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnItemUpdate, t.ItemId, e)
     }
-    UpdateWeapon(t) {
-        this.BcC = t.xJg.map(t => ({
+    UpdateWeapon(t)
+    {
+
+        this.BcC = t.xJg.map(t => (
+        {
+
             WeaponId: t.zys,
             IncId: t.w5n
         })), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnWeaponUpdate)
     }
-    GetMonsterTagMap() {
-        return this.Lyp || (this.Lyp = new Map, ConfigManager_1.ConfigManager.KurotatoConfig.GetAllMonsterTagList().forEach(t => {
+    GetMonsterTagMap()
+    {
+
+        return this.Lyp || (this.Lyp = new Map, ConfigManager_1.ConfigManager.KurotatoConfig.GetAllMonsterTagList().forEach(t =>
+        {
+
             this.Lyp.set(t.Id, t)
-        })), this.Lyp
+        }));
+        this.Lyp
     }
-    GetActivityId() {
+    GetActivityId()
+    {
+
         return 109500001
     }
-    IsActivityOn() {
+    IsActivityOn()
+    {
+
         return 0 !== this.GetActivityId()
     }
-    GetRogueCurrencyItemId() {
+    GetRogueCurrencyItemId()
+    {
+
         return this.GetActivityConfig()?.CurrencyItemId ?? 0
     }
-    GetActivityConfig() {
+    GetActivityConfig()
+    {
+
         if (this.IsActivityOn()) return ConfigManager_1.ConfigManager.KurotatoConfig.GetActivityConfig(this.GetActivityId())
     }
 }

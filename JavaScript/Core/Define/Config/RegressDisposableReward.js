@@ -1,63 +1,104 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RegressDisposableReward = void 0;
-class RegressDisposableReward {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.RegressDisposableReward = void 0;
+class RegressDisposableReward
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get DropId() {
+    get DropId()
+    {
+
         return this.dropid()
     }
-    get HighDropId() {
+    get HighDropId()
+    {
+
         return this.highdropid()
     }
-    get BuyLvConsumeItem() {
+    get BuyLvConsumeItem()
+    {
+
         return this.buylvconsumeitem()
     }
-    get BuyLvConsumeNum() {
+    get BuyLvConsumeNum()
+    {
+
         return this.buylvconsumenum()
     }
-    get HighRewardPreviewId() {
+    get HighRewardPreviewId()
+    {
+
         return this.highrewardpreviewid()
     }
-    get ShowRecommendActivityGroup() {
+    get ShowRecommendActivityGroup()
+    {
+
         return this.showrecommendactivitygroup()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsRegressDisposableReward(t, s) {
+    static getRootAsRegressDisposableReward(t, s)
+    {
+
         return (s || new RegressDisposableReward).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dropid() {
+    dropid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    highdropid() {
+    highdropid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    buylvconsumeitem() {
+    buylvconsumeitem()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    buylvconsumenum() {
+    buylvconsumenum()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    highrewardpreviewid() {
+    highrewardpreviewid()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    showrecommendactivitygroup() {
+    showrecommendactivitygroup()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

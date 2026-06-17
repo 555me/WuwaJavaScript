@@ -1,42 +1,71 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RacingBetConversionRate = void 0;
-class RacingBetConversionRate {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.RacingBetConversionRate = void 0;
+class RacingBetConversionRate
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get SeasonId() {
+    get SeasonId()
+    {
+
         return this.seasonid()
     }
-    get Rank() {
+    get Rank()
+    {
+
         return this.rank()
     }
-    get ConversionRate() {
+    get ConversionRate()
+    {
+
         return this.conversionrate()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsRacingBetConversionRate(t, s) {
+    static getRootAsRacingBetConversionRate(t, s)
+    {
+
         return (s || new RacingBetConversionRate).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    seasonid() {
+    seasonid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rank() {
+    rank()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    conversionrate() {
+    conversionrate()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

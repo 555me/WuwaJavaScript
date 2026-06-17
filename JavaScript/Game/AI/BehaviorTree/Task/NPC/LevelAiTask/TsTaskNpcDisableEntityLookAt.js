@@ -1,18 +1,30 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
 });
-const ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
-    TsTaskAbortImmediatelyBase_1 = require("../../TsTaskAbortImmediatelyBase");
-class TsTaskNpcDisableEntityLookAt extends TsTaskAbortImmediatelyBase_1.default {
-    constructor() {
-        super(...arguments), this.Key = ""
+const ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
+TsTaskAbortImmediatelyBase_1 = require("../../TsTaskAbortImmediatelyBase");
+class TsTaskNpcDisableEntityLookAt extends TsTaskAbortImmediatelyBase_1.default
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Key = ""
     }
-    Constructor() {
+    Constructor()
+    {
+
         super.Constructor()
     }
-    ReceiveExecuteAI(e, s) {
-        "" === this.Key || ControllerHolder_1.ControllerHolder.NpcPerformController.EntityLookAtCacheForKey.has(this.Key) && ControllerHolder_1.ControllerHolder.NpcPerformController.RemoveNpcLookAtParams(this.Key), this.FinishExecute(!0)
+    ReceiveExecuteAI(e, s)
+    {
+
+        "" === this.Key || ControllerHolder_1.ControllerHolder.NpcPerformController.EntityLookAtCacheForKey.has(this.Key) && ControllerHolder_1.ControllerHolder.NpcPerformController.RemoveNpcLookAtParams(this.Key);
+        this.FinishExecute(!0)
     }
 }
 exports.default = TsTaskNpcDisableEntityLookAt;

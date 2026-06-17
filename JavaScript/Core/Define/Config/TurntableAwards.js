@@ -1,64 +1,105 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TurntableAwards = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class TurntableAwards {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.TurntableAwards = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class TurntableAwards
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get GroupId() {
+    get GroupId()
+    {
+
         return this.groupid()
     }
-    get RewardItem() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.rewarditemLength(), this.rewarditemKey, this.rewarditemValue, this)
+    get RewardItem()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.rewarditemLength(); this.rewarditemKey; this.rewarditemValue, this)
     }
-    rewarditemKey(t) {
+    rewarditemKey(t)
+    {
+
         return this.rewarditem(t)?.key()
     }
-    rewarditemValue(t) {
+    rewarditemValue(t)
+    {
+
         return this.rewarditem(t)?.value()
     }
-    get IsSpecial() {
+    get IsSpecial()
+    {
+
         return this.isspecial()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsTurntableAwards(t, i) {
+    static getRootAsTurntableAwards(t, i)
+    {
+
         return (i || new TurntableAwards).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    groupid() {
+    groupid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetRewarditemAt(t, i) {
+    GetRewarditemAt(t, i)
+    {
+
         return this.rewarditem(t)
     }
-    rewarditem(t, i) {
+    rewarditem(t, i)
+    {
+
         var r = this.J7.__offset(this.z7, 10);
-        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t); this.J7) : null
     }
-    rewarditemLength() {
+    rewarditemLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    isspecial() {
+    isspecial()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

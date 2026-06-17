@@ -1,40 +1,68 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.KscEntityHandle = void 0;
-const ModelManager_1 = require("../Manager/ModelManager"),
-    KscEnv_1 = require("./KscEnv"),
-    KscLog_1 = require("./KscLog");
-class KscEntityHandle {
-    constructor(t, e = 0) {
-        this.KscEntity = t, this.CreatureDataId = e, this.shp = new Map
+});
+exports.KscEntityHandle = void 0;
+const ModelManager_1 = require("../Manager/ModelManager");
+KscEnv_1 = require("./KscEnv");
+KscLog_1 = require("./KscLog");
+class KscEntityHandle
+{
+
+    constructor(t; e = 0)
+    {
+
+        this.KscEntity = t;
+        this.CreatureDataId = e;
+        this.shp = new Map
     }
-    get Valid() {
+    get Valid()
+    {
+
         return this.KscEntity?.IsValid() ?? !1
     }
-    SetKscEntity(t) {
+    SetKscEntity(t)
+    {
+
         this.KscEntity = t
     }
-    SetCreatureDataId(t) {
+    SetCreatureDataId(t)
+    {
+
         this.CreatureDataId = t
     }
-    SetAttr(t, e) {
+    SetAttr(t, e)
+    {
+
         this.shp.set(t, e)
     }
-    ApplyAttrDelta(t) {
+    ApplyAttrDelta(t)
+    {
+
         if (this.KscEntity && t && 0 !== Object.keys(t).length)
-            for (var [e, s] of Object.entries(t)) {
-                var i, r, e = Number(e);
-                3 !== e && ((r = this.shp.get(e) ?? 0) !== s && (this.shp.set(e, s), i = s - r, this.KscEntity.AddAttr(e, i), 2 === e)) && ((s = this.KscEntity.GetSkillComp()?.AttrSet_?.Attrs_) ? (r = s.Get(2) ?? 0, e = s.Get(3) ?? 0, s = Math.min(r, e + i), this.KscEntity.SetAttr(3, s)) : KscLog_1.KscLog.Error("Attr", 20, KscEnv_1.KscEnv.KscWorld, "最大生命值没有下发", ["entityId", this.KscEntity.EntityId_], ["EntityFaction", this.KscEntity.DaEntity_?.Default_Faction ?? ""]))
+            for (var [e, s] of Object.entries(t))
+            {
+
+                var i, r;
+                e = Number(e);
+                3 !== e && ((r = this.shp.get(e) ?? 0) !== s && (this.shp.set(e, s); i = s - r; this.KscEntity.AddAttr(e, i); 2 === e)) && ((s = this.KscEntity.GetSkillComp()?.AttrSet_?.Attrs_) ? (r = s.Get(2) ?? 0; e = s.Get(3) ?? 0; s = Math.min(r, e + i); this.KscEntity.SetAttr(3, s)) : KscLog_1.KscLog.Error("Attr", 20, KscEnv_1.KscEnv.KscWorld, "最大生命值没有下发", ["entityId";
+this.KscEntity.EntityId_], ["EntityFaction";
+this.KscEntity.DaEntity_?.Default_Faction ?? ""]))
             }
     }
-    eWu() {
+    eWu()
+    {
+
         var t;
         return !!this.CreatureDataId && !!((t = ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.CreatureDataId)) && t.Entity && this.Valid) && !!(t.Entity.GetComponent(1)?.Owner)?.D_GetTransform()
     }
-    SyncEntityLocation() {
+    SyncEntityLocation()
+    {
+
         var t;
-        this.eWu() && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.CreatureDataId).Entity.GetComponent(1).Owner.D_GetTransform(), this.KscEntity.SetTransformByWorld(t))
+        this.eWu() && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.CreatureDataId).Entity.GetComponent(1).Owner.D_GetTransform(); this.KscEntity.SetTransformByWorld(t))
     }
 }
 exports.KscEntityHandle = KscEntityHandle;

@@ -1,16 +1,25 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RoleDevSkillViewItemDataFactory = void 0;
-const RoleDevUtils_1 = require("../../RoleDevUtils"),
-    ForecastRoleDevSkillData_1 = require("./ForecastRoleDevSkillData"),
-    NotObtainedRoleDevSkillData_1 = require("./NotObtainedRoleDevSkillData"),
-    ObtainedRoleDevSkillData_1 = require("./ObtainedRoleDevSkillData");
-class RoleDevSkillViewItemDataFactory {
-    static Create(e, a) {
+});
+exports.RoleDevSkillViewItemDataFactory = void 0;
+const RoleDevUtils_1 = require("../../RoleDevUtils");
+ForecastRoleDevSkillData_1 = require("./ForecastRoleDevSkillData");
+NotObtainedRoleDevSkillData_1 = require("./NotObtainedRoleDevSkillData");
+ObtainedRoleDevSkillData_1 = require("./ObtainedRoleDevSkillData");
+class RoleDevSkillViewItemDataFactory
+{
+
+    static Create(e, a)
+    {
+
         var l = RoleDevUtils_1.RoleDevUtils.GetRoleDevDataTypeByRoleId(e);
         let t = void 0;
-        switch (l) {
+        switch (l)
+        {
+
             case 0:
                 t = new ObtainedRoleDevSkillData_1.ObtainedRoleDevSkillData;
                 break;

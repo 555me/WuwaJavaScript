@@ -1,14 +1,23 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionAttachTargetHelper = void 0;
-const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
-    FbActorAttachTarget_1 = require("./FbActorAttachTarget"),
-    FbDynamicAttachTarget_1 = require("./FbDynamicAttachTarget"),
-    FbEntityAttachTarget_1 = require("./FbEntityAttachTarget");
-class UnionAttachTargetHelper {
-    static GetUnionAttachTargetObject(t) {
-        switch (t) {
+});
+exports.UnionAttachTargetHelper = void 0;
+const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component");
+FbActorAttachTarget_1 = require("./FbActorAttachTarget");
+FbDynamicAttachTarget_1 = require("./FbDynamicAttachTarget");
+FbEntityAttachTarget_1 = require("./FbEntityAttachTarget");
+class UnionAttachTargetHelper
+{
+
+    static GetUnionAttachTargetObject(t)
+    {
+
+        switch (t)
+        {
+
             case fb_component_1.UnionAttachTarget.ActorAttachTarget:
                 return new fb_component_1.ActorAttachTarget;
             case fb_component_1.UnionAttachTarget.DynamicAttachTarget:
@@ -19,8 +28,12 @@ class UnionAttachTargetHelper {
                 return
         }
     }
-    static ReadUnionAttachTarget(t, e) {
-        if (void 0 !== e) switch (t) {
+    static ReadUnionAttachTarget(t, e)
+    {
+
+        if (void 0 !== e) switch (t)
+        {
+
             case fb_component_1.UnionAttachTarget.ActorAttachTarget:
                 return FbActorAttachTarget_1.FbActorAttachTarget.Create(e);
             case fb_component_1.UnionAttachTarget.DynamicAttachTarget:

@@ -1,77 +1,126 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.AiAlert = void 0;
-class AiAlert {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.AiAlert = void 0;
+class AiAlert
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get BaseIncrease() {
+    get BaseIncrease()
+    {
+
         return this.baseincrease()
     }
-    get DecreaseByDist() {
+    get DecreaseByDist()
+    {
+
         return this.decreasebydist()
     }
-    get MaxDist() {
+    get MaxDist()
+    {
+
         return this.maxdist()
     }
-    get ForwardAngle() {
+    get ForwardAngle()
+    {
+
         return this.forwardangle()
     }
-    get BackwardRate() {
+    get BackwardRate()
+    {
+
         return this.backwardrate()
     }
-    get BaseDecrease() {
+    get BaseDecrease()
+    {
+
         return this.basedecrease()
     }
-    get AlertnessType() {
+    get AlertnessType()
+    {
+
         return this.alertnesstype()
     }
-    get ShowDist() {
+    get ShowDist()
+    {
+
         return this.showdist()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsAiAlert(t, s) {
+    static getRootAsAiAlert(t, s)
+    {
+
         return (s || new AiAlert).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    baseincrease() {
+    baseincrease()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readFloat32(this.z7 + t) : 500
     }
-    decreasebydist() {
+    decreasebydist()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readFloat32(this.z7 + t) : .25
     }
-    maxdist() {
+    maxdist()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readFloat32(this.z7 + t) : -1
     }
-    forwardangle() {
+    forwardangle()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readFloat32(this.z7 + t) : 45
     }
-    backwardrate() {
+    backwardrate()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readFloat32(this.z7 + t) : .25
     }
-    basedecrease() {
+    basedecrease()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readFloat32(this.z7 + t) : 25
     }
-    alertnesstype() {
+    alertnesstype()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    showdist() {
+    showdist()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 3e3
     }

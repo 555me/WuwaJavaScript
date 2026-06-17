@@ -1,48 +1,81 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RogueEventViewData = exports.RogueTokenViewData = void 0;
-class RogueTokenViewData {
-    constructor(e) {
+});
+exports.RogueEventViewData = exports.RogueTokenViewData = void 0;
+class RogueTokenViewData
+{
+
+    constructor(e)
+    {
+
         this.K6c = e
     }
-    SetTokenViewInfo(e) {
+    SetTokenViewInfo(e)
+    {
+
         this.K6c = e
     }
-    GetTokenViewInfo() {
+    GetTokenViewInfo()
+    {
+
         return this.K6c
     }
-    GetConfigId() {
+    GetConfigId()
+    {
+
         return this.K6c.ConfigId
     }
-    GetCollectionIndex() {
+    GetCollectionIndex()
+    {
+
         return this.K6c.CollectionIndex
     }
-    SetSelectOn(e) {
+    SetSelectOn(e)
+    {
+
         this.K6c.IsSelectOn = e
     }
 }
 exports.RogueTokenViewData = RogueTokenViewData;
-class RogueEventViewData {
-    constructor(e) {
+class RogueEventViewData
+{
+
+    constructor(e)
+    {
+
         this.K6c = e
     }
-    SetTokenViewInfo(e) {
+    SetTokenViewInfo(e)
+    {
+
         this.K6c = e
     }
-    GetTokenViewInfo() {
+    GetTokenViewInfo()
+    {
+
         return this.K6c
     }
-    SetIsLock(e) {
+    SetIsLock(e)
+    {
+
         this.K6c.IsLock = e
     }
-    GetConfigId() {
+    GetConfigId()
+    {
+
         return this.K6c.ConfigId
     }
-    SetSelectOn(e) {
+    SetSelectOn(e)
+    {
+
         this.K6c.IsSelectOn = e
     }
-    GetSelectOn() {
+    GetSelectOn()
+    {
+
         return this.K6c.IsSelectOn
     }
 }

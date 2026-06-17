@@ -1,60 +1,100 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FloroRanchToyData = void 0;
-const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    FloroRanchTagData_1 = require("./FloroRanchTagData");
-class FloroRanchToyData {
-    constructor(t) {
-        this.Lo = void 0, this.TagData = new FloroRanchTagData_1.FloroRanchTagData, this.Lo = t, this.TagData.SetTagId(this.Lo.Tag)
+});
+exports.FloroRanchToyData = void 0;
+const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
+ModelManager_1 = require("../../../Manager/ModelManager");
+FloroRanchTagData_1 = require("./FloroRanchTagData");
+class FloroRanchToyData
+{
+
+    constructor(t)
+    {
+
+        this.Lo = void 0;
+        this.TagData = new FloroRanchTagData_1.FloroRanchTagData;
+        this.Lo = t;
+        this.TagData.SetTagId(this.Lo.Tag)
     }
-    get Id() {
+    get Id()
+    {
+
         return this.Lo.Id
     }
-    GetToyType() {
+    GetToyType()
+    {
+
         return this.Lo.Type
     }
-    GetName() {
+    GetName()
+    {
+
         return this.Lo.Name
     }
-    get Name() {
+    get Name()
+    {
+
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.Lo.Name)
     }
-    GetToyQualityData() {
+    GetToyQualityData()
+    {
+
         var t = this.Lo.RarityId;
         return ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRarity(t)
     }
-    GetDeleteEarn() {
+    GetDeleteEarn()
+    {
+
         return this.Lo.Remove
     }
-    GetIcon() {
+    GetIcon()
+    {
+
         return this.Lo.Icon
     }
-    GetIsUnique() {
+    GetIsUnique()
+    {
+
         return this.Lo.Unique
     }
-    get Desc() {
+    get Desc()
+    {
+
         return this.TagData.Desc
     }
-    GetRarity() {
+    GetRarity()
+    {
+
         return this.Lo.RarityId
     }
-    get IsAdaptAllRace() {
+    get IsAdaptAllRace()
+    {
+
         return 0 === this.Lo.Race.length
     }
-    GetRace() {
+    GetRace()
+    {
+
         var t = this.Lo.Race;
         return 0 === t.length ? -1 : t[0]
     }
-    GetToyRaceData() {
+    GetToyRaceData()
+    {
+
         var t = this.GetRace();
         if (-1 !== t) return ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceData(t)
     }
-    get InitLevel() {
+    get InitLevel()
+    {
+
         return this.Lo.Level
     }
-    CheckCanSell() {
+    CheckCanSell()
+    {
+
         return -1 !== this.GetDeleteEarn()
     }
 }

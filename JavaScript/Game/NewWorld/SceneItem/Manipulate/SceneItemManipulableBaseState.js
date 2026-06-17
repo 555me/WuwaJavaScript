@@ -1,19 +1,41 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SceneItemManipulableBaseState = void 0;
-const UE = require("ue"),
-    Global_1 = require("../../../Global"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder");
-class SceneItemManipulableBaseState {
-    constructor(e) {
-        this.SceneItem = void 0, this.PropComp = void 0, this.Unr = void 0, this.EnterCallback = void 0, this.ExitCallback = void 0, this.Timer = 0, this.UeActorComp = void 0, this.SceneItem = e, this.PropComp = e.PropComp, this.UeActorComp = e.ActorComp?.Owner?.GetComponentByClass(UE.ActorComponent.StaticClass())
+});
+exports.SceneItemManipulableBaseState = void 0;
+const UE = require("ue");
+Global_1 = require("../../../Global");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+class SceneItemManipulableBaseState
+{
+
+    constructor(e)
+    {
+
+        this.SceneItem = void 0;
+        this.PropComp = void 0;
+        this.Unr = void 0;
+        this.EnterCallback = void 0;
+        this.ExitCallback = void 0;
+        this.Timer = 0;
+        this.UeActorComp = void 0;
+        this.SceneItem = e;
+        this.PropComp = e.PropComp;
+        this.UeActorComp = e.ActorComp?.Owner?.GetComponentByClass(UE.ActorComponent.StaticClass())
     }
-    ChangeMoveController(e) {
+    ChangeMoveController(e)
+    {
+
         this.OnChangeMoveController(e)
     }
-    OnChangeMoveController(e) {
-        if (e) switch (this.SceneItem?.GetState()) {
+    OnChangeMoveController(e)
+    {
+
+        if (e) switch (this.SceneItem?.GetState())
+        {
+
             case 8:
             case 7:
             case 6:
@@ -21,44 +43,71 @@ class SceneItemManipulableBaseState {
             case 11:
             case 3:
                 this.SceneItem?.SetState(9, "OnChangeMoveController")
-        } else this.OnExit()
+        }
+        else this.OnExit()
     }
-    Enter(e) {
+    Enter(e)
+    {
+
         e ? this.OnEnter !== SceneItemManipulableBaseState.prototype.OnEnter && this.OnEnter() : this.OnSimulateEnter !== SceneItemManipulableBaseState.prototype.OnSimulateEnter && this.OnSimulateEnter()
     }
-    OnEnter() {}
-    OnSimulateEnter() {}
-    Tick(e, t) {
+    OnEnter()
+    {}
+    OnSimulateEnter()
+    {}
+    Tick(e, t)
+    {
+
         t ? this.OnTick !== SceneItemManipulableBaseState.prototype.OnTick && this.OnTick(e) : this.OnSimulateTick !== SceneItemManipulableBaseState.prototype.OnSimulateTick && this.OnSimulateTick(e)
     }
-    OnTick(e) {}
-    OnSimulateTick(e) {}
-    Exit(e) {
+    OnTick(e)
+    {}
+    OnSimulateTick(e)
+    {}
+    Exit(e)
+    {
+
         e ? this.OnExit !== SceneItemManipulableBaseState.prototype.OnExit && this.OnExit() : this.OnSimulateExit !== SceneItemManipulableBaseState.prototype.OnSimulateExit && this.OnSimulateExit()
     }
-    OnExit() {}
-    OnSimulateExit() {}
-    StartCameraShake(e) {
+    OnExit()
+    {}
+    OnSimulateExit()
+    {}
+    StartCameraShake(e)
+    {
+
         var t = Global_1.Global.CharacterCameraManager;
         t?.IsValid() && e?.IsValid() && (this.Unr = t.StartMatineeCameraShake(e))
     }
-    StopCameraShake() {
+    StopCameraShake()
+    {
+
         var e = Global_1.Global.CharacterCameraManager;
         e?.IsValid() && this.Unr?.IsValid() && e.StopCameraShake(this.Unr)
     }
-    StartGamepadShake(e) {
+    StartGamepadShake(e)
+    {
+
         e?.IsValid() && ControllerHolder_1.ControllerHolder.GamepadController.TriggerGamepadShakeByManipulatable(e)
     }
-    StopGamepadShake(e) {
+    StopGamepadShake(e)
+    {
+
         e?.IsValid() && ControllerHolder_1.ControllerHolder.GamepadController.StopManipulatableGamepadShake(e)
     }
-    OpenPhysicsSplit() {
+    OpenPhysicsSplit()
+    {
+
         this.UeActorComp?.IsValid() && (this.UeActorComp.bEnableAutoPhysicsSplit = !0)
     }
-    ClosePhysicsSplit() {
-        this.UeActorComp?.IsValid() && (this.UeActorComp.bEnableAutoPhysicsSplit = !1, this.UeActorComp.KuroCreatePhysicsState())
+    ClosePhysicsSplit()
+    {
+
+        this.UeActorComp?.IsValid() && (this.UeActorComp.bEnableAutoPhysicsSplit = !1; this.UeActorComp.KuroCreatePhysicsState())
     }
-    IsNoLockCasting() {
+    IsNoLockCasting()
+    {
+
         return !1
     }
 }

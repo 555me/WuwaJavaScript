@@ -1,61 +1,115 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CommandSwallowInvoker = exports.CommandInvoker = exports.GameCommandFactory = void 0;
+});
+exports.CommandSwallowInvoker = exports.CommandInvoker = exports.GameCommandFactory = void 0;
 const Queue_1 = require("../../../Core/Container/Queue");
-class GameCommandWithValidators {
-    constructor() {
+class GameCommandWithValidators
+{
+
+    constructor()
+    {
+
         this.Validators = new Set
     }
-    AddValidator(e) {
+    AddValidator(e)
+    {
+
         this.Validators.add(e)
     }
-    RemoveValidator(e) {
+    RemoveValidator(e)
+    {
+
         this.Validators?.delete(e)
     }
 }
-class GameCommandWithReceivers extends GameCommandWithValidators {
-    constructor(...e) {
-        super(), this.Params = void 0, this.Receivers = new Set, this.Params = e
+class GameCommandWithReceivers extends GameCommandWithValidators
+{
+
+    constructor(...e)
+    {
+
+        super();
+        this.Params = void 0;
+        this.Receivers = new Set;
+        this.Params = e
     }
-    AddReceiver(e) {
+    AddReceiver(e)
+    {
+
         this.Receivers.add(e)
     }
-    RemoveReceiver(e) {
+    RemoveReceiver(e)
+    {
+
         this.Receivers.delete(e)
     }
 }
-class GameCommandBarely extends GameCommandWithValidators {
-    constructor(e, t, ...o) {
-        super(), this.Execute = void 0, this.Undo = void 0, this.Params = void 0, this.Execute = e, this.Undo = t, this.Params = o
+class GameCommandBarely extends GameCommandWithValidators
+{
+
+    constructor(e, t, ...o)
+    {
+
+        super();
+        this.Execute = void 0;
+        this.Undo = void 0;
+        this.Params = void 0;
+        this.Execute = e;
+        this.Undo = t;
+        this.Params = o
     }
 }
-class GameCommandFactory {
-    static CreateGameCommandWithReceivers(...e) {
+class GameCommandFactory
+{
+
+    static CreateGameCommandWithReceivers(...e)
+    {
+
         return new GameCommandWithReceivers(...e)
     }
-    static CreateGameCommandBarely(e, t, ...o) {
+    static CreateGameCommandBarely(e, t, ...o)
+    {
+
         return new GameCommandBarely(e, t, ...o)
     }
 }
 exports.GameCommandFactory = GameCommandFactory;
-class CommandInvoker {
-    constructor() {
+class CommandInvoker
+{
+
+    constructor()
+    {
+
         this._kc = new Queue_1.Queue
     }
-    SubmitCommand(e, t) {
+    SubmitCommand(e, t)
+    {
+
         this._kc.Push(e), t && this.ExecuteAllCommand()
     }
-    ExecuteAllCommand() {
+    ExecuteAllCommand()
+    {
+
         var o = [];
-        for (let e = 0, t = this._kc.Size; e < t; ++e) {
+        for (let e = 0; t = this._kc.Size; e < t;
+            ++e)
+        {
+
             var a = this._kc.Get(e);
-            if (a) {
+            if (a)
+            {
+
                 let e = !0;
                 if (a.Validators)
                     for (const s of a.Validators)
-                        if (!s.Validate()) {
-                            o.push(a), e = !1;
+                        if (!s.Validate())
+                        {
+
+                            o.push(a);
+                            e = !1;
                             break
                         } if (!e) break;
                 if (a && a.Params && (a.Execute && a.Execute(...a.Params), a.Receivers))
@@ -65,15 +119,23 @@ class CommandInvoker {
         this._kc.Clear();
         for (const e of o) this._kc.Push(e)
     }
-    ClearAllCommand() {
+    ClearAllCommand()
+    {
+
         this._kc.Clear()
     }
-    Undo() {}
+    Undo()
+    {}
 }
-class CommandSwallowInvoker extends(exports.CommandInvoker = CommandInvoker) {
-    SubmitCommand(e, t) {}
-    ExecuteAllCommand() {}
-    Undo() {}
+class CommandSwallowInvoker extends(exports.CommandInvoker = CommandInvoker)
+{
+
+    SubmitCommand(e, t)
+    {}
+    ExecuteAllCommand()
+    {}
+    Undo()
+    {}
 }
 exports.CommandSwallowInvoker = CommandSwallowInvoker;
 //# sourceMappingURL=GameCommand.js.map

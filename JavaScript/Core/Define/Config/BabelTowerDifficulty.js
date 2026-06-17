@@ -1,60 +1,97 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.BabelTowerDifficulty = void 0;
+});
+exports.BabelTowerDifficulty = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class BabelTowerDifficulty {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class BabelTowerDifficulty
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get DifficultyId() {
+    get DifficultyId()
+    {
+
         return this.difficultyid()
     }
-    get StarNum() {
+    get StarNum()
+    {
+
         return this.starnum()
     }
-    get TextBgColor() {
+    get TextBgColor()
+    {
+
         return this.textbgcolor()
     }
-    get DifficultyTextKey() {
+    get DifficultyTextKey()
+    {
+
         return this.difficultytextkey()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsBabelTowerDifficulty(t, i) {
+    static getRootAsBabelTowerDifficulty(t, i)
+    {
+
         return (i || new BabelTowerDifficulty).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    difficultyid() {
+    difficultyid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    starnum() {
+    starnum()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    textbgcolor(t) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    textbgcolor(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    difficultytextkey(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    difficultytextkey(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }

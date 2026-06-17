@@ -1,39 +1,68 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SceneCamera = void 0;
-const Entity_1 = require("../../Core/Entity/Entity"),
-    GameBudgetAllocatorConfigCreator_1 = require("../World/Define/GameBudgetAllocatorConfigCreator"),
-    SceneCameraDisplayComponent_1 = require("./SceneCameraDisplayComponent"),
-    SceneCameraInputComponent_1 = require("./SceneCameraInputComponent"),
-    SceneCameraPlayerComponent_1 = require("./SceneCameraPlayerComponent");
-class SceneCamera extends Entity_1.Entity {
-    constructor() {
-        super(...arguments), this.ele = void 0, this.yme = void 0, this.yB1 = void 0
+});
+exports.SceneCamera = void 0;
+const Entity_1 = require("../../Core/Entity/Entity");
+GameBudgetAllocatorConfigCreator_1 = require("../World/Define/GameBudgetAllocatorConfigCreator");
+SceneCameraDisplayComponent_1 = require("./SceneCameraDisplayComponent");
+SceneCameraInputComponent_1 = require("./SceneCameraInputComponent");
+SceneCameraPlayerComponent_1 = require("./SceneCameraPlayerComponent");
+class SceneCamera extends Entity_1.Entity
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.ele = void 0;
+        this.yme = void 0;
+        this.yB1 = void 0
     }
-    static StaticGameBudgetConfig() {
+    static StaticGameBudgetConfig()
+    {
+
         return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsAlwaysTick2Config
     }
-    get CameraActor() {
+    get CameraActor()
+    {
+
         return this.ele?.CineCamera
     }
-    get DisplayComponent() {
+    get DisplayComponent()
+    {
+
         return this.ele
     }
-    get PlayerComponent() {
+    get PlayerComponent()
+    {
+
         return this.yme
     }
-    get InputComponent() {
+    get InputComponent()
+    {
+
         return this.yB1
     }
-    OnCreate() {
+    OnCreate()
+    {
+
         return !(!this.AddComponent(SceneCameraDisplayComponent_1.SceneCameraDisplayComponent) || !this.AddComponent(SceneCameraPlayerComponent_1.SceneCameraPlayerComponent) || !this.AddComponent(SceneCameraInputComponent_1.SceneCameraInputComponent) || (this.RegisterToGameBudgetController(void 0), 0))
     }
-    OnStart() {
-        return this.ele = this.GetComponent(7), this.yme = this.GetComponent(8), this.yB1 = this.GetComponent(365), !0
+    OnStart()
+    {
+
+        return this.ele = this.GetComponent(7);
+        this.yme = this.GetComponent(8);
+        this.yB1 = this.GetComponent(365), !0
     }
-    OnClear() {
-        return this.ele = void 0, this.yme = void 0, !(this.yB1 = void 0)
+    OnClear()
+    {
+
+        return this.ele = void 0;
+        this.yme = void 0, !(this.yB1 = void 0)
     }
 }
 exports.SceneCamera = SceneCamera;

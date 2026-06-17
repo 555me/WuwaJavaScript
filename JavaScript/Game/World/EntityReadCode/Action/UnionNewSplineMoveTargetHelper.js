@@ -1,15 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionNewSplineMoveTargetHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbNpcNewSplineMoveTarget_1 = require("./FbNpcNewSplineMoveTarget"),
-    FbPlayerNewSplineMoveTarget_1 = require("./FbPlayerNewSplineMoveTarget"),
-    FbSceneItemNewSplineMoveTarget_1 = require("./FbSceneItemNewSplineMoveTarget"),
-    FbVehicleNewSplineMoveTarget_1 = require("./FbVehicleNewSplineMoveTarget");
-class UnionNewSplineMoveTargetHelper {
-    static GetUnionNewSplineMoveTargetObject(e) {
-        switch (e) {
+});
+exports.UnionNewSplineMoveTargetHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbNpcNewSplineMoveTarget_1 = require("./FbNpcNewSplineMoveTarget");
+FbPlayerNewSplineMoveTarget_1 = require("./FbPlayerNewSplineMoveTarget");
+FbSceneItemNewSplineMoveTarget_1 = require("./FbSceneItemNewSplineMoveTarget");
+FbVehicleNewSplineMoveTarget_1 = require("./FbVehicleNewSplineMoveTarget");
+class UnionNewSplineMoveTargetHelper
+{
+
+    static GetUnionNewSplineMoveTargetObject(e)
+    {
+
+        switch (e)
+        {
+
             case fb_action_1.UnionNewSplineMoveTarget.NpcNewSplineMoveTarget:
                 return new fb_action_1.NpcNewSplineMoveTarget;
             case fb_action_1.UnionNewSplineMoveTarget.PlayerNewSplineMoveTarget:
@@ -22,8 +31,12 @@ class UnionNewSplineMoveTargetHelper {
                 return
         }
     }
-    static ReadUnionNewSplineMoveTarget(e, t) {
-        if (void 0 !== t) switch (e) {
+    static ReadUnionNewSplineMoveTarget(e, t)
+    {
+
+        if (void 0 !== t) switch (e)
+        {
+
             case fb_action_1.UnionNewSplineMoveTarget.NpcNewSplineMoveTarget:
                 return FbNpcNewSplineMoveTarget_1.FbNpcNewSplineMoveTarget.Create(t);
             case fb_action_1.UnionNewSplineMoveTarget.PlayerNewSplineMoveTarget:

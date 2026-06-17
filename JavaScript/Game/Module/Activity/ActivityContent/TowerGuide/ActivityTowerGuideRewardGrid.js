@@ -1,11 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ActivityTowerGuideRewardGrid = void 0;
+});
+exports.ActivityTowerGuideRewardGrid = void 0;
 const LoopScrollSmallItemGrid_1 = require("../../../Common/SmallItemGrid/LoopScrollSmallItemGrid");
-class ActivityTowerGuideRewardGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid {
-    OnRefresh(e, t, i) {
+class ActivityTowerGuideRewardGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid
+{
+
+    OnRefresh(e, t, i)
+    {
+
         var l = {
+
             Type: 4,
             Data: e,
             IsLockVisible: e.IsLock,
@@ -14,12 +22,18 @@ class ActivityTowerGuideRewardGrid extends LoopScrollSmallItemGrid_1.LoopScrollS
             IsDisable: e.IsLock,
             IsReceivableVisible: e.IsReceivableVisible
         };
-        this.Apply(l), this.SetDisableComponentColor("365988", e.IsLock), this.SetSelected(!1)
+        this.Apply(l);
+        this.SetDisableComponentColor("365988", e.IsLock);
+        this.SetSelected(!1)
     }
-    OnSelected(e) {
+    OnSelected(e)
+    {
+
         this.SetSelected(!0)
     }
-    OnDeselected(e) {
+    OnDeselected(e)
+    {
+
         this.SetSelected(!1)
     }
 }

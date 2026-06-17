@@ -1,28 +1,35 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionLeisureInteractOption = exports.unionToUnionLeisureInteractOption = exports.UnionLeisureInteractOption = void 0;
-const bounce_js_1 = require("../fb-action/bounce.js"),
-    catapult_js_1 = require("../fb-action/catapult.js"),
-    failure_pose_interact_js_1 = require("../fb-action/failure-pose-interact.js"),
-    gameplay_pose1_interact_js_1 = require("../fb-action/gameplay-pose1-interact.js"),
-    gameplay_pose2_interact_js_1 = require("../fb-action/gameplay-pose2-interact.js"),
-    gameplay_pose3_interact_js_1 = require("../fb-action/gameplay-pose3-interact.js"),
-    get_up_js_1 = require("../fb-action/get-up.js"),
-    glide_js_1 = require("../fb-action/glide.js"),
-    hook_lock_interact_js_1 = require("../fb-action/hook-lock-interact.js"),
-    kite_hook_interact_js_1 = require("../fb-action/kite-hook-interact.js"),
-    manipulate_js_1 = require("../fb-action/manipulate.js"),
-    sit_down_js_1 = require("../fb-action/sit-down.js"),
-    sit_on_ground_js_1 = require("../fb-action/sit-on-ground.js"),
-    soar_js_1 = require("../fb-action/soar.js"),
-    stand_control_js_1 = require("../fb-action/stand-control.js"),
-    stand_control2_js_1 = require("../fb-action/stand-control2.js"),
-    super_catapult_js_1 = require("../fb-action/super-catapult.js");
+});
+exports.unionListToUnionLeisureInteractOption = exports.unionToUnionLeisureInteractOption = exports.UnionLeisureInteractOption = void 0;
+const bounce_js_1 = require("../fb-action/bounce.js");
+catapult_js_1 = require("../fb-action/catapult.js");
+failure_pose_interact_js_1 = require("../fb-action/failure-pose-interact.js");
+gameplay_pose1_interact_js_1 = require("../fb-action/gameplay-pose1-interact.js");
+gameplay_pose2_interact_js_1 = require("../fb-action/gameplay-pose2-interact.js");
+gameplay_pose3_interact_js_1 = require("../fb-action/gameplay-pose3-interact.js");
+get_up_js_1 = require("../fb-action/get-up.js");
+glide_js_1 = require("../fb-action/glide.js");
+hook_lock_interact_js_1 = require("../fb-action/hook-lock-interact.js");
+kite_hook_interact_js_1 = require("../fb-action/kite-hook-interact.js");
+manipulate_js_1 = require("../fb-action/manipulate.js");
+sit_down_js_1 = require("../fb-action/sit-down.js");
+sit_on_ground_js_1 = require("../fb-action/sit-on-ground.js");
+soar_js_1 = require("../fb-action/soar.js");
+stand_control_js_1 = require("../fb-action/stand-control.js");
+stand_control2_js_1 = require("../fb-action/stand-control2.js");
+super_catapult_js_1 = require("../fb-action/super-catapult.js");
 var UnionLeisureInteractOption;
 
-function unionToUnionLeisureInteractOption(e, t) {
-    switch (UnionLeisureInteractOption[e]) {
+function unionToUnionLeisureInteractOption(e, t)
+{
+
+    switch (UnionLeisureInteractOption[e])
+    {
+
         case "NONE":
             return;
         case "Bounce":
@@ -64,8 +71,12 @@ function unionToUnionLeisureInteractOption(e, t) {
     }
 }
 
-function unionListToUnionLeisureInteractOption(e, t, n) {
-    switch (UnionLeisureInteractOption[e]) {
+function unionListToUnionLeisureInteractOption(e, t, n)
+{
+
+    switch (UnionLeisureInteractOption[e])
+    {
+
         case "NONE":
             return;
         case "Bounce":
@@ -105,7 +116,28 @@ function unionListToUnionLeisureInteractOption(e, t, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.Bounce = 1] = "Bounce", e[e.Catapult = 2] = "Catapult", e[e.FailurePoseInteract = 3] = "FailurePoseInteract", e[e.GameplayPose1Interact = 4] = "GameplayPose1Interact", e[e.GameplayPose2Interact = 5] = "GameplayPose2Interact", e[e.GameplayPose3Interact = 6] = "GameplayPose3Interact", e[e.GetUp = 7] = "GetUp", e[e.Glide = 8] = "Glide", e[e.HookLockInteract = 9] = "HookLockInteract", e[e.KiteHookInteract = 10] = "KiteHookInteract", e[e.Manipulate = 11] = "Manipulate", e[e.SitDown = 12] = "SitDown", e[e.SitOnGround = 13] = "SitOnGround", e[e.Soar = 14] = "Soar", e[e.StandControl = 15] = "StandControl", e[e.StandControl2 = 16] = "StandControl2", e[e.SuperCatapult = 17] = "SuperCatapult"
-}(UnionLeisureInteractOption = exports.UnionLeisureInteractOption || (exports.UnionLeisureInteractOption = {})), exports.unionToUnionLeisureInteractOption = unionToUnionLeisureInteractOption, exports.unionListToUnionLeisureInteractOption = unionListToUnionLeisureInteractOption;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.Bounce = 1] = "Bounce";
+    e[e.Catapult = 2] = "Catapult";
+    e[e.FailurePoseInteract = 3] = "FailurePoseInteract";
+    e[e.GameplayPose1Interact = 4] = "GameplayPose1Interact";
+    e[e.GameplayPose2Interact = 5] = "GameplayPose2Interact";
+    e[e.GameplayPose3Interact = 6] = "GameplayPose3Interact";
+    e[e.GetUp = 7] = "GetUp";
+    e[e.Glide = 8] = "Glide";
+    e[e.HookLockInteract = 9] = "HookLockInteract";
+    e[e.KiteHookInteract = 10] = "KiteHookInteract";
+    e[e.Manipulate = 11] = "Manipulate";
+    e[e.SitDown = 12] = "SitDown";
+    e[e.SitOnGround = 13] = "SitOnGround";
+    e[e.Soar = 14] = "Soar";
+    e[e.StandControl = 15] = "StandControl";
+    e[e.StandControl2 = 16] = "StandControl2";
+    e[e.SuperCatapult = 17] = "SuperCatapult"
+}(UnionLeisureInteractOption = exports.UnionLeisureInteractOption || (exports.UnionLeisureInteractOption = {}));
+exports.unionToUnionLeisureInteractOption = unionToUnionLeisureInteractOption;
+exports.unionListToUnionLeisureInteractOption = unionListToUnionLeisureInteractOption;
 //# sourceMappingURL=union-leisure-interact-option.js.map

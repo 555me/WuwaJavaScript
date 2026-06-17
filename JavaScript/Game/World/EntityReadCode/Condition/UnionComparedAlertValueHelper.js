@@ -1,14 +1,23 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionComparedAlertValueHelper = void 0;
-const fb_condition_1 = require("../../../../Game/World/EntityFb/fb-condition"),
-    FbCompareCustomAlertValue_1 = require("./FbCompareCustomAlertValue"),
-    FbCompareMaxAlertValue_1 = require("./FbCompareMaxAlertValue"),
-    FbCompareMinAlertValue_1 = require("./FbCompareMinAlertValue");
-class UnionComparedAlertValueHelper {
-    static GetUnionComparedAlertValueObject(e) {
-        switch (e) {
+});
+exports.UnionComparedAlertValueHelper = void 0;
+const fb_condition_1 = require("../../../../Game/World/EntityFb/fb-condition");
+FbCompareCustomAlertValue_1 = require("./FbCompareCustomAlertValue");
+FbCompareMaxAlertValue_1 = require("./FbCompareMaxAlertValue");
+FbCompareMinAlertValue_1 = require("./FbCompareMinAlertValue");
+class UnionComparedAlertValueHelper
+{
+
+    static GetUnionComparedAlertValueObject(e)
+    {
+
+        switch (e)
+        {
+
             case fb_condition_1.UnionComparedAlertValue.CompareCustomAlertValue:
                 return new fb_condition_1.CompareCustomAlertValue;
             case fb_condition_1.UnionComparedAlertValue.CompareMaxAlertValue:
@@ -19,8 +28,12 @@ class UnionComparedAlertValueHelper {
                 return
         }
     }
-    static ReadUnionComparedAlertValue(e, r) {
-        if (void 0 !== r) switch (e) {
+    static ReadUnionComparedAlertValue(e, r)
+    {
+
+        if (void 0 !== r) switch (e)
+        {
+
             case fb_condition_1.UnionComparedAlertValue.CompareCustomAlertValue:
                 return FbCompareCustomAlertValue_1.FbCompareCustomAlertValue.Create(r);
             case fb_condition_1.UnionComparedAlertValue.CompareMaxAlertValue:

@@ -1,49 +1,82 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MotorFightMonsterDrop = void 0;
-class MotorFightMonsterDrop {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.MotorFightMonsterDrop = void 0;
+class MotorFightMonsterDrop
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get DropId() {
+    get DropId()
+    {
+
         return this.dropid()
     }
-    get GroupId() {
+    get GroupId()
+    {
+
         return this.groupid()
     }
-    get Weight() {
+    get Weight()
+    {
+
         return this.weight()
     }
-    get BuffGateId() {
+    get BuffGateId()
+    {
+
         return this.buffgateid()
     }
-    get BuffId() {
+    get BuffId()
+    {
+
         return this.buffid()
     }
-    __init(t, r) {
-        return this.z7 = t, this.J7 = r, this
+    __init(t, r)
+    {
+
+        return this.z7 = t;
+        this.J7 = r, this
     }
-    static getRootAsMotorFightMonsterDrop(t, r) {
+    static getRootAsMotorFightMonsterDrop(t, r)
+    {
+
         return (r || new MotorFightMonsterDrop).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    dropid() {
+    dropid()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    groupid() {
+    groupid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    weight() {
+    weight()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    buffgateid() {
+    buffgateid()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    buffid() {
+    buffid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

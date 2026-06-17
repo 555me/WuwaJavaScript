@@ -1,12 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PhantomArenaRecycleData = void 0;
-class PhantomArenaRecycleData {
-    constructor() {
+});
+exports.PhantomArenaRecycleData = void 0;
+class PhantomArenaRecycleData
+{
+
+    constructor()
+    {
+
         this.SealRemainRound = 0
     }
-    get IsSeal() {
+    get IsSeal()
+    {
+
         return 0 < this.SealRemainRound
     }
 }

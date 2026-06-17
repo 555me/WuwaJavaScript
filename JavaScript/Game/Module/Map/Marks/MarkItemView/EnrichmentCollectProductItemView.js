@@ -1,13 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.EnrichmentCollectProductItemView = void 0;
+});
+exports.EnrichmentCollectProductItemView = void 0;
 const ServerMarkItemView_1 = require("./ServerMarkItemView");
-class EnrichmentCollectProductItemView extends ServerMarkItemView_1.ServerMarkItemView {
-    constructor(e) {
+class EnrichmentCollectProductItemView extends ServerMarkItemView_1.ServerMarkItemView
+{
+
+    constructor(e)
+    {
+
         super(e)
     }
-    GetInteractiveFlag() {
+    GetInteractiveFlag()
+    {
+
         return !1
     }
 }

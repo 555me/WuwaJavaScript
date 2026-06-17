@@ -1,30 +1,44 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FloroRanchCommonTipsView = void 0;
-const UE = require("ue"),
-    UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
-    FloroRanchCommonTipItem_1 = require("./Item/FloroRanchCommonTipItem");
-class FloroRanchCommonTipsView extends UiViewBase_1.UiViewBase {
-    constructor() {
-        super(...arguments), this.EOu = void 0, this.dV1 = () => {
+});
+exports.FloroRanchCommonTipsView = void 0;
+const UE = require("ue");
+UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
+FloroRanchCommonTipItem_1 = require("./Item/FloroRanchCommonTipItem");
+class FloroRanchCommonTipsView extends UiViewBase_1.UiViewBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.EOu = void 0;
+        this.dV1 = () =>
+        {
+
             this.CloseMe()
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UIButtonComponent]
-        ], this.BtnBindInfo = [
-            [1, this.dV1]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent]];
+        this.BtnBindInfo = [[1;
+this.dV1]]
     }
-    async OnBeforeStartAsync() {
+    async OnBeforeStartAsync()
+    {
+
         this.EOu = new FloroRanchCommonTipItem_1.FloroRanchCommonTipItem;
         var e = this.GetItem(0);
         await this.EOu.CreateThenShowByActorAsync(e.GetOwner())
     }
-    OnBeforeShow() {
+    OnBeforeShow()
+    {
+
         var e = this.OpenParam;
         this.EOu.RefreshInfoTipByParam(e)
     }

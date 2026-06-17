@@ -1,105 +1,170 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MonsterPropertyGrowth = void 0;
-class MonsterPropertyGrowth {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.MonsterPropertyGrowth = void 0;
+class MonsterPropertyGrowth
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get CurveId() {
+    get CurveId()
+    {
+
         return this.curveid()
     }
-    get Level() {
+    get Level()
+    {
+
         return this.level()
     }
-    get LifeMaxRatio() {
+    get LifeMaxRatio()
+    {
+
         return this.lifemaxratio()
     }
-    get AtkRatio() {
+    get AtkRatio()
+    {
+
         return this.atkratio()
     }
-    get DefRatio() {
+    get DefRatio()
+    {
+
         return this.defratio()
     }
-    get HardnessMaxRatio() {
+    get HardnessMaxRatio()
+    {
+
         return this.hardnessmaxratio()
     }
-    get HardnessRatio() {
+    get HardnessRatio()
+    {
+
         return this.hardnessratio()
     }
-    get HardnessRecoverRatio() {
+    get HardnessRecoverRatio()
+    {
+
         return this.hardnessrecoverratio()
     }
-    get RageMaxRatio() {
+    get RageMaxRatio()
+    {
+
         return this.ragemaxratio()
     }
-    get RageRatio() {
+    get RageRatio()
+    {
+
         return this.rageratio()
     }
-    get RageRecoverRatio() {
+    get RageRecoverRatio()
+    {
+
         return this.ragerecoverratio()
     }
-    get WeaknessBuildUpMaxRatio() {
+    get WeaknessBuildUpMaxRatio()
+    {
+
         return this.weaknessbuildupmaxratio()
     }
-    __init(t, r) {
-        return this.z7 = t, this.J7 = r, this
+    __init(t, r)
+    {
+
+        return this.z7 = t;
+        this.J7 = r, this
     }
-    static getRootAsMonsterPropertyGrowth(t, r) {
+    static getRootAsMonsterPropertyGrowth(t, r)
+    {
+
         return (r || new MonsterPropertyGrowth).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    curveid() {
+    curveid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    level() {
+    level()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    lifemaxratio() {
+    lifemaxratio()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    atkratio() {
+    atkratio()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    defratio() {
+    defratio()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    hardnessmaxratio() {
+    hardnessmaxratio()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    hardnessratio() {
+    hardnessratio()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    hardnessrecoverratio() {
+    hardnessrecoverratio()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    ragemaxratio() {
+    ragemaxratio()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rageratio() {
+    rageratio()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    ragerecoverratio() {
+    ragerecoverratio()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    weaknessbuildupmaxratio() {
+    weaknessbuildupmaxratio()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

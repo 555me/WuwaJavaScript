@@ -1,22 +1,29 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionUiGame = exports.unionToUnionUiGame = exports.UnionUiGame = void 0;
-const broken_rock_js_1 = require("../fb-action/broken-rock.js"),
-    cipher_gameplay_js_1 = require("../fb-action/cipher-gameplay.js"),
-    daoling_authentication_js_1 = require("../fb-action/daoling-authentication.js"),
-    fishing_roulette_js_1 = require("../fb-action/fishing-roulette.js"),
-    life_point_js_1 = require("../fb-action/life-point.js"),
-    morse_code_js_1 = require("../fb-action/morse-code.js"),
-    renju_chess_js_1 = require("../fb-action/renju-chess.js"),
-    signal_break_gameplay_js_1 = require("../fb-action/signal-break-gameplay.js"),
-    signal_device_js_1 = require("../fb-action/signal-device.js"),
-    signal_device2_js_1 = require("../fb-action/signal-device2.js"),
-    sundial_puzzle_gameplay_js_1 = require("../fb-action/sundial-puzzle-gameplay.js");
+});
+exports.unionListToUnionUiGame = exports.unionToUnionUiGame = exports.UnionUiGame = void 0;
+const broken_rock_js_1 = require("../fb-action/broken-rock.js");
+cipher_gameplay_js_1 = require("../fb-action/cipher-gameplay.js");
+daoling_authentication_js_1 = require("../fb-action/daoling-authentication.js");
+fishing_roulette_js_1 = require("../fb-action/fishing-roulette.js");
+life_point_js_1 = require("../fb-action/life-point.js");
+morse_code_js_1 = require("../fb-action/morse-code.js");
+renju_chess_js_1 = require("../fb-action/renju-chess.js");
+signal_break_gameplay_js_1 = require("../fb-action/signal-break-gameplay.js");
+signal_device_js_1 = require("../fb-action/signal-device.js");
+signal_device2_js_1 = require("../fb-action/signal-device2.js");
+sundial_puzzle_gameplay_js_1 = require("../fb-action/sundial-puzzle-gameplay.js");
 var UnionUiGame;
 
-function unionToUnionUiGame(e, n) {
-    switch (UnionUiGame[e]) {
+function unionToUnionUiGame(e, n)
+{
+
+    switch (UnionUiGame[e])
+    {
+
         case "NONE":
             return;
         case "BrokenRock":
@@ -46,8 +53,12 @@ function unionToUnionUiGame(e, n) {
     }
 }
 
-function unionListToUnionUiGame(e, n, i) {
-    switch (UnionUiGame[e]) {
+function unionListToUnionUiGame(e, n, i)
+{
+
+    switch (UnionUiGame[e])
+    {
+
         case "NONE":
             return;
         case "BrokenRock":
@@ -75,7 +86,22 @@ function unionListToUnionUiGame(e, n, i) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.BrokenRock = 1] = "BrokenRock", e[e.CipherGameplay = 2] = "CipherGameplay", e[e.DaolingAuthentication = 3] = "DaolingAuthentication", e[e.FishingRoulette = 4] = "FishingRoulette", e[e.LifePoint = 5] = "LifePoint", e[e.MorseCode = 6] = "MorseCode", e[e.RenjuChess = 7] = "RenjuChess", e[e.SignalBreakGameplay = 8] = "SignalBreakGameplay", e[e.SignalDevice = 9] = "SignalDevice", e[e.SignalDevice2 = 10] = "SignalDevice2", e[e.SundialPuzzleGameplay = 11] = "SundialPuzzleGameplay"
-}(UnionUiGame = exports.UnionUiGame || (exports.UnionUiGame = {})), exports.unionToUnionUiGame = unionToUnionUiGame, exports.unionListToUnionUiGame = unionListToUnionUiGame;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.BrokenRock = 1] = "BrokenRock";
+    e[e.CipherGameplay = 2] = "CipherGameplay";
+    e[e.DaolingAuthentication = 3] = "DaolingAuthentication";
+    e[e.FishingRoulette = 4] = "FishingRoulette";
+    e[e.LifePoint = 5] = "LifePoint";
+    e[e.MorseCode = 6] = "MorseCode";
+    e[e.RenjuChess = 7] = "RenjuChess";
+    e[e.SignalBreakGameplay = 8] = "SignalBreakGameplay";
+    e[e.SignalDevice = 9] = "SignalDevice";
+    e[e.SignalDevice2 = 10] = "SignalDevice2";
+    e[e.SundialPuzzleGameplay = 11] = "SundialPuzzleGameplay"
+}(UnionUiGame = exports.UnionUiGame || (exports.UnionUiGame = {}));
+exports.unionToUnionUiGame = unionToUnionUiGame;
+exports.unionListToUnionUiGame = unionListToUnionUiGame;
 //# sourceMappingURL=union-ui-game.js.map

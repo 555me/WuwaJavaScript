@@ -1,57 +1,98 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FloroRanchDungeonData = void 0;
-class FloroRanchDungeonData {
-    constructor(t) {
-        this.Lo = void 0, this.ynu = [], this.P4e = !1, this.Qmu = 0, this.Lo = t
+});
+exports.FloroRanchDungeonData = void 0;
+class FloroRanchDungeonData
+{
+
+    constructor(t)
+    {
+
+        this.Lo = void 0;
+        this.ynu = [];
+        this.P4e = !1;
+        this.Qmu = 0;
+        this.Lo = t
     }
-    PushSubDungeonData(t) {
+    PushSubDungeonData(t)
+    {
+
         this.ynu.push(t)
     }
-    UpdateUnLockState(t) {
+    UpdateUnLockState(t)
+    {
+
         this.P4e = t;
         for (const e of this.ynu) e.IsInstanceUnlock = !0
     }
-    get IsUnLock() {
+    get IsUnLock()
+    {
+
         return this.P4e
     }
-    set ConditionId(t) {
+    set ConditionId(t)
+    {
+
         this.Qmu = t
     }
-    get ConditionId() {
+    get ConditionId()
+    {
+
         return this.Qmu
     }
-    get Id() {
+    get Id()
+    {
+
         return this.Lo.Id
     }
-    get SortId() {
+    get SortId()
+    {
+
         return this.Lo.SortId
     }
-    get DelayTime() {
+    get DelayTime()
+    {
+
         return this.Lo.DelayTime
     }
-    GetDungeonName() {
+    GetDungeonName()
+    {
+
         return this.Lo.Name
     }
-    GetSubDungeonData() {
+    GetSubDungeonData()
+    {
+
         return this.ynu
     }
-    GetLatestSubDungeonData() {
+    GetLatestSubDungeonData()
+    {
+
         let t = this.ynu[0];
-        for (const e of this.ynu) {
+        for (const e of this.ynu)
+        {
+
             if (!e.IsUnLock) return t;
             t = e
         }
         return t
     }
-    get IsDifficulty() {
+    get IsDifficulty()
+    {
+
         return 1 === this.Lo.Difficulty
     }
-    get RomeNumIcon() {
+    get RomeNumIcon()
+    {
+
         return this.Lo.RomeIconPath
     }
-    get HasRedDot() {
+    get HasRedDot()
+    {
+
         if (this.IsUnLock)
             for (const t of this.ynu)
                 if (t.HasRedDot) return !0;

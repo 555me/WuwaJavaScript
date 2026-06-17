@@ -1,99 +1,160 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.GatherActivity = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class GatherActivity {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.GatherActivity = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class GatherActivity
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get PlayTask() {
+    get PlayTask()
+    {
+
         return this.playtask()
     }
-    get TaskClue() {
+    get TaskClue()
+    {
+
         return this.taskclue()
     }
-    get SubmitItem() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.submititemLength(), this.submititemKey, this.submititemValue, this)
+    get SubmitItem()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.submititemLength(); this.submititemKey; this.submititemValue, this)
     }
-    submititemKey(t) {
+    submititemKey(t)
+    {
+
         return this.submititem(t)?.key()
     }
-    submititemValue(t) {
+    submititemValue(t)
+    {
+
         return this.submititem(t)?.value()
     }
-    get Reward() {
+    get Reward()
+    {
+
         return this.reward()
     }
-    get LocationEntityConfigId() {
+    get LocationEntityConfigId()
+    {
+
         return this.locationentityconfigid()
     }
-    get MarkId() {
+    get MarkId()
+    {
+
         return this.markid()
     }
-    get RewardItem() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.rewarditemLength(), this.rewarditemKey, this.rewarditemValue, this)
+    get RewardItem()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.rewarditemLength(); this.rewarditemKey; this.rewarditemValue, this)
     }
-    rewarditemKey(t) {
+    rewarditemKey(t)
+    {
+
         return this.rewarditem(t)?.key()
     }
-    rewarditemValue(t) {
+    rewarditemValue(t)
+    {
+
         return this.rewarditem(t)?.value()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsGatherActivity(t, i) {
+    static getRootAsGatherActivity(t, i)
+    {
+
         return (i || new GatherActivity).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    playtask() {
+    playtask()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    taskclue(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    taskclue(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetSubmititemAt(t, i) {
+    GetSubmititemAt(t, i)
+    {
+
         return this.submititem(t)
     }
-    submititem(t, i) {
+    submititem(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    submititemLength() {
+    submititemLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    reward() {
+    reward()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    locationentityconfigid() {
+    locationentityconfigid()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    markid() {
+    markid()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetRewarditemAt(t, i) {
+    GetRewarditemAt(t, i)
+    {
+
         return this.rewarditem(t)
     }
-    rewarditem(t, i) {
+    rewarditem(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 18);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    rewarditemLength() {
+    rewarditemLength()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }

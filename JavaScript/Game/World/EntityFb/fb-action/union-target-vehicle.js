@@ -1,14 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionTargetVehicle = exports.unionToUnionTargetVehicle = exports.UnionTargetVehicle = void 0;
-const appointed_vehicle_js_1 = require("../fb-action/appointed-vehicle.js"),
-    current_vehicle_js_1 = require("../fb-action/current-vehicle.js"),
-    fishing_boat_vehicle_js_1 = require("../fb-action/fishing-boat-vehicle.js");
+});
+exports.unionListToUnionTargetVehicle = exports.unionToUnionTargetVehicle = exports.UnionTargetVehicle = void 0;
+const appointed_vehicle_js_1 = require("../fb-action/appointed-vehicle.js");
+current_vehicle_js_1 = require("../fb-action/current-vehicle.js");
+fishing_boat_vehicle_js_1 = require("../fb-action/fishing-boat-vehicle.js");
 var UnionTargetVehicle;
 
-function unionToUnionTargetVehicle(e, i) {
-    switch (UnionTargetVehicle[e]) {
+function unionToUnionTargetVehicle(e, i)
+{
+
+    switch (UnionTargetVehicle[e])
+    {
+
         case "NONE":
             return;
         case "AppointedVehicle":
@@ -22,8 +29,12 @@ function unionToUnionTargetVehicle(e, i) {
     }
 }
 
-function unionListToUnionTargetVehicle(e, i, n) {
-    switch (UnionTargetVehicle[e]) {
+function unionListToUnionTargetVehicle(e, i, n)
+{
+
+    switch (UnionTargetVehicle[e])
+    {
+
         case "NONE":
             return;
         case "AppointedVehicle":
@@ -35,7 +46,14 @@ function unionListToUnionTargetVehicle(e, i, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.AppointedVehicle = 1] = "AppointedVehicle", e[e.CurrentVehicle = 2] = "CurrentVehicle", e[e.FishingBoatVehicle = 3] = "FishingBoatVehicle"
-}(UnionTargetVehicle = exports.UnionTargetVehicle || (exports.UnionTargetVehicle = {})), exports.unionToUnionTargetVehicle = unionToUnionTargetVehicle, exports.unionListToUnionTargetVehicle = unionListToUnionTargetVehicle;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.AppointedVehicle = 1] = "AppointedVehicle";
+    e[e.CurrentVehicle = 2] = "CurrentVehicle";
+    e[e.FishingBoatVehicle = 3] = "FishingBoatVehicle"
+}(UnionTargetVehicle = exports.UnionTargetVehicle || (exports.UnionTargetVehicle = {}));
+exports.unionToUnionTargetVehicle = unionToUnionTargetVehicle;
+exports.unionListToUnionTargetVehicle = unionListToUnionTargetVehicle;
 //# sourceMappingURL=union-target-vehicle.js.map

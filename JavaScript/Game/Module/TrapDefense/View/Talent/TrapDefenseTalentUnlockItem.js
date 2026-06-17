@@ -1,19 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TrapDefenseTalentUnlockItem = void 0;
-const UE = require("ue"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
-    LguiUtil_1 = require("../../../Util/LguiUtil");
-class TrapDefenseTalentUnlockItem extends UiPanelBase_1.UiPanelBase {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UISprite],
-            [1, UE.UIText],
-            [2, UE.UIButtonComponent]
-        ]
+});
+exports.TrapDefenseTalentUnlockItem = void 0;
+const UE = require("ue");
+UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+LguiUtil_1 = require("../../../Util/LguiUtil");
+class TrapDefenseTalentUnlockItem extends UiPanelBase_1.UiPanelBase
+{
+
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIButtonComponent]]
     }
-    OnStart() {
+    OnStart()
+    {
+
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "TrapDefenseTalentNodeUnlocked")
     }
 }

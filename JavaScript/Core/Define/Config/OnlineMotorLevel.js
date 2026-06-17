@@ -1,194 +1,305 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.OnlineMotorLevel = void 0;
+});
+exports.OnlineMotorLevel = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class OnlineMotorLevel {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class OnlineMotorLevel
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get InstId() {
+    get InstId()
+    {
+
         return this.instid()
     }
-    get PreLevel() {
+    get PreLevel()
+    {
+
         return this.prelevel()
     }
-    get OpenDay() {
+    get OpenDay()
+    {
+
         return this.openday()
     }
-    get LevelTaskIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.leveltaskidsLength(), this.leveltaskids, this)
+    get LevelTaskIds()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.leveltaskidsLength(); this.leveltaskids, this)
     }
-    get LevelTitleSprite() {
+    get LevelTitleSprite()
+    {
+
         return this.leveltitlesprite()
     }
-    get LevelRomanSprite() {
+    get LevelRomanSprite()
+    {
+
         return this.levelromansprite()
     }
-    get LevelTitleTexture() {
+    get LevelTitleTexture()
+    {
+
         return this.leveltitletexture()
     }
-    get LevelTitleTextureSelect() {
+    get LevelTitleTextureSelect()
+    {
+
         return this.leveltitletextureselect()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get LevelTexture() {
+    get LevelTexture()
+    {
+
         return this.leveltexture()
     }
-    get Difficulty() {
+    get Difficulty()
+    {
+
         return this.difficulty()
     }
-    get CenterOffset() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.centeroffsetLength(), this.centeroffset, this)
+    get CenterOffset()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.centeroffsetLength(); this.centeroffset, this)
     }
-    get UiOffset() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.uioffsetLength(), this.uioffset, this)
+    get UiOffset()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.uioffsetLength(); this.uioffset, this)
     }
-    get MapScale() {
+    get MapScale()
+    {
+
         return this.mapscale()
     }
-    get SplineId() {
+    get SplineId()
+    {
+
         return this.splineid()
     }
-    get SplineStartIndex() {
+    get SplineStartIndex()
+    {
+
         return this.splinestartindex()
     }
-    get SplineEndIndex() {
+    get SplineEndIndex()
+    {
+
         return this.splineendindex()
     }
-    get RouteTextureRotation() {
+    get RouteTextureRotation()
+    {
+
         return this.routetexturerotation()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsOnlineMotorLevel(t, e) {
+    static getRootAsOnlineMotorLevel(t, e)
+    {
+
         return (e || new OnlineMotorLevel).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    instid() {
+    instid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    prelevel() {
+    prelevel()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    openday() {
+    openday()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetLeveltaskidsAt(t) {
+    GetLeveltaskidsAt(t)
+    {
+
         return this.leveltaskids(t)
     }
-    leveltaskids(t) {
+    leveltaskids(t)
+    {
+
         var e = this.J7.__offset(this.z7, 14);
         return e ? this.J7.readInt32(this.J7.__vector(this.z7 + e) + 4 * t) : 0
     }
-    leveltaskidsLength() {
+    leveltaskidsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    leveltaskidsArray() {
+    leveltaskidsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    leveltitlesprite(t) {
-        var e = this.J7.__offset(this.z7, 16),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    leveltitlesprite(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 16);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    levelromansprite(t) {
-        var e = this.J7.__offset(this.z7, 18),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    levelromansprite(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 18);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    leveltitletexture(t) {
-        var e = this.J7.__offset(this.z7, 20),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    leveltitletexture(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 20);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    leveltitletextureselect(t) {
-        var e = this.J7.__offset(this.z7, 22),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    leveltitletextureselect(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 22);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    name(t) {
-        var e = this.J7.__offset(this.z7, 24),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    name(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 24);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    leveltexture(t) {
-        var e = this.J7.__offset(this.z7, 26),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    leveltexture(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 26);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    difficulty() {
+    difficulty()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    GetCenteroffsetAt(t) {
+    GetCenteroffsetAt(t)
+    {
+
         return this.centeroffset(t)
     }
-    centeroffset(t) {
+    centeroffset(t)
+    {
+
         var e = this.J7.__offset(this.z7, 30);
         return e ? this.J7.readFloat32(this.J7.__vector(this.z7 + e) + 4 * t) : 0
     }
-    centeroffsetLength() {
+    centeroffsetLength()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    centeroffsetArray() {
+    centeroffsetArray()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetUioffsetAt(t) {
+    GetUioffsetAt(t)
+    {
+
         return this.uioffset(t)
     }
-    uioffset(t) {
+    uioffset(t)
+    {
+
         var e = this.J7.__offset(this.z7, 32);
         return e ? this.J7.readFloat32(this.J7.__vector(this.z7 + e) + 4 * t) : 0
     }
-    uioffsetLength() {
+    uioffsetLength()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    uioffsetArray() {
+    uioffsetArray()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    mapscale() {
+    mapscale()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readFloat32(this.z7 + t) : 1
     }
-    splineid() {
+    splineid()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    splinestartindex() {
+    splinestartindex()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    splineendindex() {
+    splineendindex()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    routetexturerotation() {
+    routetexturerotation()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

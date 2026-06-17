@@ -1,18 +1,27 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LevelEventCollect = void 0;
-const AudioController_1 = require("../../../Core/Audio/AudioController"),
-    Log_1 = require("../../../Core/Common/Log"),
-    IComponent_1 = require("../../../UniverseEditor/Interface/IComponent"),
-    ConfigManager_1 = require("../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    LevelGeneralBase_1 = require("../LevelGeneralBase"),
-    LevelGeneralCommons_1 = require("../LevelGeneralCommons");
-class LevelEventCollect extends LevelGeneralBase_1.LevelEventBase {
-    ExecuteNew(e, o) {
+});
+exports.LevelEventCollect = void 0;
+const AudioController_1 = require("../../../Core/Audio/AudioController");
+Log_1 = require("../../../Core/Common/Log");
+IComponent_1 = require("../../../UniverseEditor/Interface/IComponent");
+ConfigManager_1 = require("../../Manager/ConfigManager");
+ModelManager_1 = require("../../Manager/ModelManager");
+LevelGeneralBase_1 = require("../LevelGeneralBase");
+LevelGeneralCommons_1 = require("../LevelGeneralCommons");
+class LevelEventCollect extends LevelGeneralBase_1.LevelEventBase
+{
+
+    ExecuteNew(e, o)
+    {
+
         let r = void 0;
-        switch (o.Type) {
+        switch (o.Type)
+        {
+
             case 1:
                 r = o.EntityId;
                 break;

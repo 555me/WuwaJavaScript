@@ -1,208 +1,323 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.GachaViewInfo = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    Vector_1 = require("./SubType/Vector");
-class GachaViewInfo {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.GachaViewInfo = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+Vector_1 = require("./SubType/Vector");
+class GachaViewInfo
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Type() {
+    get Type()
+    {
+
         return this.type()
     }
-    get SummaryTitle() {
+    get SummaryTitle()
+    {
+
         return this.summarytitle()
     }
-    get SummaryDescribe() {
+    get SummaryDescribe()
+    {
+
         return this.summarydescribe()
     }
-    get ThemeColor() {
+    get ThemeColor()
+    {
+
         return this.themecolor()
     }
-    get EffectLocation() {
+    get EffectLocation()
+    {
+
         return this.effectlocation()
     }
-    get EffectPath() {
+    get EffectPath()
+    {
+
         return this.effectpath()
     }
-    get TextTexture() {
+    get TextTexture()
+    {
+
         return this.texttexture()
     }
-    get ContentTexturePath() {
+    get ContentTexturePath()
+    {
+
         return this.contenttexturepath()
     }
-    get ContentTextureBgPath() {
+    get ContentTextureBgPath()
+    {
+
         return this.contenttexturebgpath()
     }
-    get UnderBgTexturePath() {
+    get UnderBgTexturePath()
+    {
+
         return this.underbgtexturepath()
     }
-    get TagNotSelectedSpritePath() {
+    get TagNotSelectedSpritePath()
+    {
+
         return this.tagnotselectedspritepath()
     }
-    get TagSelectedSpritePath() {
+    get TagSelectedSpritePath()
+    {
+
         return this.tagselectedspritepath()
     }
-    get WeaponPrefabPath() {
+    get WeaponPrefabPath()
+    {
+
         return this.weaponprefabpath()
     }
-    get SpinePrefabResource() {
+    get SpinePrefabResource()
+    {
+
         return this.spineprefabresource()
     }
-    get UpList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.uplistLength(), this.uplist, this)
+    get UpList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.uplistLength(); this.uplist, this)
     }
-    get ShowIdList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.showidlistLength(), this.showidlist, this)
+    get ShowIdList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.showidlistLength(); this.showidlist, this)
     }
-    get PreviewIdList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.previewidlistLength(), this.previewidlist, this)
+    get PreviewIdList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.previewidlistLength(); this.previewidlist, this)
     }
-    get TrialActivityId() {
+    get TrialActivityId()
+    {
+
         return this.trialactivityid()
     }
-    get TrialRoleId() {
+    get TrialRoleId()
+    {
+
         return this.trialroleid()
     }
-    get JumpId() {
+    get JumpId()
+    {
+
         return this.jumpid()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsGachaViewInfo(t, i) {
+    static getRootAsGachaViewInfo(t, i)
+    {
+
         return (i || new GachaViewInfo).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    type() {
+    type()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    summarytitle(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    summarytitle(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    summarydescribe(t) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    summarydescribe(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    themecolor(t) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    themecolor(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    effectlocation(t) {
+    effectlocation(t)
+    {
+
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
     }
-    effectpath(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    effectpath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    texttexture(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    texttexture(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    contenttexturepath(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    contenttexturepath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    contenttexturebgpath(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    contenttexturebgpath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    underbgtexturepath(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    underbgtexturepath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tagnotselectedspritepath(t) {
-        var i = this.J7.__offset(this.z7, 26),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    tagnotselectedspritepath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 26);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tagselectedspritepath(t) {
-        var i = this.J7.__offset(this.z7, 28),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    tagselectedspritepath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    weaponprefabpath(t) {
-        var i = this.J7.__offset(this.z7, 30),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    weaponprefabpath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 30);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    spineprefabresource(t) {
-        var i = this.J7.__offset(this.z7, 32),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    spineprefabresource(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 32);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetUplistAt(t) {
+    GetUplistAt(t)
+    {
+
         return this.uplist(t)
     }
-    uplist(t) {
+    uplist(t)
+    {
+
         var i = this.J7.__offset(this.z7, 34);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    uplistLength() {
+    uplistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    uplistArray() {
+    uplistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetShowidlistAt(t) {
+    GetShowidlistAt(t)
+    {
+
         return this.showidlist(t)
     }
-    showidlist(t) {
+    showidlist(t)
+    {
+
         var i = this.J7.__offset(this.z7, 36);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    showidlistLength() {
+    showidlistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    showidlistArray() {
+    showidlistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetPreviewidlistAt(t) {
+    GetPreviewidlistAt(t)
+    {
+
         return this.previewidlist(t)
     }
-    previewidlist(t) {
+    previewidlist(t)
+    {
+
         var i = this.J7.__offset(this.z7, 38);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    previewidlistLength() {
+    previewidlistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    previewidlistArray() {
+    previewidlistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    trialactivityid() {
+    trialactivityid()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    trialroleid() {
+    trialroleid()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    jumpid() {
+    jumpid()
+    {
+
         var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

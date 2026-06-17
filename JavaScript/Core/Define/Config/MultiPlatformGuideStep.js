@@ -1,78 +1,125 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MultiPlatformGuideStep = void 0;
+});
+exports.MultiPlatformGuideStep = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class MultiPlatformGuideStep {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class MultiPlatformGuideStep
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get KeyboardStepId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.keyboardstepidLength(), this.keyboardstepid, this)
+    get KeyboardStepId()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.keyboardstepidLength(); this.keyboardstepid, this)
     }
-    get GamepadStepId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.gamepadstepidLength(), this.gamepadstepid, this)
+    get GamepadStepId()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.gamepadstepidLength(); this.gamepadstepid, this)
     }
-    get MobileStepId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.mobilestepidLength(), this.mobilestepid, this)
+    get MobileStepId()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.mobilestepidLength(); this.mobilestepid, this)
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsMultiPlatformGuideStep(t, i) {
+    static getRootAsMultiPlatformGuideStep(t, i)
+    {
+
         return (i || new MultiPlatformGuideStep).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetKeyboardstepidAt(t) {
+    GetKeyboardstepidAt(t)
+    {
+
         return this.keyboardstepid(t)
     }
-    keyboardstepid(t) {
+    keyboardstepid(t)
+    {
+
         var i = this.J7.__offset(this.z7, 6);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    keyboardstepidLength() {
+    keyboardstepidLength()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    keyboardstepidArray() {
+    keyboardstepidArray()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetGamepadstepidAt(t) {
+    GetGamepadstepidAt(t)
+    {
+
         return this.gamepadstepid(t)
     }
-    gamepadstepid(t) {
+    gamepadstepid(t)
+    {
+
         var i = this.J7.__offset(this.z7, 8);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    gamepadstepidLength() {
+    gamepadstepidLength()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    gamepadstepidArray() {
+    gamepadstepidArray()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetMobilestepidAt(t) {
+    GetMobilestepidAt(t)
+    {
+
         return this.mobilestepid(t)
     }
-    mobilestepid(t) {
+    mobilestepid(t)
+    {
+
         var i = this.J7.__offset(this.z7, 10);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    mobilestepidLength() {
+    mobilestepidLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    mobilestepidArray() {
+    mobilestepidArray()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.MultiPlatformGuideStep = MultiPlatformGuideStep;

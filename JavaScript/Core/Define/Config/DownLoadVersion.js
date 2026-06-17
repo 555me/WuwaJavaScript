@@ -1,68 +1,109 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.DownLoadVersion = void 0;
+});
+exports.DownLoadVersion = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class DownLoadVersion {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class DownLoadVersion
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Version() {
+    get Version()
+    {
+
         return this.version()
     }
-    get Type() {
+    get Type()
+    {
+
         return this.type()
     }
-    get Title() {
+    get Title()
+    {
+
         return this.title()
     }
-    get HelpTitle() {
+    get HelpTitle()
+    {
+
         return this.helptitle()
     }
-    get HelpDesc() {
+    get HelpDesc()
+    {
+
         return this.helpdesc()
     }
-    get Pic() {
+    get Pic()
+    {
+
         return this.pic()
     }
-    get IsRecommend() {
+    get IsRecommend()
+    {
+
         return this.isrecommend()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsDownLoadVersion(t, s) {
+    static getRootAsDownLoadVersion(t, s)
+    {
+
         return (s || new DownLoadVersion).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    version() {
+    version()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    type() {
+    type()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    title(t) {
-        var s = this.J7.__offset(this.z7, 8),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    title(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 8);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    helptitle(t) {
-        var s = this.J7.__offset(this.z7, 10),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    helptitle(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 10);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    helpdesc(t) {
-        var s = this.J7.__offset(this.z7, 12),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    helpdesc(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 12);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    pic(t) {
-        var s = this.J7.__offset(this.z7, 14),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    pic(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 14);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    isrecommend() {
+    isrecommend()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

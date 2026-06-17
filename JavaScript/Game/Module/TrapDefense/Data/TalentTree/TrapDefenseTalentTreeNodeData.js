@@ -1,50 +1,84 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TrapDefenseTalentTreeNodeData = void 0;
-const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../../Manager/ModelManager");
-class TrapDefenseTalentTreeNodeData {
-    constructor() {
-        this.Id = 0, this.Config = void 0, this.IsUnlock = !1
+});
+exports.TrapDefenseTalentTreeNodeData = void 0;
+const ConfigManager_1 = require("../../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+class TrapDefenseTalentTreeNodeData
+{
+
+    constructor()
+    {
+
+        this.Id = 0;
+        this.Config = void 0;
+        this.IsUnlock = !1
     }
-    get Row() {
+    get Row()
+    {
+
         return this.Config.Row
     }
-    get Col() {
+    get Col()
+    {
+
         return this.Config.Col
     }
-    get Type() {
+    get Type()
+    {
+
         return this.Config.Type
     }
-    get Index() {
+    get Index()
+    {
+
         return 2 * (this.Type - 1) + this.Col - 1
     }
-    get Icon() {
+    get Icon()
+    {
+
         return this.Config.IconPath
     }
-    get IconBig() {
+    get IconBig()
+    {
+
         return this.Config.IconPathBig
     }
-    get Desc() {
+    get Desc()
+    {
+
         return this.Config.Desc
     }
-    get Name() {
+    get Name()
+    {
+
         return this.Config.Name
     }
-    static Create(e) {
+    static Create(e)
+    {
+
         var t = new TrapDefenseTalentTreeNodeData;
-        return t.Config = e, t.Id = e.Id, t
+        return t.Config = e;
+        t.Id = e.Id, t
     }
-    SetUnlock() {
+    SetUnlock()
+    {
+
         this.IsUnlock = !0
     }
-    GetCostData() {
-        return this.IsUnlock ? [] : [{
+    GetCostData()
+    {
+
+        return this.IsUnlock ? [] : [
+        {
+
             ItemId: ConfigManager_1.ConfigManager.TrapDefenseConfig.GetTalentTreeCurrencyItemId(),
             Count: ModelManager_1.ModelManager.TrapDefenseModel.TalentTreeData.RemainPoints,
             Cost: this.Config.UnlockCost
-        }]
+}]
     }
 }
 exports.TrapDefenseTalentTreeNodeData = TrapDefenseTalentTreeNodeData;

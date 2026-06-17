@@ -1,30 +1,53 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SeedRandomUtil = void 0;
-class SeedRandomUtil {
-    constructor() {
-        this.RJ = 1664525, this.UJ = 1013904223, this.Fc1 = Math.pow(2, 32), this.Nc1 = 0
+});
+exports.SeedRandomUtil = void 0;
+class SeedRandomUtil
+{
+
+    constructor()
+    {
+
+        this.RJ = 1664525;
+        this.UJ = 1013904223;
+        this.Fc1 = Math.pow(2, 32);
+        this.Nc1 = 0
     }
-    SetSeed(t) {
+    SetSeed(t)
+    {
+
         this.Nc1 = t
     }
-    GetFraction() {
-        return this.Nc1 = (this.RJ * this.Nc1 + this.UJ) % this.Fc1, this.Nc1 / this.Fc1
+    GetFraction()
+    {
+
+        return this.Nc1 = (this.RJ * this.Nc1 + this.UJ) % this.Fc1;
+        this.Nc1 / this.Fc1
     }
-    SeedRandomRangeInt(t, e) {
+    SeedRandomRangeInt(t, e)
+    {
+
         var r = this.GetFraction();
         return Math.min(e, Math.floor(t + r * (e - t + 1)))
     }
-    GenerateRandomSequence(e) {
+    GenerateRandomSequence(e)
+    {
+
         var r = Array.from(Array(e), (t, e) => e + 1);
-        for (let t = e - 1; 0 < t; t--) {
+        for (let t = e - 1; 0 < t; t--)
+        {
+
             var s = this.SeedRandomRangeInt(0, t);
-            [r[t], r[s]] = [r[s], r[t]]
+[r[t], r[s]] = [r[s], r[t]]
         }
         return r
     }
-    WeightedRandom(t) {
+    WeightedRandom(t)
+    {
+
         if (1 === t.length) return 0;
         var e = [];
         let r = 0;

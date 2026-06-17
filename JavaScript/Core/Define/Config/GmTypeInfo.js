@@ -1,65 +1,104 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.GmTypeInfo = void 0;
+});
+exports.GmTypeInfo = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class GmTypeInfo {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class GmTypeInfo
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get KeyWords() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.keywordsLength(), this.keywords, this)
+    get KeyWords()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.keywordsLength(); this.keywords, this)
     }
-    get GmOrderConfigList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.gmorderconfiglistLength(), this.gmorderconfiglist, this)
+    get GmOrderConfigList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.gmorderconfiglistLength(); this.gmorderconfiglist, this)
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsGmTypeInfo(t, s) {
+    static getRootAsGmTypeInfo(t, s)
+    {
+
         return (s || new GmTypeInfo).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var s = this.J7.__offset(this.z7, 6),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    name(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 6);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    GetKeywordsAt(t) {
+    GetKeywordsAt(t)
+    {
+
         return this.keywords(t)
     }
-    keywords(t, s) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+    keywords(t, s)
+    {
+
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    keywordsLength() {
+    keywordsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetGmorderconfiglistAt(t) {
+    GetGmorderconfiglistAt(t)
+    {
+
         return this.gmorderconfiglist(t)
     }
-    gmorderconfiglist(t) {
+    gmorderconfiglist(t)
+    {
+
         var s = this.J7.__offset(this.z7, 10);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    gmorderconfiglistLength() {
+    gmorderconfiglistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    gmorderconfiglistArray() {
+    gmorderconfiglistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.GmTypeInfo = GmTypeInfo;

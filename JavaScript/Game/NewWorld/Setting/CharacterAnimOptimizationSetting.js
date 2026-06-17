@@ -1,5 +1,9 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.DisableAnimOptimizationTypeDefines = void 0, exports.DisableAnimOptimizationTypeDefines = [1, 0, 1, 0, 1, 0, 1, 0];
+});
+exports.DisableAnimOptimizationTypeDefines = void 0;
+exports.DisableAnimOptimizationTypeDefines = [1, 0, 1, 0, 1, 0, 1, 0];
 //# sourceMappingURL=CharacterAnimOptimizationSetting.js.map

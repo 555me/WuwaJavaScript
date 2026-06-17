@@ -1,24 +1,36 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.HonamiStoryBozaiTalkPanel = void 0;
-const UE = require("ue"),
-    AudioSystem_1 = require("../../../../../Core/Audio/AudioSystem"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
-    LguiUtil_1 = require("../../../Util/LguiUtil"),
-    Time_1 = require("../../../../../Core/Common/Time"),
-    StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
-class HonamiStoryBozaiTalkPanel extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.kom = new Map
+});
+exports.HonamiStoryBozaiTalkPanel = void 0;
+const UE = require("ue");
+AudioSystem_1 = require("../../../../../Core/Audio/AudioSystem");
+UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+LguiUtil_1 = require("../../../Util/LguiUtil");
+Time_1 = require("../../../../../Core/Common/Time");
+StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
+class HonamiStoryBozaiTalkPanel extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.kom = new Map
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIText]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIText]]
     }
-    SetTalkInfoTextAndPlayAudio(i) {
-        if (i) {
+    SetTalkInfoTextAndPlayAudio(i)
+    {
+
+        if (i)
+        {
+
             let e = this.kom.get(i.Type);
             e = e || 0;
             var t = Time_1.Time.ServerTimeStamp / 1e3;

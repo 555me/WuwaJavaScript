@@ -1,18 +1,27 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionLimitPlayOperationHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbLimitPlayerAction_1 = require("./FbLimitPlayerAction"),
-    FbLimitPlayerBlockAll_1 = require("./FbLimitPlayerBlockAll"),
-    FbLimitPlayerCamera_1 = require("./FbLimitPlayerCamera"),
-    FbLimitPlayerMouse_1 = require("./FbLimitPlayerMouse"),
-    FbLimitPlayerMove_1 = require("./FbLimitPlayerMove"),
-    FbLimitPlayerMoveNew_1 = require("./FbLimitPlayerMoveNew"),
-    FbLimitPlayerUI_1 = require("./FbLimitPlayerUI");
-class UnionLimitPlayOperationHelper {
-    static GetUnionLimitPlayOperationObject(e) {
-        switch (e) {
+});
+exports.UnionLimitPlayOperationHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbLimitPlayerAction_1 = require("./FbLimitPlayerAction");
+FbLimitPlayerBlockAll_1 = require("./FbLimitPlayerBlockAll");
+FbLimitPlayerCamera_1 = require("./FbLimitPlayerCamera");
+FbLimitPlayerMouse_1 = require("./FbLimitPlayerMouse");
+FbLimitPlayerMove_1 = require("./FbLimitPlayerMove");
+FbLimitPlayerMoveNew_1 = require("./FbLimitPlayerMoveNew");
+FbLimitPlayerUI_1 = require("./FbLimitPlayerUI");
+class UnionLimitPlayOperationHelper
+{
+
+    static GetUnionLimitPlayOperationObject(e)
+    {
+
+        switch (e)
+        {
+
             case fb_action_1.UnionLimitPlayOperation.LimitPlayerAction:
                 return new fb_action_1.LimitPlayerAction;
             case fb_action_1.UnionLimitPlayOperation.LimitPlayerBlockAll:
@@ -31,8 +40,12 @@ class UnionLimitPlayOperationHelper {
                 return
         }
     }
-    static ReadUnionLimitPlayOperation(e, i) {
-        if (void 0 !== i) switch (e) {
+    static ReadUnionLimitPlayOperation(e, i)
+    {
+
+        if (void 0 !== i) switch (e)
+        {
+
             case fb_action_1.UnionLimitPlayOperation.LimitPlayerAction:
                 return FbLimitPlayerAction_1.FbLimitPlayerAction.Create(i);
             case fb_action_1.UnionLimitPlayOperation.LimitPlayerBlockAll:

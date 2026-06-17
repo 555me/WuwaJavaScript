@@ -1,13 +1,20 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionSplineMoveModel = exports.unionToUnionSplineMoveModel = exports.UnionSplineMoveModel = void 0;
-const close_spline_move_js_1 = require("../fb-action/close-spline-move.js"),
-    open_spline_move_js_1 = require("../fb-action/open-spline-move.js");
+});
+exports.unionListToUnionSplineMoveModel = exports.unionToUnionSplineMoveModel = exports.UnionSplineMoveModel = void 0;
+const close_spline_move_js_1 = require("../fb-action/close-spline-move.js");
+open_spline_move_js_1 = require("../fb-action/open-spline-move.js");
 var UnionSplineMoveModel;
 
-function unionToUnionSplineMoveModel(e, n) {
-    switch (UnionSplineMoveModel[e]) {
+function unionToUnionSplineMoveModel(e, n)
+{
+
+    switch (UnionSplineMoveModel[e])
+    {
+
         case "NONE":
             return;
         case "CloseSplineMove":
@@ -19,8 +26,12 @@ function unionToUnionSplineMoveModel(e, n) {
     }
 }
 
-function unionListToUnionSplineMoveModel(e, n, o) {
-    switch (UnionSplineMoveModel[e]) {
+function unionListToUnionSplineMoveModel(e, n, o)
+{
+
+    switch (UnionSplineMoveModel[e])
+    {
+
         case "NONE":
             return;
         case "CloseSplineMove":
@@ -30,7 +41,13 @@ function unionListToUnionSplineMoveModel(e, n, o) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.CloseSplineMove = 1] = "CloseSplineMove", e[e.OpenSplineMove = 2] = "OpenSplineMove"
-}(UnionSplineMoveModel = exports.UnionSplineMoveModel || (exports.UnionSplineMoveModel = {})), exports.unionToUnionSplineMoveModel = unionToUnionSplineMoveModel, exports.unionListToUnionSplineMoveModel = unionListToUnionSplineMoveModel;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.CloseSplineMove = 1] = "CloseSplineMove";
+    e[e.OpenSplineMove = 2] = "OpenSplineMove"
+}(UnionSplineMoveModel = exports.UnionSplineMoveModel || (exports.UnionSplineMoveModel = {}));
+exports.unionToUnionSplineMoveModel = unionToUnionSplineMoveModel;
+exports.unionListToUnionSplineMoveModel = unionListToUnionSplineMoveModel;
 //# sourceMappingURL=union-spline-move-model.js.map

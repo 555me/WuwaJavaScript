@@ -1,22 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.BlackboardMap = exports.BlackboardParam = void 0;
-const Log_1 = require("../../../Core/Common/Log"),
-    Protocol_1 = require("../../../Core/Define/Net/Protocol"),
-    MathUtils_1 = require("../../../Core/Utils/MathUtils"),
-    IVar_1 = require("../../../UniverseEditor/Interface/IVar"),
-    ModelManager_1 = require("../../Manager/ModelManager");
-class BlackboardParam {
-    constructor(t) {
-        this.jEe = "", this.zpr = 0, this.svr = void 0, this.Zpr = void 0, this.avr = void 0, this.evr = !1, this.tvr = 0, this.hvr = void 0, this.ivr = "", this.lvr = void 0, this.IGe = void 0, this.ovr = void 0, this.rvr = void 0, this.nvr = void 0, this.E9 = t
+});
+exports.BlackboardMap = exports.BlackboardParam = void 0;
+const Log_1 = require("../../../Core/Common/Log");
+Protocol_1 = require("../../../Core/Define/Net/Protocol");
+MathUtils_1 = require("../../../Core/Utils/MathUtils");
+IVar_1 = require("../../../UniverseEditor/Interface/IVar");
+ModelManager_1 = require("../../Manager/ModelManager");
+class BlackboardParam
+{
+
+    constructor(t)
+    {
+
+        this.jEe = "";
+        this.zpr = 0;
+        this.svr = void 0;
+        this.Zpr = void 0;
+        this.avr = void 0;
+        this.evr = !1;
+        this.tvr = 0;
+        this.hvr = void 0;
+        this.ivr = "";
+        this.lvr = void 0;
+        this.IGe = void 0;
+        this.ovr = void 0;
+        this.rvr = void 0;
+        this.nvr = void 0;
+        this.E9 = t
     }
-    static CreateByProtocol(t) {
-        if (void 0 !== t) {
-            var r = t,
-                e = new BlackboardParam(r.h5n),
-                t = (e.SetKey(r.Z4n), Protocol_1.Aki.Protocol.sNs);
-            switch (r.h5n) {
+    static CreateByProtocol(t)
+    {
+
+        if (void 0 !== t)
+        {
+
+            var r = t;
+            e = new BlackboardParam(r.h5n);
+            t = (e.SetKey(r.Z4n), Protocol_1.Aki.Protocol.sNs);
+            switch (r.h5n)
+            {
+
                 case t.Proto_BlackboardParamType_Int:
                     return e.SetIntValue(r.V8n), e;
                 case t.Proto_BlackboardParamType_IntArray:
@@ -24,8 +51,8 @@ class BlackboardParam {
                 case t.Proto_BlackboardParamType_Long:
                     return e.SetLongValue(MathUtils_1.MathUtils.LongToBigInt(r.fKn)), e;
                 case t.Proto_BlackboardParamType_LongArray:
-                    var a = r.pKn.gKn,
-                        s = new Array;
+                    var a = r.pKn.gKn;
+                    s = new Array;
                     for (const i of a) s.push(MathUtils_1.MathUtils.LongToBigInt(i));
                     return e.SetLongValues(s), e;
                 case t.Proto_BlackboardParamType_Boolean:
@@ -49,8 +76,8 @@ class BlackboardParam {
                 case t.Proto_BlackboardParamType_Entity:
                     return e.SetLongValue(MathUtils_1.MathUtils.LongToBigInt(r.fKn)), e;
                 case t.Proto_BlackboardParamType_EntityArray:
-                    var a = r.pKn.gKn,
-                        o = new Array;
+                    var a = r.pKn.gKn;
+                    o = new Array;
                     for (const n of a) o.push(MathUtils_1.MathUtils.LongToBigInt(n));
                     return e.SetLongValues(o), e;
                 default:
@@ -58,130 +85,212 @@ class BlackboardParam {
             }
         }
     }
-    static CreateByConfig(t) {
+    static CreateByConfig(t)
+    {
+
         var r = Protocol_1.Aki.Protocol.sNs;
-        switch (t.Type) {
+        switch (t.Type)
+        {
+
             case IVar_1.EBlackBoardType.Boolean:
                 var e = new BlackboardParam(r.Proto_BlackboardParamType_Boolean);
-                return e.SetKey(t.Key), e.SetBooleanValue(t.Value), e;
+                return e.SetKey(t.Key);
+                e.SetBooleanValue(t.Value), e;
             case IVar_1.EBlackBoardType.Int:
                 e = new BlackboardParam(r.Proto_BlackboardParamType_Int);
-                return e.SetKey(t.Key), e.SetIntValue(t.Value), e;
+                return e.SetKey(t.Key);
+                e.SetIntValue(t.Value), e;
             case IVar_1.EBlackBoardType.Float:
                 e = new BlackboardParam(r.Proto_BlackboardParamType_Float);
-                return e.SetKey(t.Key), e.SetFloatValue(t.Value), e;
+                return e.SetKey(t.Key);
+                e.SetFloatValue(t.Value), e;
             case IVar_1.EBlackBoardType.String:
                 e = new BlackboardParam(r.Proto_BlackboardParamType_String);
-                return e.SetKey(t.Key), e.SetStringValue(t.Value), e;
+                return e.SetKey(t.Key);
+                e.SetStringValue(t.Value), e;
             case IVar_1.EBlackBoardType.Vector:
                 e = new BlackboardParam(r.Proto_BlackboardParamType_Vector);
-                return e.SetKey(t.Key), e.SetVectorValue(t.Vector.X ?? 0, t.Vector.Y ?? 0, t.Vector.Z ?? 0), e;
+                return e.SetKey(t.Key);
+                e.SetVectorValue(t.Vector.X ?? 0, t.Vector.Y ?? 0, t.Vector.Z ?? 0), e;
             case IVar_1.EBlackBoardType.EntityPos:
-                var e = new BlackboardParam(r.Proto_BlackboardParamType_Vector),
-                    a = (e.SetKey(t.Key), ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(t.EntityId));
+                var e = new BlackboardParam(r.Proto_BlackboardParamType_Vector);
+                a = (e.SetKey(t.Key), ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(t.EntityId));
                 return a ? (e.SetVectorValue(a.Transform?.Pos.X ?? 0, a.Transform?.Pos.Y ?? 0, a.Transform?.Pos.Z ?? 0), e) : void 0;
             case IVar_1.EBlackBoardType.EntityId:
                 a = new BlackboardParam(r.Proto_BlackboardParamType_Int);
-                return a.SetKey(t.Key), a.SetIntValue(t.EntityId), a;
+                return a.SetKey(t.Key);
+                a.SetIntValue(t.EntityId), a;
             default:
                 return
         }
     }
-    GetKey() {
+    GetKey()
+    {
+
         return this.jEe
     }
-    GetType() {
+    GetType()
+    {
+
         return this.E9
     }
-    SetKey(t) {
+    SetKey(t)
+    {
+
         this.jEe = t
     }
-    GetIntValue() {
+    GetIntValue()
+    {
+
         return this.zpr
     }
-    SetIntValue(t) {
+    SetIntValue(t)
+    {
+
         this.zpr = t
     }
-    GetIntValues() {
+    GetIntValues()
+    {
+
         return this.svr
     }
-    SetIntValues(t) {
+    SetIntValues(t)
+    {
+
         this.svr = t
     }
-    GetLongValue() {
+    GetLongValue()
+    {
+
         return this.Zpr
     }
-    SetLongValue(t) {
+    SetLongValue(t)
+    {
+
         this.Zpr = t
     }
-    GetLongValues() {
+    GetLongValues()
+    {
+
         return this.avr
     }
-    SetLongValues(t) {
+    SetLongValues(t)
+    {
+
         this.avr = t
     }
-    GetBooleanValue() {
+    GetBooleanValue()
+    {
+
         return this.evr
     }
-    SetBooleanValue(t) {
+    SetBooleanValue(t)
+    {
+
         this.evr = t
     }
-    GetFloatValue() {
+    GetFloatValue()
+    {
+
         return this.tvr
     }
-    SetFloatValue(t) {
+    SetFloatValue(t)
+    {
+
         this.tvr = t
     }
-    GetFloatValues() {
+    GetFloatValues()
+    {
+
         return this.hvr
     }
-    SetFloatValues(t) {
+    SetFloatValues(t)
+    {
+
         this.hvr = t
     }
-    GetStringValue() {
+    GetStringValue()
+    {
+
         return this.ivr
     }
-    SetStringValue(t) {
+    SetStringValue(t)
+    {
+
         this.ivr = t
     }
-    GetStringValues() {
+    GetStringValues()
+    {
+
         return this.lvr
     }
-    SetStringValues(t) {
+    SetStringValues(t)
+    {
+
         this.lvr = t
     }
-    GetVectorValue() {
+    GetVectorValue()
+    {
+
         return this.IGe
     }
-    SetVectorValue(t, r, e) {
-        this.IGe || (this.IGe = Protocol_1.Aki.Protocol.Gks.create()), this.IGe.X = t, this.IGe.Y = r, this.IGe.Z = e
+    SetVectorValue(t, r, e)
+    {
+
+        this.IGe || (this.IGe = Protocol_1.Aki.Protocol.Gks.create());
+        this.IGe.X = t;
+        this.IGe.Y = r;
+        this.IGe.Z = e
     }
-    GetVectorValues() {
+    GetVectorValues()
+    {
+
         return this.ovr
     }
-    SetVectorValues(t) {
+    SetVectorValues(t)
+    {
+
         this.ovr = t
     }
-    GetRotatorValue() {
+    GetRotatorValue()
+    {
+
         return this.rvr
     }
-    SetRotatorValue(t, r, e) {
-        this.rvr || (this.rvr = Protocol_1.Aki.Protocol.D2s.create()), this.rvr.Pitch = t, this.rvr.Roll = r, this.rvr.Yaw = e
+    SetRotatorValue(t, r, e)
+    {
+
+        this.rvr || (this.rvr = Protocol_1.Aki.Protocol.D2s.create());
+        this.rvr.Pitch = t;
+        this.rvr.Roll = r;
+        this.rvr.Yaw = e
     }
-    GetRotatorValues() {
+    GetRotatorValues()
+    {
+
         return this.nvr
     }
-    SetRotatorValues(t) {
+    SetRotatorValues(t)
+    {
+
         this.nvr = t
     }
-    ToString() {
+    ToString()
+    {
+
         var t = Protocol_1.Aki.Protocol.sNs;
-        switch (this.E9) {
+        switch (this.E9)
+        {
+
             case t.Proto_BlackboardParamType_Int:
                 return this.zpr.toString();
-            case t.Proto_BlackboardParamType_IntArray: {
+            case t.Proto_BlackboardParamType_IntArray:
+            {
+
                 let r = "[";
-                if (void 0 !== this.svr) {
+                if (void 0 !== this.svr)
+                {
+
                     var e = this.svr.length;
                     for (let t = 0; t < e; t++) r += this.svr[t], t !== e - 1 && (r += ", ")
                 }
@@ -189,9 +298,13 @@ class BlackboardParam {
             }
             case t.Proto_BlackboardParamType_Long:
                 return this.Zpr.toString();
-            case t.Proto_BlackboardParamType_LongArray: {
+            case t.Proto_BlackboardParamType_LongArray:
+            {
+
                 let r = "[";
-                if (void 0 !== this.avr) {
+                if (void 0 !== this.avr)
+                {
+
                     var a = this.avr.length;
                     for (let t = 0; t < a; t++) r += this.avr[t], t !== a - 1 && (r += ", ")
                 }
@@ -201,9 +314,13 @@ class BlackboardParam {
                 return this.evr.toString();
             case t.Proto_BlackboardParamType_String:
                 return this.ivr;
-            case t.Proto_BlackboardParamType_StringArray: {
+            case t.Proto_BlackboardParamType_StringArray:
+            {
+
                 let r = "[";
-                if (void 0 !== this.lvr) {
+                if (void 0 !== this.lvr)
+                {
+
                     var s = this.lvr.length;
                     for (let t = 0; t < s; t++) r += this.lvr[t], t !== s - 1 && (r += ", ")
                 }
@@ -211,49 +328,97 @@ class BlackboardParam {
             }
             case t.Proto_BlackboardParamType_Float:
                 return this.tvr.toString();
-            case t.Proto_BlackboardParamType_FloatArray: {
+            case t.Proto_BlackboardParamType_FloatArray:
+            {
+
                 let r = "[";
-                if (void 0 !== this.hvr) {
+                if (void 0 !== this.hvr)
+                {
+
                     var o = this.hvr.length;
                     for (let t = 0; t < o; t++) r += this.hvr[t], t !== o - 1 && (r += ", ")
                 }
                 return r += "]"
             }
-            case t.Proto_BlackboardParamType_Vector: {
+            case t.Proto_BlackboardParamType_Vector:
+            {
+
                 let t = "";
-                return void 0 !== this.IGe && (t += `X:${this.IGe.X} Y:${this.IGe.Y} Z:` + this.IGe.Z), t
+                return void 0 !== this.IGe && (t += `X:${
+
+this.IGe.X
+} Y:${
+
+this.IGe.Y
+} Z:` + this.IGe.Z), t
             }
-            case t.Proto_BlackboardParamType_VectorArray: {
+            case t.Proto_BlackboardParamType_VectorArray:
+            {
+
                 let r = "[";
-                if (void 0 !== this.ovr) {
+                if (void 0 !== this.ovr)
+                {
+
                     var i = this.ovr.length;
-                    for (let t = 0; t < i; t++) {
+                    for (let t = 0; t < i; t++)
+                    {
+
                         var n = this.ovr[t];
-                        r += `X:${n.X} Y:${n.Y} Z:` + n.Z, t !== i - 1 && (r += ", ")
+                        r += `X:${
+
+n.X
+} Y:${
+
+n.Y
+} Z:` + n.Z, t !== i - 1 && (r += ", ")
                     }
                 }
                 return r += "]"
             }
-            case t.Proto_BlackboardParamType_Rotator: {
+            case t.Proto_BlackboardParamType_Rotator:
+            {
+
                 let t = "";
-                return void 0 !== this.rvr && (t += `Pitch:${this.rvr.Pitch} Roll:${this.rvr.Roll} Yaw:` + this.rvr.Yaw), t
+                return void 0 !== this.rvr && (t += `Pitch:${
+
+this.rvr.Pitch
+} Roll:${
+
+this.rvr.Roll
+} Yaw:` + this.rvr.Yaw), t
             }
-            case t.Proto_BlackboardParamType_RotatorArray: {
+            case t.Proto_BlackboardParamType_RotatorArray:
+            {
+
                 let r = "[";
-                if (void 0 !== this.nvr) {
+                if (void 0 !== this.nvr)
+                {
+
                     var l = this.nvr.length;
-                    for (let t = 0; t < l; t++) {
+                    for (let t = 0; t < l; t++)
+                    {
+
                         var c = this.nvr[t];
-                        r += `Pitch:${c.Pitch} Roll:${c.Roll} Yaw:` + c.Yaw, t !== l - 1 && (r += ", ")
+                        r += `Pitch:${
+
+c.Pitch
+} Roll:${
+
+c.Roll
+} Yaw:` + c.Yaw, t !== l - 1 && (r += ", ")
                     }
                 }
                 return r += "]"
             }
             case t.Proto_BlackboardParamType_Entity:
                 return this.zpr.toString();
-            case t.Proto_BlackboardParamType_EntityArray: {
+            case t.Proto_BlackboardParamType_EntityArray:
+            {
+
                 let r = "[";
-                if (void 0 !== this.svr) {
+                if (void 0 !== this.svr)
+                {
+
                     var u = this.svr.length;
                     for (let t = 0; t < u; t++) r += this.svr[t], t !== u - 1 && (r += ", ")
                 }
@@ -265,40 +430,73 @@ class BlackboardParam {
     }
 }
 exports.BlackboardParam = BlackboardParam;
-class BlackboardMap {
-    constructor() {
+class BlackboardMap
+{
+
+    constructor()
+    {
+
         this.BlackboardMap = new Map
     }
-    GetValue(t) {
+    GetValue(t)
+    {
+
         t = this.BlackboardMap.get(t);
         return t || void 0
     }
-    HasValue(t) {
+    HasValue(t)
+    {
+
         return this.BlackboardMap.has(t)
     }
-    SetValue(t, r) {
+    SetValue(t, r)
+    {
+
         this.BlackboardMap.set(t, r)
     }
-    RemoveValue(t) {
+    RemoveValue(t)
+    {
+
         return this.BlackboardMap.delete(t)
     }
-    Clear() {
+    Clear()
+    {
+
         this.BlackboardMap.clear()
     }
-    ToString() {
+    ToString()
+    {
+
         let t = "";
-        for (const e of this.BlackboardMap.keys()) {
+        for (const e of this.BlackboardMap.keys())
+        {
+
             var r = this.BlackboardMap.get(e);
-            t += `key:${e}  type:${BlackboardMap._vr(r.GetType())}  value:${r?.ToString()}
+            t += `key:${
+
+e
+}  type:${
+
+BlackboardMap._vr(r.GetType())
+}  value:${
+
+r?.ToString()
+}
 `
         }
         return t
     }
-    static CheckValueType(t, r, e) {
+    static CheckValueType(t, r, e)
+    {
+
         return r.GetType() === e || (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[BlackboardMap.CheckValue] 设置黑板值失败,因为相同的Key使用了不同的数据类型。", ["Key", t], ["Old字段类型", BlackboardMap._vr(r.GetType())], ["New字段类型", BlackboardMap._vr(e)]), !1)
     }
-    static _vr(t) {
-        switch (t) {
+    static _vr(t)
+    {
+
+        switch (t)
+        {
+
             case Protocol_1.Aki.Protocol.sNs.Proto_BlackboardParamType_None:
                 return "none";
             case Protocol_1.Aki.Protocol.sNs.Proto_BlackboardParamType_Int:

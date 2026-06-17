@@ -1,13 +1,20 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionEffectSplineCreateOption = exports.unionToUnionEffectSplineCreateOption = exports.UnionEffectSplineCreateOption = void 0;
-const effect_spline_equidistant_point_mode_js_1 = require("../fb-component/effect-spline-equidistant-point-mode.js"),
-    effect_spline_whole_line_mode_js_1 = require("../fb-component/effect-spline-whole-line-mode.js");
+});
+exports.unionListToUnionEffectSplineCreateOption = exports.unionToUnionEffectSplineCreateOption = exports.UnionEffectSplineCreateOption = void 0;
+const effect_spline_equidistant_point_mode_js_1 = require("../fb-component/effect-spline-equidistant-point-mode.js");
+effect_spline_whole_line_mode_js_1 = require("../fb-component/effect-spline-whole-line-mode.js");
 var UnionEffectSplineCreateOption;
 
-function unionToUnionEffectSplineCreateOption(e, n) {
-    switch (UnionEffectSplineCreateOption[e]) {
+function unionToUnionEffectSplineCreateOption(e, n)
+{
+
+    switch (UnionEffectSplineCreateOption[e])
+    {
+
         case "NONE":
             return;
         case "EffectSplineEquidistantPointMode":
@@ -19,8 +26,12 @@ function unionToUnionEffectSplineCreateOption(e, n) {
     }
 }
 
-function unionListToUnionEffectSplineCreateOption(e, n, t) {
-    switch (UnionEffectSplineCreateOption[e]) {
+function unionListToUnionEffectSplineCreateOption(e, n, t)
+{
+
+    switch (UnionEffectSplineCreateOption[e])
+    {
+
         case "NONE":
             return;
         case "EffectSplineEquidistantPointMode":
@@ -30,7 +41,13 @@ function unionListToUnionEffectSplineCreateOption(e, n, t) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.EffectSplineEquidistantPointMode = 1] = "EffectSplineEquidistantPointMode", e[e.EffectSplineWholeLineMode = 2] = "EffectSplineWholeLineMode"
-}(UnionEffectSplineCreateOption = exports.UnionEffectSplineCreateOption || (exports.UnionEffectSplineCreateOption = {})), exports.unionToUnionEffectSplineCreateOption = unionToUnionEffectSplineCreateOption, exports.unionListToUnionEffectSplineCreateOption = unionListToUnionEffectSplineCreateOption;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.EffectSplineEquidistantPointMode = 1] = "EffectSplineEquidistantPointMode";
+    e[e.EffectSplineWholeLineMode = 2] = "EffectSplineWholeLineMode"
+}(UnionEffectSplineCreateOption = exports.UnionEffectSplineCreateOption || (exports.UnionEffectSplineCreateOption = {}));
+exports.unionToUnionEffectSplineCreateOption = unionToUnionEffectSplineCreateOption;
+exports.unionListToUnionEffectSplineCreateOption = unionListToUnionEffectSplineCreateOption;
 //# sourceMappingURL=union-effect-spline-create-option.js.map

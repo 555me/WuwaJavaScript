@@ -1,65 +1,114 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.InputLayerUnit = exports.InputLayer = void 0;
-const UE = require("ue"),
-    Log_1 = require("../../Core/Common/Log");
-class InputLayer {
-    constructor() {
+});
+exports.InputLayerUnit = exports.InputLayer = void 0;
+const UE = require("ue");
+Log_1 = require("../../Core/Common/Log");
+class InputLayer
+{
+
+    constructor()
+    {
+
         this.UnitId = 0
     }
-    Clear() {}
-    GetLayerType() {
+    Clear()
+    {}
+    GetLayerType()
+    {
+
         return 0
     }
-    static GetSwallowCommand() {
+    static GetSwallowCommand()
+    {
+
         return InputLayer.SwallowCommand || (InputLayer.SwallowCommand = new UE.SInputCommand(11, 0, void 0)), InputLayer.SwallowCommand
     }
-    HandlePress(e, t) {}
-    HandleRelease(e, t) {}
-    HandleHold(e, t) {}
-    DispatchPressEvent(e, t) {}
-    DispatchReleaseEvent(e, t) {}
-    CheckBlockDispatchEvent(e) {
+    HandlePress(e, t)
+    {}
+    HandleRelease(e, t)
+    {}
+    HandleHold(e, t)
+    {}
+    DispatchPressEvent(e, t)
+    {}
+    DispatchReleaseEvent(e, t)
+    {}
+    CheckBlockDispatchEvent(e)
+    {
+
         return !1
     }
-    HandlePressEx(e, t, r = 0) {
+    HandlePressEx(e, t; r = 0)
+    {
+
         return this.HandlePress(e, t)
     }
-    HandleReleaseEx(e, t, r = 0) {
+    HandleReleaseEx(e, t; r = 0)
+    {
+
         return this.HandleRelease(e, t)
     }
-    HandleHoldEx(e, t, r = 0) {
+    HandleHoldEx(e, t; r = 0)
+    {
+
         return this.HandleHold(e, t)
     }
-    DispatchPressEventEx(e, t, r = 0) {
+    DispatchPressEventEx(e, t; r = 0)
+    {
+
         this.DispatchPressEvent(e, t)
     }
-    DispatchReleaseEventEx(e, t, r = 0) {
+    DispatchReleaseEventEx(e, t; r = 0)
+    {
+
         this.DispatchReleaseEvent(e, t)
     }
-}(exports.InputLayer = InputLayer).IsTestMode = !1, InputLayer.SwallowCommand = void 0;
-class InputLayerUnit {
-    constructor() {
-        this.LayerMap = new Map, this.Phh = []
+}(exports.InputLayer = InputLayer).IsTestMode = !1;
+InputLayer.SwallowCommand = void 0;
+class InputLayerUnit
+{
+
+    constructor()
+    {
+
+        this.LayerMap = new Map;
+        this.Phh = []
     }
-    Add(e) {
-        var t = e.GetLayerType(),
-            r = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[InputLayerUnit]添加InputLayer", ["LayerType", t]), this.LayerMap.get(t));
-        r && (r.Clear(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Input", 67, "[InputLayerUnit]添加的InputLayer类型已存在", ["LayerType", t]), this.LayerMap.set(t, e), this.Sort()
+    Add(e)
+    {
+
+        var t = e.GetLayerType();
+        r = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[InputLayerUnit]添加InputLayer", ["LayerType", t]); this.LayerMap.get(t));
+        r && (r.Clear(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Input", 67, "[InputLayerUnit]添加的InputLayer类型已存在", ["LayerType", t]);
+        this.LayerMap.set(t, e);
+        this.Sort()
     }
-    Remove(e) {
+    Remove(e)
+    {
+
         e = e.GetLayerType();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[InputLayerUnit]移除InputLayer", ["LayerType", e]), this.LayerMap.has(e) && (this.LayerMap.delete(e), this.Sort())
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[InputLayerUnit]移除InputLayer", ["LayerType", e]);
+        this.LayerMap.has(e) && (this.LayerMap.delete(e); this.Sort())
     }
-    Sort() {
-        this.Phh = [...this.LayerMap.values()], this.Phh.sort((e, t) => t.GetLayerType() - e.GetLayerType())
+    Sort()
+    {
+
+        this.Phh = [...this.LayerMap.values()];
+        this.Phh.sort((e, t) => t.GetLayerType() - e.GetLayerType())
     }
-    Clear() {
+    Clear()
+    {
+
         for (const e of this.LayerMap.values()) e.Clear();
         this.LayerMap.clear()
     }
-    GetLayerList() {
+    GetLayerList()
+    {
+
         return this.Phh
     }
 }

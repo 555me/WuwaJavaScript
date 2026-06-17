@@ -1,13 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionHighlightExploreSkillIconHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbHideHighlightExploreSkillIcon_1 = require("./FbHideHighlightExploreSkillIcon"),
-    FbShowHighlightExploreSkillIcon_1 = require("./FbShowHighlightExploreSkillIcon");
-class UnionHighlightExploreSkillIconHelper {
-    static GetUnionHighlightExploreSkillIconObject(i) {
-        switch (i) {
+});
+exports.UnionHighlightExploreSkillIconHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbHideHighlightExploreSkillIcon_1 = require("./FbHideHighlightExploreSkillIcon");
+FbShowHighlightExploreSkillIcon_1 = require("./FbShowHighlightExploreSkillIcon");
+class UnionHighlightExploreSkillIconHelper
+{
+
+    static GetUnionHighlightExploreSkillIconObject(i)
+    {
+
+        switch (i)
+        {
+
             case fb_action_1.UnionHighlightExploreSkillIcon.HideHighlightExploreSkillIcon:
                 return new fb_action_1.HideHighlightExploreSkillIcon;
             case fb_action_1.UnionHighlightExploreSkillIcon.ShowHighlightExploreSkillIcon:
@@ -16,8 +25,12 @@ class UnionHighlightExploreSkillIconHelper {
                 return
         }
     }
-    static ReadUnionHighlightExploreSkillIcon(i, e) {
-        if (void 0 !== e) switch (i) {
+    static ReadUnionHighlightExploreSkillIcon(i, e)
+    {
+
+        if (void 0 !== e) switch (i)
+        {
+
             case fb_action_1.UnionHighlightExploreSkillIcon.HideHighlightExploreSkillIcon:
                 return FbHideHighlightExploreSkillIcon_1.FbHideHighlightExploreSkillIcon.Create(e);
             case fb_action_1.UnionHighlightExploreSkillIcon.ShowHighlightExploreSkillIcon:

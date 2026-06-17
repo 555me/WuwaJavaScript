@@ -1,90 +1,135 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MoonSignInRewardView = void 0;
-const UE = require("ue"),
-    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
-    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
-    UiViewBase_1 = require("../../../../Ui/Base/UiViewBase"),
-    PopupCaptionItem_1 = require("../../../../Ui/Common/PopupCaptionItem"),
-    LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
-    LoopScrollSmallItemGrid_1 = require("../../../Common/SmallItemGrid/LoopScrollSmallItemGrid"),
-    GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract"),
-    LguiUtil_1 = require("../../../Util/LguiUtil"),
-    GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew"),
-    MoonSignInController_1 = require("./MoonSignInController");
-class MoonSignInRewardView extends UiViewBase_1.UiViewBase {
-    constructor() {
-        super(...arguments), this.lqe = void 0, this.Srd = void 0, this.Mrd = void 0, this.W2e = () => {
+});
+exports.MoonSignInRewardView = void 0;
+const UE = require("ue");
+EventDefine_1 = require("../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../Common/Event/EventSystem");
+ConfigManager_1 = require("../../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+UiViewBase_1 = require("../../../../Ui/Base/UiViewBase");
+PopupCaptionItem_1 = require("../../../../Ui/Common/PopupCaptionItem");
+LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
+LoopScrollSmallItemGrid_1 = require("../../../Common/SmallItemGrid/LoopScrollSmallItemGrid");
+GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
+LguiUtil_1 = require("../../../Util/LguiUtil");
+GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew");
+MoonSignInController_1 = require("./MoonSignInController");
+class MoonSignInRewardView extends UiViewBase_1.UiViewBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.lqe = void 0;
+        this.Srd = void 0;
+        this.Mrd = void 0;
+        this.W2e = () =>
+        {
+
             return new NormalRewardItem
-        }, this.Erd = () => {
+        };
+        this.Erd = () =>
+        {
+
             return new RewardItem
-        }, this.Ird = () => {
-            this.Srd?.RefreshByData(MoonSignInController_1.MoonSignInController.GetData()?.GetMoonNormalRewardData() ?? []), this.Trd(), this.brd(), this.Rrd()
-        }, this.YDo = () => {
+        };
+        this.Ird = () =>
+        {
+
+            this.Srd?.RefreshByData(MoonSignInController_1.MoonSignInController.GetData()?.GetMoonNormalRewardData() ?? []);
+            this.Trd();
+            this.brd();
+            this.Rrd()
+        };
+        this.YDo = () =>
+        {
+
             var e = MoonSignInController_1.MoonSignInController.GetData();
             e && e.GetCanGetMoonGrandReward() && MoonSignInController_1.MoonSignInController.MoonPhaseRewardRequest(e.Id)
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UIScrollViewWithScrollbarComponent],
-            [2, UE.UIItem],
-            [3, UE.UIItem],
-            [4, UE.UIText],
-            [5, UE.UIText],
-            [6, UE.UIScrollViewWithScrollbarComponent],
-            [7, UE.UIItem],
-            [8, UE.UIItem],
-            [9, UE.UIButtonComponent],
-            [10, UE.UIItem],
-            [11, UE.UIItem],
-            [12, UE.UIItem],
-            [13, UE.UIItem]
-        ], this.BtnBindInfo = [
-            [9, this.YDo]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UIScrollViewWithScrollbarComponent], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIButtonComponent], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem]];
+        this.BtnBindInfo = [[9;
+this.YDo]]
     }
-    async OnBeforeStartAsync() {
-        var e = [],
-            t = this.GetItem(0),
-            t = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.lqe.CreateThenShowByActorAsync(t.GetOwner())), MoonSignInController_1.MoonSignInController.GetData()?.UseItemId);
-        t && e.push(this.lqe.SetCurrencyItemList([t])), this.lqe.SetCurrencyItemVisible(!0), this.lqe.SetCloseCallBack(() => {
+    async OnBeforeStartAsync()
+    {
+
+        var e = [];
+        t = this.GetItem(0);
+        t = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.lqe.CreateThenShowByActorAsync(t.GetOwner())), MoonSignInController_1.MoonSignInController.GetData()?.UseItemId);
+        t && e.push(this.lqe.SetCurrencyItemList([t]));
+        this.lqe.SetCurrencyItemVisible(!0);
+        this.lqe.SetCloseCallBack(() =>
+        {
+
             this.CloseMe()
         }), await Promise.all(e)
     }
-    OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MoonSignRewardRefresh, this.Ird)
+    OnAddEventListener()
+    {
+
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MoonSignRewardRefresh; this.Ird)
     }
-    OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MoonSignRewardRefresh, this.Ird)
+    OnRemoveEventListener()
+    {
+
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MoonSignRewardRefresh; this.Ird)
     }
-    OnStart() {
-        this.Srd = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.W2e), this.Mrd = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6), this.Erd), this.GetItem(12).SetUIActive(!1), this.GetItem(13).SetUIActive(!0), this.Srd.BindScrollValueChange(e => {
-            e && (this.GetItem(12).SetUIActive(e.X < 1), this.GetItem(13).SetUIActive(0 < e.X))
+    OnStart()
+    {
+
+        this.Srd = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.W2e);
+        this.Mrd = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6); this.Erd);
+        this.GetItem(12).SetUIActive(!1);
+        this.GetItem(13).SetUIActive(!0);
+        this.Srd.BindScrollValueChange(e =>
+        {
+
+            e && (this.GetItem(12).SetUIActive(e.X < 1); this.GetItem(13).SetUIActive(0 < e.X))
         })
     }
-    OnBeforeShow() {
+    OnBeforeShow()
+    {
+
         this.Ird()
     }
-    Trd() {
+    Trd()
+    {
+
         const e = MoonSignInController_1.MoonSignInController.GetData();
-        if (e) {
+        if (e)
+        {
+
             var t = ConfigManager_1.ConfigManager.MoonSignInConfig.GetMoonSignReward(e.Id);
-            if (t) {
+            if (t)
+            {
+
                 var i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t.Reward)?.DropPreview;
-                if (i) {
-                    var r = e.MoonGrandReward,
-                        n = new Array;
-                    for (const o of i.keys()) {
+                if (i)
+                {
+
+                    var r = e.MoonGrandReward;
+                    n = new Array;
+                    for (const o of i.keys())
+                    {
+
                         const e = {
-                            ItemData: [{
+
+                            ItemData: [
+                            {
+
                                 IncId: 0,
                                 ItemId: o
-                            }, i.get(o)],
+}, i.get(o)],
                             HaveFinish: r
                         };
                         n.push(e)
@@ -94,59 +139,89 @@ class MoonSignInRewardView extends UiViewBase_1.UiViewBase {
             }
         }
     }
-    Rrd() {
-        var e, t = MoonSignInController_1.MoonSignInController.GetData();
-        t && (e = ConfigManager_1.ConfigManager.MoonSignInConfig.GetMoonSignReward(t.Id)) && (t = t.HaveSelectMoonPhaseSelectList.length, e = e.NeedMoonNum, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "MoonSignInGrandRewardDes", e.toString(), t.toString(), e.toString()))
+    Rrd()
+    {
+
+        var e;
+        t = MoonSignInController_1.MoonSignInController.GetData();
+        t && (e = ConfigManager_1.ConfigManager.MoonSignInConfig.GetMoonSignReward(t.Id)) && (t = t.HaveSelectMoonPhaseSelectList.length; e = e.NeedMoonNum, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "MoonSignInGrandRewardDes", e.toString(), t.toString(), e.toString()))
     }
-    brd() {
-        var e, t = MoonSignInController_1.MoonSignInController.GetData();
-        t && (e = t.MoonGrandReward, t = t.GetCanGetMoonGrandReward(), this.GetItem(11).SetUIActive(e), this.GetItem(10).SetUIActive(!e && !t), this.GetButton(9).RootUIComp.SetUIActive(!e && t))
+    brd()
+    {
+
+        var e;
+        t = MoonSignInController_1.MoonSignInController.GetData();
+        t && (e = t.MoonGrandReward; t = t.GetCanGetMoonGrandReward(); this.GetItem(11).SetUIActive(e); this.GetItem(10).SetUIActive(!e && !t); this.GetButton(9).RootUIComp.SetUIActive(!e && t))
     }
 }
 exports.MoonSignInRewardView = MoonSignInRewardView;
-class NormalRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
-    constructor() {
-        super(...arguments), this.sOe = [], this.SPe = void 0
+class NormalRewardItem extends GridProxyAbstract_1.GridProxyAbstract
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.sOe = [];
+        this.SPe = void 0
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UITexture],
-            [1, UE.UITexture],
-            [2, UE.UIItem],
-            [3, UE.UIItem],
-            [4, UE.UIItem],
-            [6, UE.UITexture],
-            [5, UE.UIItem]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [6, UE.UITexture], [5, UE.UIItem]]
     }
-    async OnBeforeStartAsync() {
-        var e = [],
-            t = new RewardItem,
-            i = (e.push(t.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), new RewardItem),
-            r = (e.push(i.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), new RewardItem);
-        e.push(r.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(e), this.sOe.push(t), this.sOe.push(i), this.sOe.push(r), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+    async OnBeforeStartAsync()
+    {
+
+        var e = [];
+        t = new RewardItem;
+        i = (e.push(t.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), new RewardItem);
+        r = (e.push(i.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), new RewardItem);
+        e.push(r.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(e);
+        this.sOe.push(t);
+        this.sOe.push(i);
+        this.sOe.push(r);
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
-    Refresh(t, e, i) {
+    Refresh(t, e, i)
+    {
+
         var r = ConfigManager_1.ConfigManager.MoonSignInConfig.GetPhaseOfMoonById(t);
-        if (r) {
-            this.GetItem(5).SetUIActive(i % 2 == 1), this.SetTextureByPath(r.Texture, this.GetTexture(0)), this.SetTextureByPath(r.RewardTexture, this.GetTexture(1)), this.SetTextureByPath(r.Texture, this.GetTexture(6));
+        if (r)
+        {
+
+            this.GetItem(5).SetUIActive(i % 2 == 1);
+            this.SetTextureByPath(r.Texture; this.GetTexture(0));
+            this.SetTextureByPath(r.RewardTexture; this.GetTexture(1));
+            this.SetTextureByPath(r.Texture; this.GetTexture(6));
             var n = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(r.Reward)?.DropPreview;
-            if (n) {
+            if (n)
+            {
+
                 i = MoonSignInController_1.MoonSignInController.GetData();
-                if (i) {
-                    var o = !i.CheckPhaseLock(t),
-                        s = (this.GetTexture(6)?.SetUIActive(!o), new Array);
-                    for (const l of n.keys()) {
+                if (i)
+                {
+
+                    var o = !i.CheckPhaseLock(t);
+                    s = (this.GetTexture(6)?.SetUIActive(!o), new Array);
+                    for (const l of n.keys())
+                    {
+
                         const t = {
-                            ItemData: [{
+
+                            ItemData: [
+                            {
+
                                 IncId: 0,
                                 ItemId: l
-                            }, n.get(l)],
+}, n.get(l)],
                             HaveFinish: o
                         };
                         s.push(t)
                     }
-                    for (let e = 0; e < this.sOe.length; e++) {
+                    for (let e = 0; e < this.sOe.length; e++)
+                    {
+
                         var a = this.sOe[e];
                         const t = s[e];
                         a.OnRefresh(t)
@@ -157,26 +232,39 @@ class NormalRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         }
     }
 }
-class RewardItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid {
-    constructor() {
-        super(...arguments), this.Mne = -1
+class RewardItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Mne = -1
     }
-    OnRefresh(e) {
-        var t = e.ItemData[0],
-            i = e.ItemData[1],
-            t = (this.Mne = t.ItemId, {
-                Data: e,
-                Type: 4,
-                IsReceivedVisible: e.HaveFinish,
-                ItemConfigId: this.Mne,
-                BottomText: 0 < i ? "" + i : ""
-            });
+    OnRefresh(e)
+    {
+
+        var t = e.ItemData[0];
+        i = e.ItemData[1];
+        t = (this.Mne = t.ItemId,
+        {
+
+            Data: e,
+            Type: 4,
+            IsReceivedVisible: e.HaveFinish,
+            ItemConfigId: this.Mne,
+            BottomText: 0 < i ? "" + i : ""
+        });
         this.Apply(t)
     }
-    OnCanExecuteChange() {
+    OnCanExecuteChange()
+    {
+
         return !1
     }
-    OnExtendToggleClicked() {
+    OnExtendToggleClicked()
+    {
+
         ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.Mne)
     }
 }

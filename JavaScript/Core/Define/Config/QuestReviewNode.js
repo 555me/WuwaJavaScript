@@ -1,114 +1,179 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.QuestReviewNode = void 0;
+});
+exports.QuestReviewNode = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class QuestReviewNode {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class QuestReviewNode
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get QuestLine() {
+    get QuestLine()
+    {
+
         return this.questline()
     }
-    get PosIndex() {
+    get PosIndex()
+    {
+
         return this.posindex()
     }
-    get SuccessorNodeId() {
+    get SuccessorNodeId()
+    {
+
         return this.successornodeid()
     }
-    get Title() {
+    get Title()
+    {
+
         return this.title()
     }
-    get Desc() {
+    get Desc()
+    {
+
         return this.desc()
     }
-    get DescFemale() {
+    get DescFemale()
+    {
+
         return this.descfemale()
     }
-    get Brief() {
+    get Brief()
+    {
+
         return this.brief()
     }
-    get ImageSmallMale() {
+    get ImageSmallMale()
+    {
+
         return this.imagesmallmale()
     }
-    get ImageSmallFemale() {
+    get ImageSmallFemale()
+    {
+
         return this.imagesmallfemale()
     }
-    get ImageLargeMale() {
+    get ImageLargeMale()
+    {
+
         return this.imagelargemale()
     }
-    get ImageLargeFemale() {
+    get ImageLargeFemale()
+    {
+
         return this.imagelargefemale()
     }
-    get ShowOnceUnlock() {
+    get ShowOnceUnlock()
+    {
+
         return this.showonceunlock()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsQuestReviewNode(t, e) {
+    static getRootAsQuestReviewNode(t, e)
+    {
+
         return (e || new QuestReviewNode).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    questline() {
+    questline()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    posindex() {
+    posindex()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    successornodeid() {
+    successornodeid()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    title(t) {
-        var e = this.J7.__offset(this.z7, 12),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    title(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 12);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    desc(t) {
-        var e = this.J7.__offset(this.z7, 14),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    desc(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 14);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    descfemale(t) {
-        var e = this.J7.__offset(this.z7, 16),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    descfemale(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 16);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    brief(t) {
-        var e = this.J7.__offset(this.z7, 18),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    brief(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 18);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    imagesmallmale(t) {
-        var e = this.J7.__offset(this.z7, 20),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    imagesmallmale(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 20);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    imagesmallfemale(t) {
-        var e = this.J7.__offset(this.z7, 22),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    imagesmallfemale(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 22);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    imagelargemale(t) {
-        var e = this.J7.__offset(this.z7, 24),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    imagelargemale(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 24);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    imagelargefemale(t) {
-        var e = this.J7.__offset(this.z7, 26),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    imagelargefemale(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 26);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    showonceunlock() {
+    showonceunlock()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

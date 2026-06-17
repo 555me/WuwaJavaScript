@@ -1,28 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ClearFishingCabinInSaleItems = void 0;
+});
+exports.ClearFishingCabinInSaleItems = void 0;
 const flatbuffers = require("../../../../RunTimeLibs/FlatBuffers/flatbuffers");
-class ClearFishingCabinInSaleItems {
-    constructor() {
-        this.bb = void 0, this.bb_pos = 0
+class ClearFishingCabinInSaleItems
+{
+
+    constructor()
+    {
+
+        this.bb = void 0;
+        this.bb_pos = 0
     }
-    __init(e, i) {
-        return this.bb_pos = e, this.bb = i, this
+    __init(e, i)
+    {
+
+        return this.bb_pos = e;
+        this.bb = i, this
     }
-    static getRootAsClearFishingCabinInSaleItems(e, i) {
+    static getRootAsClearFishingCabinInSaleItems(e, i)
+    {
+
         return (i || new ClearFishingCabinInSaleItems).__init(e.readInt32(e.position()) + e.position(), e)
     }
-    static getSizePrefixedRootAsClearFishingCabinInSaleItems(e, i) {
+    static getSizePrefixedRootAsClearFishingCabinInSaleItems(e, i)
+    {
+
         return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ClearFishingCabinInSaleItems).__init(e.readInt32(e.position()) + e.position(), e)
     }
-    static startClearFishingCabinInSaleItems(e) {
+    static startClearFishingCabinInSaleItems(e)
+    {
+
         e.startObject(0)
     }
-    static endClearFishingCabinInSaleItems(e) {
+    static endClearFishingCabinInSaleItems(e)
+    {
+
         return e.endObject()
     }
-    static createClearFishingCabinInSaleItems(e) {
+    static createClearFishingCabinInSaleItems(e)
+    {
+
         return ClearFishingCabinInSaleItems.startClearFishingCabinInSaleItems(e), ClearFishingCabinInSaleItems.endClearFishingCabinInSaleItems(e)
     }
 }

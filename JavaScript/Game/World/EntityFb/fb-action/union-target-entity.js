@@ -1,16 +1,23 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionTargetEntity = exports.unionToUnionTargetEntity = exports.UnionTargetEntity = void 0;
-const player_entity_js_1 = require("../fb-action/player-entity.js"),
-    self_entity_js_1 = require("../fb-action/self-entity.js"),
-    target_entity_js_1 = require("../fb-action/target-entity.js"),
-    triggered_entity_js_1 = require("../fb-action/triggered-entity.js"),
-    vehicle_entity_js_1 = require("../fb-action/vehicle-entity.js");
+});
+exports.unionListToUnionTargetEntity = exports.unionToUnionTargetEntity = exports.UnionTargetEntity = void 0;
+const player_entity_js_1 = require("../fb-action/player-entity.js");
+self_entity_js_1 = require("../fb-action/self-entity.js");
+target_entity_js_1 = require("../fb-action/target-entity.js");
+triggered_entity_js_1 = require("../fb-action/triggered-entity.js");
+vehicle_entity_js_1 = require("../fb-action/vehicle-entity.js");
 var UnionTargetEntity;
 
-function unionToUnionTargetEntity(t, e) {
-    switch (UnionTargetEntity[t]) {
+function unionToUnionTargetEntity(t, e)
+{
+
+    switch (UnionTargetEntity[t])
+    {
+
         case "NONE":
             return;
         case "PlayerEntity":
@@ -28,8 +35,12 @@ function unionToUnionTargetEntity(t, e) {
     }
 }
 
-function unionListToUnionTargetEntity(t, e, n) {
-    switch (UnionTargetEntity[t]) {
+function unionListToUnionTargetEntity(t, e, n)
+{
+
+    switch (UnionTargetEntity[t])
+    {
+
         case "NONE":
             return;
         case "PlayerEntity":
@@ -45,7 +56,16 @@ function unionListToUnionTargetEntity(t, e, n) {
         default:
             return
     }
-}! function(t) {
-    t[t.NONE = 0] = "NONE", t[t.PlayerEntity = 1] = "PlayerEntity", t[t.SelfEntity = 2] = "SelfEntity", t[t.TargetEntity = 3] = "TargetEntity", t[t.TriggeredEntity = 4] = "TriggeredEntity", t[t.VehicleEntity = 5] = "VehicleEntity"
-}(UnionTargetEntity = exports.UnionTargetEntity || (exports.UnionTargetEntity = {})), exports.unionToUnionTargetEntity = unionToUnionTargetEntity, exports.unionListToUnionTargetEntity = unionListToUnionTargetEntity;
+}! function (t)
+{
+
+    t[t.NONE = 0] = "NONE";
+    t[t.PlayerEntity = 1] = "PlayerEntity";
+    t[t.SelfEntity = 2] = "SelfEntity";
+    t[t.TargetEntity = 3] = "TargetEntity";
+    t[t.TriggeredEntity = 4] = "TriggeredEntity";
+    t[t.VehicleEntity = 5] = "VehicleEntity"
+}(UnionTargetEntity = exports.UnionTargetEntity || (exports.UnionTargetEntity = {}));
+exports.unionToUnionTargetEntity = unionToUnionTargetEntity;
+exports.unionListToUnionTargetEntity = unionListToUnionTargetEntity;
 //# sourceMappingURL=union-target-entity.js.map

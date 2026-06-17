@@ -1,53 +1,83 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.GameplayEnterView = void 0;
-const UE = require("ue"),
-    TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
-    PublicUtil_1 = require("../../../../Game/Common/PublicUtil"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
-    GameplayViewDefine_1 = require("./GameplayViewDefine");
-class GameplayEnterView extends UiViewBase_1.UiViewBase {
-    constructor() {
-        super(...arguments), this.TimerId = void 0, this.iZe = () => {
+});
+exports.GameplayEnterView = void 0;
+const UE = require("ue");
+TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
+PublicUtil_1 = require("../../../../Game/Common/PublicUtil");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
+GameplayViewDefine_1 = require("./GameplayViewDefine");
+class GameplayEnterView extends UiViewBase_1.UiViewBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.TimerId = void 0;
+        this.iZe = () =>
+        {
+
             this.Tpi()
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIText],
-            [1, UE.UIText]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText]]
     }
-    OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange, this.iZe)
+    OnAddEventListener()
+    {
+
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange; this.iZe)
     }
-    OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange, this.iZe)
+    OnRemoveEventListener()
+    {
+
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange; this.iZe)
     }
-    OnStart() {
+    OnStart()
+    {
+
         this.Tpi()
     }
-    Tpi() {
-        var e, i = this.OpenParam;
-        i && (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById(i.InfoId ?? ""), i = PublicUtil_1.PublicUtil.GetConfigTextByKey(i.TitleId ?? ""), this.GetText(0).SetText(e ?? ""), this.GetText(1).SetText(i))
+    Tpi()
+    {
+
+        var e;
+        i = this.OpenParam;
+        i && (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById(i.InfoId ?? ""); i = PublicUtil_1.PublicUtil.GetConfigTextByKey(i.TitleId ?? ""); this.GetText(0).SetText(e ?? ""); this.GetText(1).SetText(i))
     }
-    OnAfterPlayStartSequence() {
+    OnAfterPlayStartSequence()
+    {
+
         this.Rbt()
     }
-    Rbt() {
-        this.TimerId = TimerSystem_1.TimerSystem.Delay(() => {
+    Rbt()
+    {
+
+        this.TimerId = TimerSystem_1.TimerSystem.Delay(() =>
+        {
+
             this.$Oe()
         }, GameplayViewDefine_1.DelayCloseTime)
     }
-    $Oe() {
-        this.TimerId = void 0, this.CloseMe()
+    $Oe()
+    {
+
+        this.TimerId = void 0;
+        this.CloseMe()
     }
-    OnBeforeDestroy() {
-        void 0 !== this.TimerId && (TimerSystem_1.TimerSystem.Remove(this.TimerId), this.TimerId = void 0)
+    OnBeforeDestroy()
+    {
+
+        void 0 !== this.TimerId && (TimerSystem_1.TimerSystem.Remove(this.TimerId); this.TimerId = void 0)
     }
 }
 exports.GameplayEnterView = GameplayEnterView;

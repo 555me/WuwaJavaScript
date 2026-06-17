@@ -1,28 +1,50 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FloroRanchCurrencyData = void 0;
+});
+exports.FloroRanchCurrencyData = void 0;
 const ModelManager_1 = require("../../../Manager/ModelManager");
-class FloroRanchCurrencyData {
-    constructor(t) {
-        this.UGe = 0, this.gDu = 0, this.ConfigData = void 0, this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCurrencyConfig(t)
+class FloroRanchCurrencyData
+{
+
+    constructor(t)
+    {
+
+        this.UGe = 0;
+        this.gDu = 0;
+        this.ConfigData = void 0;
+        this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCurrencyConfig(t)
     }
-    ChangeAmount(t) {
+    ChangeAmount(t)
+    {
+
         this.UGe += t
     }
-    SetAmount(t) {
+    SetAmount(t)
+    {
+
         this.UGe = t
     }
-    SetTotal(t) {
+    SetTotal(t)
+    {
+
         this.gDu = t
     }
-    GetAmount() {
+    GetAmount()
+    {
+
         return this.UGe
     }
-    GetTotalAmount() {
+    GetTotalAmount()
+    {
+
         return this.gDu
     }
-    GetIconPath() {
+    GetIconPath()
+    {
+
         return this.ConfigData.GetSmallIcon()
     }
 }

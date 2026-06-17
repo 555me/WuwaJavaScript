@@ -1,5 +1,9 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.effectConfigLoad = void 0, exports.effectConfigLoad = ["/Game/Aki/Data/Effect/DT_InteractionPlacementTriggerActor.DT_InteractionPlacementTriggerActor", "/Game/Aki/Data/Effect/DT_BushInteractionNiagaraParameter.DT_BushInteractionNiagaraParameter", "/Game/Aki/Render/RuntimeBP/PCG/WaterSim/MPC/MPC_WaterSimulationInfo.MPC_WaterSimulationInfo"];
+});
+exports.effectConfigLoad = void 0;
+exports.effectConfigLoad = ["/Game/Aki/Data/Effect/DT_InteractionPlacementTriggerActor.DT_InteractionPlacementTriggerActor", "/Game/Aki/Data/Effect/DT_BushInteractionNiagaraParameter.DT_BushInteractionNiagaraParameter", "/Game/Aki/Render/RuntimeBP/PCG/WaterSim/MPC/MPC_WaterSimulationInfo.MPC_WaterSimulationInfo"];
 //# sourceMappingURL=EffectConfigLoad.js.map

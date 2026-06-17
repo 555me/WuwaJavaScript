@@ -1,62 +1,101 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.NpcStandbyShowLooply = void 0;
-const flatbuffers = require("../../../../RunTimeLibs/FlatBuffers/flatbuffers"),
-    montage_id_js_1 = require("../fb-action/montage-id.js"),
-    ignore_entity_ids_collision_js_1 = require("../fb-component/ignore-entity-ids-collision.js");
-class NpcStandbyShowLooply {
-    constructor() {
-        this.bb = void 0, this.bb_pos = 0
+});
+exports.NpcStandbyShowLooply = void 0;
+const flatbuffers = require("../../../../RunTimeLibs/FlatBuffers/flatbuffers");
+montage_id_js_1 = require("../fb-action/montage-id.js");
+ignore_entity_ids_collision_js_1 = require("../fb-component/ignore-entity-ids-collision.js");
+class NpcStandbyShowLooply
+{
+
+    constructor()
+    {
+
+        this.bb = void 0;
+        this.bb_pos = 0
     }
-    __init(t, i) {
-        return this.bb_pos = t, this.bb = i, this
+    __init(t, i)
+    {
+
+        return this.bb_pos = t;
+        this.bb = i, this
     }
-    static getRootAsNpcStandbyShowLooply(t, i) {
+    static getRootAsNpcStandbyShowLooply(t, i)
+    {
+
         return (i || new NpcStandbyShowLooply).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    static getSizePrefixedRootAsNpcStandbyShowLooply(t, i) {
+    static getSizePrefixedRootAsNpcStandbyShowLooply(t, i)
+    {
+
         return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcStandbyShowLooply).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    type(t) {
+    type(t)
+    {
+
         var i = this.bb.__offset(this.bb_pos, 4);
         return i ? this.bb.__string(this.bb_pos + i, t) : void 0
     }
-    montage(t) {
+    montage(t)
+    {
+
         var i = this.bb.__offset(this.bb_pos, 6);
         return i ? this.bb.__string(this.bb_pos + i, t) : void 0
     }
-    registeredMontageId(t) {
+    registeredMontageId(t)
+    {
+
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new montage_id_js_1.MontageId).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new montage_id_js_1.MontageId).__init(this.bb.__indirect(this.bb_pos + i); this.bb) : void 0
     }
-    faceExpressionId() {
+    faceExpressionId()
+    {
+
         var t = this.bb.__offset(this.bb_pos, 10);
         return t ? this.bb.readInt32(this.bb_pos + t) : 0
     }
-    ignoreEntityCollision(t) {
+    ignoreEntityCollision(t)
+    {
+
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new ignore_entity_ids_collision_js_1.IgnoreEntityIdsCollision).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new ignore_entity_ids_collision_js_1.IgnoreEntityIdsCollision).__init(this.bb.__indirect(this.bb_pos + i); this.bb) : void 0
     }
-    static startNpcStandbyShowLooply(t) {
+    static startNpcStandbyShowLooply(t)
+    {
+
         t.startObject(5)
     }
-    static addType(t, i) {
+    static addType(t, i)
+    {
+
         t.addFieldOffset(0, i, 0)
     }
-    static addMontage(t, i) {
+    static addMontage(t, i)
+    {
+
         t.addFieldOffset(1, i, 0)
     }
-    static addRegisteredMontageId(t, i) {
+    static addRegisteredMontageId(t, i)
+    {
+
         t.addFieldOffset(2, i, 0)
     }
-    static addFaceExpressionId(t, i) {
+    static addFaceExpressionId(t, i)
+    {
+
         t.addFieldInt32(3, i, 0)
     }
-    static addIgnoreEntityCollision(t, i) {
+    static addIgnoreEntityCollision(t, i)
+    {
+
         t.addFieldOffset(4, i, 0)
     }
-    static endNpcStandbyShowLooply(t) {
+    static endNpcStandbyShowLooply(t)
+    {
+
         return t.endObject()
     }
 }

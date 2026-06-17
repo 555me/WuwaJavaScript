@@ -1,45 +1,64 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LordGymDifficultyItem = void 0;
-const UE = require("ue"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
-    LguiUtil_1 = require("../../Util/LguiUtil");
-class LordGymDifficultyItem extends GridProxyAbstract_1.GridProxyAbstract {
-    constructor() {
-        super(...arguments), this.syi = -1, this.OnToggleClick = void 0, this.CanExecuteChangeCallBack = void 0
+});
+exports.LordGymDifficultyItem = void 0;
+const UE = require("ue");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../Manager/ModelManager");
+GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
+LguiUtil_1 = require("../../Util/LguiUtil");
+class LordGymDifficultyItem extends GridProxyAbstract_1.GridProxyAbstract
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.syi = -1;
+        this.OnToggleClick = void 0;
+        this.CanExecuteChangeCallBack = void 0
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIExtendToggle],
-            [1, UE.UIText],
-            [2, UE.UIItem],
-            [3, UE.UIItem],
-            [4, UE.UIItem]
-        ], this.OnToggleClick && (this.BtnBindInfo = [
-            [0, () => {
-                this.OnToggleClick?.(this.GridIndex)
-            }]
-        ])
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem]];
+        this.OnToggleClick && (this.BtnBindInfo = [[0, () =>
+        {
+
+            this.OnToggleClick?.(this.GridIndex)
+}]])
     }
-    OnStart() {
-        this.CanExecuteChangeCallBack && this.GetExtendToggle(0)?.CanExecuteChange.Bind(() => this.CanExecuteChangeCallBack?.(this.GridIndex) ?? !0), this.GetItem(4).SetUIActive(!1)
+    OnStart()
+    {
+
+        this.CanExecuteChangeCallBack && this.GetExtendToggle(0)?.CanExecuteChange.Bind(() => this.CanExecuteChangeCallBack?.(this.GridIndex) ?? !0);
+        this.GetItem(4).SetUIActive(!1)
     }
-    Refresh(t, e, i) {
+    Refresh(t, e, i)
+    {
+
         this.syi = t;
-        var r, t = !ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(this.syi) || !ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(this.syi),
-            t = (this.GetItem(2).SetUIActive(t), ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(this.syi));
-        t && (r = ModelManager_1.ModelManager.LordGymModel.GetLordGymIsFinish(this.syi), this.GetItem(3).SetUIActive(r), this.SetLevelText(t), r = e ? 1 : 0, this.GetExtendToggle(0).SetToggleState(r, !1))
+        var r;
+        t = !ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(this.syi) || !ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(this.syi);
+        t = (this.GetItem(2).SetUIActive(t), ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(this.syi));
+        t && (r = ModelManager_1.ModelManager.LordGymModel.GetLordGymIsFinish(this.syi); this.GetItem(3).SetUIActive(r); this.SetLevelText(t); r = e ? 1 : 0; this.GetExtendToggle(0).SetToggleState(r, !1))
     }
-    SetLevelText(t) {
+    SetLevelText(t)
+    {
+
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.GymTitle)
     }
-    OnSelected(t) {
+    OnSelected(t)
+    {
+
         this.GetExtendToggle(0).SetToggleState(1, t)
     }
-    OnDeselected(t) {
+    OnDeselected(t)
+    {
+
         this.GetExtendToggle(0).SetToggleState(0, t)
     }
 }

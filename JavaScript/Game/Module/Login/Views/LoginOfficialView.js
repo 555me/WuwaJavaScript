@@ -1,356 +1,613 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LoginOfficialView = void 0;
-const UE = require("ue"),
-    Info_1 = require("../../../../Core/Common/Info"),
-    Log_1 = require("../../../../Core/Common/Log"),
-    Stats_1 = require("../../../../Core/Common/Stats"),
-    MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
-    BaseConfigController_1 = require("../../../../Launcher/BaseConfig/BaseConfigController"),
-    VideoResUpdate_1 = require("../../../../Launcher/DiffPatch/Update/VideoResUpdate"),
-    HotPatchLogReport_1 = require("../../../../Launcher/HotPatchLogReport"),
-    CloudGameManagerLauncher_1 = require("../../../../Launcher/Platform/CloudGameManagerLauncher"),
-    Platform_1 = require("../../../../Launcher/Platform/Platform"),
-    PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
-    HotFixManager_1 = require("../../../../Launcher/Ui/HotFix/HotFixManager"),
-    PakKeyUpdate_1 = require("../../../../Launcher/Update/PakKeyUpdate"),
-    ResourceUpdateManager_1 = require("../../../../Launcher/Update/ResourceDiffUpdate/ResourceUpdateManager"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    GlobalData_1 = require("../../../GlobalData"),
-    KuroSdkReport_1 = require("../../../KuroSdk/KuroSdkReport"),
-    CloudGameManager_1 = require("../../../Manager/CloudGameManager"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    ThirdPartySdkManager_1 = require("../../../Manager/ThirdPartySdkManager"),
-    UiTickViewBase_1 = require("../../../Ui/Base/UiTickViewBase"),
-    UiInteractLogReport_1 = require("../../../Ui/LogReport/UiInteractLogReport"),
-    UiLayer_1 = require("../../../Ui/UiLayer"),
-    UiManager_1 = require("../../../Ui/UiManager"),
-    ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine"),
-    PreDownloadButton_1 = require("../../MobilePredownload/PreDownloadButton"),
-    SubPackageDefine_1 = require("../../SubPackage/SubPackageDefine"),
-    UiLoginSceneManager_1 = require("../../UiComponent/UiLoginSceneManager"),
-    LguiUtil_1 = require("../../Util/LguiUtil"),
-    LoginDefine_1 = require("../Data/LoginDefine"),
-    LoginAgeTipView_1 = require("./LoginAgeTipView");
-class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase {
-    constructor() {
-        super(...arguments), this.VEi = !1, this.Ws1 = void 0, this.jeu = !1, this.s_0 = !1, this.a_0 = !1, this.h_0 = !1, this.l_0 = !1, this.__0 = !1, this.CNm = () => {
+});
+exports.LoginOfficialView = void 0;
+const UE = require("ue");
+Info_1 = require("../../../../Core/Common/Info");
+Log_1 = require("../../../../Core/Common/Log");
+Stats_1 = require("../../../../Core/Common/Stats");
+MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
+BaseConfigController_1 = require("../../../../Launcher/BaseConfig/BaseConfigController");
+VideoResUpdate_1 = require("../../../../Launcher/DiffPatch/Update/VideoResUpdate");
+HotPatchLogReport_1 = require("../../../../Launcher/HotPatchLogReport");
+CloudGameManagerLauncher_1 = require("../../../../Launcher/Platform/CloudGameManagerLauncher");
+Platform_1 = require("../../../../Launcher/Platform/Platform");
+PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew");
+HotFixManager_1 = require("../../../../Launcher/Ui/HotFix/HotFixManager");
+PakKeyUpdate_1 = require("../../../../Launcher/Update/PakKeyUpdate");
+ResourceUpdateManager_1 = require("../../../../Launcher/Update/ResourceDiffUpdate/ResourceUpdateManager");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+GlobalData_1 = require("../../../GlobalData");
+KuroSdkReport_1 = require("../../../KuroSdk/KuroSdkReport");
+CloudGameManager_1 = require("../../../Manager/CloudGameManager");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../Manager/ModelManager");
+ThirdPartySdkManager_1 = require("../../../Manager/ThirdPartySdkManager");
+UiTickViewBase_1 = require("../../../Ui/Base/UiTickViewBase");
+UiInteractLogReport_1 = require("../../../Ui/LogReport/UiInteractLogReport");
+UiLayer_1 = require("../../../Ui/UiLayer");
+UiManager_1 = require("../../../Ui/UiManager");
+ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
+PreDownloadButton_1 = require("../../MobilePredownload/PreDownloadButton");
+SubPackageDefine_1 = require("../../SubPackage/SubPackageDefine");
+UiLoginSceneManager_1 = require("../../UiComponent/UiLoginSceneManager");
+LguiUtil_1 = require("../../Util/LguiUtil");
+LoginDefine_1 = require("../Data/LoginDefine");
+LoginAgeTipView_1 = require("./LoginAgeTipView");
+class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.VEi = !1;
+        this.Ws1 = void 0;
+        this.jeu = !1;
+        this.s_0 = !1;
+        this.a_0 = !1;
+        this.h_0 = !1;
+        this.l_0 = !1;
+        this.__0 = !1;
+        this.CNm = () =>
+        {
+
             this.RefreshDownLoadState()
-        }, this.OTf = !1, this.OnClickQRCodeLoginBtn = () => {
+        };
+        this.OTf = !1;
+        this.OnClickQRCodeLoginBtn = () =>
+        {
+
             ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfCanQRCodeLogin() ? ControllerHolder_1.ControllerHolder.KuroSdkController.DoQRCodeLogin() : Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "扫码登录未开启")
-        }, this.Ifp = () => {
-            this.u_0() && (this.__0 = !0, UiManager_1.UiManager.OpenView("MenuViewPopView", {
+        };
+        this.Ifp = () =>
+        {
+
+            this.u_0() && (this.__0 = !0, UiManager_1.UiManager.OpenView("MenuViewPopView",
+            {
+
                 OpenScene: 1
-            }, () => {
+            }, () =>
+            {
+
                 this.__0 = !1
             }))
-        }, this.HEi = () => {
+        };
+        this.HEi = () =>
+        {
+
             this.__0 || UiManager_1.UiManager.IsViewShow("MenuViewPopView") || this.qMi(!0)
-        }, this.jEi = () => {
+        };
+        this.jEi = () =>
+        {
+
             var e;
-            ModelManager_1.ModelManager.LoginModel.IsLoginStatus(LoginDefine_1.ELoginStatus.Init) ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(44)).FunctionMap.set(2, this.WEi), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), KuroSdkReport_1.KuroSdkReport.Report(new KuroSdkReport_1.SdkReportChangeAccount(void 0))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 8, "正在登录中, 无法退出！")
-        }, this.KEi = () => {
+            ModelManager_1.ModelManager.LoginModel.IsLoginStatus(LoginDefine_1.ELoginStatus.Init) ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(44)).FunctionMap.set(2; this.WEi), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), KuroSdkReport_1.KuroSdkReport.Report(new KuroSdkReport_1.SdkReportChangeAccount(void 0))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 8, "正在登录中, 无法退出！")
+        };
+        this.KEi = () =>
+        {
+
             UiManager_1.UiManager.OpenView("ToolWindowView")
-        }, this.QEi = () => {
+        };
+        this.QEi = () =>
+        {
+
             let o = !1;
-            if (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk()) {
+            if (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk())
+            {
+
                 var i = ControllerHolder_1.ControllerHolder.KuroSdkController.GetAgreement();
                 for (let e = 0; e < i.length; e++)
-                    if (i[e].link.includes("agreement_public")) {
-                        var r = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("UserTitle"),
-                            r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r);
-                        ControllerHolder_1.ControllerHolder.KuroSdkController.SdkOpenUrlWnd(r, i[e].link, !0, !1), o = !0;
+                    if (i[e].link.includes("agreement_public"))
+                    {
+
+                        var r = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("UserTitle");
+                        r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r);
+                        ControllerHolder_1.ControllerHolder.KuroSdkController.SdkOpenUrlWnd(r, i[e].link, !0, !1);
+                        o = !0;
                         break
                     }
             }
             o || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "打开用户协议"), UiManager_1.UiManager.OpenView("LoginAgeTipView", LoginAgeTipView_1.ELoginShowType.UserAgreement), UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0))
-        }, this.XEi = () => {
+        };
+        this.XEi = () =>
+        {
+
             let o = !1;
-            if (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk()) {
+            if (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk())
+            {
+
                 var i = ControllerHolder_1.ControllerHolder.KuroSdkController.GetAgreement();
                 for (let e = 0; e < i.length; e++)
-                    if (i[e].link.includes("personal_privacy")) {
-                        var r = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("PrivacyTitle"),
-                            r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r);
-                        ControllerHolder_1.ControllerHolder.KuroSdkController.SdkOpenUrlWnd(r, i[e].link, !0, !1), o = !0;
+                    if (i[e].link.includes("personal_privacy"))
+                    {
+
+                        var r = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("PrivacyTitle");
+                        r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r);
+                        ControllerHolder_1.ControllerHolder.KuroSdkController.SdkOpenUrlWnd(r, i[e].link, !0, !1);
+                        o = !0;
                         break
                     }
             }
             o || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "打开隐私政策"), UiManager_1.UiManager.OpenView("LoginAgeTipView", LoginAgeTipView_1.ELoginShowType.PrivacyAgreement), UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0))
-        }, this.$Ei = () => {
+        };
+        this.$Ei = () =>
+        {
+
             let o = !1;
-            if (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk()) {
+            if (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk())
+            {
+
                 var i = ControllerHolder_1.ControllerHolder.KuroSdkController.GetAgreement();
                 for (let e = 0; e < i.length; e++)
-                    if (i[e].link.includes("child_privacy")) {
-                        var r = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ChildPrivacyTitle"),
-                            r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r);
-                        ControllerHolder_1.ControllerHolder.KuroSdkController.SdkOpenUrlWnd(r, i[e].link, !0, !1), o = !0;
+                    if (i[e].link.includes("child_privacy"))
+                    {
+
+                        var r = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ChildPrivacyTitle");
+                        r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r);
+                        ControllerHolder_1.ControllerHolder.KuroSdkController.SdkOpenUrlWnd(r, i[e].link, !0, !1);
+                        o = !0;
                         break
                     }
             }
             o || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "打开儿童隐私政策"), UiManager_1.UiManager.OpenView("LoginAgeTipView", LoginAgeTipView_1.ELoginShowType.ChildPrivacyAgreement), UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0))
-        }, this.YEi = () => {
+        };
+        this.YEi = () =>
+        {
+
             ControllerHolder_1.ControllerHolder.KuroSdkController.OpenNotice(1)
-        }, this.JEi = () => {
+        };
+        this.JEi = () =>
+        {
+
             ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowExitGameConfirmBox()
-        }, this.zEi = () => {
+        };
+        this.zEi = () =>
+        {
+
             UiManager_1.UiManager.OpenView("LoginServerView")
-        }, this.ZEi = () => {
+        };
+        this.ZEi = () =>
+        {
+
             this.eSi()
-        }, this.Ckt = e => {
+        };
+        this.Ckt = e =>
+        {
+
             var o;
-            this.l_0 = !1, e ? (this.CloseMe(), void 0 === (e = ModelManager_1.ModelManager.LoginModel.GetPlayerSex()) ? Log_1.Log.CheckError() && Log_1.Log.Error("Login", 10, "性别获取为空,账号走的直接登录,性别设置异常") : (Stats_1.Stat.CreateInstantStat("LoginProcedure.LoginPromise:Start"), ModelManager_1.ModelManager.LoginModel.CreateLoginPromise(), o = ConfigManager_1.ConfigManager.CreateCharacterConfig.GetInitialRoles(), UiLoginSceneManager_1.UiLoginSceneManager.PlayRoleMontage(o[e], 18), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "登录请求成功"), UiLoginSceneManager_1.UiLoginSceneManager.LoadSequenceAsync(this.GetLoginSequenceName(e), () => {
+            this.l_0 = !1, e ? (this.CloseMe(), void 0 === (e = ModelManager_1.ModelManager.LoginModel.GetPlayerSex()) ? Log_1.Log.CheckError() && Log_1.Log.Error("Login", 10, "性别获取为空,账号走的直接登录,性别设置异常") : (Stats_1.Stat.CreateInstantStat("LoginProcedure.LoginPromise:Start"), ModelManager_1.ModelManager.LoginModel.CreateLoginPromise(); o = ConfigManager_1.ConfigManager.CreateCharacterConfig.GetInitialRoles(), UiLoginSceneManager_1.UiLoginSceneManager.PlayRoleMontage(o[e], 18), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "登录请求成功"), UiLoginSceneManager_1.UiLoginSceneManager.LoadSequenceAsync(this.GetLoginSequenceName(e), () =>
+            {
+
                 Stats_1.Stat.CreateInstantStat("LoginProcedure.LoginPromise:End"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "登录请求成功,进入游戏"), ModelManager_1.ModelManager.LoginModel.FinishLoginPromise(), ControllerHolder_1.ControllerHolder.BlackScreenController.AddBlackScreen("None", "LoginFinish")
             }))) : this.c_0()
-        }, this.tSi = () => {
-            this.s_0 = !1, ModelManager_1.ModelManager.LoginModel.IsSdkLoggedIn() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-登录成功"), Stats_1.Stat.CreateInstantStat("LoginProcedure.SdkLogin:End"), this.iSi(!0), Platform_1.Platform.IsWindowsPlatform() || UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DepthOfFieldQuality 1"), this.Krc(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && !this.fSi() ? this.XOf().then(() => {
-                ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-需要下载核心包，自动开始下载"), ControllerHolder_1.ControllerHolder.SubPackageController.AutoDownLoadKeySubPackage(), this.RefreshDownLoadState()) : this.YOf()
-            }) : this.YOf()) : (this.iSi(!1), Info_1.Info.IsPs5Platform() && (ModelManager_1.ModelManager.LoginModel.ThirdGameAutoLoginId = "-1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-登录失败, 重新打开SDK登录界面")), this.c_0()
-        }, this.nSi = () => {
+        };
+        this.tSi = () =>
+        {
+
+            this.s_0 = !1, ModelManager_1.ModelManager.LoginModel.IsSdkLoggedIn() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-登录成功"), Stats_1.Stat.CreateInstantStat("LoginProcedure.SdkLogin:End"); this.iSi(!0), Platform_1.Platform.IsWindowsPlatform() || UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DepthOfFieldQuality 1"); this.Krc(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && !this.fSi() ? this.XOf().then(() =>
+            {
+
+                ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-需要下载核心包，自动开始下载"), ControllerHolder_1.ControllerHolder.SubPackageController.AutoDownLoadKeySubPackage(); this.RefreshDownLoadState()) : this.YOf()
+            }) : this.YOf()) : (this.iSi(!1), Info_1.Info.IsPs5Platform() && (ModelManager_1.ModelManager.LoginModel.ThirdGameAutoLoginId = "-1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-登录失败, 重新打开SDK登录界面"));
+            this.c_0()
+        };
+        this.nSi = () =>
+        {
+
             this.sSi()
-        }, this.$Oe = e => {
-            "MenuViewPopView" === e ? this.__0 = !1 : "LoginServerView" === e && (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? (this.gDg(), this.XOf().then(() => {
-                ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin-选服后 -需要下载核心包，自动开始下载"), ControllerHolder_1.ControllerHolder.SubPackageController.AutoDownLoadKeySubPackage(), this.RefreshDownLoadState()) : this.YOf()
+        };
+        this.$Oe = e =>
+        {
+
+            "MenuViewPopView" === e ? this.__0 = !1 : "LoginServerView" === e && (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? (this.gDg(); this.XOf().then(() =>
+            {
+
+                ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin-选服后 -需要下载核心包，自动开始下载"), ControllerHolder_1.ControllerHolder.SubPackageController.AutoDownLoadKeySubPackage(); this.RefreshDownLoadState()) : this.YOf()
             })) : this.YOf())
-        }, this.V5a = () => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "PS5 PlaySession 直接启动 - 模拟点击登录按钮 事件触发"), this.qMi(!1)
-        }, this.aSi = () => {}, this.WEi = () => {
-            ThirdPartySdkManager_1.ThirdPartySdkManager.Logout(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? (this.iSi(!1), this.UiViewSequence.PlaySequence("Show"), UiLayer_1.UiLayer.SetShowNormalMaskLayer(!1), ControllerHolder_1.ControllerHolder.KuroSdkController.PostKuroSdkEvent(6)) : UiManager_1.UiManager.CloseView("LoginView", e => {
+        };
+        this.V5a = () =>
+        {
+
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "PS5 PlaySession 直接启动 - 模拟点击登录按钮 事件触发");
+            this.qMi(!1)
+        };
+        this.aSi = () =>
+        {};
+        this.WEi = () =>
+        {
+
+            ThirdPartySdkManager_1.ThirdPartySdkManager.Logout(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? (this.iSi(!1); this.UiViewSequence.PlaySequence("Show"), UiLayer_1.UiLayer.SetShowNormalMaskLayer(!1), ControllerHolder_1.ControllerHolder.KuroSdkController.PostKuroSdkEvent(6)) : UiManager_1.UiManager.CloseView("LoginView"; e =>
+            {
+
                 e && UiManager_1.UiManager.OpenView("LoginDebugView")
             })
-        }, this.hSi = e => {
+        };
+        this.hSi = e =>
+        {
+
             this.VEi = 1 === e
-        }, this.lSi = () => {
+        };
+        this.lSi = () =>
+        {
+
             UiManager_1.UiManager.OpenView("LoginAgeTipView", LoginAgeTipView_1.ELoginShowType.AgeTip), UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0)
-        }, this.Veu = () => {
+        };
+        this.Veu = () =>
+        {
+
             this.Ws1?.Refresh(this.jeu)
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIButtonComponent],
-            [1, UE.UIButtonComponent],
-            [2, UE.UIButtonComponent],
-            [3, UE.UIButtonComponent],
-            [4, UE.UIButtonComponent],
-            [5, UE.UIExtendToggle],
-            [6, UE.UIButtonComponent],
-            [7, UE.UIButtonComponent],
-            [8, UE.UIButtonComponent],
-            [9, UE.UIText],
-            [10, UE.UIText],
-            [11, UE.UIButtonComponent],
-            [12, UE.UIButtonComponent],
-            [13, UE.UIItem],
-            [14, UE.UIButtonComponent],
-            [15, UE.UIText],
-            [16, UE.UIItem],
-            [17, UE.UITexture],
-            [18, UE.UIItem],
-            [19, UE.UIItem],
-            [20, UE.UIButtonComponent],
-            [22, UE.UIItem],
-            [23, UE.UISprite],
-            [24, UE.UIText],
-            [25, UE.UIText],
-            [26, UE.UIText],
-            [27, UE.UIButtonComponent]
-        ], this.BtnBindInfo = [
-            [0, this.HEi],
-            [1, this.jEi],
-            [2, this.KEi],
-            [3, this.HEi],
-            [4, this.lSi],
-            [5, this.hSi],
-            [6, this.QEi],
-            [7, this.XEi],
-            [8, this.$Ei],
-            [11, this.YEi],
-            [12, this.JEi],
-            [14, this.zEi],
-            [20, this.OnClickQRCodeLoginBtn],
-            [27, this.Ifp]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIExtendToggle], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent], [8, UE.UIButtonComponent], [9, UE.UIText], [10, UE.UIText], [11, UE.UIButtonComponent], [12, UE.UIButtonComponent], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIText], [16, UE.UIItem], [17, UE.UITexture], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UIButtonComponent], [22, UE.UIItem], [23, UE.UISprite], [24, UE.UIText], [25, UE.UIText], [26, UE.UIText], [27, UE.UIButtonComponent]];
+        this.BtnBindInfo = [[0;
+this.HEi], [1;
+this.jEi], [2;
+this.KEi], [3;
+this.HEi], [4;
+this.lSi], [5;
+this.hSi], [6;
+this.QEi], [7;
+this.XEi], [8;
+this.$Ei], [11;
+this.YEi], [12;
+this.JEi], [14;
+this.zEi], [20;
+this.OnClickQRCodeLoginBtn], [27;
+this.Ifp]]
     }
-    async OnBeforeStartAsync() {
+    async OnBeforeStartAsync()
+    {
+
         this.Ws1 = new PreDownloadButton_1.PreDownloadButtonItemA, await this.Ws1.CreateThenShowByActorAsync(this.GetItem(19).GetOwner())
     }
-    OnStart() {
-        ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency(), ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.LoginViewOpen), ModelManager_1.ModelManager.LoginModel.FixLoginFailInfo(), this.GetButton(14).RootUIComp.SetUIActive(!1), this.iSi(!1), this._Si(), this.uSi();
+    OnStart()
+    {
+
+        ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency(), ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.LoginViewOpen), ModelManager_1.ModelManager.LoginModel.FixLoginFailInfo();
+        this.GetButton(14).RootUIComp.SetUIActive(!1);
+        this.iSi(!1);
+        this._Si();
+        this.uSi();
         var e = Info_1.Info.IsPcOrGamepadPlatform();
-        this.GetButton(12).RootUIComp.SetUIActive(e), this.GetItem(13).SetUIActive(!1), this.eSi(), this.cSi(), this.mSi(), this.dSi(), this.CSi(), this.gSi(), this.Pfa(), this.xfa(), this.RefreshQRCodeLoginBtn(), this.RefreshDownLoadState(), this.Ws1?.Refresh(), UiManager_1.UiManager.IsViewShow("LoginOfficialStatusView") || UiManager_1.UiManager.OpenView("LoginOfficialStatusView"), this.c_0()
+        this.GetButton(12).RootUIComp.SetUIActive(e);
+        this.GetItem(13).SetUIActive(!1);
+        this.eSi();
+        this.cSi();
+        this.mSi();
+        this.dSi();
+        this.CSi();
+        this.gSi();
+        this.Pfa();
+        this.xfa();
+        this.RefreshQRCodeLoginBtn();
+        this.RefreshDownLoadState();
+        this.Ws1?.Refresh(), UiManager_1.UiManager.IsViewShow("LoginOfficialStatusView") || UiManager_1.UiManager.OpenView("LoginOfficialStatusView");
+        this.c_0()
     }
-    OnBeforeDestroy() {
+    OnBeforeDestroy()
+    {
+
         ControllerHolder_1.ControllerHolder.ResourceManagerController.RestoreHttpTickFrequency()
     }
-    Pfa() {
+    Pfa()
+    {
+
         var e;
-        CloudGameManager_1.CloudGameManager.IsCloudGame ? this.GetButton(12).RootUIComp.SetUIActive(!1) : ControllerHolder_1.ControllerHolder.LoginController.IsSdkLoginMode() ? (e = PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetProductId() : UE.KuroSDKManager.GetPackageId(), e = !ConfigManager_1.ConfigManager.LoginConfig.GetLoginViewNoExitButtonPackageIdList().includes(e), this.GetButton(12).RootUIComp.SetUIActive(e)) : this.GetButton(12).RootUIComp.SetUIActive(!0)
+        CloudGameManager_1.CloudGameManager.IsCloudGame ? this.GetButton(12).RootUIComp.SetUIActive(!1) : ControllerHolder_1.ControllerHolder.LoginController.IsSdkLoginMode() ? (e = PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetProductId() : UE.KuroSDKManager.GetPackageId(); e = !ConfigManager_1.ConfigManager.LoginConfig.GetLoginViewNoExitButtonPackageIdList().includes(e); this.GetButton(12).RootUIComp.SetUIActive(e)) : this.GetButton(12).RootUIComp.SetUIActive(!0)
     }
-    xfa(e = !1) {
+    xfa(e = !1)
+    {
+
         var o, i;
-        CloudGameManager_1.CloudGameManager.IsCloudGame ? this.GetButton(1).RootUIComp.SetUIActive(!1) : ControllerHolder_1.ControllerHolder.LoginController.IsSdkLoginMode() ? (o = PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetProductId() : UE.KuroSDKManager.GetPackageId(), i = ConfigManager_1.ConfigManager.LoginConfig.GetLoginViewNoAccountButtonPackageIdList(), e = e && !i.includes(o), this.GetButton(1).RootUIComp.SetUIActive(e)) : this.GetButton(1).RootUIComp.SetUIActive(!0)
+        CloudGameManager_1.CloudGameManager.IsCloudGame ? this.GetButton(1).RootUIComp.SetUIActive(!1) : ControllerHolder_1.ControllerHolder.LoginController.IsSdkLoginMode() ? (o = PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetProductId() : UE.KuroSDKManager.GetPackageId(); i = ConfigManager_1.ConfigManager.LoginConfig.GetLoginViewNoAccountButtonPackageIdList(); e = e && !i.includes(o); this.GetButton(1).RootUIComp.SetUIActive(e)) : this.GetButton(1).RootUIComp.SetUIActive(!0)
     }
-    RefreshQRCodeLoginBtn(e = !1) {
+    RefreshQRCodeLoginBtn(e = !1)
+    {
+
         var o, i, r;
-        !CloudGameManager_1.CloudGameManager.IsCloudGame && ControllerHolder_1.ControllerHolder.LoginController.IsSdkLoginMode() ? (o = Info_1.Info.IsMobilePlatform(), i = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk(), r = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfCanQRCodeLogin(), e = e && o && !i && r, this.GetButton(20).RootUIComp.SetUIActive(e)) : this.GetButton(20).RootUIComp.SetUIActive(!1)
+        !CloudGameManager_1.CloudGameManager.IsCloudGame && ControllerHolder_1.ControllerHolder.LoginController.IsSdkLoginMode() ? (o = Info_1.Info.IsMobilePlatform(); i = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk(); r = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfCanQRCodeLogin(); e = e && o && !i && r; this.GetButton(20).RootUIComp.SetUIActive(e)) : this.GetButton(20).RootUIComp.SetUIActive(!1)
     }
-    RefreshDownLoadState() {
+    RefreshDownLoadState()
+    {
+
         var e;
-        ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && (e = !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish(), this.OTf = e && this.jeu, this.GetItem(22).SetUIActive(this.OTf), this.GetItem(18).SetUIActive(!this.OTf), this.GetButton(0).RootUIComp.SetUIActive(!this.OTf), this.GetButton(4).RootUIComp.SetUIActive(!ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() && !this.OTf), this.GetButton(2).SetSelfInteractive(!this.OTf), this.GetButton(1).SetSelfInteractive(!this.OTf), this.OTf && (this.GetButton(2).RootUIComp.SetAlpha(.5), this.GetButton(1).RootUIComp.SetAlpha(.5)), this.GetButton(14).RootUIComp.SetUIActive(ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() && !this.OTf), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin-刷新下载状态", ["this.NeedTickDownLoad", this.OTf]), this.OTf || this.YOf(), this.c_0())
+        ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && (e = !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish(); this.OTf = e && this.jeu; this.GetItem(22).SetUIActive(this.OTf); this.GetItem(18).SetUIActive(!this.OTf); this.GetButton(0).RootUIComp.SetUIActive(!this.OTf); this.GetButton(4).RootUIComp.SetUIActive(!ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() && !this.OTf); this.GetButton(2).SetSelfInteractive(!this.OTf); this.GetButton(1).SetSelfInteractive(!this.OTf); this.OTf && (this.GetButton(2).RootUIComp.SetAlpha(.5); this.GetButton(1).RootUIComp.SetAlpha(.5)); this.GetButton(14).RootUIComp.SetUIActive(ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() && !this.OTf), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin-刷新下载状态", ["this.NeedTickDownLoad";
+this.OTf]); this.OTf || this.YOf(); this.c_0())
     }
-    OnTick(e) {
+    OnTick(e)
+    {
+
         var o, i;
-        this.OTf && (i = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageCurrentHaveDownLoadSpace(SubPackageDefine_1.KEY_SUBPACKAGE_ID), o = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageCurrentTotalSpace(SubPackageDefine_1.KEY_SUBPACKAGE_ID), i = Number(i) / Number(o), this.GetSprite(23).SetFillAmount(i), this.GetText(25).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadSpeed()) + "/s"), this.GetText(26).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetKeyPackageDownLoadingFileName()), this.GetText(24).SetText(Math.floor(100 * i) + "%"))
+        this.OTf && (i = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageCurrentHaveDownLoadSpace(SubPackageDefine_1.KEY_SUBPACKAGE_ID); o = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageCurrentTotalSpace(SubPackageDefine_1.KEY_SUBPACKAGE_ID); i = Number(i) / Number(o); this.GetSprite(23).SetFillAmount(i); this.GetText(25).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadSpeed()) + "/s"); this.GetText(26).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetKeyPackageDownLoadingFileName()); this.GetText(24).SetText(Math.floor(100 * i) + "%"))
     }
-    u_0() {
-        var e = ModelManager_1.ModelManager.LoginModel,
-            o = this.s_0 || this.a_0 || this.h_0 || this.l_0 || this.OTf,
-            e = !e || !e.IsLoginStatus(LoginDefine_1.ELoginStatus.Init) || e.IsSdkLoggingIn();
+    u_0()
+    {
+
+        var e = ModelManager_1.ModelManager.LoginModel;
+        o = this.s_0 || this.a_0 || this.h_0 || this.l_0 || this.OTf;
+        e = !e || !e.IsLoginStatus(LoginDefine_1.ELoginStatus.Init) || e.IsSdkLoggingIn();
         return !o && !e
     }
-    c_0() {
-        var e, o = this.GetButton(27);
-        o && (e = this.u_0(), o.SetSelfInteractive(e), o.RootUIComp.SetAlpha(e ? 1 : .5))
+    c_0()
+    {
+
+        var e;
+        o = this.GetButton(27);
+        o && (e = this.u_0(); o.SetSelfInteractive(e), o.RootUIComp.SetAlpha(e ? 1 : .5))
     }
-    _Si() {
-        this.VEi = !0, this.GetExtendToggle(5).SetToggleState(this.VEi ? 1 : 0, !1)
+    _Si()
+    {
+
+        this.VEi = !0;
+        this.GetExtendToggle(5).SetToggleState(this.VEi ? 1 : 0, !1)
     }
-    uSi() {
+    uSi()
+    {
+
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(10), "ClickEnterGame")
     }
-    OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LoginRequestResult, this.Ckt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh, this.ZEi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkLoginResult, this.tSi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetLoginPlayerInfo, this.aSi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnConfirmServerItem, this.nSi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Oe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayStationJoinSessionEvent, this.V5a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPreDownloadAvailableUpdate, this.Veu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.CNm)
+    OnAddEventListener()
+    {
+
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LoginRequestResult; this.Ckt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh; this.ZEi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkLoginResult; this.tSi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetLoginPlayerInfo; this.aSi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnConfirmServerItem; this.nSi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Oe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayStationJoinSessionEvent; this.V5a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPreDownloadAvailableUpdate; this.Veu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority; this.CNm)
     }
-    OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoginRequestResult, this.Ckt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh, this.ZEi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkLoginResult, this.tSi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetLoginPlayerInfo, this.aSi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnConfirmServerItem, this.nSi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Oe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayStationJoinSessionEvent, this.V5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPreDownloadAvailableUpdate, this.Veu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.CNm)
+    OnRemoveEventListener()
+    {
+
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoginRequestResult; this.Ckt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh; this.ZEi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkLoginResult; this.tSi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetLoginPlayerInfo; this.aSi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnConfirmServerItem; this.nSi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Oe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayStationJoinSessionEvent; this.V5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPreDownloadAvailableUpdate; this.Veu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority; this.CNm)
     }
-    OnBeforeShow() {
-        ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-界面打开检测sdk状态设置表现"), this.tSi())
+    OnBeforeShow()
+    {
+
+        ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-界面打开检测sdk状态设置表现"); this.tSi())
     }
-    OnAfterShow() {
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn && (this.s_0 = !0), this.wml(), CloudGameManager_1.CloudGameManager.IsCloudGame && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLoginNew-云游戏登录"), CloudGameManagerLauncher_1.CloudGameManagerLauncher.IsPreLaunch) && (this.s_0 = !0, ControllerHolder_1.ControllerHolder.LoginController.OnSdkLogin(CloudGameManager_1.CloudGameManager.GetCloudGameLoginInfo()), this.qMi(!1)), this.Ws1?.RefreshDot(), this.c_0()
+    OnAfterShow()
+    {
+
+        PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn && (this.s_0 = !0);
+        this.wml(), CloudGameManager_1.CloudGameManager.IsCloudGame && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLoginNew-云游戏登录"), CloudGameManagerLauncher_1.CloudGameManagerLauncher.IsPreLaunch) && (this.s_0 = !0, ControllerHolder_1.ControllerHolder.LoginController.OnSdkLogin(CloudGameManager_1.CloudGameManager.GetCloudGameLoginInfo()); this.qMi(!1));
+        this.Ws1?.RefreshDot();
+        this.c_0()
     }
-    async wml() {
-        if (PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn) {
+    async wml()
+    {
+
+        if (PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn)
+        {
+
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLoginNew-SDK登录");
-            try {
-                "-1" === ModelManager_1.ModelManager.LoginModel.ThirdGameAutoLoginId ? await ControllerHolder_1.ControllerHolder.LoginController.SdkLoginNew() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "PS5 PlaySession 直接启动 - 模拟点击登录按钮1"), 0 === await ControllerHolder_1.ControllerHolder.LoginController.SdkLoginNew() && this.qMi(!1))
-            } finally {
-                this.s_0 && (this.s_0 = !1, this.c_0())
+            try
+            {
+
+                "-1" === ModelManager_1.ModelManager.LoginModel.ThirdGameAutoLoginId ? await ControllerHolder_1.ControllerHolder.LoginController.SdkLoginNew() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "PS5 PlaySession 直接启动 - 模拟点击登录按钮1"); 0 === await ControllerHolder_1.ControllerHolder.LoginController.SdkLoginNew() && this.qMi(!1))
+            }
+            finally
+            {
+
+                this.s_0 && (this.s_0 = !1; this.c_0())
             }
         }
     }
-    async jr0() {
-        return !ControllerHolder_1.ControllerHolder.KuroSdkController.CheckIfSingleServerAfterSelect() || !!ModelManager_1.ModelManager.LoginServerModel.GetIfSetOnlyRegion() || new Promise(o => {
+    async jr0()
+    {
+
+        return !ControllerHolder_1.ControllerHolder.KuroSdkController.CheckIfSingleServerAfterSelect() || !!ModelManager_1.ModelManager.LoginServerModel.GetIfSetOnlyRegion() || new Promise(o =>
+        {
+
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(502);
-            e.FunctionMap.set(2, () => {
-                ControllerHolder_1.ControllerHolder.KuroSdkController.SaveSingleServerRegion(1, ModelManager_1.ModelManager.LoginServerModel.GetCurrentSelectServerRegion(), ModelManager_1.ModelManager.LoginModel.GetLoginUid(), ModelManager_1.ModelManager.LoginModel.GetLoginUserName(), ModelManager_1.ModelManager.LoginModel.GetLoginToken()).then(e => {
+            e.FunctionMap.set(2, () =>
+            {
+
+                ControllerHolder_1.ControllerHolder.KuroSdkController.SaveSingleServerRegion(1, ModelManager_1.ModelManager.LoginServerModel.GetCurrentSelectServerRegion(), ModelManager_1.ModelManager.LoginModel.GetLoginUid(), ModelManager_1.ModelManager.LoginModel.GetLoginUserName(), ModelManager_1.ModelManager.LoginModel.GetLoginToken()).then(e =>
+                {
+
                     o(e)
                 })
-            }), e.FunctionMap.set(1, () => {
+            }), e.FunctionMap.set(1, () =>
+            {
+
                 o(!1)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
         })
     }
-    async qMi(o) {
+    async qMi(o)
+    {
+
         if (this.VEi)
             if (ModelManager_1.ModelManager.LoginModel.IsSdkLoggingIn()) Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-点击登录按钮-重复点击SDK登录");
-            else {
-                if (ModelManager_1.ModelManager.LoginModel.IsSdkLogout()) {
-                    if (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk()) return ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.SDKLoginBefore), this.s_0 = !0, this.c_0(), void ControllerHolder_1.ControllerHolder.LoginController.OpenSdkLoginView();
-                    if (PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn) return ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.SDKLoginBefore), this.s_0 = !0, this.c_0(), void ControllerHolder_1.ControllerHolder.LoginController.SdkLoginNew()
+            else
+            {
+
+                if (ModelManager_1.ModelManager.LoginModel.IsSdkLogout())
+                {
+
+                    if (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk()) return ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.SDKLoginBefore);
+                    this.s_0 = !0;
+                    this.c_0(), void ControllerHolder_1.ControllerHolder.LoginController.OpenSdkLoginView();
+                    if (PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn) return ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.SDKLoginBefore);
+                    this.s_0 = !0;
+                    this.c_0(), void ControllerHolder_1.ControllerHolder.LoginController.SdkLoginNew()
                 }
-                if (ModelManager_1.ModelManager.LoginModel.IsLoginStatus(LoginDefine_1.ELoginStatus.Init)) {
-                    this.a_0 = !0, this.c_0();
+                if (ModelManager_1.ModelManager.LoginModel.IsLoginStatus(LoginDefine_1.ELoginStatus.Init))
+                {
+
+                    this.a_0 = !0;
+                    this.c_0();
                     let e = !1;
-                    try {
+                    try
+                    {
+
                         e = await this.jr0()
-                    } finally {
-                        this.a_0 = !1, this.c_0()
                     }
-                    e ? (Stats_1.Stat.CreateInstantStat("LoginProcedure.ClickLoginButton"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-点击登录按钮"), o && UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(1), this.l_0 = !0, this.c_0(), PakKeyUpdate_1.PakKeyUpdate.CheckPakKey(() => {
-                        VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() ? PakKeyUpdate_1.PakKeyUpdate.CheckVideoPakKey(() => {
+                    finally
+                    {
+
+                        this.a_0 = !1;
+                        this.c_0()
+                    }
+                    e ? (Stats_1.Stat.CreateInstantStat("LoginProcedure.ClickLoginButton"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-点击登录按钮"), o && UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(1); this.l_0 = !0; this.c_0(), PakKeyUpdate_1.PakKeyUpdate.CheckPakKey(() =>
+                    {
+
+                        VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() ? PakKeyUpdate_1.PakKeyUpdate.CheckVideoPakKey(() =>
+                        {
+
                             KuroSdkReport_1.KuroSdkReport.Report(new KuroSdkReport_1.SdkReportClickEnterGame(void 0)), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.EnterGame, "enter_game_start"), ControllerHolder_1.ControllerHolder.LoginController.GetHttp(!1, !1), HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("character_login", "success", "character_login", ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid, ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString()))
-                        }, () => {
-                            this.l_0 = !1, this.c_0();
-                            var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33),
-                                o = ConfigManager_1.ConfigManager.TextConfig.GetTextById("NoNetwork");
-                            e.SetTextArgs(o), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
-                        }).catch(e => {}) : (KuroSdkReport_1.KuroSdkReport.Report(new KuroSdkReport_1.SdkReportClickEnterGame(void 0)), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.EnterGame, "enter_game_start"), ControllerHolder_1.ControllerHolder.LoginController.GetHttp(!1, !1), HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("character_login", "success", "character_login", ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid, ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString())))
-                    }, () => {
-                        this.l_0 = !1, this.c_0();
-                        var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33),
+                        }, () =>
+                        {
+
+                            this.l_0 = !1;
+                            this.c_0();
+                            var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33);
                             o = ConfigManager_1.ConfigManager.TextConfig.GetTextById("NoNetwork");
+                            e.SetTextArgs(o), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+                        }).catch(e =>
+                        {}) : (KuroSdkReport_1.KuroSdkReport.Report(new KuroSdkReport_1.SdkReportClickEnterGame(void 0)), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.EnterGame, "enter_game_start"), ControllerHolder_1.ControllerHolder.LoginController.GetHttp(!1, !1), HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("character_login", "success", "character_login", ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid, ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString())))
+                    }, () =>
+                    {
+
+                        this.l_0 = !1;
+                        this.c_0();
+                        var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33);
+                        o = ConfigManager_1.ConfigManager.TextConfig.GetTextById("NoNetwork");
                         e.SetTextArgs(o), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
-                    }).catch(e => {})) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("BindAccountWithRegionFailed")
-                } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-点击登录按钮-重复点击")
+                    }).catch(e =>
+                    {})) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("BindAccountWithRegionFailed")
+                }
+                else Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-点击登录按钮-重复点击")
             }
         else ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("AgreementTips")
     }
-    async XOf() {
-        if (ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) {
-            this.h_0 = !0, this.c_0();
-            try {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-获取HTTP"), await ControllerHolder_1.ControllerHolder.LoginController.GetSubPackageHttp(), HotFixManager_1.HotFixManager.LaunchSubPackageHttpData = ControllerHolder_1.ControllerHolder.LoginController.GameSubPackageHttpData, ResourceUpdateManager_1.ResourceDiffUpdaterManager.UpdatePlayerInfoFromHttpData(ControllerHolder_1.ControllerHolder.LoginController.GameSubPackageHttpData, ControllerHolder_1.ControllerHolder.LoginController.GameSubPackageHttpData?.UserId.toString()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-创建下载器"), await ModelManager_1.ModelManager.SubPackageDownLoadModel.InitGameCoreUpdater()
-            } finally {
-                this.h_0 = !1, this.c_0()
+    async XOf()
+    {
+
+        if (ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit())
+        {
+
+            this.h_0 = !0;
+            this.c_0();
+            try
+            {
+
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-获取HTTP"), await ControllerHolder_1.ControllerHolder.LoginController.GetSubPackageHttp();
+                HotFixManager_1.HotFixManager.LaunchSubPackageHttpData = ControllerHolder_1.ControllerHolder.LoginController.GameSubPackageHttpData, ResourceUpdateManager_1.ResourceDiffUpdaterManager.UpdatePlayerInfoFromHttpData(ControllerHolder_1.ControllerHolder.LoginController.GameSubPackageHttpData, ControllerHolder_1.ControllerHolder.LoginController.GameSubPackageHttpData?.UserId.toString()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-创建下载器"), await ModelManager_1.ModelManager.SubPackageDownLoadModel.InitGameCoreUpdater()
             }
-        } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-分包灰度未命中")
+            finally
+            {
+
+                this.h_0 = !1;
+                this.c_0()
+            }
+        }
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-分包灰度未命中")
     }
-    Krc() {
-        this.IsShow && this.UiViewSequence.PlaySequence("Show"), ControllerHolder_1.ControllerHolder.KuroSdkController.ShowExternalLogin(), ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() ? (ModelManager_1.ModelManager.LoginServerModel.InitSuggestData(ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid ?? "", e => {
+    Krc()
+    {
+
+        this.IsShow && this.UiViewSequence.PlaySequence("Show"), ControllerHolder_1.ControllerHolder.KuroSdkController.ShowExternalLogin(), ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() ? (ModelManager_1.ModelManager.LoginServerModel.InitSuggestData(ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid ?? ""; e =>
+        {
+
             ModelManager_1.ModelManager.LoginModel.SetServerName(e.name), ModelManager_1.ModelManager.LoginModel.SetServerId(e.id)
-        }), this.fSi() && (UiManager_1.UiManager.OpenView("LoginServerView"), ModelManager_1.ModelManager.LoginModel.ThirdGameAutoLoginId = "-1"), this.GetButton(14).RootUIComp.SetUIActive(!0), this.sSi()) : this.GetButton(14).RootUIComp.SetUIActive(!1), "-1" !== ModelManager_1.ModelManager.LoginModel.ThirdGameAutoLoginId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "PS5 PlaySession 直接启动 - 模拟点击登录按钮2"), this.qMi(!1))
+        }); this.fSi() && (UiManager_1.UiManager.OpenView("LoginServerView"); ModelManager_1.ModelManager.LoginModel.ThirdGameAutoLoginId = "-1"); this.GetButton(14).RootUIComp.SetUIActive(!0); this.sSi()) : this.GetButton(14).RootUIComp.SetUIActive(!1), "-1" !== ModelManager_1.ModelManager.LoginModel.ThirdGameAutoLoginId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "PS5 PlaySession 直接启动 - 模拟点击登录按钮2"); this.qMi(!1))
     }
-    YOf() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-最后刷新登录成功表现"), this.GetItem(22).SetUIActive(!1), this.GetItem(18).SetUIActive(!0), this.GetButton(4).RootUIComp.SetUIActive(!ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode()), this.GetButton(0).RootUIComp.SetUIActive(!0), this.GetButton(2).SetSelfInteractive(!0), this.GetButton(1).SetSelfInteractive(!0), this.GetButton(2).RootUIComp.SetAlpha(1), this.GetButton(1).RootUIComp.SetAlpha(1), this.GetButton(14).RootUIComp.SetUIActive(ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode()), this.c_0()
+    YOf()
+    {
+
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-最后刷新登录成功表现");
+        this.GetItem(22).SetUIActive(!1);
+        this.GetItem(18).SetUIActive(!0);
+        this.GetButton(4).RootUIComp.SetUIActive(!ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode());
+        this.GetButton(0).RootUIComp.SetUIActive(!0);
+        this.GetButton(2).SetSelfInteractive(!0);
+        this.GetButton(1).SetSelfInteractive(!0);
+        this.GetButton(2).RootUIComp.SetAlpha(1);
+        this.GetButton(1).RootUIComp.SetAlpha(1);
+        this.GetButton(14).RootUIComp.SetUIActive(ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode());
+        this.c_0()
     }
-    gDg() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "LoginOfficialView-DisableDownLoadAbout"), this.GetItem(18).SetUIActive(!1), this.GetButton(0).RootUIComp.SetUIActive(!1), this.GetButton(2).SetSelfInteractive(!1), this.GetButton(1).SetSelfInteractive(!1), this.GetButton(14).RootUIComp.SetUIActive(!1), this.c_0()
+    gDg()
+    {
+
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "LoginOfficialView-DisableDownLoadAbout");
+        this.GetItem(18).SetUIActive(!1);
+        this.GetButton(0).RootUIComp.SetUIActive(!1);
+        this.GetButton(2).SetSelfInteractive(!1);
+        this.GetButton(1).SetSelfInteractive(!1);
+        this.GetButton(14).RootUIComp.SetUIActive(!1);
+        this.c_0()
     }
-    fSi() {
-        var e = ModelManager_1.ModelManager.LoginServerModel,
-            o = ModelManager_1.ModelManager.LoginModel;
+    fSi()
+    {
+
+        var e = ModelManager_1.ModelManager.LoginServerModel;
+        o = ModelManager_1.ModelManager.LoginModel;
         return !(!ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() || !e.IsFirstLogin(o.GetSdkLoginConfig()?.Uid ?? ""))
     }
-    GetLoginSequenceName(e) {
+    GetLoginSequenceName(e)
+    {
+
         return e === LoginDefine_1.ELoginSex.Boy ? "LevelSequence_LoginMale" : "LevelSequence_LoginFemale"
     }
-    mSi() {
+    mSi()
+    {
+
         this.GetButton(8).RootUIComp.SetUIActive(!ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode())
     }
-    cSi() {
+    cSi()
+    {
+
         this.GetButton(4).RootUIComp.SetUIActive(!ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode())
     }
-    dSi() {
+    dSi()
+    {
+
         this.GetItem(16).SetUIActive(!ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode())
     }
-    CSi() {
+    CSi()
+    {
+
         this.GetText(9).SetText(BaseConfigController_1.BaseConfigController.GetVersionString())
     }
-    gSi() {
+    gSi()
+    {
+
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetLogoPathByLanguage("LoginLogo");
-        this.SetTextureByPath(e, this.GetTexture(17))
+        this.SetTextureByPath(e; this.GetTexture(17))
     }
-    sSi() {
+    sSi()
+    {
+
         var e = ModelManager_1.ModelManager.LoginServerModel.GetCurrentSelectServerName();
         this.GetText(15).SetText(e)
     }
-    eSi() {}
-    pSi() {
+    eSi()
+    {}
+    pSi()
+    {
+
         this.GetButton(11).RootUIComp.SetUIActive(ControllerHolder_1.ControllerHolder.LoginController.IsSdkLoginMode() && ModelManager_1.ModelManager.LoginModel.IsSdkLoggedIn())
     }
-    iSi(e) {
-        var o = this.GetButton(2),
-            i = this.GetButton(3),
-            r = BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip() || BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip();
-        ControllerHolder_1.ControllerHolder.LoginController.IsSdkLoginMode() ? (o.RootUIComp.SetUIActive(e && !CloudGameManager_1.CloudGameManager.IsCloudGame && !r), i.RootUIComp.SetUIActive(!e), e || this.GetItem(18).SetUIActive(e)) : (o.RootUIComp.SetUIActive(!CloudGameManager_1.CloudGameManager.IsCloudGame && !r), i.RootUIComp.SetUIActive(!1)), !e && ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() && this.GetButton(14).RootUIComp.SetUIActive(!1), this.xfa(e), this.RefreshQRCodeLoginBtn(e), this.pSi(), this.Ws1?.Refresh(e), this.jeu = e, this.c_0()
+    iSi(e)
+    {
+
+        var o = this.GetButton(2);
+        i = this.GetButton(3);
+        r = BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip() || BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip();
+        ControllerHolder_1.ControllerHolder.LoginController.IsSdkLoginMode() ? (o.RootUIComp.SetUIActive(e && !CloudGameManager_1.CloudGameManager.IsCloudGame && !r), i.RootUIComp.SetUIActive(!e), e || this.GetItem(18).SetUIActive(e)) : (o.RootUIComp.SetUIActive(!CloudGameManager_1.CloudGameManager.IsCloudGame && !r), i.RootUIComp.SetUIActive(!1)), !e && ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() && this.GetButton(14).RootUIComp.SetUIActive(!1);
+        this.xfa(e);
+        this.RefreshQRCodeLoginBtn(e);
+        this.pSi();
+        this.Ws1?.Refresh(e);
+        this.jeu = e;
+        this.c_0()
     }
 }
 exports.LoginOfficialView = LoginOfficialView;

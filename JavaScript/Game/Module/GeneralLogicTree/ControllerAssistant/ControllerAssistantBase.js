@@ -1,17 +1,31 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ControllerAssistantBase = void 0;
-class ControllerAssistantBase {
-    Init() {
+});
+exports.ControllerAssistantBase = void 0;
+class ControllerAssistantBase
+{
+
+    Init()
+    {
+
         this.OnInit()
     }
-    OnInit() {}
-    OnRegisterNetEvent() {}
-    OnUnRegisterNetEvent() {}
-    OnAddEvents() {}
-    OnRemoveEvents() {}
-    Destroy() {
+    OnInit()
+    {}
+    OnRegisterNetEvent()
+    {}
+    OnUnRegisterNetEvent()
+    {}
+    OnAddEvents()
+    {}
+    OnRemoveEvents()
+    {}
+    Destroy()
+    {
+
         this.OnDestroy()
     }
 }

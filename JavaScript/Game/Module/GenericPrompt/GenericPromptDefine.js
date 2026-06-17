@@ -1,8 +1,13 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.genericPromptView = void 0, exports.genericPromptView = {
-    [0]: "EventConditionFloatTips",
+});
+exports.genericPromptView = void 0;
+exports.genericPromptView = {
+
+[0]: "EventConditionFloatTips",
     1: "DungeonClearanceFloatTips",
     2: "DungeonAutoExitFloatTips",
     3: "ChallengeSuccessFloatTips",

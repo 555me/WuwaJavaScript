@@ -1,25 +1,47 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MapRogueOpTeleport = void 0;
+});
+exports.MapRogueOpTeleport = void 0;
 const MapRogueOp_1 = require("./MapRogueOp");
-class MapRogueOpTeleport extends MapRogueOp_1.MapRogueOp {
-    constructor() {
-        super(...arguments), this.StepSize = 1, this.ExecuteInMapView = !0, this.ExecuteAfterMapViewShow = !0
+class MapRogueOpTeleport extends MapRogueOp_1.MapRogueOp
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.StepSize = 1;
+        this.ExecuteInMapView = !0;
+        this.ExecuteAfterMapViewShow = !0
     }
-    ToString() {
-        return `[Teleport] IncId:${this.IncId} GridId:` + this.Data.r41?.UEc
+    ToString()
+    {
+
+        return `[Teleport] IncId:${
+
+this.IncId
+} GridId:` + this.Data.r41?.UEc
     }
-    OnStartExecute(e) {
+    OnStartExecute(e)
+    {
+
         this.Execute(e)
     }
-    OnExecute(e) {
+    OnExecute(e)
+    {
+
         var t = this.Data.r41;
-        t && e.TeleportFlow(t.UEc, t.jEc).then(() => {
+        t && e.TeleportFlow(t.UEc, t.jEc).then(() =>
+        {
+
             this.Execute(e)
         })
     }
-    OnFinish(e) {}
+    OnFinish(e)
+    {}
 }
 exports.MapRogueOpTeleport = MapRogueOpTeleport;
 //# sourceMappingURL=MapRogueOpTeleport.js.map

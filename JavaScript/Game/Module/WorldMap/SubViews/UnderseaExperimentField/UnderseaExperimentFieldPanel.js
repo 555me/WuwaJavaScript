@@ -1,57 +1,75 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnderseaExperimentFieldPanel = void 0;
-const UE = require("ue"),
-    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../../Manager/ModelManager"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
-    UnderseaExperimentToggleItem_1 = require("./UnderseaExperimentToggleItem");
-class UnderseaExperimentFieldPanel extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.YUi = 0, this.DXu = new Map([
-            [1, 0],
-            [2, 1],
-            [3, 2],
-            [4, 3],
-            [5, 4]
-        ]), this.owu = new Map, this.nwu = void 0, this.aLn = e => {
+});
+exports.UnderseaExperimentFieldPanel = void 0;
+const UE = require("ue");
+ConfigManager_1 = require("../../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+UnderseaExperimentToggleItem_1 = require("./UnderseaExperimentToggleItem");
+class UnderseaExperimentFieldPanel extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.YUi = 0;
+        this.DXu = new Map([[1, 0], [2, 1], [3, 2], [4, 3], [5, 4]]);
+        this.owu = new Map;
+        this.nwu = void 0;
+        this.aLn = e =>
+        {
+
             this.YUi = e;
             e = ConfigManager_1.ConfigManager.WorldMapConfig?.GetCustomizedThumbnailConfig(e);
-            this.nwu?.(e?.MarkId ?? 0), this.Oqe()
+            this.nwu?.(e?.MarkId ?? 0);
+            this.Oqe()
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIExtendToggle],
-            [1, UE.UIExtendToggle],
-            [2, UE.UIExtendToggle],
-            [3, UE.UIExtendToggle],
-            [4, UE.UIExtendToggle]
-        ], this.BtnBindInfo = [
-            [0, this.aLn.bind(this, 1)],
-            [1, this.aLn.bind(this, 2)],
-            [2, this.aLn.bind(this, 3)],
-            [3, this.aLn.bind(this, 4)],
-            [4, this.aLn.bind(this, 5)]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIExtendToggle], [2, UE.UIExtendToggle], [3, UE.UIExtendToggle], [4, UE.UIExtendToggle]];
+        this.BtnBindInfo = [[0;
+this.aLn.bind(this, 1)], [1;
+this.aLn.bind(this, 2)], [2;
+this.aLn.bind(this, 3)], [3;
+this.aLn.bind(this, 4)], [4;
+this.aLn.bind(this, 5)]]
     }
-    async Initialize(e, i) {
-        await this.CreateThenShowByResourceIdAsync("UiItem_MiniMapLayout", e), this.nwu = i;
-        var t, s, a = ModelManager_1.ModelManager.AreaModel?.GetCurrentAreaId(3) ?? 0,
-            r = [];
-        for ([t, s] of this.DXu) {
-            var n = this.GetExtendToggle(s),
-                n = (r.push(this.swu(t, n)), ConfigManager_1.ConfigManager.WorldMapConfig.GetCustomizedThumbnailConfig(t));
-            n?.DefaultSelected && 0 === this.YUi && (this.YUi = t), a === n?.AreaId && (this.YUi = t)
+    async Initialize(e, i)
+    {
+
+        await this.CreateThenShowByResourceIdAsync("UiItem_MiniMapLayout", e);
+        this.nwu = i;
+        var t, s;
+        a = ModelManager_1.ModelManager.AreaModel?.GetCurrentAreaId(3) ?? 0;
+        r = [];
+        for ([t, s] of this.DXu)
+        {
+
+            var n = this.GetExtendToggle(s);
+            n = (r.push(this.swu(t, n)), ConfigManager_1.ConfigManager.WorldMapConfig.GetCustomizedThumbnailConfig(t));
+            n?.DefaultSelected && 0 === this.YUi && (this.YUi = t);
+            a === n?.AreaId && (this.YUi = t)
         }
-        0 === this.YUi && (this.YUi = 1), await Promise.all(r), this.Oqe()
+        0 === this.YUi && (this.YUi = 1), await Promise.all(r);
+        this.Oqe()
     }
-    async swu(e, i) {
+    async swu(e, i)
+    {
+
         var t = new UnderseaExperimentToggleItem_1.UnderseaExperimentToggleItem;
-        await t.Initialize(e, i), this.owu.set(e, t)
+        await t.Initialize(e, i);
+        this.owu.set(e, t)
     }
-    Oqe() {
+    Oqe()
+    {
+
         for (var [e, i] of this.DXu) this.GetExtendToggle(i).SetToggleState(this.YUi === e ? 1 : 0)
     }
 }

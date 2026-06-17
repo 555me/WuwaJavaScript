@@ -1,15 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionSplineMovePatternHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbAirPassageMove_1 = require("./FbAirPassageMove"),
-    FbPathLineMove_1 = require("./FbPathLineMove"),
-    FbRacingTrackMove_1 = require("./FbRacingTrackMove"),
-    FbSlideTrackMove_1 = require("./FbSlideTrackMove");
-class UnionSplineMovePatternHelper {
-    static GetUnionSplineMovePatternObject(e) {
-        switch (e) {
+});
+exports.UnionSplineMovePatternHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbAirPassageMove_1 = require("./FbAirPassageMove");
+FbPathLineMove_1 = require("./FbPathLineMove");
+FbRacingTrackMove_1 = require("./FbRacingTrackMove");
+FbSlideTrackMove_1 = require("./FbSlideTrackMove");
+class UnionSplineMovePatternHelper
+{
+
+    static GetUnionSplineMovePatternObject(e)
+    {
+
+        switch (e)
+        {
+
             case fb_action_1.UnionSplineMovePattern.AirPassageMove:
                 return new fb_action_1.AirPassageMove;
             case fb_action_1.UnionSplineMovePattern.PathLineMove:
@@ -22,8 +31,12 @@ class UnionSplineMovePatternHelper {
                 return
         }
     }
-    static ReadUnionSplineMovePattern(e, t) {
-        if (void 0 !== t) switch (e) {
+    static ReadUnionSplineMovePattern(e, t)
+    {
+
+        if (void 0 !== t) switch (e)
+        {
+
             case fb_action_1.UnionSplineMovePattern.AirPassageMove:
                 return FbAirPassageMove_1.FbAirPassageMove.Create(t);
             case fb_action_1.UnionSplineMovePattern.PathLineMove:

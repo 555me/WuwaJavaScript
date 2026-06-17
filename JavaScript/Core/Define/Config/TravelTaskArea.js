@@ -1,49 +1,82 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TravelTaskArea = void 0;
-class TravelTaskArea {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.TravelTaskArea = void 0;
+class TravelTaskArea
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get UnLockCondition() {
+    get UnLockCondition()
+    {
+
         return this.unlockcondition()
     }
-    get UnlockAccessId() {
+    get UnlockAccessId()
+    {
+
         return this.unlockaccessid()
     }
-    get Sort() {
+    get Sort()
+    {
+
         return this.sort()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsTravelTaskArea(t, s) {
+    static getRootAsTravelTaskArea(t, s)
+    {
+
         return (s || new TravelTaskArea).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unlockcondition() {
+    unlockcondition()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unlockaccessid() {
+    unlockaccessid()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sort() {
+    sort()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

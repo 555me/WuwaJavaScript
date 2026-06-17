@@ -1,11 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LevelConditionCheckPlayerUseSkill = void 0;
-const ModelManager_1 = require("../../Manager/ModelManager"),
-    LevelGeneralBase_1 = require("../LevelGeneralBase");
-class LevelConditionCheckPlayerUseSkill extends LevelGeneralBase_1.LevelConditionBase {
-    CheckNew(e, r) {
+});
+exports.LevelConditionCheckPlayerUseSkill = void 0;
+const ModelManager_1 = require("../../Manager/ModelManager");
+LevelGeneralBase_1 = require("../LevelGeneralBase");
+class LevelConditionCheckPlayerUseSkill extends LevelGeneralBase_1.LevelConditionBase
+{
+
+    CheckNew(e, r)
+    {
+
         if (!e) return !1;
         var l = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
         if (!l) return !1;

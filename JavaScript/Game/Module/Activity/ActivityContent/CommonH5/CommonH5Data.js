@@ -1,41 +1,67 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CommonH5Data = void 0;
-const Log_1 = require("../../../../../Core/Common/Log"),
-    H5JumpActivityById_1 = require("../../../../../Core/Define/ConfigQuery/H5JumpActivityById"),
-    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../../../Manager/ModelManager"),
-    ActivityData_1 = require("../../ActivityData"),
-    CLICKKEY = 1;
-class CommonH5Data extends ActivityData_1.ActivityBaseData {
-    constructor() {
-        super(...arguments), this.GmUrl = void 0, this.wer = !1, this.NWu = !1
+});
+exports.CommonH5Data = void 0;
+const Log_1 = require("../../../../../Core/Common/Log");
+H5JumpActivityById_1 = require("../../../../../Core/Define/ConfigQuery/H5JumpActivityById");
+ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+ActivityData_1 = require("../../ActivityData");
+CLICKKEY = 1;
+class CommonH5Data extends ActivityData_1.ActivityBaseData
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.GmUrl = void 0;
+        this.wer = !1;
+        this.NWu = !1
     }
-    PhraseEx(t) {
+    PhraseEx(t)
+    {
+
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 27, "解析通用H5活动数据", ["ActivityData", t]);
         t = t.f4f;
         void 0 !== t && this.ChangeServerRedDotState(t.qKc)
     }
-    GetBgPrefabPath() {
+    GetBgPrefabPath()
+    {
+
         return H5JumpActivityById_1.configH5JumpActivityById.GetConfig(this.Id)?.BgPath ?? ""
     }
-    ChangeServerRedDotState(t) {
+    ChangeServerRedDotState(t)
+    {
+
         this.wer = t
     }
-    GetClickRedDotState() {
+    GetClickRedDotState()
+    {
+
         return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, CLICKKEY, 0, 0)
     }
-    SetCurrentLoginClickState(t) {
+    SetCurrentLoginClickState(t)
+    {
+
         this.NWu = t
     }
-    SaveClickRedDotState() {
+    SaveClickRedDotState()
+    {
+
         ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, CLICKKEY, 0, 0, 1)
     }
-    GetExDataRedPointShowState() {
+    GetExDataRedPointShowState()
+    {
+
         return this.GetClickRedDotState() || this.wer && !this.NWu
     }
-    GetRootUrl() {
+    GetRootUrl()
+    {
+
         var t;
         return void 0 !== this.GmUrl && "" !== this.GmUrl ? this.GmUrl : (t = H5JumpActivityById_1.configH5JumpActivityById.GetConfig(this.Id), ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? t?.OverseaRootUrl : t?.CNRootUrl)
     }

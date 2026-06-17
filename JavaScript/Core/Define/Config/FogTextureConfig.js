@@ -1,92 +1,145 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FogTextureConfig = void 0;
+});
+exports.FogTextureConfig = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class FogTextureConfig {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class FogTextureConfig
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Block() {
+    get Block()
+    {
+
         return this.block()
     }
-    get MapId() {
+    get MapId()
+    {
+
         return this.mapid()
     }
-    get GravityFlip() {
+    get GravityFlip()
+    {
+
         return this.gravityflip()
     }
-    get MapTilePath() {
+    get MapTilePath()
+    {
+
         return this.maptilepath()
     }
-    get MiniMapTilePath() {
+    get MiniMapTilePath()
+    {
+
         return this.minimaptilepath()
     }
-    get HdMapTilePath() {
+    get HdMapTilePath()
+    {
+
         return this.hdmaptilepath()
     }
-    get FogTilePath() {
+    get FogTilePath()
+    {
+
         return this.fogtilepath()
     }
-    get MiniFogTilePath() {
+    get MiniFogTilePath()
+    {
+
         return this.minifogtilepath()
     }
-    get SubMapGroupId() {
+    get SubMapGroupId()
+    {
+
         return this.submapgroupid()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsFogTextureConfig(t, i) {
+    static getRootAsFogTextureConfig(t, i)
+    {
+
         return (i || new FogTextureConfig).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id(t) {
-        var i = this.J7.__offset(this.z7, 4),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    id(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 4);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    block(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    block(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    mapid() {
+    mapid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 8
     }
-    gravityflip() {
+    gravityflip()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    maptilepath(t) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    maptilepath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    minimaptilepath(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    minimaptilepath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    hdmaptilepath(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    hdmaptilepath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    fogtilepath(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    fogtilepath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    minifogtilepath(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    minifogtilepath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    submapgroupid() {
+    submapgroupid()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

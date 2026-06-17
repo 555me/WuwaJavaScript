@@ -1,82 +1,141 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.EntitySequenceView = void 0;
-const UE = require("ue"),
-    AudioSystem_1 = require("../../../../Core/Audio/AudioSystem"),
-    Info_1 = require("../../../../Core/Common/Info"),
-    Log_1 = require("../../../../Core/Common/Log"),
-    Transform_1 = require("../../../../Core/Utils/Math/Transform"),
-    StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
-    EffectSystem_1 = require("../../../Effect/EffectSystem"),
-    GlobalData_1 = require("../../../GlobalData"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
-    InputManager_1 = require("../../../Ui/Input/InputManager"),
-    InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine"),
-    InputMultiKeyItem_1 = require("../../Common/InputKey/InputMultiKeyItem"),
-    LoadAsyncPromise_1 = require("../../UiComponent/LoadAsyncPromise"),
-    ENTITY_SEQUENCE_ACCELERATE_RATE_RTPC = "global_seq_rate",
-    BLOCK_KEY_REASON = "实机剧情禁用快捷键";
-class EntitySequenceView extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.SYp = void 0, this.iu0 = void 0, this.ZCf = !1, this.epf = !1, this.Qtt = void 0, this.Lod = void 0, this.ru0 = void 0, this.rZi = (e, t) => {
-            1 !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[EntitySequenceView] OnSkipButtonClick"), this.Disable(), this.Lod = ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceScreenEffectPath), this.ru0 = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, Transform_1.Transform.Create().ToUeTransform(), ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequencePostEffectPath, "[EntitySequenceView.OnSkipButtonClick]", void 0, 3, void 0), ControllerHolder_1.ControllerHolder.SequenceController.AccelerateToNextSubtitleOrChildSeq(() => {
+});
+exports.EntitySequenceView = void 0;
+const UE = require("ue");
+AudioSystem_1 = require("../../../../Core/Audio/AudioSystem");
+Info_1 = require("../../../../Core/Common/Info");
+Log_1 = require("../../../../Core/Common/Log");
+Transform_1 = require("../../../../Core/Utils/Math/Transform");
+StringUtils_1 = require("../../../../Core/Utils/StringUtils");
+EffectSystem_1 = require("../../../Effect/EffectSystem");
+GlobalData_1 = require("../../../GlobalData");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../Manager/ModelManager");
+UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
+InputManager_1 = require("../../../Ui/Input/InputManager");
+InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine");
+InputMultiKeyItem_1 = require("../../Common/InputKey/InputMultiKeyItem");
+LoadAsyncPromise_1 = require("../../UiComponent/LoadAsyncPromise");
+ENTITY_SEQUENCE_ACCELERATE_RATE_RTPC = "global_seq_rate";
+BLOCK_KEY_REASON = "实机剧情禁用快捷键";
+class EntitySequenceView extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.SYp = void 0;
+        this.iu0 = void 0;
+        this.ZCf = !1;
+        this.epf = !1;
+        this.Qtt = void 0;
+        this.Lod = void 0;
+        this.ru0 = void 0;
+        this.rZi = (e, t) =>
+        {
+
+            1 !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[EntitySequenceView] OnSkipButtonClick"); this.Disable(); this.Lod = ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceScreenEffectPath); this.ru0 = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, Transform_1.Transform.Create().ToUeTransform(), ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequencePostEffectPath, "[EntitySequenceView.OnSkipButtonClick]", void 0, 3, void 0), ControllerHolder_1.ControllerHolder.SequenceController.AccelerateToNextSubtitleOrChildSeq(() =>
+            {
+
                 this.Enable(), ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffect(this.Lod), EffectSystem_1.EffectSystem.StopEffectById(this.ru0, "[EntitySequenceView.OnSkipButtonClick]", !0), AudioSystem_1.AudioSystem.ExecuteAction(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAudioEvent, 0), AudioSystem_1.AudioSystem.SetRtpcValue(ENTITY_SEQUENCE_ACCELERATE_RATE_RTPC, ModelManager_1.ModelManager.SequenceModel.PlayRate)
             }), AudioSystem_1.AudioSystem.PostEvent(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAudioEvent), AudioSystem_1.AudioSystem.SetRtpcValue(ENTITY_SEQUENCE_ACCELERATE_RATE_RTPC, ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAccelerateRate))
-        }, this.U10 = (e, t) => e !== InputMappingsDefine_1.actionMappings.地图 && e !== InputMappingsDefine_1.actionMappings.功能菜单
+        };
+        this.U10 = (e, t) => e !== InputMappingsDefine_1.actionMappings.地图 && e !== InputMappingsDefine_1.actionMappings.功能菜单
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UIButtonComponent]
-        ], this.BtnBindInfo = [
-            [1, this.rZi]
-        ], Info_1.Info.IsInTouch() || this.ComponentRegisterInfos.push([2, UE.UIItem])
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent]];
+        this.BtnBindInfo = [[1;
+this.rZi]], Info_1.Info.IsInTouch() || this.ComponentRegisterInfos.push([2, UE.UIItem])
     }
-    async OnCreateAsync() {
+    async OnCreateAsync()
+    {
+
         var e;
-        StringUtils_1.StringUtils.IsEmpty(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceScreenEffectPath) || (e = new LoadAsyncPromise_1.LoadAsyncPromise(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceScreenEffectPath, UE.EffectScreenPlayData_C), this.SYp = await e.Promise), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[EntitySequenceView] ScreenEffectCache", ["IsValid", this.SYp?.IsValid()]), StringUtils_1.StringUtils.IsEmpty(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequencePostEffectPath) || (e = new LoadAsyncPromise_1.LoadAsyncPromise(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequencePostEffectPath, UE.EffectModelPostProcess_C), this.iu0 = await e.Promise), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[EntitySequenceView] EntitySequencePostEffectPath", ["IsValid", this.iu0?.IsValid()])
+        StringUtils_1.StringUtils.IsEmpty(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceScreenEffectPath) || (e = new LoadAsyncPromise_1.LoadAsyncPromise(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceScreenEffectPath, UE.EffectScreenPlayData_C); this.SYp = await e.Promise), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[EntitySequenceView] ScreenEffectCache", ["IsValid";
+this.SYp?.IsValid()]), StringUtils_1.StringUtils.IsEmpty(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequencePostEffectPath) || (e = new LoadAsyncPromise_1.LoadAsyncPromise(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequencePostEffectPath, UE.EffectModelPostProcess_C); this.iu0 = await e.Promise), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[EntitySequenceView] EntitySequencePostEffectPath", ["IsValid";
+this.iu0?.IsValid()])
     }
-    async OnBeforeStartAsync() {
+    async OnBeforeStartAsync()
+    {
+
         var e;
-        !Info_1.Info.IsInTouch() && (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem, e = this.GetItem(2)) && (await this.Qtt?.CreateByActorAsync(e.GetOwner()), this.Qtt?.Hide())
+        !Info_1.Info.IsInTouch() && (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem; e = this.GetItem(2)) && (await this.Qtt?.CreateByActorAsync(e.GetOwner()); this.Qtt?.Hide())
     }
-    OnBeforeShow() {
-        this.A10(!0), this.Enable()
+    OnBeforeShow()
+    {
+
+        this.A10(!0);
+        this.Enable()
     }
-    OnAfterHide() {
+    OnAfterHide()
+    {
+
         this.A10(!1)
     }
-    OnBeforeDestroy() {
-        ControllerHolder_1.ControllerHolder.SequenceController.ClearAccelerateCallback(), this.SYp = void 0, this.iu0 = void 0, this.Lxm(!1), this.A10(!1), this.Disable(), void 0 !== this.Lod && ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffect(this.Lod), void 0 !== this.ru0 && EffectSystem_1.EffectSystem.StopEffectById(this.ru0, "[EntitySequenceView.OnSkipButtonClick]", !0)
+    OnBeforeDestroy()
+    {
+
+        ControllerHolder_1.ControllerHolder.SequenceController.ClearAccelerateCallback();
+        this.SYp = void 0;
+        this.iu0 = void 0;
+        this.Lxm(!1);
+        this.A10(!1);
+        this.Disable(), void 0 !== this.Lod && ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffect(this.Lod), void 0 !== this.ru0 && EffectSystem_1.EffectSystem.StopEffectById(this.ru0, "[EntitySequenceView.OnSkipButtonClick]", !0)
     }
-    async OpenAsync(e) {
+    async OpenAsync(e)
+    {
+
         await this.CreateThenShowByResourceIdAsync("UiView_LevelSequenceMain", e)
     }
-    async CloseAsync() {
+    async CloseAsync()
+    {
+
         await this.HideAsync(), await this.DestroyAsync()
     }
-    SetParentUiItem(e) {
+    SetParentUiItem(e)
+    {
+
         this.GetRootItem().SetUIParent(e)
     }
-    Enable() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[EntitySequenceView] 显示按钮"), this.GetButton(1)?.RootUIComp.SetUIActive(!0), this.Lxm(!0)
+    Enable()
+    {
+
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[EntitySequenceView] 显示按钮");
+        this.GetButton(1)?.RootUIComp.SetUIActive(!0);
+        this.Lxm(!0)
     }
-    Disable() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[EntitySequenceView] 隐藏按钮"), this.GetButton(1)?.RootUIComp.SetUIActive(!1), this.Lxm(!1)
+    Disable()
+    {
+
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[EntitySequenceView] 隐藏按钮");
+        this.GetButton(1)?.RootUIComp.SetUIActive(!1);
+        this.Lxm(!1)
     }
-    RefreshActionBinding() {
-        (this.ZCf || this.epf) && (this.Lxm(!1), this.Lxm(!0))
+    RefreshActionBinding()
+    {
+
+        (this.ZCf || this.epf) && (this.Lxm(!1); this.Lxm(!0))
     }
-    A10(e) {
-        e && !ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag ? (ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag = !0, InputManager_1.InputManager.RegisterLockShortcutKeyReason(BLOCK_KEY_REASON, this.U10), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(10, [12, 24, 4, 1, 2])) : !e && ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag && (ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag = !1, InputManager_1.InputManager.RemoveLockShortcutKeyReason(BLOCK_KEY_REASON), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(10))
+    A10(e)
+    {
+
+        e && !ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag ? (ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag = !0, InputManager_1.InputManager.RegisterLockShortcutKeyReason(BLOCK_KEY_REASON; this.U10), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(10, [12, 24, 4, 1, 2])) : !e && ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag && (ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag = !1, InputManager_1.InputManager.RemoveLockShortcutKeyReason(BLOCK_KEY_REASON), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(10))
     }
-    Lxm(e) {
-        e ? Info_1.Info.IsInGamepad() ? this.ZCf || (this.Qtt?.Hide(), this.ZCf = !0) : this.epf || (ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.大招, this.rZi), this.Qtt?.RefreshByActionOrAxis({
+    Lxm(e)
+    {
+
+        e ? Info_1.Info.IsInGamepad() ? this.ZCf || (this.Qtt?.Hide(); this.ZCf = !0) : this.epf || (ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.大招; this.rZi); this.Qtt?.RefreshByActionOrAxis(
+        {
+
             ActionOrAxisName: InputMappingsDefine_1.actionMappings.大招
-        }), this.Qtt?.Show(), this.epf = !0) : (this.ZCf && (this.ZCf = !1), this.epf && (this.epf = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.大招, this.rZi), this.Qtt?.Hide()))
+        }); this.Qtt?.Show(); this.epf = !0) : (this.ZCf && (this.ZCf = !1); this.epf && (this.epf = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.大招; this.rZi); this.Qtt?.Hide()))
     }
 }
 exports.EntitySequenceView = EntitySequenceView;

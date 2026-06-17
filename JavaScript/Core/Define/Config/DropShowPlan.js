@@ -1,104 +1,167 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.DropShowPlan = void 0;
+});
+exports.DropShowPlan = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class DropShowPlan {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class DropShowPlan
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Force() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.forceLength(), this.force, this)
+    get Force()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.forceLength(); this.force, this)
     }
-    get Angle() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.angleLength(), this.angle, this)
+    get Angle()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.angleLength(); this.angle, this)
     }
-    get VerticalAngle() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.verticalangleLength(), this.verticalangle, this)
+    get VerticalAngle()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.verticalangleLength(); this.verticalangle, this)
     }
-    get ShowBg() {
+    get ShowBg()
+    {
+
         return this.showbg()
     }
-    get ShowTime() {
+    get ShowTime()
+    {
+
         return this.showtime()
     }
-    get ShowCout() {
+    get ShowCout()
+    {
+
         return this.showcout()
     }
-    get Adsorption() {
+    get Adsorption()
+    {
+
         return this.adsorption()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsDropShowPlan(t, s) {
+    static getRootAsDropShowPlan(t, s)
+    {
+
         return (s || new DropShowPlan).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetForceAt(t) {
+    GetForceAt(t)
+    {
+
         return this.force(t)
     }
-    force(t) {
+    force(t)
+    {
+
         var s = this.J7.__offset(this.z7, 6);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    forceLength() {
+    forceLength()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    forceArray() {
+    forceArray()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetAngleAt(t) {
+    GetAngleAt(t)
+    {
+
         return this.angle(t)
     }
-    angle(t) {
+    angle(t)
+    {
+
         var s = this.J7.__offset(this.z7, 8);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    angleLength() {
+    angleLength()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    angleArray() {
+    angleArray()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetVerticalangleAt(t) {
+    GetVerticalangleAt(t)
+    {
+
         return this.verticalangle(t)
     }
-    verticalangle(t) {
+    verticalangle(t)
+    {
+
         var s = this.J7.__offset(this.z7, 10);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    verticalangleLength() {
+    verticalangleLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    verticalangleArray() {
+    verticalangleArray()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    showbg() {
+    showbg()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    showtime() {
+    showtime()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 3e3
     }
-    showcout() {
+    showcout()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 7
     }
-    adsorption() {
+    adsorption()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

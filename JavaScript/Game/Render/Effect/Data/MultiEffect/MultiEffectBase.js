@@ -1,13 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
 });
-class MultiEffectBase {
-    Init(e) {}
-    GetDesiredNum(e) {
+class MultiEffectBase
+{
+
+    Init(e)
+    {}
+    GetDesiredNum(e)
+    {
+
         return 0
     }
-    Update(e, t, s) {}
+    Update(e, t, s)
+    {}
 }
 exports.default = MultiEffectBase;
 //# sourceMappingURL=MultiEffectBase.js.map

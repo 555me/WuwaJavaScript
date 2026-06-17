@@ -1,16 +1,23 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.WeeklyChallengeTagItem = void 0;
-const UE = require("ue"),
-    GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
-class WeeklyChallengeTagItem extends GridProxyAbstract_1.GridProxyAbstract {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIText]
-        ]
+});
+exports.WeeklyChallengeTagItem = void 0;
+const UE = require("ue");
+GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
+class WeeklyChallengeTagItem extends GridProxyAbstract_1.GridProxyAbstract
+{
+
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIText]]
     }
-    Refresh(e, t, r) {
+    Refresh(e, t, r)
+    {
+
         this.GetText(0).ShowTextNew(e)
     }
 }

@@ -1,77 +1,126 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SCreatureGenBlackboardMapsLang = void 0;
-const GameUtils_1 = require("../../../../Game/GameUtils"),
-    DicStringBool_1 = require("./DicStringBool"),
-    DicStringInt_1 = require("./DicStringInt");
-class SCreatureGenBlackboardMapsLang {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.SCreatureGenBlackboardMapsLang = void 0;
+const GameUtils_1 = require("../../../../Game/GameUtils");
+DicStringBool_1 = require("./DicStringBool");
+DicStringInt_1 = require("./DicStringInt");
+class SCreatureGenBlackboardMapsLang
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get MapString() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.mapstringLength(), this.mapstringKey, this.mapstringValue, this)
+    get MapString()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.mapstringLength(); this.mapstringKey; this.mapstringValue, this)
     }
-    mapstringKey(t) {
+    mapstringKey(t)
+    {
+
         return this.mapstring(t)?.key()
     }
-    mapstringValue(t) {
+    mapstringValue(t)
+    {
+
         return this.mapstring(t)?.value()
     }
-    get MapInt() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.mapintLength(), this.mapintKey, this.mapintValue, this)
+    get MapInt()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.mapintLength(); this.mapintKey; this.mapintValue, this)
     }
-    mapintKey(t) {
+    mapintKey(t)
+    {
+
         return this.mapint(t)?.key()
     }
-    mapintValue(t) {
+    mapintValue(t)
+    {
+
         return this.mapint(t)?.value()
     }
-    get MapBool() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.mapboolLength(), this.mapboolKey, this.mapboolValue, this)
+    get MapBool()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.mapboolLength(); this.mapboolKey; this.mapboolValue, this)
     }
-    mapboolKey(t) {
+    mapboolKey(t)
+    {
+
         return this.mapbool(t)?.key()
     }
-    mapboolValue(t) {
+    mapboolValue(t)
+    {
+
         return this.mapbool(t)?.value()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsSCreatureGenBlackboardMapsLang(t, i) {
+    static getRootAsSCreatureGenBlackboardMapsLang(t, i)
+    {
+
         return (i || new SCreatureGenBlackboardMapsLang).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    GetMapstringAt(t, i) {
+    GetMapstringAt(t, i)
+    {
+
         return this.mapstring(t)
     }
-    mapstring(t, i) {
+    mapstring(t, i)
+    {
+
         var r = this.J7.__offset(this.z7, 4);
-        return r ? (i || new DicStringInt_1.DicStringInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicStringInt_1.DicStringInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t); this.J7) : null
     }
-    mapstringLength() {
+    mapstringLength()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetMapintAt(t, i) {
+    GetMapintAt(t, i)
+    {
+
         return this.mapint(t)
     }
-    mapint(t, i) {
+    mapint(t, i)
+    {
+
         var r = this.J7.__offset(this.z7, 6);
-        return r ? (i || new DicStringInt_1.DicStringInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicStringInt_1.DicStringInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t); this.J7) : null
     }
-    mapintLength() {
+    mapintLength()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetMapboolAt(t, i) {
+    GetMapboolAt(t, i)
+    {
+
         return this.mapbool(t)
     }
-    mapbool(t, i) {
+    mapbool(t, i)
+    {
+
         var r = this.J7.__offset(this.z7, 8);
-        return r ? (i || new DicStringBool_1.DicStringBool).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicStringBool_1.DicStringBool).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t); this.J7) : null
     }
-    mapboolLength() {
+    mapboolLength()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }

@@ -1,139 +1,210 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RoguelikeConfig = void 0;
-const ElementLevelByLevel_1 = require("../../../Core/Define/ConfigQuery/ElementLevelByLevel"),
-    RogueAffixById_1 = require("../../../Core/Define/ConfigQuery/RogueAffixById"),
-    RogueBuffPoolById_1 = require("../../../Core/Define/ConfigQuery/RogueBuffPoolById"),
-    RogueCharacterBuffById_1 = require("../../../Core/Define/ConfigQuery/RogueCharacterBuffById"),
-    RogueCharacterById_1 = require("../../../Core/Define/ConfigQuery/RogueCharacterById"),
-    RogueCurrencyById_1 = require("../../../Core/Define/ConfigQuery/RogueCurrencyById"),
-    RogueEventById_1 = require("../../../Core/Define/ConfigQuery/RogueEventById"),
-    RogueHotEntryById_1 = require("../../../Core/Define/ConfigQuery/RogueHotEntryById"),
-    RogueHotEntryGroupByGroupId_1 = require("../../../Core/Define/ConfigQuery/RogueHotEntryGroupByGroupId"),
-    RogueHotEntryOverviewById_1 = require("../../../Core/Define/ConfigQuery/RogueHotEntryOverviewById"),
-    RogueHotEntryTypeById_1 = require("../../../Core/Define/ConfigQuery/RogueHotEntryTypeById"),
-    RogueInstByInstId_1 = require("../../../Core/Define/ConfigQuery/RogueInstByInstId"),
-    RogueParamById_1 = require("../../../Core/Define/ConfigQuery/RogueParamById"),
-    RoguePokemonById_1 = require("../../../Core/Define/ConfigQuery/RoguePokemonById"),
-    RoguePopularEntrieArgBySeasonIdAndInstId_1 = require("../../../Core/Define/ConfigQuery/RoguePopularEntrieArgBySeasonIdAndInstId"),
-    RogueQualityConfigById_1 = require("../../../Core/Define/ConfigQuery/RogueQualityConfigById"),
-    RogueRoomPoolById_1 = require("../../../Core/Define/ConfigQuery/RogueRoomPoolById"),
-    RogueRoomShowConfigById_1 = require("../../../Core/Define/ConfigQuery/RogueRoomShowConfigById"),
-    RogueRoomTypeById_1 = require("../../../Core/Define/ConfigQuery/RogueRoomTypeById"),
-    RogueSeasonAll_1 = require("../../../Core/Define/ConfigQuery/RogueSeasonAll"),
-    RogueSeasonById_1 = require("../../../Core/Define/ConfigQuery/RogueSeasonById"),
-    RogueSeasonRewardBySeasonId_1 = require("../../../Core/Define/ConfigQuery/RogueSeasonRewardBySeasonId"),
-    RogueSkillById_1 = require("../../../Core/Define/ConfigQuery/RogueSkillById"),
-    RogueTalentTreeAll_1 = require("../../../Core/Define/ConfigQuery/RogueTalentTreeAll"),
-    RogueTalentTreeById_1 = require("../../../Core/Define/ConfigQuery/RogueTalentTreeById"),
-    RogueTalentTreeDescById_1 = require("../../../Core/Define/ConfigQuery/RogueTalentTreeDescById"),
-    RogueTokenBySeasonId_1 = require("../../../Core/Define/ConfigQuery/RogueTokenBySeasonId"),
-    RogueTowerBuffById_1 = require("../../../Core/Define/ConfigQuery/RogueTowerBuffById"),
-    RogueTowerById_1 = require("../../../Core/Define/ConfigQuery/RogueTowerById"),
-    RougeMiraclecreationById_1 = require("../../../Core/Define/ConfigQuery/RougeMiraclecreationById"),
-    RougeMiraclecreationColorById_1 = require("../../../Core/Define/ConfigQuery/RougeMiraclecreationColorById"),
-    RougePopularEntrieAll_1 = require("../../../Core/Define/ConfigQuery/RougePopularEntrieAll"),
-    RougePopularEntrieById_1 = require("../../../Core/Define/ConfigQuery/RougePopularEntrieById"),
-    ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
-class RoguelikeConfig extends ConfigBase_1.ConfigBase {
-    GetRogueBuffConfig(e) {
+});
+exports.RoguelikeConfig = void 0;
+const ElementLevelByLevel_1 = require("../../../Core/Define/ConfigQuery/ElementLevelByLevel");
+RogueAffixById_1 = require("../../../Core/Define/ConfigQuery/RogueAffixById");
+RogueBuffPoolById_1 = require("../../../Core/Define/ConfigQuery/RogueBuffPoolById");
+RogueCharacterBuffById_1 = require("../../../Core/Define/ConfigQuery/RogueCharacterBuffById");
+RogueCharacterById_1 = require("../../../Core/Define/ConfigQuery/RogueCharacterById");
+RogueCurrencyById_1 = require("../../../Core/Define/ConfigQuery/RogueCurrencyById");
+RogueEventById_1 = require("../../../Core/Define/ConfigQuery/RogueEventById");
+RogueHotEntryById_1 = require("../../../Core/Define/ConfigQuery/RogueHotEntryById");
+RogueHotEntryGroupByGroupId_1 = require("../../../Core/Define/ConfigQuery/RogueHotEntryGroupByGroupId");
+RogueHotEntryOverviewById_1 = require("../../../Core/Define/ConfigQuery/RogueHotEntryOverviewById");
+RogueHotEntryTypeById_1 = require("../../../Core/Define/ConfigQuery/RogueHotEntryTypeById");
+RogueInstByInstId_1 = require("../../../Core/Define/ConfigQuery/RogueInstByInstId");
+RogueParamById_1 = require("../../../Core/Define/ConfigQuery/RogueParamById");
+RoguePokemonById_1 = require("../../../Core/Define/ConfigQuery/RoguePokemonById");
+RoguePopularEntrieArgBySeasonIdAndInstId_1 = require("../../../Core/Define/ConfigQuery/RoguePopularEntrieArgBySeasonIdAndInstId");
+RogueQualityConfigById_1 = require("../../../Core/Define/ConfigQuery/RogueQualityConfigById");
+RogueRoomPoolById_1 = require("../../../Core/Define/ConfigQuery/RogueRoomPoolById");
+RogueRoomShowConfigById_1 = require("../../../Core/Define/ConfigQuery/RogueRoomShowConfigById");
+RogueRoomTypeById_1 = require("../../../Core/Define/ConfigQuery/RogueRoomTypeById");
+RogueSeasonAll_1 = require("../../../Core/Define/ConfigQuery/RogueSeasonAll");
+RogueSeasonById_1 = require("../../../Core/Define/ConfigQuery/RogueSeasonById");
+RogueSeasonRewardBySeasonId_1 = require("../../../Core/Define/ConfigQuery/RogueSeasonRewardBySeasonId");
+RogueSkillById_1 = require("../../../Core/Define/ConfigQuery/RogueSkillById");
+RogueTalentTreeAll_1 = require("../../../Core/Define/ConfigQuery/RogueTalentTreeAll");
+RogueTalentTreeById_1 = require("../../../Core/Define/ConfigQuery/RogueTalentTreeById");
+RogueTalentTreeDescById_1 = require("../../../Core/Define/ConfigQuery/RogueTalentTreeDescById");
+RogueTokenBySeasonId_1 = require("../../../Core/Define/ConfigQuery/RogueTokenBySeasonId");
+RogueTowerBuffById_1 = require("../../../Core/Define/ConfigQuery/RogueTowerBuffById");
+RogueTowerById_1 = require("../../../Core/Define/ConfigQuery/RogueTowerById");
+RougeMiraclecreationById_1 = require("../../../Core/Define/ConfigQuery/RougeMiraclecreationById");
+RougeMiraclecreationColorById_1 = require("../../../Core/Define/ConfigQuery/RougeMiraclecreationColorById");
+RougePopularEntrieAll_1 = require("../../../Core/Define/ConfigQuery/RougePopularEntrieAll");
+RougePopularEntrieById_1 = require("../../../Core/Define/ConfigQuery/RougePopularEntrieById");
+ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
+class RoguelikeConfig extends ConfigBase_1.ConfigBase
+{
+
+    GetRogueBuffConfig(e)
+    {
+
         return RogueBuffPoolById_1.configRogueBuffPoolById.GetConfig(e)
     }
-    GetRogueCharacterConfig(e) {
+    GetRogueCharacterConfig(e)
+    {
+
         return RogueCharacterById_1.configRogueCharacterById.GetConfig(e)
     }
-    GetRoguePhantomConfig(e) {
+    GetRoguePhantomConfig(e)
+    {
+
         if (0 !== e) return RoguePokemonById_1.configRoguePokemonById.GetConfig(e)
     }
-    GetRogueAffixConfig(e) {
+    GetRogueAffixConfig(e)
+    {
+
         return RogueAffixById_1.configRogueAffixById.GetConfig(e)
     }
-    GetRogueCharacterBuffConfig(e) {
+    GetRogueCharacterBuffConfig(e)
+    {
+
         return RogueCharacterBuffById_1.configRogueCharacterBuffById.GetConfig(e)
     }
-    GetRogueTalentTreeConfig() {
+    GetRogueTalentTreeConfig()
+    {
+
         return RogueTalentTreeAll_1.configRogueTalentTreeAll.GetConfigList() ?? []
     }
-    GetRogueTalentTreeById(e) {
+    GetRogueTalentTreeById(e)
+    {
+
         return RogueTalentTreeById_1.configRogueTalentTreeById.GetConfig(e)
     }
-    GetRogueTalentTreeDescConfig(e) {
+    GetRogueTalentTreeDescConfig(e)
+    {
+
         return RogueTalentTreeDescById_1.configRogueTalentTreeDescById.GetConfig(e)
     }
-    GetRogueParamConfig(e = 1) {
+    GetRogueParamConfig(e = 1)
+    {
+
         return RogueParamById_1.configRogueParamById.GetConfig(e)
     }
-    GetRogueCurrencyConfig(e) {
+    GetRogueCurrencyConfig(e)
+    {
+
         return RogueCurrencyById_1.configRogueCurrencyById.GetConfig(e)
     }
-    GetRogueSeasonReward(e) {
+    GetRogueSeasonReward(e)
+    {
+
         return RogueSeasonRewardBySeasonId_1.configRogueSeasonRewardBySeasonId.GetConfigList(e)
     }
-    GetRogueTokenBySeasonId(e = 0) {
+    GetRogueTokenBySeasonId(e = 0)
+    {
+
         return RogueTokenBySeasonId_1.configRogueTokenBySeasonId.GetConfigList(e)
     }
-    GetRogueSeasonConfigById(e) {
+    GetRogueSeasonConfigById(e)
+    {
+
         return RogueSeasonById_1.configRogueSeasonById.GetConfig(e)
     }
-    GetRogueSeasonConfigList() {
+    GetRogueSeasonConfigList()
+    {
+
         return RogueSeasonAll_1.configRogueSeasonAll.GetConfigList()
     }
-    GetRogueEventConfigById(e) {
+    GetRogueEventConfigById(e)
+    {
+
         return RogueEventById_1.configRogueEventById.GetConfig(e)
     }
-    GetRogueQualityConfigByQualityId(e) {
+    GetRogueQualityConfigByQualityId(e)
+    {
+
         return RogueQualityConfigById_1.configRogueQualityConfigById.GetConfig(e)
     }
-    GetElementLevelConfigById(e) {
+    GetElementLevelConfigById(e)
+    {
+
         return ElementLevelByLevel_1.configElementLevelByLevel.GetConfig(e)
     }
-    GetRoguelikeRoomTypeConfigById(e) {
+    GetRoguelikeRoomTypeConfigById(e)
+    {
+
         return RogueRoomTypeById_1.configRogueRoomTypeById.GetConfig(e)
     }
-    GetRoguelikePopularEntriesById(e) {
+    GetRoguelikePopularEntriesById(e)
+    {
+
         return RougePopularEntrieById_1.configRougePopularEntrieById.GetConfig(e)
     }
-    GetRoguelikePopularEntries() {
+    GetRoguelikePopularEntries()
+    {
+
         return RougePopularEntrieAll_1.configRougePopularEntrieAll.GetConfigList()
     }
-    GetRoguelikeSpecialConfig(e) {
+    GetRoguelikeSpecialConfig(e)
+    {
+
         return RougeMiraclecreationById_1.configRougeMiraclecreationById.GetConfig(e)
     }
-    GetRoguelikeMiraclecreationColorConfig(e) {
+    GetRoguelikeMiraclecreationColorConfig(e)
+    {
+
         return RougeMiraclecreationColorById_1.configRougeMiraclecreationColorById.GetConfig(e)
     }
-    GetRoguePopularEntrieArg(e, o) {
+    GetRoguePopularEntrieArg(e, o)
+    {
+
         return RoguePopularEntrieArgBySeasonIdAndInstId_1.configRoguePopularEntrieArgBySeasonIdAndInstId.GetConfig(e, o)
     }
-    GetRogueRoomShowConfig(e) {
+    GetRogueRoomShowConfig(e)
+    {
+
         return RogueRoomShowConfigById_1.configRogueRoomShowConfigById.GetConfig(e)
     }
-    GetRoguelikeRoomPoolConfig(e) {
+    GetRoguelikeRoomPoolConfig(e)
+    {
+
         return RogueRoomPoolById_1.configRogueRoomPoolById.GetConfig(e)
     }
-    GetRogueInstConfig(e) {
+    GetRogueInstConfig(e)
+    {
+
         return RogueInstByInstId_1.configRogueInstByInstId.GetConfig(e)
     }
-    GetRogueHotEntryGroupConfig(e) {
+    GetRogueHotEntryGroupConfig(e)
+    {
+
         return RogueHotEntryGroupByGroupId_1.configRogueHotEntryGroupByGroupId.GetConfig(e)
     }
-    GetRogueHotEntryConfig(e) {
+    GetRogueHotEntryConfig(e)
+    {
+
         return RogueHotEntryById_1.configRogueHotEntryById.GetConfig(e)
     }
-    GetRogueHotEntryOverviewConfig(e) {
+    GetRogueHotEntryOverviewConfig(e)
+    {
+
         return RogueHotEntryOverviewById_1.configRogueHotEntryOverviewById.GetConfig(e)
     }
-    GetRogueHotEntryTypeConfig(e) {
+    GetRogueHotEntryTypeConfig(e)
+    {
+
         return RogueHotEntryTypeById_1.configRogueHotEntryTypeById.GetConfig(e)
     }
-    GetRogueSkillConfig(e) {
+    GetRogueSkillConfig(e)
+    {
+
         return RogueSkillById_1.configRogueSkillById.GetConfig(e)
     }
-    GetRogueTowerConfig(e) {
+    GetRogueTowerConfig(e)
+    {
+
         return RogueTowerById_1.configRogueTowerById.GetConfig(e)
     }
-    GetRogueTowerBuffConfig(e) {
+    GetRogueTowerBuffConfig(e)
+    {
+
         return RogueTowerBuffById_1.configRogueTowerBuffById.GetConfig(e)
     }
 }

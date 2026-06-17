@@ -1,149 +1,234 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CharacterPreload = void 0;
+});
+exports.CharacterPreload = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class CharacterPreload {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class CharacterPreload
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get AiId() {
+    get AiId()
+    {
+
         return this.aiid()
     }
-    get ActorClass() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.actorclassLength(), this.actorclass, this)
+    get ActorClass()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.actorclassLength(); this.actorclass, this)
     }
-    get Animations() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.animationsLength(), this.animations, this)
+    get Animations()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.animationsLength(); this.animations, this)
     }
-    get Effects() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.effectsLength(), this.effects, this)
+    get Effects()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.effectsLength(); this.effects, this)
     }
-    get Audios() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.audiosLength(), this.audios, this)
+    get Audios()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.audiosLength(); this.audios, this)
     }
-    get Meshes() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.meshesLength(), this.meshes, this)
+    get Meshes()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.meshesLength(); this.meshes, this)
     }
-    get Materials() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.materialsLength(), this.materials, this)
+    get Materials()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.materialsLength(); this.materials, this)
     }
-    get AnimationBlueprints() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.animationblueprintsLength(), this.animationblueprints, this)
+    get AnimationBlueprints()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.animationblueprintsLength(); this.animationblueprints, this)
     }
-    get Others() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.othersLength(), this.others, this)
+    get Others()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.othersLength(); this.others, this)
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsCharacterPreload(t, s) {
+    static getRootAsCharacterPreload(t, s)
+    {
+
         return (s || new CharacterPreload).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    aiid() {
+    aiid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetActorclassAt(t) {
+    GetActorclassAt(t)
+    {
+
         return this.actorclass(t)
     }
-    actorclass(t, s) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+    actorclass(t, s)
+    {
+
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    actorclassLength() {
+    actorclassLength()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetAnimationsAt(t) {
+    GetAnimationsAt(t)
+    {
+
         return this.animations(t)
     }
-    animations(t, s) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+    animations(t, s)
+    {
+
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    animationsLength() {
+    animationsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetEffectsAt(t) {
+    GetEffectsAt(t)
+    {
+
         return this.effects(t)
     }
-    effects(t, s) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+    effects(t, s)
+    {
+
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    effectsLength() {
+    effectsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetAudiosAt(t) {
+    GetAudiosAt(t)
+    {
+
         return this.audios(t)
     }
-    audios(t, s) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+    audios(t, s)
+    {
+
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    audiosLength() {
+    audiosLength()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetMeshesAt(t) {
+    GetMeshesAt(t)
+    {
+
         return this.meshes(t)
     }
-    meshes(t, s) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+    meshes(t, s)
+    {
+
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    meshesLength() {
+    meshesLength()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetMaterialsAt(t) {
+    GetMaterialsAt(t)
+    {
+
         return this.materials(t)
     }
-    materials(t, s) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+    materials(t, s)
+    {
+
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    materialsLength() {
+    materialsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetAnimationblueprintsAt(t) {
+    GetAnimationblueprintsAt(t)
+    {
+
         return this.animationblueprints(t)
     }
-    animationblueprints(t, s) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+    animationblueprints(t, s)
+    {
+
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    animationblueprintsLength() {
+    animationblueprintsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetOthersAt(t) {
+    GetOthersAt(t)
+    {
+
         return this.others(t)
     }
-    others(t, s) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+    others(t, s)
+    {
+
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    othersLength() {
+    othersLength()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }

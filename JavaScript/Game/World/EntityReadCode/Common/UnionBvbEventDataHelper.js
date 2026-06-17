@@ -1,33 +1,42 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionBvbEventDataHelper = void 0;
-const fb_common_1 = require("../../../../Game/World/EntityFb/fb-common"),
-    FbBvbAiBattleWinData_1 = require("./FbBvbAiBattleWinData"),
-    FbBvbAiChangeData_1 = require("./FbBvbAiChangeData"),
-    FbBvbAiDeployData_1 = require("./FbBvbAiDeployData"),
-    FbBvbAiDiscardData_1 = require("./FbBvbAiDiscardData"),
-    FbBvbAiEvolutionData_1 = require("./FbBvbAiEvolutionData"),
-    FbBvbAiGetBestDeployData_1 = require("./FbBvbAiGetBestDeployData"),
-    FbBvbAiGetBestRearrangeData_1 = require("./FbBvbAiGetBestRearrangeData"),
-    FbBvbAiGetBestSwapData_1 = require("./FbBvbAiGetBestSwapData"),
-    FbBvbAiRearrangeData_1 = require("./FbBvbAiRearrangeData"),
-    FbBvbAiRecycleData_1 = require("./FbBvbAiRecycleData"),
-    FbBvbAiSwapData_1 = require("./FbBvbAiSwapData"),
-    FbBvbAiTurnEndData_1 = require("./FbBvbAiTurnEndData"),
-    FbBvbBurnBuffTimeUpData_1 = require("./FbBvbBurnBuffTimeUpData"),
-    FbBvbEnableHatredData_1 = require("./FbBvbEnableHatredData"),
-    FbBvbPlayerBattleWinData_1 = require("./FbBvbPlayerBattleWinData"),
-    FbBvbPlayerTurnEndData_1 = require("./FbBvbPlayerTurnEndData"),
-    FbBvbPlayerTurnStartData_1 = require("./FbBvbPlayerTurnStartData"),
-    FbBvbSelectCardsEndData_1 = require("./FbBvbSelectCardsEndData"),
-    FbBvbStartAiData_1 = require("./FbBvbStartAiData"),
-    FbBvbStartBattleData_1 = require("./FbBvbStartBattleData"),
-    FbBvbStartRoundData_1 = require("./FbBvbStartRoundData"),
-    FbBvbWaitForGameBeginData_1 = require("./FbBvbWaitForGameBeginData");
-class UnionBvbEventDataHelper {
-    static GetUnionBvbEventDataObject(e) {
-        switch (e) {
+});
+exports.UnionBvbEventDataHelper = void 0;
+const fb_common_1 = require("../../../../Game/World/EntityFb/fb-common");
+FbBvbAiBattleWinData_1 = require("./FbBvbAiBattleWinData");
+FbBvbAiChangeData_1 = require("./FbBvbAiChangeData");
+FbBvbAiDeployData_1 = require("./FbBvbAiDeployData");
+FbBvbAiDiscardData_1 = require("./FbBvbAiDiscardData");
+FbBvbAiEvolutionData_1 = require("./FbBvbAiEvolutionData");
+FbBvbAiGetBestDeployData_1 = require("./FbBvbAiGetBestDeployData");
+FbBvbAiGetBestRearrangeData_1 = require("./FbBvbAiGetBestRearrangeData");
+FbBvbAiGetBestSwapData_1 = require("./FbBvbAiGetBestSwapData");
+FbBvbAiRearrangeData_1 = require("./FbBvbAiRearrangeData");
+FbBvbAiRecycleData_1 = require("./FbBvbAiRecycleData");
+FbBvbAiSwapData_1 = require("./FbBvbAiSwapData");
+FbBvbAiTurnEndData_1 = require("./FbBvbAiTurnEndData");
+FbBvbBurnBuffTimeUpData_1 = require("./FbBvbBurnBuffTimeUpData");
+FbBvbEnableHatredData_1 = require("./FbBvbEnableHatredData");
+FbBvbPlayerBattleWinData_1 = require("./FbBvbPlayerBattleWinData");
+FbBvbPlayerTurnEndData_1 = require("./FbBvbPlayerTurnEndData");
+FbBvbPlayerTurnStartData_1 = require("./FbBvbPlayerTurnStartData");
+FbBvbSelectCardsEndData_1 = require("./FbBvbSelectCardsEndData");
+FbBvbStartAiData_1 = require("./FbBvbStartAiData");
+FbBvbStartBattleData_1 = require("./FbBvbStartBattleData");
+FbBvbStartRoundData_1 = require("./FbBvbStartRoundData");
+FbBvbWaitForGameBeginData_1 = require("./FbBvbWaitForGameBeginData");
+class UnionBvbEventDataHelper
+{
+
+    static GetUnionBvbEventDataObject(e)
+    {
+
+        switch (e)
+        {
+
             case fb_common_1.UnionBvbEventData.BvbAiBattleWinData:
                 return new fb_common_1.BvbAiBattleWinData;
             case fb_common_1.UnionBvbEventData.BvbAiChangeData:
@@ -76,8 +85,12 @@ class UnionBvbEventDataHelper {
                 return
         }
     }
-    static ReadUnionBvbEventData(e, a) {
-        if (void 0 !== a) switch (e) {
+    static ReadUnionBvbEventData(e, a)
+    {
+
+        if (void 0 !== a) switch (e)
+        {
+
             case fb_common_1.UnionBvbEventData.BvbAiBattleWinData:
                 return FbBvbAiBattleWinData_1.FbBvbAiBattleWinData.Create(a);
             case fb_common_1.UnionBvbEventData.BvbAiChangeData:

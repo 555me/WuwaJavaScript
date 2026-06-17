@@ -1,195 +1,302 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PlayerHeadRe = void 0;
+});
+exports.PlayerHeadRe = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class PlayerHeadRe {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class PlayerHeadRe
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get RoleSkinId() {
+    get RoleSkinId()
+    {
+
         return this.roleskinid()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get Icon() {
+    get Icon()
+    {
+
         return this.icon()
     }
-    get IconMiddle() {
+    get IconMiddle()
+    {
+
         return this.iconmiddle()
     }
-    get IconSmall() {
+    get IconSmall()
+    {
+
         return this.iconsmall()
     }
-    get RoleHeadIconCircle() {
+    get RoleHeadIconCircle()
+    {
+
         return this.roleheadiconcircle()
     }
-    get RoleHeadIconLarge() {
+    get RoleHeadIconLarge()
+    {
+
         return this.roleheadiconlarge()
     }
-    get RoleHeadIconBig() {
+    get RoleHeadIconBig()
+    {
+
         return this.roleheadiconbig()
     }
-    get Card() {
+    get Card()
+    {
+
         return this.card()
     }
-    get RoleHeadIcon() {
+    get RoleHeadIcon()
+    {
+
         return this.roleheadicon()
     }
-    get QualityId() {
+    get QualityId()
+    {
+
         return this.qualityid()
     }
-    get ItemAccess() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.itemaccessLength(), this.itemaccess, this)
+    get ItemAccess()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.itemaccessLength(); this.itemaccess, this)
     }
-    get SortIndex() {
+    get SortIndex()
+    {
+
         return this.sortindex()
     }
-    get Title() {
+    get Title()
+    {
+
         return this.title()
     }
-    get AttributesDescription() {
+    get AttributesDescription()
+    {
+
         return this.attributesdescription()
     }
-    get ObtainedShowDescription() {
+    get ObtainedShowDescription()
+    {
+
         return this.obtainedshowdescription()
     }
-    get TypeDescription() {
+    get TypeDescription()
+    {
+
         return this.typedescription()
     }
-    get BgDescription() {
+    get BgDescription()
+    {
+
         return this.bgdescription()
     }
-    get Tips() {
+    get Tips()
+    {
+
         return this.tips()
     }
-    get ShowInBag() {
+    get ShowInBag()
+    {
+
         return this.showinbag()
     }
-    get RedDotDisableRule() {
+    get RedDotDisableRule()
+    {
+
         return this.reddotdisablerule()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsPlayerHeadRe(t, i) {
+    static getRootAsPlayerHeadRe(t, i)
+    {
+
         return (i || new PlayerHeadRe).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    roleskinid() {
+    roleskinid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    name(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    icon(t) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    icon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    iconmiddle(t) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    iconmiddle(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    iconsmall(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    iconsmall(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    roleheadiconcircle(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    roleheadiconcircle(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    roleheadiconlarge(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    roleheadiconlarge(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    roleheadiconbig(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    roleheadiconbig(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    card(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    card(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    roleheadicon(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    roleheadicon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    qualityid() {
+    qualityid()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    GetItemaccessAt(t) {
+    GetItemaccessAt(t)
+    {
+
         return this.itemaccess(t)
     }
-    itemaccess(t) {
+    itemaccess(t)
+    {
+
         var i = this.J7.__offset(this.z7, 28);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    itemaccessLength() {
+    itemaccessLength()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    itemaccessArray() {
+    itemaccessArray()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    sortindex() {
+    sortindex()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    title(t) {
-        var i = this.J7.__offset(this.z7, 32),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    title(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 32);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    attributesdescription(t) {
-        var i = this.J7.__offset(this.z7, 34),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    attributesdescription(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 34);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    obtainedshowdescription(t) {
-        var i = this.J7.__offset(this.z7, 36),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    obtainedshowdescription(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 36);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    typedescription(t) {
-        var i = this.J7.__offset(this.z7, 38),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    typedescription(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 38);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    bgdescription(t) {
-        var i = this.J7.__offset(this.z7, 40),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    bgdescription(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 40);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tips(t) {
-        var i = this.J7.__offset(this.z7, 42),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    tips(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 42);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    showinbag() {
+    showinbag()
+    {
+
         var t = this.J7.__offset(this.z7, 44);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    reddotdisablerule() {
+    reddotdisablerule()
+    {
+
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

@@ -1,28 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LifePointActivity = void 0;
-class LifePointActivity {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.LifePointActivity = void 0;
+class LifePointActivity
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get MarkId() {
+    get MarkId()
+    {
+
         return this.markid()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsLifePointActivity(t, i) {
+    static getRootAsLifePointActivity(t, i)
+    {
+
         return (i || new LifePointActivity).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    markid() {
+    markid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

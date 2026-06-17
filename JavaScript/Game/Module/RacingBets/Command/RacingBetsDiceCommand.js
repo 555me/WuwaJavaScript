@@ -1,80 +1,127 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RacingBetsDiceCommand = void 0;
-const UE = require("ue"),
-    AudioSystem_1 = require("../../../../Core/Audio/AudioSystem"),
-    CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
-    Time_1 = require("../../../../Core/Common/Time"),
-    TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
-    FNameUtil_1 = require("../../../../Core/Utils/FNameUtil"),
-    MathCommon_1 = require("../../../../Core/Utils/Math/MathCommon"),
-    Rotator_1 = require("../../../../Core/Utils/Math/Rotator"),
-    Vector_1 = require("../../../../Core/Utils/Math/Vector"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    TimeUtil_1 = require("../../../Common/TimeUtil"),
-    GlobalData_1 = require("../../../GlobalData"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    UiLayer_1 = require("../../../Ui/UiLayer"),
-    RacingBetsDefine_1 = require("../RacingBetsDefine"),
-    RacingBetsCommandBase_1 = require("./RacingBetsCommandBase");
-class RacingBetsDiceCommand extends RacingBetsCommandBase_1.RacingBetsCommandBase {
-    constructor() {
-        super(...arguments), this.jv1 = 0, this.CommandType = 10, this.$Fc = void 0, this.WFc = void 0, this.Hv1 = void 0, this.$v1 = void 0, this.KFc = void 0, this.Location = Vector_1.Vector.Create(), this.Rotator = Rotator_1.Rotator.Create(), this.aL1 = /R=([\d.]+),G=([\d.]+),B=([\d.]+),A=([\d.]+)/
+});
+exports.RacingBetsDiceCommand = void 0;
+const UE = require("ue");
+AudioSystem_1 = require("../../../../Core/Audio/AudioSystem");
+CustomPromise_1 = require("../../../../Core/Common/CustomPromise");
+Time_1 = require("../../../../Core/Common/Time");
+TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
+FNameUtil_1 = require("../../../../Core/Utils/FNameUtil");
+MathCommon_1 = require("../../../../Core/Utils/Math/MathCommon");
+Rotator_1 = require("../../../../Core/Utils/Math/Rotator");
+Vector_1 = require("../../../../Core/Utils/Math/Vector");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+TimeUtil_1 = require("../../../Common/TimeUtil");
+GlobalData_1 = require("../../../GlobalData");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../Manager/ModelManager");
+UiLayer_1 = require("../../../Ui/UiLayer");
+RacingBetsDefine_1 = require("../RacingBetsDefine");
+RacingBetsCommandBase_1 = require("./RacingBetsCommandBase");
+class RacingBetsDiceCommand extends RacingBetsCommandBase_1.RacingBetsCommandBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.jv1 = 0;
+        this.CommandType = 10;
+        this.$Fc = void 0;
+        this.WFc = void 0;
+        this.Hv1 = void 0;
+        this.$v1 = void 0;
+        this.KFc = void 0;
+        this.Location = Vector_1.Vector.Create();
+        this.Rotator = Rotator_1.Rotator.Create();
+        this.aL1 = /R=([\d.]+);
+        G = ([\d.] + );
+        B = ([\d.] + );
+        A = ([\d.] + ) /
     }
-    Init(e, i) {
-        this.jv1 = e, this.$Fc = i, this.Hv1 = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("DiceBp"), 1), this.$v1 = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("DiceCamera"), 1)
+    Init(e, i)
+    {
+
+        this.jv1 = e;
+        this.$Fc = i;
+        this.Hv1 = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("DiceBp"), 1);
+        this.$v1 = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("DiceCamera"), 1)
     }
-    async OnExecute() {
-        this.WFc = await ModelManager_1.ModelManager.RacingBetsModel.LoadDiceMaterialParameterCollection(), this.YFc(this.$Fc), await this.OG1(), await this.qG1(), await this.eb1()
+    async OnExecute()
+    {
+
+        this.WFc = await ModelManager_1.ModelManager.RacingBetsModel.LoadDiceMaterialParameterCollection();
+        this.YFc(this.$Fc), await this.OG1(), await this.qG1(), await this.eb1()
     }
-    YFc(e) {
+    YFc(e)
+    {
+
         const i = ConfigManager_1.ConfigManager.RacingBetsConfig.GetDangoIdByType(1)[0];
-        var t = [...e.filter(e => e.Kz_ !== i), ...e.filter(e => e.Kz_ === i)],
-            e = (this.KFc = FNameUtil_1.FNameUtil.GetDynamicFName("Ani_Process"), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, this.KFc, 0), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("DiceNub"), t.length), Math.floor(Math.random() * RacingBetsDefine_1.racingBetsDiceIndexList.length));
-        UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("Ani_Num"), RacingBetsDefine_1.racingBetsDiceIndexList[e]);
-        for (let e = 0; e < t.length; e++) {
-            UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("DicePoints_" + (e + 1)), t[e].D8n);
-            var a = ConfigManager_1.ConfigManager.DangoConfig.GetDiceById(t[e].pJ_),
-                r = this.hL1(a.DiceColor),
-                r = (UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("DiceColor_" + (e + 1)), r), this.hL1(a.DiceNumColor)),
-                r = (UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("NumColor_" + (e + 1)), r), this.hL1(a.DiceHighLightColor));
-            UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("HeighLightColor_" + (e + 1)), r)
+        var t = [...e.filter(e => e.Kz_ !== i), ...e.filter(e => e.Kz_ === i)];
+        e = (this.KFc = FNameUtil_1.FNameUtil.GetDynamicFName("Ani_Process"), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(); this.WFc; this.KFc, 0), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(); this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("DiceNub"), t.length), Math.floor(Math.random() * RacingBetsDefine_1.racingBetsDiceIndexList.length));
+        UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(); this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("Ani_Num"), RacingBetsDefine_1.racingBetsDiceIndexList[e]);
+        for (let e = 0; e < t.length; e++)
+        {
+
+            UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(); this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("DicePoints_" + (e + 1)), t[e].D8n);
+            var a = ConfigManager_1.ConfigManager.DangoConfig.GetDiceById(t[e].pJ_);
+            r = this.hL1(a.DiceColor);
+            r = (UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(); this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("DiceColor_" + (e + 1)), r); this.hL1(a.DiceNumColor));
+            r = (UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(); this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("NumColor_" + (e + 1)), r); this.hL1(a.DiceHighLightColor));
+            UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(); this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("HeighLightColor_" + (e + 1)), r)
         }
     }
-    async OG1() {
+    async OG1()
+    {
+
         var e;
-        this.IsAborted || (e = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsDangoOrderRefresh, this.jv1, this.$Fc, e), await e.Promise)
+        this.IsAborted || (e = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsDangoOrderRefresh; this.jv1; this.$Fc, e), await e.Promise)
     }
-    async qG1() {
+    async qG1()
+    {
+
         var e, i;
-        this.IsAborted || (AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_rsnt_weapon_cam_in"), e = 0 === Time_1.Time.TimeDilation ? 1 : Time_1.Time.TimeDilation, e = RacingBetsDefine_1.RACING_BETS_FREE_CAMERA_TO_DICE_CAMERA_TIME / e, this.Location.FromUeVector(this.$v1.D_K2_GetActorLocation()), this.Rotator.FromUeRotator(this.$v1.K2_GetActorRotation()), i = this.CU1(this.$v1.GetCineCameraComponent()), ControllerHolder_1.ControllerHolder.CameraController.FreeCamera.LogicComponent.ApplyCameraBlend(this.Location, this.Rotator, 0, e, ModelManager_1.ModelManager.DangoGlobalModel.Config.BeforeMoveCameraCurve, i, void 0), await TimerSystem_1.FlowTimeTimerSystem.Wait(e * TimeUtil_1.TimeUtil.InverseMillisecond))
+        this.IsAborted || (AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_rsnt_weapon_cam_in"); e = 0 === Time_1.Time.TimeDilation ? 1 : Time_1.Time.TimeDilation; e = RacingBetsDefine_1.RACING_BETS_FREE_CAMERA_TO_DICE_CAMERA_TIME / e; this.Location.FromUeVector(this.$v1.D_K2_GetActorLocation()); this.Rotator.FromUeRotator(this.$v1.K2_GetActorRotation()); i = this.CU1(this.$v1.GetCineCameraComponent()), ControllerHolder_1.ControllerHolder.CameraController.FreeCamera.LogicComponent.ApplyCameraBlend(this.Location; this.Rotator, 0, e, ModelManager_1.ModelManager.DangoGlobalModel.Config.BeforeMoveCameraCurve, i, void 0), await TimerSystem_1.FlowTimeTimerSystem.Wait(e * TimeUtil_1.TimeUtil.InverseMillisecond))
     }
-    async eb1() {
+    async eb1()
+    {
+
         var e;
-        this.IsAborted || (e = new CustomPromise_1.CustomPromise, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure 0"), this.Hv1?.SetActorHiddenInGame(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsDiceAnim, this.$Fc.length, e), await e.Promise, this.Hv1?.SetActorHiddenInGame(!0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure 1"))
+        this.IsAborted || (e = new CustomPromise_1.CustomPromise, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure 0"); this.Hv1?.SetActorHiddenInGame(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsDiceAnim; this.$Fc.length, e), await e.Promise; this.Hv1?.SetActorHiddenInGame(!0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure 1"))
     }
-    LogInfo() {
+    LogInfo()
+    {
+
         return "RacingBetsDiceCommand"
     }
-    hL1(e) {
-        var i, t, a, e = this.aL1.exec(e);
+    hL1(e)
+    {
+
+        var i, t, a;
+        e = this.aL1.exec(e);
         if (e) return [, e, i, t, a] = e.map(Number), new UE.LinearColor(e, i, t, a)
     }
-    CU1(e) {
-        var i = e.Filmback.SensorAspectRatio,
-            e = e.FieldOfView,
-            t = UiLayer_1.UiLayer.GetViewportSize();
+    CU1(e)
+    {
+
+        var i = e.Filmback.SensorAspectRatio;
+        e = e.FieldOfView;
+        t = UiLayer_1.UiLayer.GetViewportSize();
         return i < t.X / t.Y ? e : this.pU1(e, i)
     }
-    pU1(e, i) {
-        var t = UiLayer_1.UiLayer.GetViewportSize(),
-            e = MathCommon_1.MathCommon.DegreeToRadian(e),
-            t = t.X / t.Y,
-            i = 2 * Math.atan(i / t * Math.tan(e / 2));
+    pU1(e, i)
+    {
+
+        var t = UiLayer_1.UiLayer.GetViewportSize();
+        e = MathCommon_1.MathCommon.DegreeToRadian(e);
+        t = t.X / t.Y;
+        i = 2 * Math.atan(i / t * Math.tan(e / 2));
         return MathCommon_1.MathCommon.RadianToDegree(i)
     }
 }

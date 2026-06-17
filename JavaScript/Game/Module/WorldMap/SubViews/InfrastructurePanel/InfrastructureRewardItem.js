@@ -17,7 +17,8 @@ class InfrastructureRewardItem extends LoopScrollSmallItemGrid_1.LoopScrollSmall
             t = {
                 Type: 4,
                 Data: r,
-                BottomText: e = t < r[1] ? `<color=#9d2437>${t}</color>/` + r[1] : `<color=#ffd12f>${t}</color>/` + r[1],
+                BottomText: e = t < r[1] ? `<color=#9d2437>${t}</color>/` + r[1] :
+                    `<color=#ffd12f>${t}</color>/` + r[1],
                 ItemConfigId: this.ETt
             };
             this.Apply(t)

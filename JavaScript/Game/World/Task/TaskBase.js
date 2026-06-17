@@ -1,30 +1,53 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TaskBase = void 0;
+});
+exports.TaskBase = void 0;
 const CustomPromise_1 = require("../../../Core/Common/CustomPromise");
-class TaskBase {
-    constructor(t, s, e) {
-        this.Name = t, this.LogPrefix = "", this.InitHandle = s, this.FinishedCallback = e, this.WEr = new CustomPromise_1.CustomPromise
+class TaskBase
+{
+
+    constructor(t, s, e)
+    {
+
+        this.Name = t;
+        this.LogPrefix = "";
+        this.InitHandle = s;
+        this.FinishedCallback = e;
+        this.WEr = new CustomPromise_1.CustomPromise
     }
-    SetLogPrefix(t) {
+    SetLogPrefix(t)
+    {
+
         this.LogPrefix = t
     }
-    Init() {
+    Init()
+    {
+
         if (this.InitHandle && !this.InitHandle()) return !1;
         return this.OnInit()
     }
-    get Promise() {
+    get Promise()
+    {
+
         return this.WEr.Promise
     }
-    async Run() {
+    async Run()
+    {
+
         var t = await this.OnRun();
-        return this.OnExit(), this.WEr.SetResult(t), t
+        return this.OnExit();
+        this.WEr.SetResult(t), t
     }
-    OnInit() {
+    OnInit()
+    {
+
         return !0
     }
-    OnExit() {}
+    OnExit()
+    {}
 }
 exports.TaskBase = TaskBase;
 //# sourceMappingURL=TaskBase.js.map

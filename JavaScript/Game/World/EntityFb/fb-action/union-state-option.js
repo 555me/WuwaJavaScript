@@ -1,14 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionStateOption = exports.unionToUnionStateOption = exports.UnionStateOption = void 0;
-const notify_monster_perception_js_1 = require("../fb-action/notify-monster-perception.js"),
-    notify_monster_play_standby_tags_js_1 = require("../fb-action/notify-monster-play-standby-tags.js"),
-    set_battle_tag_js_1 = require("../fb-action/set-battle-tag.js");
+});
+exports.unionListToUnionStateOption = exports.unionToUnionStateOption = exports.UnionStateOption = void 0;
+const notify_monster_perception_js_1 = require("../fb-action/notify-monster-perception.js");
+notify_monster_play_standby_tags_js_1 = require("../fb-action/notify-monster-play-standby-tags.js");
+set_battle_tag_js_1 = require("../fb-action/set-battle-tag.js");
 var UnionStateOption;
 
-function unionToUnionStateOption(t, e) {
-    switch (UnionStateOption[t]) {
+function unionToUnionStateOption(t, e)
+{
+
+    switch (UnionStateOption[t])
+    {
+
         case "NONE":
             return;
         case "NotifyMonsterPerception":
@@ -22,8 +29,12 @@ function unionToUnionStateOption(t, e) {
     }
 }
 
-function unionListToUnionStateOption(t, e, n) {
-    switch (UnionStateOption[t]) {
+function unionListToUnionStateOption(t, e, n)
+{
+
+    switch (UnionStateOption[t])
+    {
+
         case "NONE":
             return;
         case "NotifyMonsterPerception":
@@ -35,7 +46,14 @@ function unionListToUnionStateOption(t, e, n) {
         default:
             return
     }
-}! function(t) {
-    t[t.NONE = 0] = "NONE", t[t.NotifyMonsterPerception = 1] = "NotifyMonsterPerception", t[t.NotifyMonsterPlayStandbyTags = 2] = "NotifyMonsterPlayStandbyTags", t[t.SetBattleTag = 3] = "SetBattleTag"
-}(UnionStateOption = exports.UnionStateOption || (exports.UnionStateOption = {})), exports.unionToUnionStateOption = unionToUnionStateOption, exports.unionListToUnionStateOption = unionListToUnionStateOption;
+}! function (t)
+{
+
+    t[t.NONE = 0] = "NONE";
+    t[t.NotifyMonsterPerception = 1] = "NotifyMonsterPerception";
+    t[t.NotifyMonsterPlayStandbyTags = 2] = "NotifyMonsterPlayStandbyTags";
+    t[t.SetBattleTag = 3] = "SetBattleTag"
+}(UnionStateOption = exports.UnionStateOption || (exports.UnionStateOption = {}));
+exports.unionToUnionStateOption = unionToUnionStateOption;
+exports.unionListToUnionStateOption = unionListToUnionStateOption;
 //# sourceMappingURL=union-state-option.js.map

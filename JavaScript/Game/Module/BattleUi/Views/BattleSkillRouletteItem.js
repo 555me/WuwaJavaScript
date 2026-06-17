@@ -1,44 +1,72 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.BattleSkillRouletteItem = void 0;
-const UE = require("ue"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
-    InputMultiKeyItem_1 = require("../../Common/InputKey/InputMultiKeyItem");
-class BattleSkillRouletteItem extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.Qtt = void 0, this.Aah = () => {
-            this.RefreshKeyItem(), this.RefreshVisible()
-        }, this.XBo = () => {
+});
+exports.BattleSkillRouletteItem = void 0;
+const UE = require("ue");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+ModelManager_1 = require("../../../Manager/ModelManager");
+UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
+InputMultiKeyItem_1 = require("../../Common/InputKey/InputMultiKeyItem");
+class BattleSkillRouletteItem extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Qtt = void 0;
+        this.Aah = () =>
+        {
+
+            this.RefreshKeyItem();
+            this.RefreshVisible()
+        };
+        this.XBo = () =>
+        {
+
             this.RefreshKeyItem()
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIItem]]
     }
-    async OnBeforeStartAsync() {
+    async OnBeforeStartAsync()
+    {
+
         var e = this.GetItem(0);
-        this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem, await this.Qtt.CreateThenShowByActorAsync(e.GetOwner()), this.RefreshKeyItem(), this.RefreshVisible(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRouletteKeyChanged, this.Aah), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.XBo)
+        this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem, await this.Qtt.CreateThenShowByActorAsync(e.GetOwner());
+        this.RefreshKeyItem();
+        this.RefreshVisible(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRouletteKeyChanged; this.Aah), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.XBo)
     }
-    OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRouletteKeyChanged, this.Aah), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo)
+    OnBeforeDestroy()
+    {
+
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRouletteKeyChanged; this.Aah), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.XBo)
     }
-    RefreshKeyItem() {
+    RefreshKeyItem()
+    {
+
         var e = ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData;
-        "Gamepad_LeftShoulder" === e.RouletteKey ? this.Qtt.RefreshByKeyList({
+        "Gamepad_LeftShoulder" === e.RouletteKey ? this.Qtt.RefreshByKeyList(
+        {
+
             KeyName: "Gamepad_Right2D"
         }) : e.RouletteKey || e.RouletteSecondKey && (e = {
+
             KeyName: e.RouletteSecondKey
-        }, this.Qtt.RefreshByKeyList(e))
+        }; this.Qtt.RefreshByKeyList(e))
     }
-    RefreshVisible() {
+    RefreshVisible()
+    {
+
         var e = ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData;
-        e.GetIsPressCombineButton() ? (e = "Gamepad_LeftShoulder" === e.RouletteKey || void 0 === e.RouletteKey && void 0 !== e.RouletteSecondKey, this.SetActive(e)) : this.SetActive(!1)
+        e.GetIsPressCombineButton() ? (e = "Gamepad_LeftShoulder" === e.RouletteKey || void 0 === e.RouletteKey && void 0 !== e.RouletteSecondKey; this.SetActive(e)) : this.SetActive(!1)
     }
 }
 exports.BattleSkillRouletteItem = BattleSkillRouletteItem;

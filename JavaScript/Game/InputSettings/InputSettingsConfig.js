@@ -1,81 +1,122 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.InputSettingsConfig = void 0;
-const ActionMappingAll_1 = require("../../Core/Define/ConfigQuery/ActionMappingAll"),
-    ActionMappingByActionName_1 = require("../../Core/Define/ConfigQuery/ActionMappingByActionName"),
-    ActionMappingByActionType_1 = require("../../Core/Define/ConfigQuery/ActionMappingByActionType"),
-    AxisMappingAll_1 = require("../../Core/Define/ConfigQuery/AxisMappingAll"),
-    AxisMappingByAxisName_1 = require("../../Core/Define/ConfigQuery/AxisMappingByAxisName"),
-    AxisMappingByAxisType_1 = require("../../Core/Define/ConfigQuery/AxisMappingByAxisType"),
-    CombinationActionAll_1 = require("../../Core/Define/ConfigQuery/CombinationActionAll"),
-    CombinationActionByActionName_1 = require("../../Core/Define/ConfigQuery/CombinationActionByActionName"),
-    CombinationActionByActionType_1 = require("../../Core/Define/ConfigQuery/CombinationActionByActionType"),
-    CombinationAxisAll_1 = require("../../Core/Define/ConfigQuery/CombinationAxisAll"),
-    CombinationAxisByAxisName_1 = require("../../Core/Define/ConfigQuery/CombinationAxisByAxisName"),
-    GamepadKeyById_1 = require("../../Core/Define/ConfigQuery/GamepadKeyById"),
-    GamepadKeyByKeyName_1 = require("../../Core/Define/ConfigQuery/GamepadKeyByKeyName"),
-    PcKeyAll_1 = require("../../Core/Define/ConfigQuery/PcKeyAll"),
-    PcKeyById_1 = require("../../Core/Define/ConfigQuery/PcKeyById"),
-    PcKeyByKeyName_1 = require("../../Core/Define/ConfigQuery/PcKeyByKeyName"),
-    PlatformIconById_1 = require("../../Core/Define/ConfigQuery/PlatformIconById"),
-    ConfigBase_1 = require("../../Core/Framework/ConfigBase");
-class InputSettingsConfig extends ConfigBase_1.ConfigBase {
-    GetAllActionMappingConfig() {
+});
+exports.InputSettingsConfig = void 0;
+const ActionMappingAll_1 = require("../../Core/Define/ConfigQuery/ActionMappingAll");
+ActionMappingByActionName_1 = require("../../Core/Define/ConfigQuery/ActionMappingByActionName");
+ActionMappingByActionType_1 = require("../../Core/Define/ConfigQuery/ActionMappingByActionType");
+AxisMappingAll_1 = require("../../Core/Define/ConfigQuery/AxisMappingAll");
+AxisMappingByAxisName_1 = require("../../Core/Define/ConfigQuery/AxisMappingByAxisName");
+AxisMappingByAxisType_1 = require("../../Core/Define/ConfigQuery/AxisMappingByAxisType");
+CombinationActionAll_1 = require("../../Core/Define/ConfigQuery/CombinationActionAll");
+CombinationActionByActionName_1 = require("../../Core/Define/ConfigQuery/CombinationActionByActionName");
+CombinationActionByActionType_1 = require("../../Core/Define/ConfigQuery/CombinationActionByActionType");
+CombinationAxisAll_1 = require("../../Core/Define/ConfigQuery/CombinationAxisAll");
+CombinationAxisByAxisName_1 = require("../../Core/Define/ConfigQuery/CombinationAxisByAxisName");
+GamepadKeyById_1 = require("../../Core/Define/ConfigQuery/GamepadKeyById");
+GamepadKeyByKeyName_1 = require("../../Core/Define/ConfigQuery/GamepadKeyByKeyName");
+PcKeyAll_1 = require("../../Core/Define/ConfigQuery/PcKeyAll");
+PcKeyById_1 = require("../../Core/Define/ConfigQuery/PcKeyById");
+PcKeyByKeyName_1 = require("../../Core/Define/ConfigQuery/PcKeyByKeyName");
+PlatformIconById_1 = require("../../Core/Define/ConfigQuery/PlatformIconById");
+ConfigBase_1 = require("../../Core/Framework/ConfigBase");
+class InputSettingsConfig extends ConfigBase_1.ConfigBase
+{
+
+    GetAllActionMappingConfig()
+    {
+
         return ActionMappingAll_1.configActionMappingAll.GetConfigList()
     }
-    GetActionMappingConfigByActionType(e) {
+    GetActionMappingConfigByActionType(e)
+    {
+
         return ActionMappingByActionType_1.configActionMappingByActionType.GetConfigList(e)
     }
-    GetActionMappingConfigByActionName(e) {
+    GetActionMappingConfigByActionName(e)
+    {
+
         return ActionMappingByActionName_1.configActionMappingByActionName.GetConfig(e)
     }
-    GetAllAxisMappingConfig() {
+    GetAllAxisMappingConfig()
+    {
+
         return AxisMappingAll_1.configAxisMappingAll.GetConfigList()
     }
-    GetAxisMappingConfigByActionType(e) {
+    GetAxisMappingConfigByActionType(e)
+    {
+
         return AxisMappingByAxisType_1.configAxisMappingByAxisType.GetConfigList(e)
     }
-    GetAxisMappingConfigByAxisName(e) {
+    GetAxisMappingConfigByAxisName(e)
+    {
+
         return AxisMappingByAxisName_1.configAxisMappingByAxisName.GetConfig(e)
     }
-    GetAllCombinationActionConfig() {
+    GetAllCombinationActionConfig()
+    {
+
         return CombinationActionAll_1.configCombinationActionAll.GetConfigList()
     }
-    GetCombinationActionConfigByActionName(e) {
+    GetCombinationActionConfigByActionName(e)
+    {
+
         return CombinationActionByActionName_1.configCombinationActionByActionName.GetConfig(e)
     }
-    GetCombinationActionConfigByActionNameInList(e) {
+    GetCombinationActionConfigByActionNameInList(e)
+    {
+
         var i = this.GetAllCombinationActionConfig();
         if (i)
             for (const n of i)
                 if (n.ActionName === e) return n
     }
-    GetCombinationActionConfigByActionType(e) {
+    GetCombinationActionConfigByActionType(e)
+    {
+
         return CombinationActionByActionType_1.configCombinationActionByActionType.GetConfigList(e)
     }
-    GetAllCombinationAxisConfig() {
+    GetAllCombinationAxisConfig()
+    {
+
         return CombinationAxisAll_1.configCombinationAxisAll.GetConfigList()
     }
-    GetCombinationAxisConfigByAxisName(e) {
+    GetCombinationAxisConfigByAxisName(e)
+    {
+
         return CombinationAxisByAxisName_1.configCombinationAxisByAxisName.GetConfig(e)
     }
-    GetPcKeyConfig(e) {
+    GetPcKeyConfig(e)
+    {
+
         return PcKeyByKeyName_1.configPcKeyByKeyName.GetConfig(e)
     }
-    GetPcKeyConfigList() {
+    GetPcKeyConfigList()
+    {
+
         return PcKeyAll_1.configPcKeyAll.GetConfigList()
     }
-    GetPcKeyConfigById(e) {
+    GetPcKeyConfigById(e)
+    {
+
         return PcKeyById_1.configPcKeyById.GetConfig(e)
     }
-    GetGamepadKeyConfig(e) {
+    GetGamepadKeyConfig(e)
+    {
+
         return GamepadKeyByKeyName_1.configGamepadKeyByKeyName.GetConfig(e)
     }
-    GetGamepadKeyConfigById(e) {
+    GetGamepadKeyConfigById(e)
+    {
+
         return GamepadKeyById_1.configGamepadKeyById.GetConfig(e)
     }
-    GetPlatformIconConfig(e) {
+    GetPlatformIconConfig(e)
+    {
+
         return PlatformIconById_1.configPlatformIconById.GetConfig(e)
     }
 }

@@ -1,30 +1,52 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SubLevelLoadingModel = void 0;
-const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
-    ModelManager_1 = require("../../Manager/ModelManager");
-class SubLevelLoadingModel extends ModelBase_1.ModelBase {
-    constructor() {
-        super(...arguments), this.LIo = 0, this.uEr = void 0
+});
+exports.SubLevelLoadingModel = void 0;
+const ModelBase_1 = require("../../../Core/Framework/ModelBase");
+ModelManager_1 = require("../../Manager/ModelManager");
+class SubLevelLoadingModel extends ModelBase_1.ModelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.LIo = 0;
+        this.uEr = void 0
     }
-    get ScreenEffect() {
+    get ScreenEffect()
+    {
+
         return this.LIo
     }
-    set ScreenEffect(e) {
+    set ScreenEffect(e)
+    {
+
         this.LIo = e
     }
-    set LoadSubLevelPromise(e) {
+    set LoadSubLevelPromise(e)
+    {
+
         this.uEr = e
     }
-    get LoadSubLevelPromise() {
+    get LoadSubLevelPromise()
+    {
+
         return this.uEr
     }
-    OnLeaveLevel() {
+    OnLeaveLevel()
+    {
+
         return !0
     }
-    OnClear() {
-        return this.LIo = 0, ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 0, !(this.uEr = void 0)
+    OnClear()
+    {
+
+        return this.LIo = 0;
+        ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 0, !(this.uEr = void 0)
     }
 }
 exports.SubLevelLoadingModel = SubLevelLoadingModel;

@@ -1,25 +1,45 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RouletteListDataBase = void 0;
-const ModelManager_1 = require("../../../Manager/ModelManager"),
-    RouletteDefine_1 = require("./RouletteDefine");
-class RouletteListDataBase {
-    constructor() {
-        this.RouletteIdListServer = new Array(RouletteDefine_1.ROULETTE_NUM).fill(0), this.ExtraItemIdServer = 0, this.EquipExploreSkillIdServer = 0
+});
+exports.RouletteListDataBase = void 0;
+const ModelManager_1 = require("../../../Manager/ModelManager");
+RouletteDefine_1 = require("./RouletteDefine");
+class RouletteListDataBase
+{
+
+    constructor()
+    {
+
+        this.RouletteIdListServer = new Array(RouletteDefine_1.ROULETTE_NUM).fill(0);
+        this.ExtraItemIdServer = 0;
+        this.EquipExploreSkillIdServer = 0
     }
-    UpdateData(e) {
-        this.RouletteIdListServer = e.KHn, this.ExtraItemIdServer = e.QHn, this.EquipExploreSkillIdServer = e.$Ps
+    UpdateData(e)
+    {
+
+        this.RouletteIdListServer = e.KHn;
+        this.ExtraItemIdServer = e.QHn;
+        this.EquipExploreSkillIdServer = e.$Ps
     }
-    IsFirstExplorePriority() {
+    IsFirstExplorePriority()
+    {
+
         return ModelManager_1.ModelManager.RouletteModel.GetCurrentExploreRouletteListData().RouletteType === this.RouletteType
     }
-    IsExploreSkillIdAllowEquip(e) {
+    IsExploreSkillIdAllowEquip(e)
+    {
+
         e = ModelManager_1.ModelManager.RouletteModel.UnlockExploreSkillDataMap.get(e);
         return !!e && e.RouletteType.includes(this.RouletteType)
     }
-    GetRouletteListSaveData() {
+    GetRouletteListSaveData()
+    {
+
         return {
+
             RouletteType: this.RouletteType,
             RouletteIdList: Array.from(this.RouletteIdListServer),
             ExtraItemId: this.ExtraItemIdServer,

@@ -1,12 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SplashUmgBase = void 0;
-class SplashUmgBase {
-    Init() {
-        this.OnCreateWidget(), this.OnShow()
+});
+exports.SplashUmgBase = void 0;
+class SplashUmgBase
+{
+
+    Init()
+    {
+
+        this.OnCreateWidget();
+        this.OnShow()
     }
-    Destroy() {
+    Destroy()
+    {
+
         this.OnDestroy()
     }
 }

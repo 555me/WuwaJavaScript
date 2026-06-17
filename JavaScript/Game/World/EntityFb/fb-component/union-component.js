@@ -1,157 +1,164 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionComponent = exports.unionToUnionComponent = exports.UnionComponent = void 0;
-const actor_state_component_js_1 = require("../fb-component/actor-state-component.js"),
-    adsorb_component_js_1 = require("../fb-component/adsorb-component.js"),
-    advise_item_component_js_1 = require("../fb-component/advise-item-component.js"),
-    ai_alert_notify_component_js_1 = require("../fb-component/ai-alert-notify-component.js"),
-    ai_component_js_1 = require("../fb-component/ai-component.js"),
-    ai_gear_strategy_component_js_1 = require("../fb-component/ai-gear-strategy-component.js"),
-    air_passage_component_js_1 = require("../fb-component/air-passage-component.js"),
-    air_wall_spawner_component_js_1 = require("../fb-component/air-wall-spawner-component.js"),
-    animal_component_js_1 = require("../fb-component/animal-component.js"),
-    attach_target_component_js_1 = require("../fb-component/attach-target-component.js"),
-    attribute_component_js_1 = require("../fb-component/attribute-component.js"),
-    base_info_component_js_1 = require("../fb-component/base-info-component.js"),
-    batch_bullet_caster_component_js_1 = require("../fb-component/batch-bullet-caster-component.js"),
-    beam_cast_component_js_1 = require("../fb-component/beam-cast-component.js"),
-    beam_receive_component_js_1 = require("../fb-component/beam-receive-component.js"),
-    behavior_flow_component_js_1 = require("../fb-component/behavior-flow-component.js"),
-    bubble_component_js_1 = require("../fb-component/bubble-component.js"),
-    buff_consumer_component_js_1 = require("../fb-component/buff-consumer-component.js"),
-    buff_producer_component_js_1 = require("../fb-component/buff-producer-component.js"),
-    calculate_component_js_1 = require("../fb-component/calculate-component.js"),
-    character_connector_component_js_1 = require("../fb-component/character-connector-component.js"),
-    chessman_component_js_1 = require("../fb-component/chessman-component.js"),
-    client_condition_listener_component_js_1 = require("../fb-component/client-condition-listener-component.js"),
-    client_trigger_component_js_1 = require("../fb-component/client-trigger-component.js"),
-    collect_component_js_1 = require("../fb-component/collect-component.js"),
-    combat_component_js_1 = require("../fb-component/combat-component.js"),
-    combined_visible_group_component_js_1 = require("../fb-component/combined-visible-group-component.js"),
-    condition_listener_component_js_1 = require("../fb-component/condition-listener-component.js"),
-    connector_component_js_1 = require("../fb-component/connector-component.js"),
-    conveyor_belt_component_js_1 = require("../fb-component/conveyor-belt-component.js"),
-    curve_control_component_js_1 = require("../fb-component/curve-control-component.js"),
-    destructible_item_js_1 = require("../fb-component/destructible-item.js"),
-    drop_component_js_1 = require("../fb-component/drop-component.js"),
-    dungeon_entry_component_js_1 = require("../fb-component/dungeon-entry-component.js"),
-    dynamic_portal_creator_component_js_1 = require("../fb-component/dynamic-portal-creator-component.js"),
-    dynamic_teleport_component_js_1 = require("../fb-component/dynamic-teleport-component.js"),
-    edit_custom_aoi_component_js_1 = require("../fb-component/edit-custom-aoi-component.js"),
-    effect_area_component_js_1 = require("../fb-component/effect-area-component.js"),
-    enrichment_area_component_js_1 = require("../fb-component/enrichment-area-component.js"),
-    entity_audio_component_js_1 = require("../fb-component/entity-audio-component.js"),
-    entity_batch_refresh_component_js_1 = require("../fb-component/entity-batch-refresh-component.js"),
-    entity_bundle_component_js_1 = require("../fb-component/entity-bundle-component.js"),
-    entity_custom_audio_component_js_1 = require("../fb-component/entity-custom-audio-component.js"),
-    entity_group_component_js_1 = require("../fb-component/entity-group-component.js"),
-    entity_list_component_js_1 = require("../fb-component/entity-list-component.js"),
-    entity_package_component_js_1 = require("../fb-component/entity-package-component.js"),
-    entity_state_audio_component_js_1 = require("../fb-component/entity-state-audio-component.js"),
-    entity_state_component_js_1 = require("../fb-component/entity-state-component.js"),
-    entity_visible_component_js_1 = require("../fb-component/entity-visible-component.js"),
-    explore_skill_interact_component_js_1 = require("../fb-component/explore-skill-interact-component.js"),
-    fan_component_js_1 = require("../fb-component/fan-component.js"),
-    fight_interact_component_js_1 = require("../fb-component/fight-interact-component.js"),
-    flow_component_js_1 = require("../fb-component/flow-component.js"),
-    follow_shooter_component_js_1 = require("../fb-component/follow-shooter-component.js"),
-    follow_track_component_js_1 = require("../fb-component/follow-track-component.js"),
-    grab_component_js_1 = require("../fb-component/grab-component.js"),
-    gravity_flip_component_js_1 = require("../fb-component/gravity-flip-component.js"),
-    group_ai_component_js_1 = require("../fb-component/group-ai-component.js"),
-    guide_line_creator_component_js_1 = require("../fb-component/guide-line-creator-component.js"),
-    hack_management_component_js_1 = require("../fb-component/hack-management-component.js"),
-    hit_component_js_1 = require("../fb-component/hit-component.js"),
-    hook_lock_point_js_1 = require("../fb-component/hook-lock-point.js"),
-    inhalation_ability_component_js_1 = require("../fb-component/inhalation-ability-component.js"),
-    inhaled_item_component_js_1 = require("../fb-component/inhaled-item-component.js"),
-    interact_audio_component_js_1 = require("../fb-component/interact-audio-component.js"),
-    interact_component_js_1 = require("../fb-component/interact-component.js"),
-    interact_gear_component_js_1 = require("../fb-component/interact-gear-component.js"),
-    interactive_component_js_1 = require("../fb-component/interactive-component.js"),
-    item_foundation_js_1 = require("../fb-component/item-foundation.js"),
-    item_foundation2_js_1 = require("../fb-component/item-foundation2.js"),
-    jigsaw_foundation_js_1 = require("../fb-component/jigsaw-foundation.js"),
-    jigsaw_item_js_1 = require("../fb-component/jigsaw-item.js"),
-    level_aicomponent_js_1 = require("../fb-component/level-aicomponent.js"),
-    level_play_component_js_1 = require("../fb-component/level-play-component.js"),
-    level_prefab_perform_component_js_1 = require("../fb-component/level-prefab-perform-component.js"),
-    level_qte_component_js_1 = require("../fb-component/level-qte-component.js"),
-    level_sequence_frame_event_component_js_1 = require("../fb-component/level-sequence-frame-event-component.js"),
-    levitate_magnet_component_js_1 = require("../fb-component/levitate-magnet-component.js"),
-    life_point_center_component_js_1 = require("../fb-component/life-point-center-component.js"),
-    lift_component_js_1 = require("../fb-component/lift-component.js"),
-    location_safety_component_js_1 = require("../fb-component/location-safety-component.js"),
-    model_component_js_1 = require("../fb-component/model-component.js"),
-    monitor_component_js_1 = require("../fb-component/monitor-component.js"),
-    monster_component_js_1 = require("../fb-component/monster-component.js"),
-    monster_gacha_base_component_js_1 = require("../fb-component/monster-gacha-base-component.js"),
-    monster_gacha_item_component_js_1 = require("../fb-component/monster-gacha-item-component.js"),
-    move_component_js_1 = require("../fb-component/move-component.js"),
-    nearby_tracking_component_js_1 = require("../fb-component/nearby-tracking-component.js"),
-    no_render_portal_component_js_1 = require("../fb-component/no-render-portal-component.js"),
-    npc_perform_component_js_1 = require("../fb-component/npc-perform-component.js"),
-    passerby_npc_spawn_component_js_1 = require("../fb-component/passerby-npc-spawn-component.js"),
-    photo_target_component_js_1 = require("../fb-component/photo-target-component.js"),
-    physics_constraint_component_js_1 = require("../fb-component/physics-constraint-component.js"),
-    pick_interact_component_js_1 = require("../fb-component/pick-interact-component.js"),
-    portal_component_js_1 = require("../fb-component/portal-component.js"),
-    progress_bar_control_component_js_1 = require("../fb-component/progress-bar-control-component.js"),
-    pulling_foundation_js_1 = require("../fb-component/pulling-foundation.js"),
-    range_component_js_1 = require("../fb-component/range-component.js"),
-    rebound_component_js_1 = require("../fb-component/rebound-component.js"),
-    refresh_component_js_1 = require("../fb-component/refresh-component.js"),
-    refresh_group_component_js_1 = require("../fb-component/refresh-group-component.js"),
-    refresh_single_component_js_1 = require("../fb-component/refresh-single-component.js"),
-    render_specified_range_component_js_1 = require("../fb-component/render-specified-range-component.js"),
-    reset_entities_pos_component_js_1 = require("../fb-component/reset-entities-pos-component.js"),
-    reset_self_pos_component_js_1 = require("../fb-component/reset-self-pos-component.js"),
-    resurrection_component_js_1 = require("../fb-component/resurrection-component.js"),
-    reward_component_js_1 = require("../fb-component/reward-component.js"),
-    rotator_component_js_1 = require("../fb-component/rotator-component.js"),
-    rotator_component2_js_1 = require("../fb-component/rotator-component2.js"),
-    scene_actor_ref_component_js_1 = require("../fb-component/scene-actor-ref-component.js"),
-    scene_bullet_component_js_1 = require("../fb-component/scene-bullet-component.js"),
-    scene_item_ai_component_js_1 = require("../fb-component/scene-item-ai-component.js"),
-    scene_item_attribute_component_js_1 = require("../fb-component/scene-item-attribute-component.js"),
-    scene_item_life_cycle_component_js_1 = require("../fb-component/scene-item-life-cycle-component.js"),
-    scene_item_movement_component_js_1 = require("../fb-component/scene-item-movement-component.js"),
-    skybox_component_js_1 = require("../fb-component/skybox-component.js"),
-    slide_rail_component_js_1 = require("../fb-component/slide-rail-component.js"),
-    spawn_monster_component_js_1 = require("../fb-component/spawn-monster-component.js"),
-    sphere_factory_component_js_1 = require("../fb-component/sphere-factory-component.js"),
-    spline_component_js_1 = require("../fb-component/spline-component.js"),
-    spring_component_js_1 = require("../fb-component/spring-component.js"),
-    state_hint_component_js_1 = require("../fb-component/state-hint-component.js"),
-    switcher_component_js_1 = require("../fb-component/switcher-component.js"),
-    target_gear_component_js_1 = require("../fb-component/target-gear-component.js"),
-    target_gear_group_component_js_1 = require("../fb-component/target-gear-group-component.js"),
-    tele_control2_js_1 = require("../fb-component/tele-control2.js"),
-    teleport_component_js_1 = require("../fb-component/teleport-component.js"),
-    template_entity_spawner_component_js_1 = require("../fb-component/template-entity-spawner-component.js"),
-    time_stop_component_js_1 = require("../fb-component/time-stop-component.js"),
-    timeline_track_control_component_js_1 = require("../fb-component/timeline-track-control-component.js"),
-    trample_component_js_1 = require("../fb-component/trample-component.js"),
-    trample_ue5_component_js_1 = require("../fb-component/trample-ue5-component.js"),
-    treasure_box_component_js_1 = require("../fb-component/treasure-box-component.js"),
-    trigger_component_js_1 = require("../fb-component/trigger-component.js"),
-    trigger_ue5_component_js_1 = require("../fb-component/trigger-ue5-component.js"),
-    turntable_control_component_js_1 = require("../fb-component/turntable-control-component.js"),
-    un_use_component_js_1 = require("../fb-component/un-use-component.js"),
-    underground_component_js_1 = require("../fb-component/underground-component.js"),
-    var_component_js_1 = require("../fb-component/var-component.js"),
-    vehicle_component_js_1 = require("../fb-component/vehicle-component.js"),
-    vision_capture_component_js_1 = require("../fb-component/vision-capture-component.js"),
-    vision_component_js_1 = require("../fb-component/vision-component.js"),
-    vision_item_component_js_1 = require("../fb-component/vision-item-component.js"),
-    walking_pattern_component_js_1 = require("../fb-component/walking-pattern-component.js"),
-    weapon_component_js_1 = require("../fb-component/weapon-component.js"),
-    wind_source_component_js_1 = require("../fb-component/wind-source-component.js");
+});
+exports.unionListToUnionComponent = exports.unionToUnionComponent = exports.UnionComponent = void 0;
+const actor_state_component_js_1 = require("../fb-component/actor-state-component.js");
+adsorb_component_js_1 = require("../fb-component/adsorb-component.js");
+advise_item_component_js_1 = require("../fb-component/advise-item-component.js");
+ai_alert_notify_component_js_1 = require("../fb-component/ai-alert-notify-component.js");
+ai_component_js_1 = require("../fb-component/ai-component.js");
+ai_gear_strategy_component_js_1 = require("../fb-component/ai-gear-strategy-component.js");
+air_passage_component_js_1 = require("../fb-component/air-passage-component.js");
+air_wall_spawner_component_js_1 = require("../fb-component/air-wall-spawner-component.js");
+animal_component_js_1 = require("../fb-component/animal-component.js");
+attach_target_component_js_1 = require("../fb-component/attach-target-component.js");
+attribute_component_js_1 = require("../fb-component/attribute-component.js");
+base_info_component_js_1 = require("../fb-component/base-info-component.js");
+batch_bullet_caster_component_js_1 = require("../fb-component/batch-bullet-caster-component.js");
+beam_cast_component_js_1 = require("../fb-component/beam-cast-component.js");
+beam_receive_component_js_1 = require("../fb-component/beam-receive-component.js");
+behavior_flow_component_js_1 = require("../fb-component/behavior-flow-component.js");
+bubble_component_js_1 = require("../fb-component/bubble-component.js");
+buff_consumer_component_js_1 = require("../fb-component/buff-consumer-component.js");
+buff_producer_component_js_1 = require("../fb-component/buff-producer-component.js");
+calculate_component_js_1 = require("../fb-component/calculate-component.js");
+character_connector_component_js_1 = require("../fb-component/character-connector-component.js");
+chessman_component_js_1 = require("../fb-component/chessman-component.js");
+client_condition_listener_component_js_1 = require("../fb-component/client-condition-listener-component.js");
+client_trigger_component_js_1 = require("../fb-component/client-trigger-component.js");
+collect_component_js_1 = require("../fb-component/collect-component.js");
+combat_component_js_1 = require("../fb-component/combat-component.js");
+combined_visible_group_component_js_1 = require("../fb-component/combined-visible-group-component.js");
+condition_listener_component_js_1 = require("../fb-component/condition-listener-component.js");
+connector_component_js_1 = require("../fb-component/connector-component.js");
+conveyor_belt_component_js_1 = require("../fb-component/conveyor-belt-component.js");
+curve_control_component_js_1 = require("../fb-component/curve-control-component.js");
+destructible_item_js_1 = require("../fb-component/destructible-item.js");
+drop_component_js_1 = require("../fb-component/drop-component.js");
+dungeon_entry_component_js_1 = require("../fb-component/dungeon-entry-component.js");
+dynamic_portal_creator_component_js_1 = require("../fb-component/dynamic-portal-creator-component.js");
+dynamic_teleport_component_js_1 = require("../fb-component/dynamic-teleport-component.js");
+edit_custom_aoi_component_js_1 = require("../fb-component/edit-custom-aoi-component.js");
+effect_area_component_js_1 = require("../fb-component/effect-area-component.js");
+enrichment_area_component_js_1 = require("../fb-component/enrichment-area-component.js");
+entity_audio_component_js_1 = require("../fb-component/entity-audio-component.js");
+entity_batch_refresh_component_js_1 = require("../fb-component/entity-batch-refresh-component.js");
+entity_bundle_component_js_1 = require("../fb-component/entity-bundle-component.js");
+entity_custom_audio_component_js_1 = require("../fb-component/entity-custom-audio-component.js");
+entity_group_component_js_1 = require("../fb-component/entity-group-component.js");
+entity_list_component_js_1 = require("../fb-component/entity-list-component.js");
+entity_package_component_js_1 = require("../fb-component/entity-package-component.js");
+entity_state_audio_component_js_1 = require("../fb-component/entity-state-audio-component.js");
+entity_state_component_js_1 = require("../fb-component/entity-state-component.js");
+entity_visible_component_js_1 = require("../fb-component/entity-visible-component.js");
+explore_skill_interact_component_js_1 = require("../fb-component/explore-skill-interact-component.js");
+fan_component_js_1 = require("../fb-component/fan-component.js");
+fight_interact_component_js_1 = require("../fb-component/fight-interact-component.js");
+flow_component_js_1 = require("../fb-component/flow-component.js");
+follow_shooter_component_js_1 = require("../fb-component/follow-shooter-component.js");
+follow_track_component_js_1 = require("../fb-component/follow-track-component.js");
+grab_component_js_1 = require("../fb-component/grab-component.js");
+gravity_flip_component_js_1 = require("../fb-component/gravity-flip-component.js");
+group_ai_component_js_1 = require("../fb-component/group-ai-component.js");
+guide_line_creator_component_js_1 = require("../fb-component/guide-line-creator-component.js");
+hack_management_component_js_1 = require("../fb-component/hack-management-component.js");
+hit_component_js_1 = require("../fb-component/hit-component.js");
+hook_lock_point_js_1 = require("../fb-component/hook-lock-point.js");
+inhalation_ability_component_js_1 = require("../fb-component/inhalation-ability-component.js");
+inhaled_item_component_js_1 = require("../fb-component/inhaled-item-component.js");
+interact_audio_component_js_1 = require("../fb-component/interact-audio-component.js");
+interact_component_js_1 = require("../fb-component/interact-component.js");
+interact_gear_component_js_1 = require("../fb-component/interact-gear-component.js");
+interactive_component_js_1 = require("../fb-component/interactive-component.js");
+item_foundation_js_1 = require("../fb-component/item-foundation.js");
+item_foundation2_js_1 = require("../fb-component/item-foundation2.js");
+jigsaw_foundation_js_1 = require("../fb-component/jigsaw-foundation.js");
+jigsaw_item_js_1 = require("../fb-component/jigsaw-item.js");
+level_aicomponent_js_1 = require("../fb-component/level-aicomponent.js");
+level_play_component_js_1 = require("../fb-component/level-play-component.js");
+level_prefab_perform_component_js_1 = require("../fb-component/level-prefab-perform-component.js");
+level_qte_component_js_1 = require("../fb-component/level-qte-component.js");
+level_sequence_frame_event_component_js_1 = require("../fb-component/level-sequence-frame-event-component.js");
+levitate_magnet_component_js_1 = require("../fb-component/levitate-magnet-component.js");
+life_point_center_component_js_1 = require("../fb-component/life-point-center-component.js");
+lift_component_js_1 = require("../fb-component/lift-component.js");
+location_safety_component_js_1 = require("../fb-component/location-safety-component.js");
+model_component_js_1 = require("../fb-component/model-component.js");
+monitor_component_js_1 = require("../fb-component/monitor-component.js");
+monster_component_js_1 = require("../fb-component/monster-component.js");
+monster_gacha_base_component_js_1 = require("../fb-component/monster-gacha-base-component.js");
+monster_gacha_item_component_js_1 = require("../fb-component/monster-gacha-item-component.js");
+move_component_js_1 = require("../fb-component/move-component.js");
+nearby_tracking_component_js_1 = require("../fb-component/nearby-tracking-component.js");
+no_render_portal_component_js_1 = require("../fb-component/no-render-portal-component.js");
+npc_perform_component_js_1 = require("../fb-component/npc-perform-component.js");
+passerby_npc_spawn_component_js_1 = require("../fb-component/passerby-npc-spawn-component.js");
+photo_target_component_js_1 = require("../fb-component/photo-target-component.js");
+physics_constraint_component_js_1 = require("../fb-component/physics-constraint-component.js");
+pick_interact_component_js_1 = require("../fb-component/pick-interact-component.js");
+portal_component_js_1 = require("../fb-component/portal-component.js");
+progress_bar_control_component_js_1 = require("../fb-component/progress-bar-control-component.js");
+pulling_foundation_js_1 = require("../fb-component/pulling-foundation.js");
+range_component_js_1 = require("../fb-component/range-component.js");
+rebound_component_js_1 = require("../fb-component/rebound-component.js");
+refresh_component_js_1 = require("../fb-component/refresh-component.js");
+refresh_group_component_js_1 = require("../fb-component/refresh-group-component.js");
+refresh_single_component_js_1 = require("../fb-component/refresh-single-component.js");
+render_specified_range_component_js_1 = require("../fb-component/render-specified-range-component.js");
+reset_entities_pos_component_js_1 = require("../fb-component/reset-entities-pos-component.js");
+reset_self_pos_component_js_1 = require("../fb-component/reset-self-pos-component.js");
+resurrection_component_js_1 = require("../fb-component/resurrection-component.js");
+reward_component_js_1 = require("../fb-component/reward-component.js");
+rotator_component_js_1 = require("../fb-component/rotator-component.js");
+rotator_component2_js_1 = require("../fb-component/rotator-component2.js");
+scene_actor_ref_component_js_1 = require("../fb-component/scene-actor-ref-component.js");
+scene_bullet_component_js_1 = require("../fb-component/scene-bullet-component.js");
+scene_item_ai_component_js_1 = require("../fb-component/scene-item-ai-component.js");
+scene_item_attribute_component_js_1 = require("../fb-component/scene-item-attribute-component.js");
+scene_item_life_cycle_component_js_1 = require("../fb-component/scene-item-life-cycle-component.js");
+scene_item_movement_component_js_1 = require("../fb-component/scene-item-movement-component.js");
+skybox_component_js_1 = require("../fb-component/skybox-component.js");
+slide_rail_component_js_1 = require("../fb-component/slide-rail-component.js");
+spawn_monster_component_js_1 = require("../fb-component/spawn-monster-component.js");
+sphere_factory_component_js_1 = require("../fb-component/sphere-factory-component.js");
+spline_component_js_1 = require("../fb-component/spline-component.js");
+spring_component_js_1 = require("../fb-component/spring-component.js");
+state_hint_component_js_1 = require("../fb-component/state-hint-component.js");
+switcher_component_js_1 = require("../fb-component/switcher-component.js");
+target_gear_component_js_1 = require("../fb-component/target-gear-component.js");
+target_gear_group_component_js_1 = require("../fb-component/target-gear-group-component.js");
+tele_control2_js_1 = require("../fb-component/tele-control2.js");
+teleport_component_js_1 = require("../fb-component/teleport-component.js");
+template_entity_spawner_component_js_1 = require("../fb-component/template-entity-spawner-component.js");
+time_stop_component_js_1 = require("../fb-component/time-stop-component.js");
+timeline_track_control_component_js_1 = require("../fb-component/timeline-track-control-component.js");
+trample_component_js_1 = require("../fb-component/trample-component.js");
+trample_ue5_component_js_1 = require("../fb-component/trample-ue5-component.js");
+treasure_box_component_js_1 = require("../fb-component/treasure-box-component.js");
+trigger_component_js_1 = require("../fb-component/trigger-component.js");
+trigger_ue5_component_js_1 = require("../fb-component/trigger-ue5-component.js");
+turntable_control_component_js_1 = require("../fb-component/turntable-control-component.js");
+un_use_component_js_1 = require("../fb-component/un-use-component.js");
+underground_component_js_1 = require("../fb-component/underground-component.js");
+var_component_js_1 = require("../fb-component/var-component.js");
+vehicle_component_js_1 = require("../fb-component/vehicle-component.js");
+vision_capture_component_js_1 = require("../fb-component/vision-capture-component.js");
+vision_component_js_1 = require("../fb-component/vision-component.js");
+vision_item_component_js_1 = require("../fb-component/vision-item-component.js");
+walking_pattern_component_js_1 = require("../fb-component/walking-pattern-component.js");
+weapon_component_js_1 = require("../fb-component/weapon-component.js");
+wind_source_component_js_1 = require("../fb-component/wind-source-component.js");
 var UnionComponent;
 
-function unionToUnionComponent(e, n) {
-    switch (UnionComponent[e]) {
+function unionToUnionComponent(e, n)
+{
+
+    switch (UnionComponent[e])
+    {
+
         case "NONE":
             return;
         case "AirWallSpawnerComponent":
@@ -451,8 +458,12 @@ function unionToUnionComponent(e, n) {
     }
 }
 
-function unionListToUnionComponent(e, n, o) {
-    switch (UnionComponent[e]) {
+function unionListToUnionComponent(e, n, o)
+{
+
+    switch (UnionComponent[e])
+    {
+
         case "NONE":
             return;
         case "AirWallSpawnerComponent":
@@ -750,7 +761,157 @@ function unionListToUnionComponent(e, n, o) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.AirWallSpawnerComponent = 1] = "AirWallSpawnerComponent", e[e.ActorStateComponent = 2] = "ActorStateComponent", e[e.AiComponent = 3] = "AiComponent", e[e.LevelAIComponent = 4] = "LevelAIComponent", e[e.AttributeComponent = 5] = "AttributeComponent", e[e.BaseInfoComponent = 6] = "BaseInfoComponent", e[e.BehaviorFlowComponent = 7] = "BehaviorFlowComponent", e[e.CalculateComponent = 8] = "CalculateComponent", e[e.UnUseComponent = 9] = "UnUseComponent", e[e.EntityStateComponent = 10] = "EntityStateComponent", e[e.SceneItemAttributeComponent = 11] = "SceneItemAttributeComponent", e[e.FlowComponent = 12] = "FlowComponent", e[e.GrabComponent = 13] = "GrabComponent", e[e.InteractComponent = 14] = "InteractComponent", e[e.InteractiveComponent = 15] = "InteractiveComponent", e[e.MoveComponent = 16] = "MoveComponent", e[e.RefreshComponent = 17] = "RefreshComponent", e[e.RefreshGroupComponent = 18] = "RefreshGroupComponent", e[e.RefreshSingleComponent = 19] = "RefreshSingleComponent", e[e.RewardComponent = 20] = "RewardComponent", e[e.RotatorComponent = 21] = "RotatorComponent", e[e.RotatorComponent2 = 22] = "RotatorComponent2", e[e.SphereFactoryComponent = 23] = "SphereFactoryComponent", e[e.SpringComponent = 24] = "SpringComponent", e[e.SpawnMonsterComponent = 25] = "SpawnMonsterComponent", e[e.SwitcherComponent = 26] = "SwitcherComponent", e[e.TrampleUe5Component = 27] = "TrampleUe5Component", e[e.TreasureBoxComponent = 28] = "TreasureBoxComponent", e[e.TriggerUe5Component = 29] = "TriggerUe5Component", e[e.UndergroundComponent = 30] = "UndergroundComponent", e[e.VarComponent = 31] = "VarComponent", e[e.TriggerComponent = 32] = "TriggerComponent", e[e.HookLockPoint = 33] = "HookLockPoint", e[e.TargetGearComponent = 34] = "TargetGearComponent", e[e.TargetGearGroupComponent = 35] = "TargetGearGroupComponent", e[e.ItemFoundation = 36] = "ItemFoundation", e[e.ItemFoundation2 = 37] = "ItemFoundation2", e[e.PullingFoundation = 38] = "PullingFoundation", e[e.JigsawItem = 39] = "JigsawItem", e[e.JigsawFoundation = 40] = "JigsawFoundation", e[e.CollectComponent = 41] = "CollectComponent", e[e.TeleControl2 = 42] = "TeleControl2", e[e.DestructibleItem = 43] = "DestructibleItem", e[e.LevelPlayComponent = 44] = "LevelPlayComponent", e[e.VisionComponent = 45] = "VisionComponent", e[e.VisionCaptureComponent = 46] = "VisionCaptureComponent", e[e.ResetEntitiesPosComponent = 47] = "ResetEntitiesPosComponent", e[e.EntityGroupComponent = 48] = "EntityGroupComponent", e[e.AdsorbComponent = 49] = "AdsorbComponent", e[e.TeleportComponent = 50] = "TeleportComponent", e[e.TrampleComponent = 51] = "TrampleComponent", e[e.NpcPerformComponent = 52] = "NpcPerformComponent", e[e.InteractGearComponent = 53] = "InteractGearComponent", e[e.LiftComponent = 54] = "LiftComponent", e[e.FollowTrackComponent = 55] = "FollowTrackComponent", e[e.SceneItemLifeCycleComponent = 56] = "SceneItemLifeCycleComponent", e[e.BubbleComponent = 57] = "BubbleComponent", e[e.FightInteractComponent = 58] = "FightInteractComponent", e[e.NearbyTrackingComponent = 59] = "NearbyTrackingComponent", e[e.EntityPackageComponent = 60] = "EntityPackageComponent", e[e.SkyboxComponent = 61] = "SkyboxComponent", e[e.StateHintComponent = 62] = "StateHintComponent", e[e.EntityVisibleComponent = 63] = "EntityVisibleComponent", e[e.CombinedVisibleGroupComponent = 64] = "CombinedVisibleGroupComponent", e[e.WeaponComponent = 65] = "WeaponComponent", e[e.DungeonEntryComponent = 66] = "DungeonEntryComponent", e[e.ResurrectionComponent = 67] = "ResurrectionComponent", e[e.BuffProducerComponent = 68] = "BuffProducerComponent", e[e.BuffConsumerComponent = 69] = "BuffConsumerComponent", e[e.GuideLineCreatorComponent = 70] = "GuideLineCreatorComponent", e[e.InteractAudioComponent = 71] = "InteractAudioComponent", e[e.DropComponent = 72] = "DropComponent", e[e.AdviseItemComponent = 73] = "AdviseItemComponent", e[e.VisionItemComponent = 74] = "VisionItemComponent", e[e.MonsterComponent = 75] = "MonsterComponent", e[e.CombatComponent = 76] = "CombatComponent", e[e.EntityListComponent = 77] = "EntityListComponent", e[e.AnimalComponent = 78] = "AnimalComponent", e[e.EntityAudioComponent = 79] = "EntityAudioComponent", e[e.EntityStateAudioComponent = 80] = "EntityStateAudioComponent", e[e.EntityCustomAudioComponent = 81] = "EntityCustomAudioComponent", e[e.SceneItemMovementComponent = 82] = "SceneItemMovementComponent", e[e.RangeComponent = 83] = "RangeComponent", e[e.TimelineTrackControlComponent = 84] = "TimelineTrackControlComponent", e[e.SplineComponent = 85] = "SplineComponent", e[e.SceneActorRefComponent = 86] = "SceneActorRefComponent", e[e.EditCustomAoiComponent = 87] = "EditCustomAoiComponent", e[e.SceneBulletComponent = 88] = "SceneBulletComponent", e[e.TurntableControlComponent = 89] = "TurntableControlComponent", e[e.ConditionListenerComponent = 90] = "ConditionListenerComponent", e[e.AttachTargetComponent = 91] = "AttachTargetComponent", e[e.ReboundComponent = 92] = "ReboundComponent", e[e.LevitateMagnetComponent = 93] = "LevitateMagnetComponent", e[e.PhotoTargetComponent = 94] = "PhotoTargetComponent", e[e.AiAlertNotifyComponent = 95] = "AiAlertNotifyComponent", e[e.MonsterGachaItemComponent = 96] = "MonsterGachaItemComponent", e[e.MonsterGachaBaseComponent = 97] = "MonsterGachaBaseComponent", e[e.ProgressBarControlComponent = 98] = "ProgressBarControlComponent", e[e.ConveyorBeltComponent = 99] = "ConveyorBeltComponent", e[e.DynamicTeleportComponent = 100] = "DynamicTeleportComponent", e[e.ExploreSkillInteractComponent = 101] = "ExploreSkillInteractComponent", e[e.FanComponent = 102] = "FanComponent", e[e.ResetSelfPosComponent = 103] = "ResetSelfPosComponent", e[e.PasserbyNpcSpawnComponent = 104] = "PasserbyNpcSpawnComponent", e[e.ModelComponent = 105] = "ModelComponent", e[e.EntityBundleComponent = 106] = "EntityBundleComponent", e[e.BeamCastComponent = 107] = "BeamCastComponent", e[e.BeamReceiveComponent = 108] = "BeamReceiveComponent", e[e.TimeStopComponent = 109] = "TimeStopComponent", e[e.PortalComponent = 110] = "PortalComponent", e[e.NoRenderPortalComponent = 111] = "NoRenderPortalComponent", e[e.EffectAreaComponent = 112] = "EffectAreaComponent", e[e.PhysicsConstraintComponent = 113] = "PhysicsConstraintComponent", e[e.FollowShooterComponent = 114] = "FollowShooterComponent", e[e.ConnectorComponent = 115] = "ConnectorComponent", e[e.CharacterConnectorComponent = 116] = "CharacterConnectorComponent", e[e.HitComponent = 117] = "HitComponent", e[e.DynamicPortalCreatorComponent = 118] = "DynamicPortalCreatorComponent", e[e.AiGearStrategyComponent = 119] = "AiGearStrategyComponent", e[e.PickInteractComponent = 120] = "PickInteractComponent", e[e.ClientTriggerComponent = 121] = "ClientTriggerComponent", e[e.LocationSafetyComponent = 122] = "LocationSafetyComponent", e[e.BatchBulletCasterComponent = 123] = "BatchBulletCasterComponent", e[e.VehicleComponent = 124] = "VehicleComponent", e[e.EnrichmentAreaComponent = 125] = "EnrichmentAreaComponent", e[e.ChessmanComponent = 126] = "ChessmanComponent", e[e.MonitorComponent = 127] = "MonitorComponent", e[e.GroupAiComponent = 128] = "GroupAiComponent", e[e.InhalationAbilityComponent = 129] = "InhalationAbilityComponent", e[e.InhaledItemComponent = 130] = "InhaledItemComponent", e[e.AirPassageComponent = 131] = "AirPassageComponent", e[e.RenderSpecifiedRangeComponent = 132] = "RenderSpecifiedRangeComponent", e[e.LevelPrefabPerformComponent = 133] = "LevelPrefabPerformComponent", e[e.SceneItemAiComponent = 134] = "SceneItemAiComponent", e[e.GravityFlipComponent = 135] = "GravityFlipComponent", e[e.LevelSequenceFrameEventComponent = 136] = "LevelSequenceFrameEventComponent", e[e.LevelQteComponent = 137] = "LevelQteComponent", e[e.WalkingPatternComponent = 138] = "WalkingPatternComponent", e[e.LifePointCenterComponent = 139] = "LifePointCenterComponent", e[e.HackManagementComponent = 140] = "HackManagementComponent", e[e.ClientConditionListenerComponent = 141] = "ClientConditionListenerComponent", e[e.TemplateEntitySpawnerComponent = 142] = "TemplateEntitySpawnerComponent", e[e.WindSourceComponent = 143] = "WindSourceComponent", e[e.SlideRailComponent = 144] = "SlideRailComponent", e[e.CurveControlComponent = 145] = "CurveControlComponent", e[e.EntityBatchRefreshComponent = 146] = "EntityBatchRefreshComponent"
-}(UnionComponent = exports.UnionComponent || (exports.UnionComponent = {})), exports.unionToUnionComponent = unionToUnionComponent, exports.unionListToUnionComponent = unionListToUnionComponent;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.AirWallSpawnerComponent = 1] = "AirWallSpawnerComponent";
+    e[e.ActorStateComponent = 2] = "ActorStateComponent";
+    e[e.AiComponent = 3] = "AiComponent";
+    e[e.LevelAIComponent = 4] = "LevelAIComponent";
+    e[e.AttributeComponent = 5] = "AttributeComponent";
+    e[e.BaseInfoComponent = 6] = "BaseInfoComponent";
+    e[e.BehaviorFlowComponent = 7] = "BehaviorFlowComponent";
+    e[e.CalculateComponent = 8] = "CalculateComponent";
+    e[e.UnUseComponent = 9] = "UnUseComponent";
+    e[e.EntityStateComponent = 10] = "EntityStateComponent";
+    e[e.SceneItemAttributeComponent = 11] = "SceneItemAttributeComponent";
+    e[e.FlowComponent = 12] = "FlowComponent";
+    e[e.GrabComponent = 13] = "GrabComponent";
+    e[e.InteractComponent = 14] = "InteractComponent";
+    e[e.InteractiveComponent = 15] = "InteractiveComponent";
+    e[e.MoveComponent = 16] = "MoveComponent";
+    e[e.RefreshComponent = 17] = "RefreshComponent";
+    e[e.RefreshGroupComponent = 18] = "RefreshGroupComponent";
+    e[e.RefreshSingleComponent = 19] = "RefreshSingleComponent";
+    e[e.RewardComponent = 20] = "RewardComponent";
+    e[e.RotatorComponent = 21] = "RotatorComponent";
+    e[e.RotatorComponent2 = 22] = "RotatorComponent2";
+    e[e.SphereFactoryComponent = 23] = "SphereFactoryComponent";
+    e[e.SpringComponent = 24] = "SpringComponent";
+    e[e.SpawnMonsterComponent = 25] = "SpawnMonsterComponent";
+    e[e.SwitcherComponent = 26] = "SwitcherComponent";
+    e[e.TrampleUe5Component = 27] = "TrampleUe5Component";
+    e[e.TreasureBoxComponent = 28] = "TreasureBoxComponent";
+    e[e.TriggerUe5Component = 29] = "TriggerUe5Component";
+    e[e.UndergroundComponent = 30] = "UndergroundComponent";
+    e[e.VarComponent = 31] = "VarComponent";
+    e[e.TriggerComponent = 32] = "TriggerComponent";
+    e[e.HookLockPoint = 33] = "HookLockPoint";
+    e[e.TargetGearComponent = 34] = "TargetGearComponent";
+    e[e.TargetGearGroupComponent = 35] = "TargetGearGroupComponent";
+    e[e.ItemFoundation = 36] = "ItemFoundation";
+    e[e.ItemFoundation2 = 37] = "ItemFoundation2";
+    e[e.PullingFoundation = 38] = "PullingFoundation";
+    e[e.JigsawItem = 39] = "JigsawItem";
+    e[e.JigsawFoundation = 40] = "JigsawFoundation";
+    e[e.CollectComponent = 41] = "CollectComponent";
+    e[e.TeleControl2 = 42] = "TeleControl2";
+    e[e.DestructibleItem = 43] = "DestructibleItem";
+    e[e.LevelPlayComponent = 44] = "LevelPlayComponent";
+    e[e.VisionComponent = 45] = "VisionComponent";
+    e[e.VisionCaptureComponent = 46] = "VisionCaptureComponent";
+    e[e.ResetEntitiesPosComponent = 47] = "ResetEntitiesPosComponent";
+    e[e.EntityGroupComponent = 48] = "EntityGroupComponent";
+    e[e.AdsorbComponent = 49] = "AdsorbComponent";
+    e[e.TeleportComponent = 50] = "TeleportComponent";
+    e[e.TrampleComponent = 51] = "TrampleComponent";
+    e[e.NpcPerformComponent = 52] = "NpcPerformComponent";
+    e[e.InteractGearComponent = 53] = "InteractGearComponent";
+    e[e.LiftComponent = 54] = "LiftComponent";
+    e[e.FollowTrackComponent = 55] = "FollowTrackComponent";
+    e[e.SceneItemLifeCycleComponent = 56] = "SceneItemLifeCycleComponent";
+    e[e.BubbleComponent = 57] = "BubbleComponent";
+    e[e.FightInteractComponent = 58] = "FightInteractComponent";
+    e[e.NearbyTrackingComponent = 59] = "NearbyTrackingComponent";
+    e[e.EntityPackageComponent = 60] = "EntityPackageComponent";
+    e[e.SkyboxComponent = 61] = "SkyboxComponent";
+    e[e.StateHintComponent = 62] = "StateHintComponent";
+    e[e.EntityVisibleComponent = 63] = "EntityVisibleComponent";
+    e[e.CombinedVisibleGroupComponent = 64] = "CombinedVisibleGroupComponent";
+    e[e.WeaponComponent = 65] = "WeaponComponent";
+    e[e.DungeonEntryComponent = 66] = "DungeonEntryComponent";
+    e[e.ResurrectionComponent = 67] = "ResurrectionComponent";
+    e[e.BuffProducerComponent = 68] = "BuffProducerComponent";
+    e[e.BuffConsumerComponent = 69] = "BuffConsumerComponent";
+    e[e.GuideLineCreatorComponent = 70] = "GuideLineCreatorComponent";
+    e[e.InteractAudioComponent = 71] = "InteractAudioComponent";
+    e[e.DropComponent = 72] = "DropComponent";
+    e[e.AdviseItemComponent = 73] = "AdviseItemComponent";
+    e[e.VisionItemComponent = 74] = "VisionItemComponent";
+    e[e.MonsterComponent = 75] = "MonsterComponent";
+    e[e.CombatComponent = 76] = "CombatComponent";
+    e[e.EntityListComponent = 77] = "EntityListComponent";
+    e[e.AnimalComponent = 78] = "AnimalComponent";
+    e[e.EntityAudioComponent = 79] = "EntityAudioComponent";
+    e[e.EntityStateAudioComponent = 80] = "EntityStateAudioComponent";
+    e[e.EntityCustomAudioComponent = 81] = "EntityCustomAudioComponent";
+    e[e.SceneItemMovementComponent = 82] = "SceneItemMovementComponent";
+    e[e.RangeComponent = 83] = "RangeComponent";
+    e[e.TimelineTrackControlComponent = 84] = "TimelineTrackControlComponent";
+    e[e.SplineComponent = 85] = "SplineComponent";
+    e[e.SceneActorRefComponent = 86] = "SceneActorRefComponent";
+    e[e.EditCustomAoiComponent = 87] = "EditCustomAoiComponent";
+    e[e.SceneBulletComponent = 88] = "SceneBulletComponent";
+    e[e.TurntableControlComponent = 89] = "TurntableControlComponent";
+    e[e.ConditionListenerComponent = 90] = "ConditionListenerComponent";
+    e[e.AttachTargetComponent = 91] = "AttachTargetComponent";
+    e[e.ReboundComponent = 92] = "ReboundComponent";
+    e[e.LevitateMagnetComponent = 93] = "LevitateMagnetComponent";
+    e[e.PhotoTargetComponent = 94] = "PhotoTargetComponent";
+    e[e.AiAlertNotifyComponent = 95] = "AiAlertNotifyComponent";
+    e[e.MonsterGachaItemComponent = 96] = "MonsterGachaItemComponent";
+    e[e.MonsterGachaBaseComponent = 97] = "MonsterGachaBaseComponent";
+    e[e.ProgressBarControlComponent = 98] = "ProgressBarControlComponent";
+    e[e.ConveyorBeltComponent = 99] = "ConveyorBeltComponent";
+    e[e.DynamicTeleportComponent = 100] = "DynamicTeleportComponent";
+    e[e.ExploreSkillInteractComponent = 101] = "ExploreSkillInteractComponent";
+    e[e.FanComponent = 102] = "FanComponent";
+    e[e.ResetSelfPosComponent = 103] = "ResetSelfPosComponent";
+    e[e.PasserbyNpcSpawnComponent = 104] = "PasserbyNpcSpawnComponent";
+    e[e.ModelComponent = 105] = "ModelComponent";
+    e[e.EntityBundleComponent = 106] = "EntityBundleComponent";
+    e[e.BeamCastComponent = 107] = "BeamCastComponent";
+    e[e.BeamReceiveComponent = 108] = "BeamReceiveComponent";
+    e[e.TimeStopComponent = 109] = "TimeStopComponent";
+    e[e.PortalComponent = 110] = "PortalComponent";
+    e[e.NoRenderPortalComponent = 111] = "NoRenderPortalComponent";
+    e[e.EffectAreaComponent = 112] = "EffectAreaComponent";
+    e[e.PhysicsConstraintComponent = 113] = "PhysicsConstraintComponent";
+    e[e.FollowShooterComponent = 114] = "FollowShooterComponent";
+    e[e.ConnectorComponent = 115] = "ConnectorComponent";
+    e[e.CharacterConnectorComponent = 116] = "CharacterConnectorComponent";
+    e[e.HitComponent = 117] = "HitComponent";
+    e[e.DynamicPortalCreatorComponent = 118] = "DynamicPortalCreatorComponent";
+    e[e.AiGearStrategyComponent = 119] = "AiGearStrategyComponent";
+    e[e.PickInteractComponent = 120] = "PickInteractComponent";
+    e[e.ClientTriggerComponent = 121] = "ClientTriggerComponent";
+    e[e.LocationSafetyComponent = 122] = "LocationSafetyComponent";
+    e[e.BatchBulletCasterComponent = 123] = "BatchBulletCasterComponent";
+    e[e.VehicleComponent = 124] = "VehicleComponent";
+    e[e.EnrichmentAreaComponent = 125] = "EnrichmentAreaComponent";
+    e[e.ChessmanComponent = 126] = "ChessmanComponent";
+    e[e.MonitorComponent = 127] = "MonitorComponent";
+    e[e.GroupAiComponent = 128] = "GroupAiComponent";
+    e[e.InhalationAbilityComponent = 129] = "InhalationAbilityComponent";
+    e[e.InhaledItemComponent = 130] = "InhaledItemComponent";
+    e[e.AirPassageComponent = 131] = "AirPassageComponent";
+    e[e.RenderSpecifiedRangeComponent = 132] = "RenderSpecifiedRangeComponent";
+    e[e.LevelPrefabPerformComponent = 133] = "LevelPrefabPerformComponent";
+    e[e.SceneItemAiComponent = 134] = "SceneItemAiComponent";
+    e[e.GravityFlipComponent = 135] = "GravityFlipComponent";
+    e[e.LevelSequenceFrameEventComponent = 136] = "LevelSequenceFrameEventComponent";
+    e[e.LevelQteComponent = 137] = "LevelQteComponent";
+    e[e.WalkingPatternComponent = 138] = "WalkingPatternComponent";
+    e[e.LifePointCenterComponent = 139] = "LifePointCenterComponent";
+    e[e.HackManagementComponent = 140] = "HackManagementComponent";
+    e[e.ClientConditionListenerComponent = 141] = "ClientConditionListenerComponent";
+    e[e.TemplateEntitySpawnerComponent = 142] = "TemplateEntitySpawnerComponent";
+    e[e.WindSourceComponent = 143] = "WindSourceComponent";
+    e[e.SlideRailComponent = 144] = "SlideRailComponent";
+    e[e.CurveControlComponent = 145] = "CurveControlComponent";
+    e[e.EntityBatchRefreshComponent = 146] = "EntityBatchRefreshComponent"
+}(UnionComponent = exports.UnionComponent || (exports.UnionComponent = {}));
+exports.unionToUnionComponent = unionToUnionComponent;
+exports.unionListToUnionComponent = unionListToUnionComponent;
 //# sourceMappingURL=union-component.js.map

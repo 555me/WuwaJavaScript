@@ -1,20 +1,27 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionVarConfig = exports.unionToUnionVarConfig = exports.UnionVarConfig = void 0;
-const boolean_value_js_1 = require("../fb-var/boolean-value.js"),
-    entity_value_js_1 = require("../fb-var/entity-value.js"),
-    float_value_js_1 = require("../fb-var/float-value.js"),
-    int_value_js_1 = require("../fb-var/int-value.js"),
-    prefab_value_js_1 = require("../fb-var/prefab-value.js"),
-    quest_state_value_js_1 = require("../fb-var/quest-state-value.js"),
-    quest_value_js_1 = require("../fb-var/quest-value.js"),
-    string_value_js_1 = require("../fb-var/string-value.js"),
-    transform_value_js_1 = require("../fb-var/transform-value.js");
+});
+exports.unionListToUnionVarConfig = exports.unionToUnionVarConfig = exports.UnionVarConfig = void 0;
+const boolean_value_js_1 = require("../fb-var/boolean-value.js");
+entity_value_js_1 = require("../fb-var/entity-value.js");
+float_value_js_1 = require("../fb-var/float-value.js");
+int_value_js_1 = require("../fb-var/int-value.js");
+prefab_value_js_1 = require("../fb-var/prefab-value.js");
+quest_state_value_js_1 = require("../fb-var/quest-state-value.js");
+quest_value_js_1 = require("../fb-var/quest-value.js");
+string_value_js_1 = require("../fb-var/string-value.js");
+transform_value_js_1 = require("../fb-var/transform-value.js");
 var UnionVarConfig;
 
-function unionToUnionVarConfig(e, a) {
-    switch (UnionVarConfig[e]) {
+function unionToUnionVarConfig(e, a)
+{
+
+    switch (UnionVarConfig[e])
+    {
+
         case "NONE":
             return;
         case "BooleanValue":
@@ -40,8 +47,12 @@ function unionToUnionVarConfig(e, a) {
     }
 }
 
-function unionListToUnionVarConfig(e, a, u) {
-    switch (UnionVarConfig[e]) {
+function unionListToUnionVarConfig(e, a, u)
+{
+
+    switch (UnionVarConfig[e])
+    {
+
         case "NONE":
             return;
         case "BooleanValue":
@@ -65,7 +76,20 @@ function unionListToUnionVarConfig(e, a, u) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.BooleanValue = 1] = "BooleanValue", e[e.IntValue = 2] = "IntValue", e[e.StringValue = 3] = "StringValue", e[e.FloatValue = 4] = "FloatValue", e[e.EntityValue = 5] = "EntityValue", e[e.QuestValue = 6] = "QuestValue", e[e.QuestStateValue = 7] = "QuestStateValue", e[e.TransformValue = 8] = "TransformValue", e[e.PrefabValue = 9] = "PrefabValue"
-}(UnionVarConfig = exports.UnionVarConfig || (exports.UnionVarConfig = {})), exports.unionToUnionVarConfig = unionToUnionVarConfig, exports.unionListToUnionVarConfig = unionListToUnionVarConfig;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.BooleanValue = 1] = "BooleanValue";
+    e[e.IntValue = 2] = "IntValue";
+    e[e.StringValue = 3] = "StringValue";
+    e[e.FloatValue = 4] = "FloatValue";
+    e[e.EntityValue = 5] = "EntityValue";
+    e[e.QuestValue = 6] = "QuestValue";
+    e[e.QuestStateValue = 7] = "QuestStateValue";
+    e[e.TransformValue = 8] = "TransformValue";
+    e[e.PrefabValue = 9] = "PrefabValue"
+}(UnionVarConfig = exports.UnionVarConfig || (exports.UnionVarConfig = {}));
+exports.unionToUnionVarConfig = unionToUnionVarConfig;
+exports.unionListToUnionVarConfig = unionListToUnionVarConfig;
 //# sourceMappingURL=union-var-config.js.map

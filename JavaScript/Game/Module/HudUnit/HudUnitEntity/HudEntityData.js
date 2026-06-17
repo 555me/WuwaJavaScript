@@ -1,68 +1,116 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.HudEntityData = void 0;
-const Log_1 = require("../../../../Core/Common/Log"),
-    ObjectSystem_1 = require("../../../../Core/Object/ObjectSystem"),
-    Vector_1 = require("../../../../Core/Utils/Math/Vector"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder");
-class HudEntityData {
-    constructor() {
-        this.Jh = void 0, this.mPt = new Map, this.NYe = [], this.eoi = void 0, this.toi = (t, e) => {
+});
+exports.HudEntityData = void 0;
+const Log_1 = require("../../../../Core/Common/Log");
+ObjectSystem_1 = require("../../../../Core/Object/ObjectSystem");
+Vector_1 = require("../../../../Core/Utils/Math/Vector");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+class HudEntityData
+{
+
+    constructor()
+    {
+
+        this.Jh = void 0;
+        this.mPt = new Map;
+        this.NYe = [];
+        this.eoi = void 0;
+        this.toi = (t, e) =>
+        {
+
             this.eoi && this.eoi(this, e)
         }
     }
-    Initialize(t) {
+    Initialize(t)
+    {
+
         this.Jh = t
     }
-    Destroy() {
-        this.Jh = void 0, this.mPt.clear(), this.eoi = void 0, this.ClearAllTagCountChangedCallback()
+    Destroy()
+    {
+
+        this.Jh = void 0;
+        this.mPt.clear();
+        this.eoi = void 0;
+        this.ClearAllTagCountChangedCallback()
     }
-    SetComponent(t) {
+    SetComponent(t)
+    {
+
         var e = this.Jh.GetComponent(t);
         this.mPt.set(t, e)
     }
-    GetComponent(t) {
+    GetComponent(t)
+    {
+
         t = this.mPt.get(t);
         return t || Log_1.Log.CheckError() && Log_1.Log.Error("HudUnit", 17, "获取Hud实体数据时，找不到实体对应组件，请在初始化时调用SetComponent记录对应组件"), t
     }
-    IsValid() {
+    IsValid()
+    {
+
         return !!ObjectSystem_1.ObjectSystem.IsValid(this.Jh) && !!ControllerHolder_1.ControllerHolder.CharacterController.GetCharacter(this.Jh)
     }
-    GetId() {
+    GetId()
+    {
+
         return this.Jh.Id
     }
-    ListenForTagCountChanged(t, e) {
+    ListenForTagCountChanged(t, e)
+    {
+
         var r = this.GetComponent(220);
-        r && (this.eoi = e, e = r.ListenForTagAddOrRemove(t, this.toi), this.NYe.push(e))
+        r && (this.eoi = e; e = r.ListenForTagAddOrRemove(t; this.toi); this.NYe.push(e))
     }
-    ClearAllTagCountChangedCallback() {
-        if (this.NYe) {
+    ClearAllTagCountChangedCallback()
+    {
+
+        if (this.NYe)
+        {
+
             for (const t of this.NYe) t.EndTask();
             this.NYe.length = 0
         }
     }
-    ContainsTagById(t) {
+    ContainsTagById(t)
+    {
+
         return this.GetComponent(220).HasTag(t)
     }
-    GetLocationProxy() {
+    GetLocationProxy()
+    {
+
         return this.GetComponent(1).ActorLocationProxy
     }
-    GetLocation() {
+    GetLocation()
+    {
+
         return this.GetComponent(1).ActorLocation
     }
-    GetMonsterMatchType() {
+    GetMonsterMatchType()
+    {
+
         return this.GetComponent(0).GetMonsterMatchType()
     }
-    GetMonsterMatchTypeNumber() {
+    GetMonsterMatchTypeNumber()
+    {
+
         var t = this.GetMonsterMatchType();
         return t || 0
     }
-    GetDistanceSquaredTo(t) {
+    GetDistanceSquaredTo(t)
+    {
+
         var e = this.GetLocationProxy();
         return Vector_1.Vector.DistSquared(t, e)
     }
-    GetEntity() {
+    GetEntity()
+    {
+
         return this.Jh
     }
 }

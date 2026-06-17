@@ -1,38 +1,63 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RogueBattleRoleData = void 0;
-const ModelManager_1 = require("../../Manager/ModelManager"),
-    RoleDataBase_1 = require("../RoleUi/RoleData/RoleDataBase");
-class RogueBattleRoleData extends RoleDataBase_1.RoleDataBase {
-    constructor(e) {
+});
+exports.RogueBattleRoleData = void 0;
+const ModelManager_1 = require("../../Manager/ModelManager");
+RoleDataBase_1 = require("../RoleUi/RoleData/RoleDataBase");
+class RogueBattleRoleData extends RoleDataBase_1.RoleDataBase
+{
+
+    constructor(e)
+    {
+
         super(e)
     }
-    IsTrialRole() {
+    IsTrialRole()
+    {
+
         return !1
     }
-    GetName(e) {
+    GetName(e)
+    {
+
         return this.GetRoleInstanceData().GetName(e)
     }
-    GetRoleId() {
+    GetRoleId()
+    {
+
         return this.Id
     }
-    IsOnlineRole() {
+    IsOnlineRole()
+    {
+
         return !1
     }
-    CanChangeName() {
+    CanChangeName()
+    {
+
         return !1
     }
-    GetRoleCreateTime() {
+    GetRoleCreateTime()
+    {
+
         return 0
     }
-    GetIsNew() {
+    GetIsNew()
+    {
+
         return !1
     }
-    GetRoleSkinId() {
+    GetRoleSkinId()
+    {
+
         return this.GetRoleInstanceData().GetRoleSkinId()
     }
-    GetRoleInstanceData() {
+    GetRoleInstanceData()
+    {
+
         return ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.GetRoleId())
     }
 }

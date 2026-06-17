@@ -1,56 +1,93 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TetrisPreset = void 0;
-class TetrisPreset {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.TetrisPreset = void 0;
+class TetrisPreset
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get LevelId() {
+    get LevelId()
+    {
+
         return this.levelid()
     }
-    get Round() {
+    get Round()
+    {
+
         return this.round()
     }
-    get ShapeId() {
+    get ShapeId()
+    {
+
         return this.shapeid()
     }
-    get Color() {
+    get Color()
+    {
+
         return this.color()
     }
-    get Gem() {
+    get Gem()
+    {
+
         return this.gem()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsTetrisPreset(t, s) {
+    static getRootAsTetrisPreset(t, s)
+    {
+
         return (s || new TetrisPreset).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    levelid() {
+    levelid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    round() {
+    round()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    shapeid() {
+    shapeid()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    color() {
+    color()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    gem() {
+    gem()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

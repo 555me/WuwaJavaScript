@@ -1,134 +1,218 @@
 "use strict";
 var _a;
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SpecialItemController = void 0;
-const Log_1 = require("../../../../Core/Common/Log"),
-    GameplayTagUtils_1 = require("../../../../Core/Utils/GameplayTagUtils"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    UiControllerBase_1 = require("../../../Ui/Base/UiControllerBase"),
-    RouletteController_1 = require("../../Roulette/RouletteController"),
-    ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController"),
-    ItemDefines_1 = require("../Data/ItemDefines"),
-    SpecialItemDefine_1 = require("./SpecialItemDefine");
-class SpecialItemController extends UiControllerBase_1.UiControllerBase {
-    static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemUse, this.e9e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemUse, this.YCi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemNotify, this.JCi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemUpdate, this.$di), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EquipAndSwitchSpecialItem, this.zCi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnEquipSpecialItem, this.ZCi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeModeFinish, this.zYe)
+});
+exports.SpecialItemController = void 0;
+const Log_1 = require("../../../../Core/Common/Log");
+GameplayTagUtils_1 = require("../../../../Core/Utils/GameplayTagUtils");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../Manager/ModelManager");
+UiControllerBase_1 = require("../../../Ui/Base/UiControllerBase");
+RouletteController_1 = require("../../Roulette/RouletteController");
+ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController");
+ItemDefines_1 = require("../Data/ItemDefines");
+SpecialItemDefine_1 = require("./SpecialItemDefine");
+class SpecialItemController extends UiControllerBase_1.UiControllerBase
+{
+
+    static OnAddEvents()
+    {
+
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemUse; this.e9e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemUse; this.YCi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemNotify; this.JCi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemUpdate; this.$di), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EquipAndSwitchSpecialItem; this.zCi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnEquipSpecialItem; this.ZCi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeModeFinish; this.zYe)
     }
-    static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse, this.e9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUse, this.YCi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemNotify, this.JCi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUpdate, this.$di), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EquipAndSwitchSpecialItem, this.zCi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnEquipSpecialItem, this.ZCi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeModeFinish, this.zYe)
+    static OnRemoveEvents()
+    {
+
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse; this.e9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUse; this.YCi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemNotify; this.JCi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUpdate; this.$di), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EquipAndSwitchSpecialItem; this.zCi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnEquipSpecialItem; this.ZCi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeModeFinish; this.zYe)
     }
-    static OnInit() {
+    static OnInit()
+    {
+
         return this.PauseTick(), !0
     }
-    static OnTick(e) {
-        this.PauseTick(), this.YoC()
+    static OnTick(e)
+    {
+
+        this.PauseTick();
+        this.YoC()
     }
-    static JoC(t, r) {
-        this.zoC.some(e => e[0] === t && e[1] === r) || (this.zoC.push([t, r]), this.ResumeTick())
+    static JoC(t, r)
+    {
+
+        this.zoC.some(e => e[0] === t && e[1] === r) || (this.zoC.push([t, r]); this.ResumeTick())
     }
-    static YoC() {
-        if (0 !== this.zoC.length) {
-            4 < this.zoC.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Item", 39, "RefreshSpecialItemAllowReqUse单Tick派发次数过多，可能存在性能问题", ["Count", this.zoC.length], ["List", this.zoC]);
-            var e, t, r = this.zoC;
+    static YoC()
+    {
+
+        if (0 !== this.zoC.length)
+        {
+
+            4 < this.zoC.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Item", 39, "RefreshSpecialItemAllowReqUse单Tick派发次数过多，可能存在性能问题", ["Count";
+this.zoC.length], ["List";
+this.zoC]);
+            var e, t;
+            r = this.zoC;
             this.zoC = [];
             for ([e, t] of r) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSpecialItemAllowReqUse, e, t)
         }
     }
-    static IsSpecialItem(e) {
+    static IsSpecialItem(e)
+    {
+
         return 0 !== e && !!ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e)?.SpecialItem
     }
-    static AllowReqUseSpecialItem(e) {
+    static AllowReqUseSpecialItem(e)
+    {
+
         e = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(e);
         if (!e) return !1;
         if (!e.UseInstance && ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) return !1;
         if (!e.UseInMultiMode && ModelManager_1.ModelManager.GameModeModel.IsMulti) return !1;
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(220);
         if (!t) return 0 === e.AllowTags.length;
-        for (const o of e.AllowTags) {
+        for (const o of e.AllowTags)
+        {
+
             var r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(o);
             if (!r || !t.HasTag(r)) return !1
         }
-        for (const n of e.BanTags) {
+        for (const n of e.BanTags)
+        {
+
             var l = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(n);
             if (l && t.HasTag(l)) return !1
         }
         return !0
     }
-    static ListenSpecialItemRelatedTags(e, t) {
-        if (SpecialItemController.IsSpecialItem(e)) {
+    static ListenSpecialItemRelatedTags(e, t)
+    {
+
+        if (SpecialItemController.IsSpecialItem(e))
+        {
+
             var r = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(e);
-            if (r) {
+            if (r)
+            {
+
                 var l = t?.Entity?.GetComponent(220);
                 SpecialItemController.StopListenSpecialItemRelatedTags();
-                for (const a of r.AllowTags) {
+                for (const a of r.AllowTags)
+                {
+
                     var o = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a);
                     o && (l?.AddTagAddOrRemoveListener(o, SpecialItemController.egi), ModelManager_1.ModelManager.SpecialItemModel.WatchedAllowTagIds.add(o))
                 }
-                for (const i of r.BanTags) {
+                for (const i of r.BanTags)
+                {
+
                     var n = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i);
                     n && (l?.AddTagAddOrRemoveListener(n, SpecialItemController.egi), ModelManager_1.ModelManager.SpecialItemModel.WatchedBanTagIds.add(n))
                 }
-                ModelManager_1.ModelManager.SpecialItemModel.TagWatchedItemId = e, ModelManager_1.ModelManager.SpecialItemModel.TagWatchedEntityHandle = t
+                ModelManager_1.ModelManager.SpecialItemModel.TagWatchedItemId = e;
+                ModelManager_1.ModelManager.SpecialItemModel.TagWatchedEntityHandle = t
             }
         }
     }
-    static StopListenSpecialItemRelatedTags() {
+    static StopListenSpecialItemRelatedTags()
+    {
+
         var e = ModelManager_1.ModelManager.SpecialItemModel?.TagWatchedEntityHandle?.Entity?.GetComponent(220);
         if (e)
             for (const t of ModelManager_1.ModelManager.SpecialItemModel.WatchedAllowTagIds) e.RemoveTagAddOrRemoveListener(t, SpecialItemController.egi);
         if (ModelManager_1.ModelManager.SpecialItemModel.WatchedAllowTagIds.clear(), e)
             for (const r of ModelManager_1.ModelManager.SpecialItemModel.WatchedBanTagIds) e.RemoveTagAddOrRemoveListener(r, SpecialItemController.egi);
-        ModelManager_1.ModelManager.SpecialItemModel.WatchedBanTagIds.clear(), ModelManager_1.ModelManager.SpecialItemModel.TagWatchedItemId = 0, ModelManager_1.ModelManager.SpecialItemModel.TagWatchedEntityHandle = void 0
+        ModelManager_1.ModelManager.SpecialItemModel.WatchedBanTagIds.clear();
+        ModelManager_1.ModelManager.SpecialItemModel.TagWatchedItemId = 0;
+        ModelManager_1.ModelManager.SpecialItemModel.TagWatchedEntityHandle = void 0
     }
-    static EquipSpecialItem(t, r = !0, l = !0, o = 0) {
+    static EquipSpecialItem(t; r = !0; l = !0; o = 0)
+    {
+
         var e;
-        return !(!ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen() || ((e = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(t)) ? 0 !== e.SpecialItemType ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 37, "特殊道具配置类型无法装备", ["Id", t], ["SpecialItemType", e.SpecialItemType]), 1) : ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t) <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 37, "背包中没有对应特殊道具,无法切换", ["Id", t]), 1) : (ModelManager_1.ModelManager.SpecialItemModel.GetEquipSpecialItemId() !== t ? RouletteController_1.RouletteController.SaveExploreRouletteExtraItemId(t, e => {
+        return !(!ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen() || ((e = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(t)) ? 0 !== e.SpecialItemType ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 37, "特殊道具配置类型无法装备", ["Id", t], ["SpecialItemType", e.SpecialItemType]), 1) : ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t) <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 37, "背包中没有对应特殊道具,无法切换", ["Id", t]), 1) : (ModelManager_1.ModelManager.SpecialItemModel.GetEquipSpecialItemId() !== t ? RouletteController_1.RouletteController.SaveExploreRouletteExtraItemId(t; e =>
+        {
+
             e && (r && RouletteController_1.RouletteController.EquipItemSetRequest(t, void 0, o), l) && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ItemEquiped")
         }) : r && RouletteController_1.RouletteController.EquipItemSetRequest(t, void 0, o), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 37, "特殊道具不存在,请检查是否配置t.特殊道具", ["Id", t]), 1)))
     }
-    static UnEquipSpecialItem(e) {
+    static UnEquipSpecialItem(e)
+    {
+
         ModelManager_1.ModelManager.SpecialItemModel.GetEquipSpecialItemId() === e && RouletteController_1.RouletteController.SaveExploreRouletteExtraItemId(0)
     }
-    static AutoEquipOrUnEquipSpecialItem(e) {
+    static AutoEquipOrUnEquipSpecialItem(e)
+    {
+
         var t = e === ModelManager_1.ModelManager.SpecialItemModel.GetEquipSpecialItemId();
         return t ? SpecialItemController.UnEquipSpecialItem(e) : SpecialItemController.EquipSpecialItem(e), !t
     }
-    static tgi(e, t, r) {
+    static tgi(e, t, r)
+    {
+
         var l = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity;
-        l?.Valid && (l = l.GetComponent(45)).Valid && l.BeginSkillAsync(r, {
+        l?.Valid && (l = l.GetComponent(45)).Valid && l.BeginSkillAsync(r,
+        {
+
             Reason: "Explore skill item: UseSkill"
         })
     }
 }
-exports.SpecialItemController = SpecialItemController, (_a = SpecialItemController).zoC = [], SpecialItemController.$di = e => {
+exports.SpecialItemController = SpecialItemController, (_a = SpecialItemController).zoC = [], SpecialItemController.$di = e =>
+{
+
     var t;
     void 0 === e ? SpecialItemController.StopListenSpecialItemRelatedTags() : (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, SpecialItemController.ListenSpecialItemRelatedTags(e, t))
-}, SpecialItemController.xie = (e, t) => {
+};
+SpecialItemController.xie = (e, t) =>
+{
+
     var r = ModelManager_1.ModelManager.SpecialItemModel.TagWatchedItemId;
     r && (SpecialItemController.StopListenSpecialItemRelatedTags(), SpecialItemController.ListenSpecialItemRelatedTags(r, e), _a.JoC(r, e))
-}, SpecialItemController.zYe = () => {
-    var e = ModelManager_1.ModelManager.SpecialItemModel.TagWatchedItemId,
-        t = ModelManager_1.ModelManager.SpecialItemModel.TagWatchedEntityHandle;
+};
+SpecialItemController.zYe = () =>
+{
+
+    var e = ModelManager_1.ModelManager.SpecialItemModel.TagWatchedItemId;
+    t = ModelManager_1.ModelManager.SpecialItemModel.TagWatchedEntityHandle;
     e && _a.JoC(e, t)
-}, SpecialItemController.egi = (e, t) => {
-    var r = ModelManager_1.ModelManager.SpecialItemModel.TagWatchedItemId,
-        l = ModelManager_1.ModelManager.SpecialItemModel.TagWatchedEntityHandle;
+};
+SpecialItemController.egi = (e, t) =>
+{
+
+    var r = ModelManager_1.ModelManager.SpecialItemModel.TagWatchedItemId;
+    l = ModelManager_1.ModelManager.SpecialItemModel.TagWatchedEntityHandle;
     r && _a.JoC(r, l)
-}, SpecialItemController.JCi = e => {
+};
+SpecialItemController.JCi = e =>
+{
+
     for (const t of e) SpecialItemController.IsSpecialItem(t.s5n) && SpecialItemController.EquipSpecialItem(t.s5n)
-}, SpecialItemController.YCi = (e, t) => {
+};
+SpecialItemController.YCi = (e, t) =>
+{
+
     var r;
     SpecialItemController.IsSpecialItem(e) ? SpecialItemDefine_1.specialItemIdSet.has(e) && (r = e, (r = ModelManager_1.ModelManager.SpecialItemModel.GetSpecialItemLogic(r)).CheckUseCondition()) && r.OnUse() : Log_1.Log.CheckError() && Log_1.Log.Error("Item", 37, "特殊道具不存在,请检查是否配置t.特殊道具", ["Id", e])
-}, SpecialItemController.zCi = (e, t = !0) => {
+};
+SpecialItemController.zCi = (e; t = !0) =>
+{
+
     SpecialItemController.EquipSpecialItem(e, t)
-}, SpecialItemController.ZCi = e => {
+};
+SpecialItemController.ZCi = e =>
+{
+
     SpecialItemController.UnEquipSpecialItem(e)
-}, SpecialItemController.e9e = (e, t) => {
+};
+SpecialItemController.e9e = (e, t) =>
+{
+
     var r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e);
     r.Parameters.size && SpecialItemController.IsSpecialItem(e) && (r = r.Parameters.get(ItemDefines_1.EItemFunctionType.UseExploreSkill)) && _a.tgi(e, t, r)
 };

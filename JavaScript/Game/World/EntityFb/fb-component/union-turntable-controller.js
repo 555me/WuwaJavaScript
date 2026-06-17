@@ -1,13 +1,20 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionTurntableController = exports.unionToUnionTurntableController = exports.UnionTurntableController = void 0;
-const fixed_angle_turntable_js_1 = require("../fb-component/fixed-angle-turntable.js"),
-    free_angle_turntable_js_1 = require("../fb-component/free-angle-turntable.js");
+});
+exports.unionListToUnionTurntableController = exports.unionToUnionTurntableController = exports.UnionTurntableController = void 0;
+const fixed_angle_turntable_js_1 = require("../fb-component/fixed-angle-turntable.js");
+free_angle_turntable_js_1 = require("../fb-component/free-angle-turntable.js");
 var UnionTurntableController;
 
-function unionToUnionTurntableController(e, n) {
-    switch (UnionTurntableController[e]) {
+function unionToUnionTurntableController(e, n)
+{
+
+    switch (UnionTurntableController[e])
+    {
+
         case "NONE":
             return;
         case "FixedAngleTurntable":
@@ -19,8 +26,12 @@ function unionToUnionTurntableController(e, n) {
     }
 }
 
-function unionListToUnionTurntableController(e, n, r) {
-    switch (UnionTurntableController[e]) {
+function unionListToUnionTurntableController(e, n, r)
+{
+
+    switch (UnionTurntableController[e])
+    {
+
         case "NONE":
             return;
         case "FixedAngleTurntable":
@@ -30,7 +41,13 @@ function unionListToUnionTurntableController(e, n, r) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.FixedAngleTurntable = 1] = "FixedAngleTurntable", e[e.FreeAngleTurntable = 2] = "FreeAngleTurntable"
-}(UnionTurntableController = exports.UnionTurntableController || (exports.UnionTurntableController = {})), exports.unionToUnionTurntableController = unionToUnionTurntableController, exports.unionListToUnionTurntableController = unionListToUnionTurntableController;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.FixedAngleTurntable = 1] = "FixedAngleTurntable";
+    e[e.FreeAngleTurntable = 2] = "FreeAngleTurntable"
+}(UnionTurntableController = exports.UnionTurntableController || (exports.UnionTurntableController = {}));
+exports.unionToUnionTurntableController = unionToUnionTurntableController;
+exports.unionListToUnionTurntableController = unionListToUnionTurntableController;
 //# sourceMappingURL=union-turntable-controller.js.map

@@ -1,32 +1,67 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UiInteractRouletteData = void 0;
-const Time_1 = require("../../../Core/Common/Time"),
-    MathUtils_1 = require("../../../Core/Utils/MathUtils"),
-    IQuest_1 = require("../../../UniverseEditor/Interface/IQuest"),
-    ModelManager_1 = require("../../Manager/ModelManager");
-class UiInteractRouletteData {
-    constructor() {
-        this.APu = 0, this.tEt = 0, this.OldRound = 0, this.NewRound = 0, this.IsStart = !1, this.UseSkillId = 0
+});
+exports.UiInteractRouletteData = void 0;
+const Time_1 = require("../../../Core/Common/Time");
+MathUtils_1 = require("../../../Core/Utils/MathUtils");
+IQuest_1 = require("../../../UniverseEditor/Interface/IQuest");
+ModelManager_1 = require("../../Manager/ModelManager");
+class UiInteractRouletteData
+{
+
+    constructor()
+    {
+
+        this.APu = 0;
+        this.tEt = 0;
+        this.OldRound = 0;
+        this.NewRound = 0;
+        this.IsStart = !1;
+        this.UseSkillId = 0
     }
-    get DurationTime() {
+    get DurationTime()
+    {
+
         return Math.floor(this.tEt - this.APu)
     }
-    TriggerOpen() {
-        this.Reset(), this.IsStart = !0, this.APu = Time_1.Time.ServerTimeStamp, this.OldRound = this.pam(), this.UseSkillId = this.vam()
+    TriggerOpen()
+    {
+
+        this.Reset();
+        this.IsStart = !0;
+        this.APu = Time_1.Time.ServerTimeStamp;
+        this.OldRound = this.pam();
+        this.UseSkillId = this.vam()
     }
-    TriggerClose() {
-        this.tEt = Time_1.Time.ServerTimeStamp, this.NewRound = this.pam(), this.IsStart = !1
+    TriggerClose()
+    {
+
+        this.tEt = Time_1.Time.ServerTimeStamp;
+        this.NewRound = this.pam();
+        this.IsStart = !1
     }
-    Reset() {
-        this.APu = 0, this.tEt = 0, this.OldRound = 0, this.NewRound = 0, this.UseSkillId = 0, this.IsStart = !1
+    Reset()
+    {
+
+        this.APu = 0;
+        this.tEt = 0;
+        this.OldRound = 0;
+        this.NewRound = 0;
+        this.UseSkillId = 0;
+        this.IsStart = !1
     }
-    pam() {
+    pam()
+    {
+
         var t = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo();
         return t && t.Tree && (t = t.Tree.GetTreeVarByKey(IQuest_1.EGradingSystemVarType.Wave)) ? MathUtils_1.MathUtils.LongToNumber(t.oTs) : 0
     }
-    vam() {
+    vam()
+    {
+
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(44);
         return t && t.CurrentSkill ? t.CurrentSkill.SkillId : 0
     }

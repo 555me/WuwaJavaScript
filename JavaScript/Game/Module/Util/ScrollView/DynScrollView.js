@@ -1,164 +1,307 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.DynamicScrollView = void 0;
-const puerts_1 = require("puerts"),
-    UE = require("ue"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    InTurnGridAppearAnimation_1 = require("../Grid/GridAnimation/InTurnGridAppearAnimation");
-class DynamicScrollView {
-    constructor(t, i, s, e) {
-        this.QGo = void 0, this.XGo = void 0, this.$Go = void 0, this.YGo = new Map, this.Vfa = new Map, this.r7 = void 0, this.JGo = void 0, this.cGo = void 0, this.zGo = new Map, this.LateUpdateCallBack = void 0, this.ZGo = new Map, this.eNo = !1, this.tNo = (i, s) => {
+});
+exports.DynamicScrollView = void 0;
+const puerts_1 = require("puerts");
+UE = require("ue");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+InTurnGridAppearAnimation_1 = require("../Grid/GridAnimation/InTurnGridAppearAnimation");
+class DynamicScrollView
+{
+
+    constructor(t, i, s, e)
+    {
+
+        this.QGo = void 0;
+        this.XGo = void 0;
+        this.$Go = void 0;
+        this.YGo = new Map;
+        this.Vfa = new Map;
+        this.r7 = void 0;
+        this.JGo = void 0;
+        this.cGo = void 0;
+        this.zGo = new Map;
+        this.LateUpdateCallBack = void 0;
+        this.ZGo = new Map;
+        this.eNo = !1;
+        this.tNo = (i, s) =>
+        {
+
             const e = this.r7[i];
             var t = this.zGo.get(s);
             let h = void 0;
-            return t ? (h = t, this.iNo(e, i, s)) : (h = this.QGo(e, s.GetUIItem(), i), t = new Promise(t => {
-                h.Init(s.GetUIItem()).finally(() => {
-                    h.Update(e, i), this.XGo && this.XGo.IsValid() && this.XGo.SetScrollItemState(i, 2), t()
+            return t ? (h = t; this.iNo(e, i, s)) : (h = this.QGo(e; s.GetUIItem(), i); t = new Promise(t =>
+            {
+
+                h.Init(s.GetUIItem()).finally(() =>
+                {
+
+                    h.Update(e, i);
+                    this.XGo && this.XGo.IsValid() && this.XGo.SetScrollItemState(i, 2), t()
                 })
-            }), this.zGo.set(s, h), this.ZGo.set(s, t)), this.oNo(h, i), h.SkipDestroyActor = !0, this.YGo.set(i, h), h.GetUsingItem(e)
-        }, this.rNo = (t, i) => {
-            var s = this.GetGrid(t),
-                s = (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDynamicScrollViewClearItem, s), this.YGo.delete(t), this.Vfa.get(t));
-            s && (s(), this.Vfa.delete(t))
-        }, this.nNo = () => {
+            }); this.zGo.set(s, h); this.ZGo.set(s, t));
+            this.oNo(h, i);
+            h.SkipDestroyActor = !0;
+            this.YGo.set(i, h);
+            h.GetUsingItem(e)
+        };
+        this.rNo = (t, i) =>
+        {
+
+            var s = this.GetGrid(t);
+            s = (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDynamicScrollViewClearItem, s); this.YGo.delete(t); this.Vfa.get(t));
+            s && (s(); this.Vfa.delete(t))
+        };
+        this.nNo = () =>
+        {
+
             this.sNo()
-        }, this.aNo = t => {
+        };
+        this.aNo = t =>
+        {
+
             t = this.r7[t];
             return this.$Go.GetItemSize(t)
-        }, this.$wi = t => {
-            this.LateUpdateCallBack?.(t), this.hNo()
-        }, this.QGo = e, this.$Go = s, i.SetUIParent(t.RootUIComp), this.zGo.clear(), this.JGo = i, this.XGo = t, this.XGo.OnItemUpdate.Bind(this.tNo), this.XGo.OnItemClear.Bind(this.rNo), this.XGo.ItemSizeDelegate.Bind(this.aNo), this.XGo.OnDestroyCallBack.Bind(this.nNo), this.cGo = new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this), this.cGo.RegisterAnimController()
+        };
+        this.$wi = t =>
+        {
+
+            this.LateUpdateCallBack?.(t);
+            this.hNo()
+        };
+        this.QGo = e;
+        this.$Go = s;
+        i.SetUIParent(t.RootUIComp);
+        this.zGo.clear();
+        this.JGo = i;
+        this.XGo = t;
+        this.XGo.OnItemUpdate.Bind(this.tNo);
+        this.XGo.OnItemClear.Bind(this.rNo);
+        this.XGo.ItemSizeDelegate.Bind(this.aNo);
+        this.XGo.OnDestroyCallBack.Bind(this.nNo);
+        this.cGo = new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this);
+        this.cGo.RegisterAnimController()
     }
-    async Init() {
+    async Init()
+    {
+
         await this.$Go.Init(this.JGo)
     }
-    GetDisplayGridNum() {
+    GetDisplayGridNum()
+    {
+
         return this.XGo.DisplayItemArray.Num()
     }
-    GetPreservedGridNum() {
+    GetPreservedGridNum()
+    {
+
         return this.XGo.DisplayItemArray.Num() + this.XGo.IdleItemArray.Num()
     }
-    GetDisplayGridStartIndex() {
+    GetDisplayGridStartIndex()
+    {
+
         var t = (0, puerts_1.$ref)(0);
         return this.XGo.GetItemIndex(0, t), (0, puerts_1.$unref)(t)
     }
-    GetDisplayGridEndIndex() {
-        var t, i = this.XGo.DisplayItemArray.Num() - 1;
-        return i < 0 ? 0 : (t = (0, puerts_1.$ref)(0), this.XGo.GetItemIndex(i, t), (0, puerts_1.$unref)(t))
+    GetDisplayGridEndIndex()
+    {
+
+        var t;
+        i = this.XGo.DisplayItemArray.Num() - 1;
+        return i < 0 ? 0 : (t = (0, puerts_1.$ref)(0); this.XGo.GetItemIndex(i, t), (0, puerts_1.$unref)(t))
     }
-    GetGrid(t) {
+    GetGrid(t)
+    {
+
         return this.XGo.GetItem(t)?.GetUIItem()
     }
-    LateScrollTo(i) {
-        this.BindLateUpdate(t => {
-            this.ScrollToItemIndex(i), this.UnBindLateUpdate()
+    LateScrollTo(i)
+    {
+
+        this.BindLateUpdate(t =>
+        {
+
+            this.ScrollToItemIndex(i);
+            this.UnBindLateUpdate()
         })
     }
-    GetGridByDisplayIndex(t) {
-        var i = (0, puerts_1.$ref)(0),
-            t = (this.XGo.GetItemDisplayIndex(t, i), (0, puerts_1.$unref)(i));
+    GetGridByDisplayIndex(t)
+    {
+
+        var i = (0, puerts_1.$ref)(0);
+        t = (this.XGo.GetItemDisplayIndex(t, i), (0, puerts_1.$unref)(i));
         return this.XGo.DisplayItemArray.Get(t)?.GetUIItem()
     }
-    GetGridAnimationInterval() {
+    GetGridAnimationInterval()
+    {
+
         return this.XGo.GetGridAnimationInterval()
     }
-    GetGridAnimationStartTime() {
+    GetGridAnimationStartTime()
+    {
+
         return this.XGo.GetGridAnimationStartTime()
     }
-    NotifyAnimationStart() {
+    NotifyAnimationStart()
+    {
+
         this.XGo.SetInAnimation(!0)
     }
-    NotifyAnimationEnd() {
+    NotifyAnimationEnd()
+    {
+
         this.XGo.SetInAnimation(!1)
     }
-    RefreshByData(t, i = !1, s = !1) {
-        this.r7 = t, this.YGo.clear(), this.Vfa.clear();
+    RefreshByData(t; i = !1; s = !1)
+    {
+
+        this.r7 = t;
+        this.YGo.clear();
+        this.Vfa.clear();
         var e = this.JGo.GetOwner();
-        this.JGo.SetUIActive(!0), this.XGo.RefreshByData(e, t.length, i), this.JGo.SetUIActive(!1), this.XGo.SetInAnimation(!0), s || this.lNo()
+        this.JGo.SetUIActive(!0);
+        this.XGo.RefreshByData(e, t.length, i);
+        this.JGo.SetUIActive(!1);
+        this.XGo.SetInAnimation(!0), s || this.lNo()
     }
-    sNo() {
-        this.eNo && (this.XGo.OnLateUpdate.Unbind(), this.eNo = !1)
+    sNo()
+    {
+
+        this.eNo && (this.XGo.OnLateUpdate.Unbind(); this.eNo = !1)
     }
-    _No() {
-        this.eNo || (this.XGo.OnLateUpdate.Bind(this.$wi), this.eNo = !0)
+    _No()
+    {
+
+        this.eNo || (this.XGo.OnLateUpdate.Bind(this.$wi); this.eNo = !0)
     }
-    async iNo(t, i, s) {
+    async iNo(t, i, s)
+    {
+
         var e = this.ZGo.get(s);
-        e && (await e, this.zGo.get(s)?.Update(t, i), this.XGo) && this.XGo.IsValid() && this.XGo.SetScrollItemState(i, 2)
+        e && (await e; this.zGo.get(s)?.Update(t, i); this.XGo) && this.XGo.IsValid() && this.XGo.SetScrollItemState(i, 2)
     }
-    oNo(t, i) {
+    oNo(t, i)
+    {
+
         t.SetUiActive(!0)
     }
-    GetItemSizeFromData(t) {
+    GetItemSizeFromData(t)
+    {
+
         return this.$Go.GetItemSize(t)
     }
-    GetScrollItemFromIndex(t) {
+    GetScrollItemFromIndex(t)
+    {
+
         t = this.YGo.get(t);
         if (t) return t
     }
-    GetScrollItemCount() {
+    GetScrollItemCount()
+    {
+
         return this.YGo.size
     }
-    GetScrollItemItems() {
+    GetScrollItemItems()
+    {
+
         return Array.from(this.YGo.values())
     }
-    lNo() {
+    lNo()
+    {
+
         this.cGo && this.cGo.PlayGridAnim(this.XGo.DisplayItemArray.Num(), !0)
     }
-    hNo() {
+    hNo()
+    {
+
         this.LateUpdateCallBack || this.sNo()
     }
-    BindLateUpdate(t) {
-        this.LateUpdateCallBack = t, this._No()
+    BindLateUpdate(t)
+    {
+
+        this.LateUpdateCallBack = t;
+        this._No()
     }
-    UnBindLateUpdate() {
+    UnBindLateUpdate()
+    {
+
         this.LateUpdateCallBack = void 0
     }
-    AddListenerOnItemClear(t, i) {
+    AddListenerOnItemClear(t, i)
+    {
+
         this.YGo.has(t) && this.Vfa.set(t, i)
     }
-    ClearChildren() {
+    ClearChildren()
+    {
+
         for (const t of this.YGo.values()) t.ClearItem();
-        this.YGo.clear(), this.Vfa.clear(), this.cGo?.Clear()
+        this.YGo.clear();
+        this.Vfa.clear();
+        this.cGo?.Clear()
     }
-    async ScrollToItemIndex(t, i = !0, s = !1) {
+    async ScrollToItemIndex(t; i = !0; s = !1)
+    {
+
         await this.uNo(t, i, s)
     }
-    ScrollToItemIndexForNavigation(t, i = 0, s) {
+    ScrollToItemIndexForNavigation(t; i = 0, s)
+    {
+
         this.XGo.ScrollToItemIndexForNavigation(t)
     }
-    ScrollToItemIndexByOffset(i) {
+    ScrollToItemIndexByOffset(i)
+    {
+
         let s = this.XGo.PaddingVertical;
-        for (let t = 0; t < i; t++) {
-            var e = this.r7[t],
-                e = this.$Go.GetItemSize(e);
+        for (let t = 0; t < i; t++)
+        {
+
+            var e = this.r7[t];
+            e = this.$Go.GetItemSize(e);
             s += e.Y + this.XGo.SpacingVertical
         }
         var t = (this.XGo.ContentUIItem?.GetHeight() ?? 0) - (this.XGo.ContentParentUIItem?.GetHeight() ?? 0);
         0 < t && this.XGo.SetScrollProgress(Math.min(s / t, 1))
     }
-    async WaitForInit() {
+    async WaitForInit()
+    {
+
         await Promise.all(this.ZGo.values())
     }
-    ScrollToBottom(t) {
+    ScrollToBottom(t)
+    {
+
         this.XGo.ScrollToBottom((0, puerts_1.$ref)(new UE.Vector2D(this.XGo.ContentUIItem.RelativeLocation)), t)
     }
-    async uNo(t, i = !0, s = !1) {
-        if (await Promise.all(this.ZGo.values()), s) {
+    async uNo(t; i = !0; s = !1)
+    {
+
+        if (await Promise.all(this.ZGo.values()), s)
+        {
+
             var e = ((this.XGo?.GetContent())?.GetComponentByClass(UE.UIItem.StaticClass())).GetAttachUIChildren();
-            for (let t = 0; t < e.Num(); t++) {
+            for (let t = 0; t < e.Num(); t++)
+            {
+
                 var h = e.Get(t);
                 h.IsValid() && h.SetAlpha(1)
             }
         }
         this.XGo.ScrollToItemIndex(t), i && this.ResetGridController()
     }
-    ResetGridController() {
+    ResetGridController()
+    {
+
         this.cGo && this.cGo.PlayGridAnim(this.GetDisplayGridNum(), !0)
     }
-    GetUiAnimController() {
+    GetUiAnimController()
+    {
+
         return (this.XGo?.GetContent())?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
     }
 }

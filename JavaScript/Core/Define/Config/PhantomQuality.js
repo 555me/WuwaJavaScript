@@ -1,84 +1,135 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PhantomQuality = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class PhantomQuality {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.PhantomQuality = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class PhantomQuality
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Quality() {
+    get Quality()
+    {
+
         return this.quality()
     }
-    get LevelLimit() {
+    get LevelLimit()
+    {
+
         return this.levellimit()
     }
-    get SlotUnlockLevel() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.slotunlocklevelLength(), this.slotunlocklevel, this)
+    get SlotUnlockLevel()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.slotunlocklevelLength(); this.slotunlocklevel, this)
     }
-    get IdentifyCost() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.identifycostLength(), this.identifycostKey, this.identifycostValue, this)
+    get IdentifyCost()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.identifycostLength(); this.identifycostKey; this.identifycostValue, this)
     }
-    identifycostKey(t) {
+    identifycostKey(t)
+    {
+
         return this.identifycost(t)?.key()
     }
-    identifycostValue(t) {
+    identifycostValue(t)
+    {
+
         return this.identifycost(t)?.value()
     }
-    get IdentifyCoin() {
+    get IdentifyCoin()
+    {
+
         return this.identifycoin()
     }
-    get QualitySprite() {
+    get QualitySprite()
+    {
+
         return this.qualitysprite()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsPhantomQuality(t, i) {
+    static getRootAsPhantomQuality(t, i)
+    {
+
         return (i || new PhantomQuality).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    quality() {
+    quality()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    levellimit() {
+    levellimit()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetSlotunlocklevelAt(t) {
+    GetSlotunlocklevelAt(t)
+    {
+
         return this.slotunlocklevel(t)
     }
-    slotunlocklevel(t) {
+    slotunlocklevel(t)
+    {
+
         var i = this.J7.__offset(this.z7, 8);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    slotunlocklevelLength() {
+    slotunlocklevelLength()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    slotunlocklevelArray() {
+    slotunlocklevelArray()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetIdentifycostAt(t, i) {
+    GetIdentifycostAt(t, i)
+    {
+
         return this.identifycost(t)
     }
-    identifycost(t, i) {
+    identifycost(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    identifycostLength() {
+    identifycostLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    identifycoin() {
+    identifycoin()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    qualitysprite(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    qualitysprite(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }

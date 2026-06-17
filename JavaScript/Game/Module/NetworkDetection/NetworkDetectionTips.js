@@ -1,47 +1,76 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.NetworkDetectionTips = void 0;
-const UE = require("ue"),
-    TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
-    TimeUtil_1 = require("../../Common/TimeUtil"),
-    UiPanelBase_1 = require("../../Ui/Base/UiPanelBase"),
-    UiSequencePlayer_1 = require("../../Ui/Base/UiSequencePlayer"),
-    LguiUtil_1 = require("../Util/LguiUtil");
-class NetworkDetectionTips extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.Uic = void 0, this.$pt = void 0
+});
+exports.NetworkDetectionTips = void 0;
+const UE = require("ue");
+TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
+TimeUtil_1 = require("../../Common/TimeUtil");
+UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
+UiSequencePlayer_1 = require("../../Ui/Base/UiSequencePlayer");
+LguiUtil_1 = require("../Util/LguiUtil");
+class NetworkDetectionTips extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Uic = void 0;
+        this.$pt = void 0
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIText],
-            [1, UE.UITexture]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture]]
     }
-    OnStart() {
+    OnStart()
+    {
+
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem)
     }
-    OnAfterShow() {
+    OnAfterShow()
+    {
+
         this.$pt?.PlaySequence("Loop")
     }
-    SetTextureIconActive(e) {
+    SetTextureIconActive(e)
+    {
+
         this.GetTexture(1)?.SetUIActive(e)
     }
-    SetTipsText(e) {
+    SetTipsText(e)
+    {
+
         this.GetText(0)?.SetText(e)
     }
-    SetTipsLocalText(e) {
+    SetTipsLocalText(e)
+    {
+
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e)
     }
-    OnAfterHide() {
+    OnAfterHide()
+    {
+
         this.Dic()
     }
-    ShowTip(e) {
-        this.SetTipsLocalText(e), this.Show(), this.Dic(), this.Uic = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+    ShowTip(e)
+    {
+
+        this.SetTipsLocalText(e);
+        this.Show();
+        this.Dic();
+        this.Uic = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        {
+
             this.Hide()
         }, +TimeUtil_1.TimeUtil.InverseMillisecond)
     }
-    Dic() {
+    Dic()
+    {
+
         this.Uic && TimerSystem_1.GameplayTimerSystem.Has(this.Uic) && TimerSystem_1.GameplayTimerSystem.Remove(this.Uic)
     }
 }

@@ -1,127 +1,204 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PhantomCollectActivity = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntString_1 = require("./SubType/DicIntString");
-class PhantomCollectActivity {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.PhantomCollectActivity = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntString_1 = require("./SubType/DicIntString");
+class PhantomCollectActivity
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Phantoms() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.phantomsLength(), this.phantoms, this)
+    get Phantoms()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.phantomsLength(); this.phantoms, this)
     }
-    get PhantomReward() {
+    get PhantomReward()
+    {
+
         return this.phantomreward()
     }
-    get PhantomDesc() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.phantomdescLength(), this.phantomdescKey, this.phantomdescValue, this)
+    get PhantomDesc()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.phantomdescLength(); this.phantomdescKey; this.phantomdescValue, this)
     }
-    phantomdescKey(t) {
+    phantomdescKey(t)
+    {
+
         return this.phantomdesc(t)?.key()
     }
-    phantomdescValue(t) {
+    phantomdescValue(t)
+    {
+
         return this.phantomdesc(t)?.value()
     }
-    get PhantomActivityImage() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.phantomactivityimageLength(), this.phantomactivityimageKey, this.phantomactivityimageValue, this)
+    get PhantomActivityImage()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.phantomactivityimageLength(); this.phantomactivityimageKey; this.phantomactivityimageValue, this)
     }
-    phantomactivityimageKey(t) {
+    phantomactivityimageKey(t)
+    {
+
         return this.phantomactivityimage(t)?.key()
     }
-    phantomactivityimageValue(t) {
+    phantomactivityimageValue(t)
+    {
+
         return this.phantomactivityimage(t)?.value()
     }
-    get DataDockLevel() {
+    get DataDockLevel()
+    {
+
         return this.datadocklevel()
     }
-    get DataDockReward() {
+    get DataDockReward()
+    {
+
         return this.datadockreward()
     }
-    get PhantomSideQuest() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.phantomsidequestLength(), this.phantomsidequest, this)
+    get PhantomSideQuest()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.phantomsidequestLength(); this.phantomsidequest, this)
     }
-    get PhantomSideQuestReward() {
+    get PhantomSideQuestReward()
+    {
+
         return this.phantomsidequestreward()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsPhantomCollectActivity(t, i) {
+    static getRootAsPhantomCollectActivity(t, i)
+    {
+
         return (i || new PhantomCollectActivity).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetPhantomsAt(t) {
+    GetPhantomsAt(t)
+    {
+
         return this.phantoms(t)
     }
-    phantoms(t) {
+    phantoms(t)
+    {
+
         var i = this.J7.__offset(this.z7, 6);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    phantomsLength() {
+    phantomsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    phantomsArray() {
+    phantomsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    phantomreward() {
+    phantomreward()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetPhantomdescAt(t, i) {
+    GetPhantomdescAt(t, i)
+    {
+
         return this.phantomdesc(t)
     }
-    phantomdesc(t, i) {
+    phantomdesc(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    phantomdescLength() {
+    phantomdescLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetPhantomactivityimageAt(t, i) {
+    GetPhantomactivityimageAt(t, i)
+    {
+
         return this.phantomactivityimage(t)
     }
-    phantomactivityimage(t, i) {
+    phantomactivityimage(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 12);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    phantomactivityimageLength() {
+    phantomactivityimageLength()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    datadocklevel() {
+    datadocklevel()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    datadockreward() {
+    datadockreward()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetPhantomsidequestAt(t) {
+    GetPhantomsidequestAt(t)
+    {
+
         return this.phantomsidequest(t)
     }
-    phantomsidequest(t) {
+    phantomsidequest(t)
+    {
+
         var i = this.J7.__offset(this.z7, 18);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    phantomsidequestLength() {
+    phantomsidequestLength()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    phantomsidequestArray() {
+    phantomsidequestArray()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    phantomsidequestreward() {
+    phantomsidequestreward()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

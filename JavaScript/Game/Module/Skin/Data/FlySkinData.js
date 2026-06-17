@@ -1,78 +1,131 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FlySkinData = void 0;
-const QualityInfoById_1 = require("../../../../Core/Define/ConfigQuery/QualityInfoById"),
-    LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager");
-class FlySkinData {
-    constructor(e) {
-        this.ItemId = void 0, this.v31 = void 0, this.Rjt = !0, this.ItemId = e, this.v31 = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfig(this.ItemId)
+});
+exports.FlySkinData = void 0;
+const QualityInfoById_1 = require("../../../../Core/Define/ConfigQuery/QualityInfoById");
+LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../Manager/ModelManager");
+class FlySkinData
+{
+
+    constructor(e)
+    {
+
+        this.ItemId = void 0;
+        this.v31 = void 0;
+        this.Rjt = !0;
+        this.ItemId = e;
+        this.v31 = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfig(this.ItemId)
     }
-    GetItemConfig() {
+    GetItemConfig()
+    {
+
         return ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ItemId)
     }
-    GetItemId() {
+    GetItemId()
+    {
+
         return this.ItemId
     }
-    GetName() {
+    GetName()
+    {
+
         return this.GetItemConfig().Name
     }
-    GetDesc() {
+    GetDesc()
+    {
+
         return this.GetItemConfig().BgDescription
     }
-    GetQuality() {
+    GetQuality()
+    {
+
         return this.GetItemConfig().QualityId
     }
-    IsLocked() {
+    IsLocked()
+    {
+
         return this.Rjt
     }
-    UnlockSkin() {
+    UnlockSkin()
+    {
+
         this.Rjt = !1
     }
-    GetItemCount() {
+    GetItemCount()
+    {
+
         return this.IsLocked() ? 0 : 1
     }
-    GetFlySkinConfig() {
+    GetFlySkinConfig()
+    {
+
         return this.v31
     }
-    GetUiMeshId() {
+    GetUiMeshId()
+    {
+
         return this.v31.ModelId
     }
-    GetTitleName() {
+    GetTitleName()
+    {
+
         return this.GetFlySkinConfig().Name
     }
-    GetSubTitle() {
+    GetSubTitle()
+    {
+
         return this.GetFlySkinConfig().TypeDescription
     }
-    GetSkinGrade() {
+    GetSkinGrade()
+    {
+
         return this.GetFlySkinConfig().SkinGrade
     }
-    GetPreviewTextureInPayShop() {
+    GetPreviewTextureInPayShop()
+    {
+
         return this.GetFlySkinConfig().PreviewTextureInPayShop
     }
-    GetPreviewTextureInBuyView() {
+    GetPreviewTextureInBuyView()
+    {
+
         return this.GetFlySkinConfig().PreviewTextureInBuyView
     }
-    GetPreviewTextureInPop() {
+    GetPreviewTextureInPop()
+    {
+
         return this.GetFlySkinConfig().PreviewTextureInPop
     }
-    GetBuyPreviewQualityBgPath() {
+    GetBuyPreviewQualityBgPath()
+    {
+
         var e = this.GetQuality();
         return QualityInfoById_1.configQualityInfoById.GetConfig(e).RoleSkinQualityBg
     }
-    GetObtainFrameColor1() {
+    GetObtainFrameColor1()
+    {
+
         return this.GetFlySkinConfig().SkinObtainColor1
     }
-    GetObtainFrameColor2() {
+    GetObtainFrameColor2()
+    {
+
         return this.GetFlySkinConfig().SkinObtainColor2
     }
-    GetTextureInSkinObtainView() {
+    GetTextureInSkinObtainView()
+    {
+
         return this.GetFlySkinConfig().SkinObtainImage
     }
-    GetHasNewFlag() {
-        return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot, this.GetItemId())
+    GetHasNewFlag()
+    {
+
+        return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot; this.GetItemId())
     }
 }
 exports.FlySkinData = FlySkinData;

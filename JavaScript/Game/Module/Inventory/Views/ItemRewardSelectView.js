@@ -1,304 +1,501 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RoleDescribeComponent = exports.ItemRewardSelectView = void 0;
-const UE = require("ue"),
-    CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
-    Log_1 = require("../../../../Core/Common/Log"),
-    GiftType_1 = require("../../../../Core/Define/Config/SubType/GiftType"),
-    MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
-    StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
-    UiSequencePlayer_1 = require("../../../Ui/Base/UiSequencePlayer"),
-    UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
-    PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem"),
-    UiManager_1 = require("../../../Ui/UiManager"),
-    ButtonItem_1 = require("../../Common/Button/ButtonItem"),
-    LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
-    ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine"),
-    ItemDefine_1 = require("../../Item/ItemDefine"),
-    GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
-    GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
-    SimpleGenericLayout_1 = require("../../Util/Layout/SimpleGenericLayout"),
-    LguiUtil_1 = require("../../Util/LguiUtil");
-class ItemRewardSelectView extends UiViewBase_1.UiViewBase {
-    constructor() {
-        super(...arguments), this.fGt = void 0, this.Pxp = void 0, this.Axp = 0, this.Uxp = new Map, this.Dxp = new Map, this.fs0 = void 0, this.SLo = void 0, this.jdu = () => {
-            UiManager_1.UiManager.CloseView("ItemRewardSelectView", () => {
+});
+exports.RoleDescribeComponent = exports.ItemRewardSelectView = void 0;
+const UE = require("ue");
+CustomPromise_1 = require("../../../../Core/Common/CustomPromise");
+Log_1 = require("../../../../Core/Common/Log");
+GiftType_1 = require("../../../../Core/Define/Config/SubType/GiftType");
+MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
+StringUtils_1 = require("../../../../Core/Utils/StringUtils");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../Manager/ModelManager");
+UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
+UiSequencePlayer_1 = require("../../../Ui/Base/UiSequencePlayer");
+UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
+PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem");
+UiManager_1 = require("../../../Ui/UiManager");
+ButtonItem_1 = require("../../Common/Button/ButtonItem");
+LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
+ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
+ItemDefine_1 = require("../../Item/ItemDefine");
+GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
+GenericLayout_1 = require("../../Util/Layout/GenericLayout");
+SimpleGenericLayout_1 = require("../../Util/Layout/SimpleGenericLayout");
+LguiUtil_1 = require("../../Util/LguiUtil");
+class ItemRewardSelectView extends UiViewBase_1.UiViewBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.fGt = void 0;
+        this.Pxp = void 0;
+        this.Axp = 0;
+        this.Uxp = new Map;
+        this.Dxp = new Map;
+        this.fs0 = void 0;
+        this.SLo = void 0;
+        this.jdu = () =>
+        {
+
+            UiManager_1.UiManager.CloseView("ItemRewardSelectView", () =>
+            {
+
                 var e = this.fGt.AccumulateSourceId;
                 0 < e && UiManager_1.UiManager.OpenView("GachaAccumulateBonusView", e)
             })
-        }, this.xxp = (e, t) => {
-            var i, s = ModelManager_1.ModelManager.RoleModel.GetResonantItemRoleId(t);
-            void 0 === s || 0 === s.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 27, "找不到角色配置", ["itemId", t]) : this.Bxp(t) ? ModelManager_1.ModelManager.RoleModel.GetRoleLeftResonantCountWithInventoryItem(s[0]) <= 0 ? (s = new ItemDefine_1.ItemConvertTipsParam, i = ModelManager_1.ModelManager.RoleModel.GetResonantItemConvertItemResult(t)[0], s.BeforeItemData = [{
+        };
+        this.xxp = (e, t) =>
+        {
+
+            var i;
+            s = ModelManager_1.ModelManager.RoleModel.GetResonantItemRoleId(t);
+            void 0 === s || 0 === s.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 27, "找不到角色配置", ["itemId", t]) : this.Bxp(t) ? ModelManager_1.ModelManager.RoleModel.GetRoleLeftResonantCountWithInventoryItem(s[0]) <= 0 ? (s = new ItemDefine_1.ItemConvertTipsParam; i = ModelManager_1.ModelManager.RoleModel.GetResonantItemConvertItemResult(t)[0]; s.BeforeItemData = [
+            {
+
                 IncId: 0,
                 ItemId: t
-            }, 1], s.AfterItemData = i, s.OnConfirmCallBack = () => {
+}, 1]; s.AfterItemData = i; s.OnConfirmCallBack = () =>
+            {
+
                 this.kxp(e, t)
-            }, i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i[0].ItemId), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name), s.ShowText = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("WavebandChooseTest_1"), i), UiManager_1.UiManager.OpenView("ItemConvertTipsView", s)) : ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(494)).FunctionMap.set(2, () => {
+            }; i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i[0].ItemId); i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name); s.ShowText = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("WavebandChooseTest_1"), i), UiManager_1.UiManager.OpenView("ItemConvertTipsView", s)) : ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(494)).FunctionMap.set(2, () =>
+            {
+
                 this.kxp(e, t)
-            }), (s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t)) && (s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(s.Name), i.SetTextArgs(s)), UiManager_1.UiManager.OpenView("ConfirmBoxView", i)) : this.kxp(e, t)
-        }, this.kxp = (e, t) => {
-            this.fGt.OnSelectItemCallBack && this.fGt.OnSelectItemCallBack(e, t), this.CloseMe()
-        }, this.Wvt = (e, t) => {
-            this.qxp(e), this.Axp = e
+            }), (s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t)) && (s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(s.Name); i.SetTextArgs(s)), UiManager_1.UiManager.OpenView("ConfirmBoxView", i)) : this.kxp(e, t)
+        };
+        this.kxp = (e, t) =>
+        {
+
+            this.fGt.OnSelectItemCallBack && this.fGt.OnSelectItemCallBack(e, t);
+            this.CloseMe()
+        };
+        this.Wvt = (e, t) =>
+        {
+
+            this.qxp(e);
+            this.Axp = e
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UIItem]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
-    async OnBeforeStartAsync() {
-        this.fs0 = await ControllerHolder_1.ControllerHolder.GachaAccumulateController.GetResonantChainOptionLimitInfoAsync(), this.fGt = this.OpenParam;
-        var e = ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetSelectRolePerformanceConfig(this.fGt.GiftPackageId).PrefabPath,
-            t = new ItemRewardSelectContent,
-            e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
-        await t.CreateThenShowByPathAsync(e, this.GetItem(1)), this.Pxp = t, this.Pxp.SetOnClickBackButtonCallBack(this.jdu), this.Pxp.SetOnSelectItemCallBack(this.Wvt), this.Pxp.SetOnConfirmButtonCallBack(this.xxp), this.Pxp.SetLimitInfo(this.fs0 ?? void 0), await this.PWp()
+    async OnBeforeStartAsync()
+    {
+
+        this.fs0 = await ControllerHolder_1.ControllerHolder.GachaAccumulateController.GetResonantChainOptionLimitInfoAsync();
+        this.fGt = this.OpenParam;
+        var e = ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetSelectRolePerformanceConfig(this.fGt.GiftPackageId).PrefabPath;
+        t = new ItemRewardSelectContent;
+        e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
+        await t.CreateThenShowByPathAsync(e; this.GetItem(1));
+        this.Pxp = t;
+        this.Pxp.SetOnClickBackButtonCallBack(this.jdu);
+        this.Pxp.SetOnSelectItemCallBack(this.Wvt);
+        this.Pxp.SetOnConfirmButtonCallBack(this.xxp);
+        this.Pxp.SetLimitInfo(this.fs0 ?? void 0), await this.PWp()
     }
-    async PWp() {
+    async PWp()
+    {
+
         var e = ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(this.fGt.GiftPackageId);
-        if (e?.Type !== GiftType_1.GiftType.ResonantChainOptional) Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 27, "找不到礼包配置", ["GiftPackageId", this.fGt.GiftPackageId]);
-        else {
+        if (e?.Type !== GiftType_1.GiftType.ResonantChainOptional) Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 27, "找不到礼包配置", ["GiftPackageId";
+this.fGt.GiftPackageId]);
+        else
+        {
+
             var t = new Array;
-            for (const a of e.Content) {
-                var i = a[0],
-                    s = ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetSelectRoleItemPerformance(i).BgPrefabPath;
+            for (const a of e.Content)
+            {
+
+                var i = a[0];
+                s = ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetSelectRoleItemPerformance(i).BgPrefabPath;
                 t.push(this.AWp(i, s))
             }
             await Promise.all(t)
         }
     }
-    async AWp(e, t) {
-        t = (await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, this.GetItem(0))).GetComponentByClass(UE.UIItem.StaticClass()), t.SetUIActive(!1), this.Uxp.set(e, t), t = new UiSequencePlayer_1.UiSequencePlayer(t);
+    async AWp(e, t)
+    {
+
+        t = (await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t; this.GetItem(0))).GetComponentByClass(UE.UIItem.StaticClass());
+        t.SetUIActive(!1);
+        this.Uxp.set(e, t);
+        t = new UiSequencePlayer_1.UiSequencePlayer(t);
         this.Dxp.set(e, t)
     }
-    Bxp(e) {
+    Bxp(e)
+    {
+
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e);
         return !!e && !!e.ShowTypes.includes(30)
     }
-    OnBeforeShow() {
+    OnBeforeShow()
+    {
+
         this.Pxp.Refresh(this.fGt.GiftPackageId)
     }
-    async qxp(e) {
-        var t = this.GetItem(0),
-            i = this.Uxp.get(e),
-            i = (i ? this.SLo = i : (i = ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetSelectRoleItemPerformance(e).BgPrefabPath, i = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(i, t), this.SLo = i.GetComponentByClass(UE.UIItem.StaticClass()), this.Uxp.set(e, this.SLo), t = new UiSequencePlayer_1.UiSequencePlayer(this.SLo), this.Dxp.set(e, t)), this.SLo.SetUIActive(!0), this.SLo.SetHierarchyIndex(1), this.Axp && (i = this.Dxp.get(this.Axp)) && (t = new CustomPromise_1.CustomPromise, await i.PlaySequenceAsync("SwitchOut", t, !0)), this.Dxp.get(e));
+    async qxp(e)
+    {
+
+        var t = this.GetItem(0);
+        i = this.Uxp.get(e);
+        i = (i ? this.SLo = i : (i = ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetSelectRoleItemPerformance(e).BgPrefabPath; i = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(i, t); this.SLo = i.GetComponentByClass(UE.UIItem.StaticClass()); this.Uxp.set(e; this.SLo); t = new UiSequencePlayer_1.UiSequencePlayer(this.SLo); this.Dxp.set(e, t)); this.SLo.SetUIActive(!0); this.SLo.SetHierarchyIndex(1); this.Axp && (i = this.Dxp.get(this.Axp)) && (t = new CustomPromise_1.CustomPromise, await i.PlaySequenceAsync("SwitchOut", t, !0)); this.Dxp.get(e));
         i && i.PlaySequencePurely("SwitchIn", !0)
     }
-    async OnPlayingStartSequenceAsync() {
+    async OnPlayingStartSequenceAsync()
+    {
+
         var e = this.Dxp.get(this.Axp);
         e && (e?.StopPrevSequence(!1, !0), e.PlaySequencePurely("Start")), await this.Pxp.PlayStartSequenceAsync()
     }
-    async OnPlayingCloseSequenceAsync() {
+    async OnPlayingCloseSequenceAsync()
+    {
+
         var e = this.Dxp.get(this.Axp);
         e && e.PlaySequencePurely("Close"), await this.Pxp.PlayCloseSequenceAsync()
     }
 }
 exports.ItemRewardSelectView = ItemRewardSelectView;
-class ItemRewardSelectContent extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.rcr = void 0, this.j2e = void 0, this.lxp = () => {}, this.Gxp = () => {}, this.Oxp = () => {}, this.lqe = void 0, this.p4e = void 0, this.eGe = void 0, this.b9i = 0, this.G7f = 0, this.Fxp = new Array, this.fs0 = void 0, this.sOt = () => {
-            this.Oxp(this.b9i, this.Fxp[this.b9i])
-        }, this.d2t = () => new ItemSelectRewardItem, this.kqe = e => {
-            this.b9i = e, this.Refresh(this.G7f)
+class ItemRewardSelectContent extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.rcr = void 0;
+        this.j2e = void 0;
+        this.lxp = () =>
+        {};
+        this.Gxp = () =>
+        {};
+        this.Oxp = () =>
+        {};
+        this.lqe = void 0;
+        this.p4e = void 0;
+        this.eGe = void 0;
+        this.b9i = 0;
+        this.G7f = 0;
+        this.Fxp = new Array;
+        this.fs0 = void 0;
+        this.sOt = () =>
+        {
+
+            this.Oxp(this.b9i; this.Fxp[this.b9i])
+        };
+        this.d2t = () => new ItemSelectRewardItem;
+        this.kqe = e =>
+        {
+
+            this.b9i = e;
+            this.Refresh(this.G7f)
         }
     }
-    SetOnClickBackButtonCallBack(e) {
+    SetOnClickBackButtonCallBack(e)
+    {
+
         this.lxp = e
     }
-    SetOnSelectItemCallBack(e) {
+    SetOnSelectItemCallBack(e)
+    {
+
         this.Gxp = e
     }
-    SetOnConfirmButtonCallBack(e) {
+    SetOnConfirmButtonCallBack(e)
+    {
+
         this.Oxp = e
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UIHorizontalLayout],
-            [2, UE.UIItem],
-            [3, UE.UIItem],
-            [4, UE.UIText],
-            [5, UE.UIItem],
-            [6, UE.UIItem],
-            [7, UE.SpineSkeletonAnimationComponent],
-            [8, UE.UIItem]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.SpineSkeletonAnimationComponent], [8, UE.UIItem]]
     }
-    async OnBeforeStartAsync() {
+    async OnBeforeStartAsync()
+    {
+
         this.j2e = new RoleDescribeComponent, await this.j2e.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())
     }
-    OnStart() {
-        this.rcr = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.p4e = new ButtonItem_1.ButtonItem(this.GetItem(6)), this.eGe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.d2t), this.lqe.SetCloseCallBack(() => {
+    OnStart()
+    {
+
+        this.rcr = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
+        this.p4e = new ButtonItem_1.ButtonItem(this.GetItem(6));
+        this.eGe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.d2t);
+        this.lqe.SetCloseCallBack(() =>
+        {
+
             this.lxp()
-        }), this.lqe.SetHelpCallBack(() => {
+        });
+        this.lqe.SetHelpCallBack(() =>
+        {
+
             var e = ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetSelectRolePerformanceConfig(this.G7f);
             e && ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e.HelpId)
-        }), this.p4e.SetFunction(this.sOt)
+        });
+        this.p4e.SetFunction(this.sOt)
     }
-    Nxp(e) {
+    Nxp(e)
+    {
+
         var e = ModelManager_1.ModelManager.RoleModel.GetResonantItemRoleId(e);
         return void 0 !== e && (e = e[0], void 0 !== ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e))
     }
-    Cs0(e) {
+    Cs0(e)
+    {
+
         var t = this.fs0;
         if (void 0 !== t)
             for (const i of t.ItemInfos)
                 if (i.ItemId === e) return i.Count < t.LimitNum;
         return !0
     }
-    Vxp() {
-        var t = this.Fxp[this.b9i],
-            i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t);
+    Vxp()
+    {
+
+        var t = this.Fxp[this.b9i];
+        i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t);
         if (i && i.ShowTypes.includes(30))
-            if (this.Nxp(t) && this.Cs0(t)) {
+            if (this.Nxp(t) && this.Cs0(t))
+            {
+
                 i = ModelManager_1.ModelManager.RoleModel.GetResonantItemRoleId(t);
-                if (void 0 !== i && 0 !== i.length) {
+                if (void 0 !== i && 0 !== i.length)
+                {
+
                     let e = ModelManager_1.ModelManager.RoleModel.GetRoleLeftResonantCountWithInventoryItem(i[0]) <= 0 ? "CurrentResonantCountMax" : "CurrentResonantCount";
                     this.GetItem(3).SetUIActive(!0);
                     t = (ConfigManager_1.ConfigManager.RoleResonanceConfig?.GetResonanceMaxLevel() ?? 0) - ModelManager_1.ModelManager.RoleModel.GetRoleLeftResonantCountWithInventoryItem(i[0]);
                     LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e, t)
                 }
-            } else this.GetItem(3).SetUIActive(!1)
+            }
+        else this.GetItem(3).SetUIActive(!1)
     }
-    Hxp() {
+    Hxp()
+    {
+
         var e = this.Fxp[this.b9i];
-        this.Nxp(e) && this.Cs0(e) ? (this.GetItem(5).SetUIActive(!1), this.p4e?.SetActive(!0)) : (this.GetItem(5).SetUIActive(!0), this.p4e?.SetActive(!1))
+        this.Nxp(e) && this.Cs0(e) ? (this.GetItem(5).SetUIActive(!1); this.p4e?.SetActive(!0)) : (this.GetItem(5).SetUIActive(!0); this.p4e?.SetActive(!1))
     }
-    SetLimitInfo(e) {
+    SetLimitInfo(e)
+    {
+
         this.fs0 = e ?? void 0
     }
-    Refresh(e) {
+    Refresh(e)
+    {
+
         var t = ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(e);
         if (t?.Type !== GiftType_1.GiftType.ResonantChainOptional) Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 27, "找不到礼包配置", ["GiftPackageId", e]);
-        else {
+        else
+        {
+
             this.Fxp.length = 0;
             for (const r of t.Content) this.Fxp.push(r[0]);
             this.G7f = e;
-            var i = this.Fxp,
-                s = new Array;
-            for (let e = 0; e < i.length; e++) {
+            var i = this.Fxp;
+            s = new Array;
+            for (let e = 0; e < i.length; e++)
+            {
+
                 var a = new ItemSelectRewardItemData;
-                a.Index = e, a.ItemId = i[e], a.SelectState = e === this.b9i, a.LimitInfo = this.fs0, a.OnClickToggleCallBack = this.kqe, s.push(a)
+                a.Index = e;
+                a.ItemId = i[e];
+                a.SelectState = e === this.b9i;
+                a.LimitInfo = this.fs0;
+                a.OnClickToggleCallBack = this.kqe, s.push(a)
             }
-            this.eGe.RefreshByDataAsync(s), this.Vxp(), this.Hxp();
+            this.eGe.RefreshByDataAsync(s);
+            this.Vxp();
+            this.Hxp();
             t = i[this.b9i];
-            this.Gxp(t, this.b9i), this.P3l(), this.jxp(), this.$xp()
+            this.Gxp(t; this.b9i);
+            this.P3l();
+            this.jxp();
+            this.$xp()
         }
     }
-    async P3l() {
-        var e = this.Fxp[this.b9i],
-            t = this.GetSpine(7),
-            e = ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetSelectRoleItemPerformance(e),
-            i = e.SpineAtlasPath,
-            e = e.SpineDataPath;
-        await this.SetSpineAssetByPath(i, e, t), this.GetSpine(7).SetAnimation(0, "idle", !0)
+    async P3l()
+    {
+
+        var e = this.Fxp[this.b9i];
+        t = this.GetSpine(7);
+        e = ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetSelectRoleItemPerformance(e);
+        i = e.SpineAtlasPath;
+        e = e.SpineDataPath;
+        await this.SetSpineAssetByPath(i, e, t);
+        this.GetSpine(7).SetAnimation(0, "idle", !0)
     }
-    jxp() {
-        var e = this.Fxp[this.b9i],
-            e = ModelManager_1.ModelManager.RoleModel.GetResonantItemRoleId(e);
-        void 0 !== e && (e = e[0], this.j2e.Update(e))
+    jxp()
+    {
+
+        var e = this.Fxp[this.b9i];
+        e = ModelManager_1.ModelManager.RoleModel.GetResonantItemRoleId(e);
+        void 0 !== e && (e = e[0]; this.j2e.Update(e))
     }
-    $xp() {
-        this.rcr.PlaySequencePurely("SwitchIn"), this.rcr.PlaySequencePurely("SwitchOut")
+    $xp()
+    {
+
+        this.rcr.PlaySequencePurely("SwitchIn");
+        this.rcr.PlaySequencePurely("SwitchOut")
     }
-    async PlayStartSequenceAsync() {
+    async PlayStartSequenceAsync()
+    {
+
         var e = new CustomPromise_1.CustomPromise;
         await this.rcr.PlaySequenceAsync("Start", e)
     }
-    async PlayCloseSequenceAsync() {
+    async PlayCloseSequenceAsync()
+    {
+
         var e = new CustomPromise_1.CustomPromise;
         await this.rcr.PlaySequenceAsync("Close", e)
     }
 }
-class ItemSelectRewardItemData {
-    constructor() {
-        this.Index = 0, this.ItemId = 0, this.SelectState = !1, this.LimitInfo = void 0, this.OnClickToggleCallBack = () => {}
+class ItemSelectRewardItemData
+{
+
+    constructor()
+    {
+
+        this.Index = 0;
+        this.ItemId = 0;
+        this.SelectState = !1;
+        this.LimitInfo = void 0;
+        this.OnClickToggleCallBack = () =>
+        {}
     }
 }
-class ItemSelectRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
-    constructor() {
-        super(...arguments), this.Data = void 0, this.kqe = () => {
+class ItemSelectRewardItem extends GridProxyAbstract_1.GridProxyAbstract
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Data = void 0;
+        this.kqe = () =>
+        {
+
             this.Data.OnClickToggleCallBack(this.Data.Index)
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIExtendToggle],
-            [1, UE.UITexture],
-            [2, UE.UIText],
-            [3, UE.UIItem],
-            [4, UE.UIText]
-        ], this.BtnBindInfo = [
-            [0, this.kqe]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText]];
+        this.BtnBindInfo = [[0;
+this.kqe]]
     }
-    Refresh(e, t, i) {
-        this.Data = e, this.R3a(e), this.Aqe(e), this.Wbe(e), this.Wxp(e), this.ps0(e)
+    Refresh(e, t, i)
+    {
+
+        this.Data = e;
+        this.R3a(e);
+        this.Aqe(e);
+        this.Wbe(e);
+        this.Wxp(e);
+        this.ps0(e)
     }
-    R3a(e) {
+    R3a(e)
+    {
+
         e = e.SelectState ? 1 : 0;
         this.GetExtendToggle(0).SetToggleState(e, !1)
     }
-    Aqe(e) {
+    Aqe(e)
+    {
+
         var t = this.GetTexture(1);
         this.SetItemIcon(t, e.ItemId)
     }
-    Wbe(e) {
+    Wbe(e)
+    {
+
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId);
         this.GetText(2).ShowTextNew(e.Name)
     }
-    Nxp(e) {
+    Nxp(e)
+    {
+
         var e = ModelManager_1.ModelManager.RoleModel.GetResonantItemRoleId(e);
         return void 0 !== e && (e = e[0], void 0 !== ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e))
     }
-    IfCanResonant(e) {
+    IfCanResonant(e)
+    {
+
         return !(ModelManager_1.ModelManager.RoleModel.GetRoleLeftResonantCountWithInventoryItem(e) <= 0)
     }
-    Wxp(e) {
+    Wxp(e)
+    {
+
         var t = this.GetItem(3);
         this.Nxp(e.ItemId) ? t.SetUIActive(!1) : t.SetUIActive(!0)
     }
-    ps0(e) {
+    ps0(e)
+    {
+
         let t = 0;
         var i = e.LimitInfo?.LimitNum ?? 0;
         for (const r of e.LimitInfo?.ItemInfos ?? [])
-            if (r.ItemId === e.ItemId) {
+            if (r.ItemId === e.ItemId)
+            {
+
                 t = r.Count;
                 break
-            } var s = i - t,
-            a = 0 < s ? "ResonantChainOptionLimitInfoTextNormal" : "ResonantChainOptionLimitInfoTextMax";
+            } var s = i - t;
+        a = 0 < s ? "ResonantChainOptionLimitInfoTextNormal" : "ResonantChainOptionLimitInfoTextMax";
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), a, s, i)
     }
 }
-class RoleDescribeComponent extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.dFe = 0, this.SPe = void 0, this.$be = void 0
+class RoleDescribeComponent extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.dFe = 0;
+        this.SPe = void 0;
+        this.$be = void 0
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIText],
-            [1, UE.UIItem],
-            [3, UE.UITexture],
-            [4, UE.UISprite],
-            [2, UE.UIHorizontalLayout],
-            [5, UE.UISprite]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [3, UE.UITexture], [4, UE.UISprite], [2, UE.UIHorizontalLayout], [5, UE.UISprite]]
     }
-    OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.PlayLevelSequenceByName("Start"), this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(2)), this.GetTexture(3)?.SetUIActive(!0), this.GetSprite(5)?.SetUIActive(!1), this.GetItem(1).SetUIActive(!1)
+    OnStart()
+    {
+
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
+        this.SPe.PlayLevelSequenceByName("Start");
+        this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(2));
+        this.GetTexture(3)?.SetUIActive(!0);
+        this.GetSprite(5)?.SetUIActive(!1);
+        this.GetItem(1).SetUIActive(!1)
     }
-    Update(e) {
+    Update(e)
+    {
+
         this.dFe = e;
-        var t, i, s, e = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(this.dFe);
-        e && (this.GetText(0).ShowTextNew(e.Name), t = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(e.ElementId), i = this.GetTexture(3), s = this.GetSprite(4), this.SetTextureByPath(t.Icon, i), this.SetSpriteByPath(t.GachaElementBgSpritePath, s, !1), this.n4e(e.QualityId))
+        var t, i, s;
+        e = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(this.dFe);
+        e && (this.GetText(0).ShowTextNew(e.Name); t = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(e.ElementId); i = this.GetTexture(3); s = this.GetSprite(4); this.SetTextureByPath(t.Icon, i); this.SetSpriteByPath(t.GachaElementBgSpritePath, s, !1); this.n4e(e.QualityId))
     }
-    n4e(e) {
+    n4e(e)
+    {
+
         this.$be.RebuildLayout(e)
     }
 }

@@ -1,40 +1,71 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.InputAxisHandle = void 0;
+});
+exports.InputAxisHandle = void 0;
 const InputDistributeHandle_1 = require("./InputDistributeHandle");
-class InputAxisHandle extends InputDistributeHandle_1.InputDistributeHandle {
-    constructor() {
-        super(...arguments), this.qmr = 0, this.FZu = 0
+class InputAxisHandle extends InputDistributeHandle_1.InputDistributeHandle
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.qmr = 0;
+        this.FZu = 0
     }
-    BindAxis(i) {
+    BindAxis(i)
+    {
+
         this.Bind(i)
     }
-    UnBindAxis(i) {
+    UnBindAxis(i)
+    {
+
         this.UnBind(i)
     }
-    BindAxisIgnoreLimit(i) {
+    BindAxisIgnoreLimit(i)
+    {
+
         this.BindIgnoreLimit(i)
     }
-    UnBindAxisIgnoreLimit(i) {
+    UnBindAxisIgnoreLimit(i)
+    {
+
         this.UnBindIgnoreLimit(i)
     }
-    InputAxis(i) {
-        this.InputCacheAxisValue(i), this.Call(i)
+    InputAxis(i)
+    {
+
+        this.InputCacheAxisValue(i);
+        this.Call(i)
     }
-    InputAxisIgnoreLimit(i) {
-        this.InputCacheAxisValueIgnoreLimit(i), this.CallIgnoreLimit(i)
+    InputAxisIgnoreLimit(i)
+    {
+
+        this.InputCacheAxisValueIgnoreLimit(i);
+        this.CallIgnoreLimit(i)
     }
-    InputCacheAxisValue(i) {
+    InputCacheAxisValue(i)
+    {
+
         this.qmr = i
     }
-    InputCacheAxisValueIgnoreLimit(i) {
+    InputCacheAxisValueIgnoreLimit(i)
+    {
+
         this.FZu = i
     }
-    GetCacheAxisValue() {
+    GetCacheAxisValue()
+    {
+
         return this.qmr
     }
-    GetCacheAxisValueIgnoreLimit() {
+    GetCacheAxisValueIgnoreLimit()
+    {
+
         return this.FZu
     }
 }

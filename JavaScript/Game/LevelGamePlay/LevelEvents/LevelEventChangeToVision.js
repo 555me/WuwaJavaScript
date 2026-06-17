@@ -1,13 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LevelEventChangeToVision = void 0;
-const Global_1 = require("../../Global"),
-    LevelGeneralBase_1 = require("../LevelGeneralBase");
-class LevelEventChangeToVision extends LevelGeneralBase_1.LevelEventBase {
-    ExecuteNew(e, l) {
+});
+exports.LevelEventChangeToVision = void 0;
+const Global_1 = require("../../Global");
+LevelGeneralBase_1 = require("../LevelGeneralBase");
+class LevelEventChangeToVision extends LevelGeneralBase_1.LevelEventBase
+{
+
+    ExecuteNew(e, l)
+    {
+
         var s;
-        e && ((s = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity).GetComponent(3).ClearInput(), s.GetComponent(220)?.AddTag(-1697149502), s = s.GetComponent(45)) && (s.EndOwnerAndFollowSkills(), s.BeginSkillAsync(e.Id, {
+        e && ((s = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity).GetComponent(3).ClearInput(); s.GetComponent(220)?.AddTag(-1697149502); s = s.GetComponent(45)) && (s.EndOwnerAndFollowSkills(), s.BeginSkillAsync(e.Id,
+        {
+
             Reason: "LevelEventChangeToVision.ExecuteNew"
         }))
     }

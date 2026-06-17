@@ -1,21 +1,37 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FindNavigationResult = void 0;
-class FindNavigationResult {
-    constructor() {
-        this.Result = 0, this.Listener = void 0
+});
+exports.FindNavigationResult = void 0;
+class FindNavigationResult
+{
+
+    constructor()
+    {
+
+        this.Result = 0;
+        this.Listener = void 0
     }
-    IsFindNavigation() {
+    IsFindNavigation()
+    {
+
         return 1 === this.Result
     }
-    IsInLoopingProcess() {
+    IsInLoopingProcess()
+    {
+
         return 4 === this.Result
     }
-    IsNotFindNavigation() {
+    IsNotFindNavigation()
+    {
+
         return 2 === this.Result
     }
-    IsFinishFind() {
+    IsFinishFind()
+    {
+
         return 1 === this.Result || 2 === this.Result
     }
 }

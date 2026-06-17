@@ -1,101 +1,196 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.AutoAttachExhibitionItem = exports.AutoAttachExhibitionItemAbstract = void 0;
-const UE = require("ue"),
-    UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
-class AutoAttachExhibitionItemAbstract extends UiPanelBase_1.UiPanelBase {
-    constructor(t) {
-        super(), this.CurrentShowItemIndex = 0, this.AttachItem = void 0, this.CreateThenShowByActor(t)
+});
+exports.AutoAttachExhibitionItem = exports.AutoAttachExhibitionItemAbstract = void 0;
+const UE = require("ue");
+UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
+class AutoAttachExhibitionItemAbstract extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor(t)
+    {
+
+        super();
+        this.CurrentShowItemIndex = 0;
+        this.AttachItem = void 0;
+        this.CreateThenShowByActor(t)
     }
-    SetShowItemIndex(t) {
+    SetShowItemIndex(t)
+    {
+
         this.CurrentShowItemIndex = t
     }
-    GetShowItemIndex() {
+    GetShowItemIndex()
+    {
+
         return this.CurrentShowItemIndex
     }
-    OnChangeDirection(t) {}
-    RefreshItem(t) {}
-    SetData(t) {}
-    OnMoveItem(t) {}
-    OnUnSelect() {}
-    OnSelect() {}
-    SetAttachItem(t) {
+    OnChangeDirection(t)
+    {}
+    RefreshItem(t)
+    {}
+    SetData(t)
+    {}
+    OnMoveItem(t)
+    {}
+    OnUnSelect()
+    {}
+    OnSelect()
+    {}
+    SetAttachItem(t)
+    {
+
         this.AttachItem = t
     }
-    GetAttachItem() {
+    GetAttachItem()
+    {
+
         return this.AttachItem
     }
-    Clear() {}
+    Clear()
+    {}
 }
 exports.AutoAttachExhibitionItemAbstract = AutoAttachExhibitionItemAbstract;
-class AutoAttachExhibitionItem {
-    constructor(t, e, i) {
-        this.SelectState = !1, this.CurrentDirection = void 0, this.InitGap = 0, this.ShowItemNum = 0, this.DataLength = 0, this.DragState = !1, this.ExhibitionView = void 0, this.kvt = void 0, this.ShowItemIndex = 0, this.Actor = t.GetComponentByClass(UE.UIItem.StaticClass()), this.FullSizeX = this.Actor.GetWidth(), this.FullSizeY = this.Actor.GetHeight(), this.Index = e, this.ShowItemNum = i
+class AutoAttachExhibitionItem
+{
+
+    constructor(t, e, i)
+    {
+
+        this.SelectState = !1;
+        this.CurrentDirection = void 0;
+        this.InitGap = 0;
+        this.ShowItemNum = 0;
+        this.DataLength = 0;
+        this.DragState = !1;
+        this.ExhibitionView = void 0;
+        this.kvt = void 0;
+        this.ShowItemIndex = 0;
+        this.Actor = t.GetComponentByClass(UE.UIItem.StaticClass());
+        this.FullSizeX = this.Actor.GetWidth();
+        this.FullSizeY = this.Actor.GetHeight();
+        this.Index = e;
+        this.ShowItemNum = i
     }
-    SetViewItem(t) {
-        this.kvt = t, this.kvt.SetAttachItem(this)
+    SetViewItem(t)
+    {
+
+        this.kvt = t;
+        this.kvt.SetAttachItem(this)
     }
-    SetActive(t) {
+    SetActive(t)
+    {
+
         this.Actor.SetUIActive(t)
     }
-    Init(t) {
-        this.ExhibitionView = t, this.CurrentDirection = t.Direction, this.DataLength = t.GetDataLength(), this.OnInit(), this.SelectState = !1, this.OnUnSelect()
+    Init(t)
+    {
+
+        this.ExhibitionView = t;
+        this.CurrentDirection = t.Direction;
+        this.DataLength = t.GetDataLength();
+        this.OnInit();
+        this.SelectState = !1;
+        this.OnUnSelect()
     }
-    ForceUnSelectItem() {
-        this.SelectState = !1, this.OnUnSelect()
+    ForceUnSelectItem()
+    {
+
+        this.SelectState = !1;
+        this.OnUnSelect()
     }
-    OnInit() {}
-    OnControllerDragStart() {
+    OnInit()
+    {}
+    OnControllerDragStart()
+    {
+
         this.DragState = !0
     }
-    MoveItem(t) {
-        this.OnMoveItem(t), this.kvt.OnMoveItem(t)
+    MoveItem(t)
+    {
+
+        this.OnMoveItem(t);
+        this.kvt.OnMoveItem(t)
     }
-    OnMoveItem(t) {}
-    OnMoveFromRightToLeft() {
+    OnMoveItem(t)
+    {}
+    OnMoveFromRightToLeft()
+    {
+
         this.kvt.OnChangeDirection(1)
     }
-    OnMoveFromLeftToRight() {
+    OnMoveFromLeftToRight()
+    {
+
         this.kvt.OnChangeDirection(-1)
     }
-    OnMoveFromDownToUp() {
+    OnMoveFromDownToUp()
+    {
+
         this.kvt.OnChangeDirection(1)
     }
-    OnMoveFromUpToDown() {
+    OnMoveFromUpToDown()
+    {
+
         this.kvt.OnChangeDirection(-1)
     }
-    RefreshItem() {
-        this.kvt.SetShowItemIndex(this.ShowItemIndex), this.kvt.RefreshItem(this.ShowItemIndex)
+    RefreshItem()
+    {
+
+        this.kvt.SetShowItemIndex(this.ShowItemIndex);
+        this.kvt.RefreshItem(this.ShowItemIndex)
     }
-    SetData(t) {
+    SetData(t)
+    {
+
         this.kvt.SetData(t)
     }
-    OnControllerDragEnd() {
+    OnControllerDragEnd()
+    {
+
         this.DragState = !1
     }
-    GetItemPositionX() {
+    GetItemPositionX()
+    {
+
         return this.Actor.GetAnchorOffsetX()
     }
-    GetItemPositionY() {
+    GetItemPositionY()
+    {
+
         return this.Actor.GetAnchorOffsetY()
     }
-    GetSelectState() {
+    GetSelectState()
+    {
+
         return this.SelectState
     }
-    Select() {
-        this.SelectState || (this.SelectState = !0, this.ExhibitionView.SelectedIndex = this.ShowItemIndex, this.OnSelect())
+    Select()
+    {
+
+        this.SelectState || (this.SelectState = !0; this.ExhibitionView.SelectedIndex = this.ShowItemIndex; this.OnSelect())
     }
-    OnSelect() {
+    OnSelect()
+    {
+
         this.kvt.OnSelect()
     }
-    UnSelect() {
-        this.SelectState && (this.SelectState = !1, this.OnUnSelect())
+    UnSelect()
+    {
+
+        this.SelectState && (this.SelectState = !1; this.OnUnSelect())
     }
-    OnUnSelect() {
+    OnUnSelect()
+    {
+
         this.kvt.OnUnSelect()
     }
-    Clear() {
+    Clear()
+    {
+
         this.kvt.Clear()
     }
 }

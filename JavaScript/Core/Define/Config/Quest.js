@@ -1,104 +1,165 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.Quest = void 0;
+});
+exports.Quest = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class Quest {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class Quest
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get QuestKey() {
+    get QuestKey()
+    {
+
         return this.questkey()
     }
-    get QuestName() {
+    get QuestName()
+    {
+
         return this.questname()
     }
-    get QuestType() {
+    get QuestType()
+    {
+
         return this.questtype()
     }
-    get IsRepeat() {
+    get IsRepeat()
+    {
+
         return this.isrepeat()
     }
-    get IsAutoTrack() {
+    get IsAutoTrack()
+    {
+
         return this.isautotrack()
     }
-    get QuestText() {
+    get QuestText()
+    {
+
         return this.questtext()
     }
-    get IsOnline() {
+    get IsOnline()
+    {
+
         return this.isonline()
     }
-    get RewardShow() {
+    get RewardShow()
+    {
+
         return this.rewardshow()
     }
-    get AreaId() {
+    get AreaId()
+    {
+
         return this.areaid()
     }
-    get Duration() {
+    get Duration()
+    {
+
         return this.duration()
     }
-    get PanelTexturePath() {
+    get PanelTexturePath()
+    {
+
         return this.paneltexturepath()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsQuest(t, s) {
+    static getRootAsQuest(t, s)
+    {
+
         return (s || new Quest).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    questkey(t) {
-        var s = this.J7.__offset(this.z7, 6),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    questkey(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 6);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    questname(t) {
-        var s = this.J7.__offset(this.z7, 8),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    questname(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 8);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    questtype() {
+    questtype()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    isrepeat() {
+    isrepeat()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    isautotrack() {
+    isautotrack()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    questtext(t) {
-        var s = this.J7.__offset(this.z7, 16),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    questtext(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 16);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    isonline() {
+    isonline()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rewardshow() {
+    rewardshow()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    areaid() {
+    areaid()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    duration() {
+    duration()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    paneltexturepath(t) {
-        var s = this.J7.__offset(this.z7, 26),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    paneltexturepath(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 26);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }

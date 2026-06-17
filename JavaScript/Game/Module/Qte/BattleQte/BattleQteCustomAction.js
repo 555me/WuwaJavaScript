@@ -1,18 +1,27 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.battleQteChangeRole = void 0;
-const ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    CooperationController_1 = require("../../Battle/Cooperation/CooperationController");
+Object.defineProperty(exports, "__esModule",
+{
 
-function battleQteChangeRole(r) {
+    value: !0
+});
+exports.battleQteChangeRole = void 0;
+const ConfigManager_1 = require("../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../Manager/ModelManager");
+CooperationController_1 = require("../../Battle/Cooperation/CooperationController");
+
+function battleQteChangeRole(r)
+{
+
     var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem;
-    if (!e?.EntityHandle?.Entity?.GetComponent(220)?.HasTag(-1697149502)) {
-        var a = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(),
-            n = a.length,
-            t = a.indexOf(e);
-        for (let o = 1; o < n; o++) {
+    if (!e?.EntityHandle?.Entity?.GetComponent(220)?.HasTag(-1697149502))
+    {
+
+        var a = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems();
+        n = a.length;
+        t = a.indexOf(e);
+        for (let o = 1; o < n; o++)
+        {
+
             let e = t + o;
             e >= n && (e -= n);
             var i = a[e];

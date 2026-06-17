@@ -1,13 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionRefreshContentHelper = void 0;
-const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
-    FbAllRefreshContent_1 = require("./FbAllRefreshContent"),
-    FbRandomEntityRefreshContent_1 = require("./FbRandomEntityRefreshContent");
-class UnionRefreshContentHelper {
-    static GetUnionRefreshContentObject(e) {
-        switch (e) {
+});
+exports.UnionRefreshContentHelper = void 0;
+const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component");
+FbAllRefreshContent_1 = require("./FbAllRefreshContent");
+FbRandomEntityRefreshContent_1 = require("./FbRandomEntityRefreshContent");
+class UnionRefreshContentHelper
+{
+
+    static GetUnionRefreshContentObject(e)
+    {
+
+        switch (e)
+        {
+
             case fb_component_1.UnionRefreshContent.AllRefreshContent:
                 return new fb_component_1.AllRefreshContent;
             case fb_component_1.UnionRefreshContent.RandomEntityRefreshContent:
@@ -16,8 +25,12 @@ class UnionRefreshContentHelper {
                 return
         }
     }
-    static ReadUnionRefreshContent(e, n) {
-        if (void 0 !== n) switch (e) {
+    static ReadUnionRefreshContent(e, n)
+    {
+
+        if (void 0 !== n) switch (e)
+        {
+
             case fb_component_1.UnionRefreshContent.AllRefreshContent:
                 return FbAllRefreshContent_1.FbAllRefreshContent.Create(n);
             case fb_component_1.UnionRefreshContent.RandomEntityRefreshContent:

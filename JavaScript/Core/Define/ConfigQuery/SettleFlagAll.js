@@ -1,39 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.configSettleFlagAll = void 0;
-const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
-    Stats_1 = require("../../Common/Stats"),
-    ConfigCommon_1 = require("../../Config/ConfigCommon"),
-    SettleFlag_1 = require("../Config/SettleFlag"),
-    DB = "db_teamparkour.db",
-    FILE = "l.联机跑酷活动.xlsx",
-    TABLE = "SettleFlag",
-    COMMAND = "select BinData from `SettleFlag`",
-    KEY_PREFIX = "SettleFlagAll",
-    logPair = [
-        ["数据库", DB],
-        ["文件", FILE],
-        ["表名", TABLE],
-        ["语句", COMMAND]
-    ];
+});
+exports.configSettleFlagAll = void 0;
+const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer");
+Stats_1 = require("../../Common/Stats");
+ConfigCommon_1 = require("../../Config/ConfigCommon");
+SettleFlag_1 = require("../Config/SettleFlag");
+DB = "db_teamparkour.db";
+FILE = "l.联机跑酷活动.xlsx";
+TABLE = "SettleFlag";
+COMMAND = "select BinData from `SettleFlag`";
+KEY_PREFIX = "SettleFlagAll";
+logPair = [["数据库", DB], ["文件", FILE], ["表名", TABLE], ["语句", COMMAND]];
 let handleId = 0;
-const initStat = Stats_1.Stat.CreateNoFlameGraph("configSettleFlagAll.Init"),
-    getConfigListStat = Stats_1.Stat.CreateNoFlameGraph("configSettleFlagAll.GetConfigList");
+const initStat = Stats_1.Stat.CreateNoFlameGraph("configSettleFlagAll.Init");
+getConfigListStat = Stats_1.Stat.CreateNoFlameGraph("configSettleFlagAll.GetConfigList");
 exports.configSettleFlagAll = {
-    Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+
+    Init: () =>
+    {
+
+        initStat?.Start();
+        handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
-    GetConfigList: (t = !0) => {
+    GetConfigList: (t = !0) =>
+    {
+
         var o;
-        if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(), o = ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair)) {
-            if (t) {
+        if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(); o = ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair))
+        {
+
+            if (t)
+            {
+
                 var n = KEY_PREFIX + ")";
                 const i = ConfigCommon_1.ConfigCommon.GetConfig(n);
                 if (i) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
             }
             const i = new Array;
-            for (;;) {
+            for (;;)
+            {
+
                 if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair)) break;
                 var e = void 0;
                 if ([o, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !o) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();

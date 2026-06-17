@@ -1,12 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionTeleportToAndEnterVehicleType = exports.unionToUnionTeleportToAndEnterVehicleType = exports.UnionTeleportToAndEnterVehicleType = void 0;
+});
+exports.unionListToUnionTeleportToAndEnterVehicleType = exports.unionToUnionTeleportToAndEnterVehicleType = exports.UnionTeleportToAndEnterVehicleType = void 0;
 const teleport_to_and_enter_fishing_boat_js_1 = require("../fb-action/teleport-to-and-enter-fishing-boat.js");
 var UnionTeleportToAndEnterVehicleType;
 
-function unionToUnionTeleportToAndEnterVehicleType(e, n) {
-    switch (UnionTeleportToAndEnterVehicleType[e]) {
+function unionToUnionTeleportToAndEnterVehicleType(e, n)
+{
+
+    switch (UnionTeleportToAndEnterVehicleType[e])
+    {
+
         case "NONE":
             return;
         case "TeleportToAndEnterFishingBoat":
@@ -16,8 +23,12 @@ function unionToUnionTeleportToAndEnterVehicleType(e, n) {
     }
 }
 
-function unionListToUnionTeleportToAndEnterVehicleType(e, n, t) {
-    switch (UnionTeleportToAndEnterVehicleType[e]) {
+function unionListToUnionTeleportToAndEnterVehicleType(e, n, t)
+{
+
+    switch (UnionTeleportToAndEnterVehicleType[e])
+    {
+
         case "NONE":
             return;
         case "TeleportToAndEnterFishingBoat":
@@ -25,7 +36,12 @@ function unionListToUnionTeleportToAndEnterVehicleType(e, n, t) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.TeleportToAndEnterFishingBoat = 1] = "TeleportToAndEnterFishingBoat"
-}(UnionTeleportToAndEnterVehicleType = exports.UnionTeleportToAndEnterVehicleType || (exports.UnionTeleportToAndEnterVehicleType = {})), exports.unionToUnionTeleportToAndEnterVehicleType = unionToUnionTeleportToAndEnterVehicleType, exports.unionListToUnionTeleportToAndEnterVehicleType = unionListToUnionTeleportToAndEnterVehicleType;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.TeleportToAndEnterFishingBoat = 1] = "TeleportToAndEnterFishingBoat"
+}(UnionTeleportToAndEnterVehicleType = exports.UnionTeleportToAndEnterVehicleType || (exports.UnionTeleportToAndEnterVehicleType = {}));
+exports.unionToUnionTeleportToAndEnterVehicleType = unionToUnionTeleportToAndEnterVehicleType;
+exports.unionListToUnionTeleportToAndEnterVehicleType = unionListToUnionTeleportToAndEnterVehicleType;
 //# sourceMappingURL=union-teleport-to-and-enter-vehicle-type.js.map

@@ -1,45 +1,81 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.BeInviteData = void 0;
-class BeInviteData {
-    constructor() {
-        this.j8 = 0, this.he = "", this.zz = "", this.Eai = 0, this.Ypr = "", this.Jpr = void 0
+});
+exports.BeInviteData = void 0;
+class BeInviteData
+{
+
+    constructor()
+    {
+
+        this.j8 = 0;
+        this.he = "";
+        this.zz = "";
+        this.Eai = 0;
+        this.Ypr = "";
+        this.Jpr = void 0
     }
-    SetPlayerId(t) {
+    SetPlayerId(t)
+    {
+
         this.j8 = t
     }
-    GetPlayerId() {
+    GetPlayerId()
+    {
+
         return this.j8
     }
-    SetName(t) {
+    SetName(t)
+    {
+
         this.he = t
     }
-    GetName() {
+    GetName()
+    {
+
         return this.he
     }
-    SetContent(t) {
+    SetContent(t)
+    {
+
         this.zz = t
     }
-    GetContent() {
+    GetContent()
+    {
+
         return this.zz
     }
-    SetLimitTimestamp(t) {
+    SetLimitTimestamp(t)
+    {
+
         this.Eai = t
     }
-    GetLimitTimestamp() {
+    GetLimitTimestamp()
+    {
+
         return this.Eai
     }
-    SetToken(t) {
+    SetToken(t)
+    {
+
         this.Ypr = t
     }
-    GetToken() {
+    GetToken()
+    {
+
         return this.Ypr
     }
-    SetGameplayTagHash(t) {
+    SetGameplayTagHash(t)
+    {
+
         this.Jpr = t
     }
-    GetGameplayTagHash() {
+    GetGameplayTagHash()
+    {
+
         return this.Jpr
     }
 }

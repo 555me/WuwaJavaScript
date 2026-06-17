@@ -1,15 +1,26 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.QuestReviewTreeData = void 0;
-class QuestReviewTreeData {
-    constructor(e) {
+});
+exports.QuestReviewTreeData = void 0;
+class QuestReviewTreeData
+{
+
+    constructor(e)
+    {
+
         this.Lo = e
     }
-    get Id() {
+    get Id()
+    {
+
         return this.Lo.Id
     }
-    get QuestLines() {
+    get QuestLines()
+    {
+
         return this.Lo.QuestLines
     }
 }

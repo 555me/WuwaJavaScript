@@ -1,43 +1,72 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.WeaponItemData = void 0;
-const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    AttributeItemData_1 = require("./AttributeItemData");
-class WeaponItemData extends AttributeItemData_1.AttributeItemData {
-    GetConfig() {
+});
+exports.WeaponItemData = void 0;
+const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../Manager/ModelManager");
+AttributeItemData_1 = require("./AttributeItemData");
+class WeaponItemData extends AttributeItemData_1.AttributeItemData
+{
+
+    GetConfig()
+    {
+
         return ConfigManager_1.ConfigManager.InventoryConfig.GetWeaponItemConfig(this.ConfigId)
     }
-    GetMainType() {
+    GetMainType()
+    {
+
         return 2
     }
-    GetType() {
+    GetType()
+    {
+
         return 2
     }
-    GetQuality() {
+    GetQuality()
+    {
+
         return this.GetConfig()?.QualityId
     }
-    GetSortIndex() {
+    GetSortIndex()
+    {
+
         return this.GetConfig()?.SortIndex
     }
-    GetItemAccess() {
+    GetItemAccess()
+    {
+
         return this.GetConfig()?.ItemAccess
     }
-    GetMaxStackCount() {
+    GetMaxStackCount()
+    {
+
         return 1
     }
-    GetDefaultDownText() {
+    GetDefaultDownText()
+    {
+
         var e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("LevelShow");
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""
     }
-    GetRedDotDisableRule() {
+    GetRedDotDisableRule()
+    {
+
         return this.GetConfig().RedDotDisableRule
     }
-    GetItemViewDataInfo(e) {
-        var t, a, r = this.GetConfig();
-        if (r) return t = ModelManager_1.ModelManager.InventoryModel, a = this.GetUniqueId(), {
+    GetItemViewDataInfo(e)
+    {
+
+        var t, a;
+        r = this.GetConfig();
+        if (r) return t = ModelManager_1.ModelManager.InventoryModel;
+        a = this.GetUniqueId(),
+        {
+
             ConfigId: r.ItemId,
             Count: 1,
             QualityId: r.QualityId,

@@ -1,22 +1,43 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SurvivorsRogueCommandRewardGot = void 0;
+});
+exports.SurvivorsRogueCommandRewardGot = void 0;
 const SurvivorsRogueCommandBaseObtain_1 = require("./SurvivorsRogueCommandBaseObtain");
-class SurvivorsRogueCommandRewardGot extends SurvivorsRogueCommandBaseObtain_1.SurvivorsRogueCommandBaseObtain {
-    constructor() {
-        super(...arguments), this.StepSize = 1
+class SurvivorsRogueCommandRewardGot extends SurvivorsRogueCommandBaseObtain_1.SurvivorsRogueCommandBaseObtain
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.StepSize = 1
     }
-    ToString() {
-        return `[RewardGot] Count: ${this.Uwd().zTd.length} `
+    ToString()
+    {
+
+        return `[RewardGot] Count: ${
+
+this.Uwd().zTd.length
+} `
     }
-    OnBindView() {
-        if (this.ViewProxy) {
+    OnBindView()
+    {
+
+        if (this.ViewProxy)
+        {
+
             let r = !1;
             var o = new Set;
-            for (const s of this.Uwd().zTd) {
+            for (const s of this.Uwd().zTd)
+            {
+
                 var e = s.VTd;
-                switch (e.R5n) {
+                switch (e.R5n)
+                {
+
                     case "kTd":
                         r = !0;
                         break;
@@ -29,12 +50,17 @@ class SurvivorsRogueCommandRewardGot extends SurvivorsRogueCommandBaseObtain_1.S
             for (const i of o) this.ViewProxy.GetRoleStatePanel()?.GetWeaponGrid(i)?.SetSelectOn(!0)
         }
     }
-    Uwd() {
+    Uwd()
+    {
+
         return this.Data.jTd.XTd
     }
-    GetViewInfo() {
+    GetViewInfo()
+    {
+
         var r = this.Uwd();
         return {
+
             CaptionId: "SurvivorTreasure_ScreenName",
             TitleId: "SurvivorsTreasure_Title",
             ButtonId: "SurvivorsTreasure_ConfirtButton",

@@ -1,5 +1,7 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
 });
 const proxySymbol = Symbol("Proxy");

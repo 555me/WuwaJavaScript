@@ -1,64 +1,106 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RoleOrnamentData = void 0;
-const QualityInfoById_1 = require("../../../Core/Define/ConfigQuery/QualityInfoById"),
-    ConfigManager_1 = require("../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../Manager/ModelManager");
-class RoleOrnamentData {
-    constructor(e) {
-        this.xe = void 0, this.xe = e
+});
+exports.RoleOrnamentData = void 0;
+const QualityInfoById_1 = require("../../../Core/Define/ConfigQuery/QualityInfoById");
+ConfigManager_1 = require("../../Manager/ConfigManager");
+ModelManager_1 = require("../../Manager/ModelManager");
+class RoleOrnamentData
+{
+
+    constructor(e)
+    {
+
+        this.xe = void 0;
+        this.xe = e
     }
-    GetOrnamentConfig() {
+    GetOrnamentConfig()
+    {
+
         return ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(this.xe)
     }
-    GetItemConfig() {
+    GetItemConfig()
+    {
+
         return ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.xe)
     }
-    GetId() {
+    GetId()
+    {
+
         return this.xe
     }
-    GetRoleSkinIds() {
+    GetRoleSkinIds()
+    {
+
         return this.GetOrnamentConfig().RoleSkinIds
     }
-    GetGroupId() {
+    GetGroupId()
+    {
+
         return this.GetOrnamentConfig().OrGroupId
     }
-    GetName() {
+    GetName()
+    {
+
         return this.GetItemConfig().Name
     }
-    GetTitleName() {
+    GetTitleName()
+    {
+
         return this.GetName()
     }
-    GetTypeDescription() {
+    GetTypeDescription()
+    {
+
         return this.GetItemConfig().TypeDescription
     }
-    GetSubTitle() {
+    GetSubTitle()
+    {
+
         return this.GetOrnamentConfig().ShopPreviewSubTitle
     }
-    GetBgDescription() {
+    GetBgDescription()
+    {
+
         return this.GetItemConfig().BgDescription ?? ""
     }
-    GetQuality() {
+    GetQuality()
+    {
+
         return this.GetItemConfig().QualityId
     }
-    IsOwn() {
+    IsOwn()
+    {
+
         return ModelManager_1.ModelManager.RoleOrnamentModel.IsOwnOrnament(this.xe)
     }
-    GetSortIndex() {
+    GetSortIndex()
+    {
+
         return this.GetItemConfig().SortIndex
     }
-    GetBuyPreviewQualityBgPath() {
+    GetBuyPreviewQualityBgPath()
+    {
+
         var e = this.GetQuality();
         return QualityInfoById_1.configQualityInfoById.GetConfig(e).RoleSkinQualityBg
     }
-    GetPreviewTextureInBuyView() {
+    GetPreviewTextureInBuyView()
+    {
+
         return this.GetOrnamentConfig().PreviewTextureInBuyView
     }
-    GetPreviewTextureInPayShop() {
+    GetPreviewTextureInPayShop()
+    {
+
         return this.GetOrnamentConfig().PreviewTextureInPayShop
     }
-    GetPreviewTextureInPop() {
+    GetPreviewTextureInPop()
+    {
+
         return this.GetOrnamentConfig().PopPreviewTexture
     }
 }

@@ -1,197 +1,312 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.QuickHackDevice = void 0;
+});
+exports.QuickHackDevice = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class QuickHackDevice {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class QuickHackDevice
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get SkillIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.skillidsLength(), this.skillids, this)
+    get SkillIds()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.skillidsLength(); this.skillids, this)
     }
-    get RefreshSkillListByTarget() {
+    get RefreshSkillListByTarget()
+    {
+
         return this.refreshskilllistbytarget()
     }
-    get TargetSelectType() {
+    get TargetSelectType()
+    {
+
         return this.targetselecttype()
     }
-    get TargetSelectMaxDistance() {
+    get TargetSelectMaxDistance()
+    {
+
         return this.targetselectmaxdistance()
     }
-    get TargetScreenRadius() {
+    get TargetScreenRadius()
+    {
+
         return this.targetscreenradius()
     }
-    get OnScreenTargetGameplayCueIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.onscreentargetgameplaycueidsLength(), this.onscreentargetgameplaycueids, this)
+    get OnScreenTargetGameplayCueIds()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.onscreentargetgameplaycueidsLength(); this.onscreentargetgameplaycueids, this)
     }
-    get TargetGameplayCueIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.targetgameplaycueidsLength(), this.targetgameplaycueids, this)
+    get TargetGameplayCueIds()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.targetgameplaycueidsLength(); this.targetgameplaycueids, this)
     }
-    get OnScreenTargetTag() {
+    get OnScreenTargetTag()
+    {
+
         return this.onscreentargettag()
     }
-    get SelectTargetTag() {
+    get SelectTargetTag()
+    {
+
         return this.selecttargettag()
     }
-    get RamResourceType() {
+    get RamResourceType()
+    {
+
         return this.ramresourcetype()
     }
-    get RamResourceParam() {
+    get RamResourceParam()
+    {
+
         return this.ramresourceparam()
     }
-    get TimeScaleMode() {
+    get TimeScaleMode()
+    {
+
         return this.timescalemode()
     }
-    get TimeScaleDuration() {
+    get TimeScaleDuration()
+    {
+
         return this.timescaleduration()
     }
-    get TimeDilation() {
+    get TimeDilation()
+    {
+
         return this.timedilation()
     }
-    get FirstPersonCamera() {
+    get FirstPersonCamera()
+    {
+
         return this.firstpersoncamera()
     }
-    get DurationLimit() {
+    get DurationLimit()
+    {
+
         return this.durationlimit()
     }
-    get UiType() {
+    get UiType()
+    {
+
         return this.uitype()
     }
-    get SkillEffectiveTargetSize() {
+    get SkillEffectiveTargetSize()
+    {
+
         return this.skilleffectivetargetsize()
     }
-    get UseTargetHighlightCondition() {
+    get UseTargetHighlightCondition()
+    {
+
         return this.usetargethighlightcondition()
     }
-    get OpenMonsterHackMark() {
+    get OpenMonsterHackMark()
+    {
+
         return this.openmonsterhackmark()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsQuickHackDevice(t, i) {
+    static getRootAsQuickHackDevice(t, i)
+    {
+
         return (i || new QuickHackDevice).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetSkillidsAt(t) {
+    GetSkillidsAt(t)
+    {
+
         return this.skillids(t)
     }
-    skillids(t) {
+    skillids(t)
+    {
+
         var i = this.J7.__offset(this.z7, 6);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    skillidsLength() {
+    skillidsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    skillidsArray() {
+    skillidsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    refreshskilllistbytarget() {
+    refreshskilllistbytarget()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    targetselecttype() {
+    targetselecttype()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    targetselectmaxdistance() {
+    targetselectmaxdistance()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 2e3
     }
-    targetscreenradius() {
+    targetscreenradius()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : -1
     }
-    GetOnscreentargetgameplaycueidsAt(t) {
+    GetOnscreentargetgameplaycueidsAt(t)
+    {
+
         return this.onscreentargetgameplaycueids(t)
     }
-    onscreentargetgameplaycueids(t) {
+    onscreentargetgameplaycueids(t)
+    {
+
         var i = this.J7.__offset(this.z7, 16);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
-    onscreentargetgameplaycueidsLength() {
+    onscreentargetgameplaycueidsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    onscreentargetgameplaycueidsArray() {
+    onscreentargetgameplaycueidsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetTargetgameplaycueidsAt(t) {
+    GetTargetgameplaycueidsAt(t)
+    {
+
         return this.targetgameplaycueids(t)
     }
-    targetgameplaycueids(t) {
+    targetgameplaycueids(t)
+    {
+
         var i = this.J7.__offset(this.z7, 18);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
-    targetgameplaycueidsLength() {
+    targetgameplaycueidsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    targetgameplaycueidsArray() {
+    targetgameplaycueidsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    onscreentargettag(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    onscreentargettag(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    selecttargettag(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    selecttargettag(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    ramresourcetype() {
+    ramresourcetype()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    ramresourceparam() {
+    ramresourceparam()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    timescalemode() {
+    timescalemode()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    timescaleduration() {
+    timescaleduration()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : -1
     }
-    timedilation() {
+    timedilation()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readFloat32(this.z7 + t) : 1
     }
-    firstpersoncamera() {
+    firstpersoncamera()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    durationlimit() {
+    durationlimit()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    uitype() {
+    uitype()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    skilleffectivetargetsize() {
+    skilleffectivetargetsize()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : -1
     }
-    usetargethighlightcondition() {
+    usetargethighlightcondition()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    openmonsterhackmark() {
+    openmonsterhackmark()
+    {
+
         var t = this.J7.__offset(this.z7, 44);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

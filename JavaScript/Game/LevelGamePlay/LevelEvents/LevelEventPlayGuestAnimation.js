@@ -1,15 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LevelEventGuestAnimation = void 0;
-const EventDefine_1 = require("../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../Common/Event/EventSystem"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    LevelGeneralBase_1 = require("../LevelGeneralBase");
-class LevelEventGuestAnimation extends LevelGeneralBase_1.LevelEventBase {
-    ExecuteNew(e, t, a) {
+});
+exports.LevelEventGuestAnimation = void 0;
+const EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
+ModelManager_1 = require("../../Manager/ModelManager");
+LevelGeneralBase_1 = require("../LevelGeneralBase");
+class LevelEventGuestAnimation extends LevelGeneralBase_1.LevelEventBase
+{
+
+    ExecuteNew(e, t, a)
+    {
+
         var n = e;
-        switch (n.UiAnimationConfig.Type) {
+        switch (n.UiAnimationConfig.Type)
+        {
+
             case "Play":
                 this.gNc(n.UiAnimationConfig);
                 break;
@@ -17,10 +26,14 @@ class LevelEventGuestAnimation extends LevelGeneralBase_1.LevelEventBase {
                 this.CNc(n.UiAnimationConfig)
         }
     }
-    gNc(e) {
+    gNc(e)
+    {
+
         "GuestCartethyia" === e.PlayGuestUiAnimation.Type && (ModelManager_1.ModelManager.BattleUiModel.GuestEffect = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShowGuestEffect, !0))
     }
-    CNc(e) {
+    CNc(e)
+    {
+
         "GuestCartethyia" === e.StopGuestUiAnimation.Type && (ModelManager_1.ModelManager.BattleUiModel.GuestEffect = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShowGuestEffect, !1))
     }
 }

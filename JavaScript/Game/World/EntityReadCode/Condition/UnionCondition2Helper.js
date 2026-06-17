@@ -1,92 +1,101 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionCondition2Helper = void 0;
-const fb_condition_1 = require("../../../../Game/World/EntityFb/fb-condition"),
-    FbCheckAiState_1 = require("./FbCheckAiState"),
-    FbCheckAlertAreaEnabled_1 = require("./FbCheckAlertAreaEnabled"),
-    FbCheckCalabashDevelopRewardCondition_1 = require("./FbCheckCalabashDevelopRewardCondition"),
-    FbCheckCertainFishingItemCount_1 = require("./FbCheckCertainFishingItemCount"),
-    FbCheckChessWinner_1 = require("./FbCheckChessWinner"),
-    FbCheckChildQuestFinished_1 = require("./FbCheckChildQuestFinished"),
-    FbCheckChildQuestStatus_1 = require("./FbCheckChildQuestStatus"),
-    FbCheckClientEvent_1 = require("./FbCheckClientEvent"),
-    FbCheckCollectAnimalParts_1 = require("./FbCheckCollectAnimalParts"),
-    FbCheckCurrentRole_1 = require("./FbCheckCurrentRole"),
-    FbCheckDangoCultivationProgress_1 = require("./FbCheckDangoCultivationProgress"),
-    FbCheckDataLayerCondition_1 = require("./FbCheckDataLayerCondition"),
-    FbCheckDirectionCondition_1 = require("./FbCheckDirectionCondition"),
-    FbCheckDungeonFinish_1 = require("./FbCheckDungeonFinish"),
-    FbCheckDungeonHasSaveConfig_1 = require("./FbCheckDungeonHasSaveConfig"),
-    FbCheckEntitiesExist_1 = require("./FbCheckEntitiesExist"),
-    FbCheckEntityDistanceCondition_1 = require("./FbCheckEntityDistanceCondition"),
-    FbCheckEntityGravityDirection_1 = require("./FbCheckEntityGravityDirection"),
-    FbCheckEntityHasSceneItemAttributeTag_1 = require("./FbCheckEntityHasSceneItemAttributeTag"),
-    FbCheckEntityIsVisibility_1 = require("./FbCheckEntityIsVisibility"),
-    FbCheckEntityLockedCondition_1 = require("./FbCheckEntityLockedCondition"),
-    FbCheckEntityPosition_1 = require("./FbCheckEntityPosition"),
-    FbCheckEntityReward_1 = require("./FbCheckEntityReward"),
-    FbCheckFinishLoading_1 = require("./FbCheckFinishLoading"),
-    FbCheckFishingCageFillingRatio_1 = require("./FbCheckFishingCageFillingRatio"),
-    FbCheckFishingPointHasFish_1 = require("./FbCheckFishingPointHasFish"),
-    FbCheckFormationRoleInfoCondition_1 = require("./FbCheckFormationRoleInfoCondition"),
-    FbCheckGameplayTagCondition_1 = require("./FbCheckGameplayTagCondition"),
-    FbCheckGuestCharacter_1 = require("./FbCheckGuestCharacter"),
-    FbCheckHookLockPointCondition_1 = require("./FbCheckHookLockPointCondition"),
-    FbCheckInCombat_1 = require("./FbCheckInCombat"),
-    FbCheckInRangeCondition_1 = require("./FbCheckInRangeCondition"),
-    FbCheckIsGramophonePlayingMusic_1 = require("./FbCheckIsGramophonePlayingMusic"),
-    FbCheckItems_1 = require("./FbCheckItems"),
-    FbCheckJigsawInfoCondition_1 = require("./FbCheckJigsawInfoCondition"),
-    FbCheckLevelPlayCompleteNumber_1 = require("./FbCheckLevelPlayCompleteNumber"),
-    FbCheckLevelPlayState_1 = require("./FbCheckLevelPlayState"),
-    FbCheckLordGymFinishCondition_1 = require("./FbCheckLordGymFinishCondition"),
-    FbCheckNodeStatus_1 = require("./FbCheckNodeStatus"),
-    FbCheckPlayerCanJoinActivityCondition_1 = require("./FbCheckPlayerCanJoinActivityCondition"),
-    FbCheckPlayerGender_1 = require("./FbCheckPlayerGender"),
-    FbCheckPlayerPosition_1 = require("./FbCheckPlayerPosition"),
-    FbCheckPlayerSkillReadyCondition_1 = require("./FbCheckPlayerSkillReadyCondition"),
-    FbCheckPlayerStateRestrictionCondition_1 = require("./FbCheckPlayerStateRestrictionCondition"),
-    FbCheckRogueAbilitySelectCondition_1 = require("./FbCheckRogueAbilitySelectCondition"),
-    FbCheckSubLevelState_1 = require("./FbCheckSubLevelState"),
-    FbCheckSystemEventBvb_1 = require("./FbCheckSystemEventBvb"),
-    FbCheckSystemFunction_1 = require("./FbCheckSystemFunction"),
-    FbCheckSystemStateCondition_1 = require("./FbCheckSystemStateCondition"),
-    FbCheckTargetAttributeCondition_1 = require("./FbCheckTargetAttributeCondition"),
-    FbCheckTeleControlState_1 = require("./FbCheckTeleControlState"),
-    FbCheckTreasureBeenClaimedCondition_1 = require("./FbCheckTreasureBeenClaimedCondition"),
-    FbCheckVehicleCondition_1 = require("./FbCheckVehicleCondition"),
-    FbCompareAlertValue_1 = require("./FbCompareAlertValue"),
-    FbCompareCalabashLevelCondition_1 = require("./FbCompareCalabashLevelCondition"),
-    FbCompareDungeonId_1 = require("./FbCompareDungeonId"),
-    FbCompareEntityGroupStateCondition_1 = require("./FbCompareEntityGroupStateCondition"),
-    FbCompareEntitySelfStateCondition_1 = require("./FbCompareEntitySelfStateCondition"),
-    FbCompareEntityStateCondition_1 = require("./FbCompareEntityStateCondition"),
-    FbCompareExploreLevelCondition_1 = require("./FbCompareExploreLevelCondition"),
-    FbCompareFishingBoatState_1 = require("./FbCompareFishingBoatState"),
-    FbCompareFishingPrestigeLevelCondition_1 = require("./FbCompareFishingPrestigeLevelCondition"),
-    FbCompareFishingTechLevel_1 = require("./FbCompareFishingTechLevel"),
-    FbCompareLevelPlayRewardStateCondition_1 = require("./FbCompareLevelPlayRewardStateCondition"),
-    FbCompareLiftCondition_1 = require("./FbCompareLiftCondition"),
-    FbCompareNpcPerformStateCondition_1 = require("./FbCompareNpcPerformStateCondition"),
-    FbComparePlayerMotionState_1 = require("./FbComparePlayerMotionState"),
-    FbComparePlayerMotionState2_1 = require("./FbComparePlayerMotionState2"),
-    FbComparePlayerNumInDungeon_1 = require("./FbComparePlayerNumInDungeon"),
-    FbCompareTeammateDieCondition_1 = require("./FbCompareTeammateDieCondition"),
-    FbCompareTimePeriod_1 = require("./FbCompareTimePeriod"),
-    FbCompareVarCondition_1 = require("./FbCompareVarCondition"),
-    FbCompareWeather_1 = require("./FbCompareWeather"),
-    FbCompleteCertainFishingEntrust_1 = require("./FbCompleteCertainFishingEntrust"),
-    FbCustomJsonCondition_1 = require("./FbCustomJsonCondition"),
-    FbHasBuff_1 = require("./FbHasBuff"),
-    FbHourToHourCondition_1 = require("./FbHourToHourCondition"),
-    FbListenEntitySelfEventCondition_1 = require("./FbListenEntitySelfEventCondition"),
-    FbListenEntityThroughPortal_1 = require("./FbListenEntityThroughPortal"),
-    FbQuestStateEqualCondition_1 = require("./FbQuestStateEqualCondition"),
-    FbRangeSphere_1 = require("./FbRangeSphere");
-class UnionCondition2Helper {
-    static GetUnionCondition2Object(e) {
-        switch (e) {
+});
+exports.UnionCondition2Helper = void 0;
+const fb_condition_1 = require("../../../../Game/World/EntityFb/fb-condition");
+FbCheckAiState_1 = require("./FbCheckAiState");
+FbCheckAlertAreaEnabled_1 = require("./FbCheckAlertAreaEnabled");
+FbCheckCalabashDevelopRewardCondition_1 = require("./FbCheckCalabashDevelopRewardCondition");
+FbCheckCertainFishingItemCount_1 = require("./FbCheckCertainFishingItemCount");
+FbCheckChessWinner_1 = require("./FbCheckChessWinner");
+FbCheckChildQuestFinished_1 = require("./FbCheckChildQuestFinished");
+FbCheckChildQuestStatus_1 = require("./FbCheckChildQuestStatus");
+FbCheckClientEvent_1 = require("./FbCheckClientEvent");
+FbCheckCollectAnimalParts_1 = require("./FbCheckCollectAnimalParts");
+FbCheckCurrentRole_1 = require("./FbCheckCurrentRole");
+FbCheckDangoCultivationProgress_1 = require("./FbCheckDangoCultivationProgress");
+FbCheckDataLayerCondition_1 = require("./FbCheckDataLayerCondition");
+FbCheckDirectionCondition_1 = require("./FbCheckDirectionCondition");
+FbCheckDungeonFinish_1 = require("./FbCheckDungeonFinish");
+FbCheckDungeonHasSaveConfig_1 = require("./FbCheckDungeonHasSaveConfig");
+FbCheckEntitiesExist_1 = require("./FbCheckEntitiesExist");
+FbCheckEntityDistanceCondition_1 = require("./FbCheckEntityDistanceCondition");
+FbCheckEntityGravityDirection_1 = require("./FbCheckEntityGravityDirection");
+FbCheckEntityHasSceneItemAttributeTag_1 = require("./FbCheckEntityHasSceneItemAttributeTag");
+FbCheckEntityIsVisibility_1 = require("./FbCheckEntityIsVisibility");
+FbCheckEntityLockedCondition_1 = require("./FbCheckEntityLockedCondition");
+FbCheckEntityPosition_1 = require("./FbCheckEntityPosition");
+FbCheckEntityReward_1 = require("./FbCheckEntityReward");
+FbCheckFinishLoading_1 = require("./FbCheckFinishLoading");
+FbCheckFishingCageFillingRatio_1 = require("./FbCheckFishingCageFillingRatio");
+FbCheckFishingPointHasFish_1 = require("./FbCheckFishingPointHasFish");
+FbCheckFormationRoleInfoCondition_1 = require("./FbCheckFormationRoleInfoCondition");
+FbCheckGameplayTagCondition_1 = require("./FbCheckGameplayTagCondition");
+FbCheckGuestCharacter_1 = require("./FbCheckGuestCharacter");
+FbCheckHookLockPointCondition_1 = require("./FbCheckHookLockPointCondition");
+FbCheckInCombat_1 = require("./FbCheckInCombat");
+FbCheckInRangeCondition_1 = require("./FbCheckInRangeCondition");
+FbCheckIsGramophonePlayingMusic_1 = require("./FbCheckIsGramophonePlayingMusic");
+FbCheckItems_1 = require("./FbCheckItems");
+FbCheckJigsawInfoCondition_1 = require("./FbCheckJigsawInfoCondition");
+FbCheckLevelPlayCompleteNumber_1 = require("./FbCheckLevelPlayCompleteNumber");
+FbCheckLevelPlayState_1 = require("./FbCheckLevelPlayState");
+FbCheckLordGymFinishCondition_1 = require("./FbCheckLordGymFinishCondition");
+FbCheckNodeStatus_1 = require("./FbCheckNodeStatus");
+FbCheckPlayerCanJoinActivityCondition_1 = require("./FbCheckPlayerCanJoinActivityCondition");
+FbCheckPlayerGender_1 = require("./FbCheckPlayerGender");
+FbCheckPlayerPosition_1 = require("./FbCheckPlayerPosition");
+FbCheckPlayerSkillReadyCondition_1 = require("./FbCheckPlayerSkillReadyCondition");
+FbCheckPlayerStateRestrictionCondition_1 = require("./FbCheckPlayerStateRestrictionCondition");
+FbCheckRogueAbilitySelectCondition_1 = require("./FbCheckRogueAbilitySelectCondition");
+FbCheckSubLevelState_1 = require("./FbCheckSubLevelState");
+FbCheckSystemEventBvb_1 = require("./FbCheckSystemEventBvb");
+FbCheckSystemFunction_1 = require("./FbCheckSystemFunction");
+FbCheckSystemStateCondition_1 = require("./FbCheckSystemStateCondition");
+FbCheckTargetAttributeCondition_1 = require("./FbCheckTargetAttributeCondition");
+FbCheckTeleControlState_1 = require("./FbCheckTeleControlState");
+FbCheckTreasureBeenClaimedCondition_1 = require("./FbCheckTreasureBeenClaimedCondition");
+FbCheckVehicleCondition_1 = require("./FbCheckVehicleCondition");
+FbCompareAlertValue_1 = require("./FbCompareAlertValue");
+FbCompareCalabashLevelCondition_1 = require("./FbCompareCalabashLevelCondition");
+FbCompareDungeonId_1 = require("./FbCompareDungeonId");
+FbCompareEntityGroupStateCondition_1 = require("./FbCompareEntityGroupStateCondition");
+FbCompareEntitySelfStateCondition_1 = require("./FbCompareEntitySelfStateCondition");
+FbCompareEntityStateCondition_1 = require("./FbCompareEntityStateCondition");
+FbCompareExploreLevelCondition_1 = require("./FbCompareExploreLevelCondition");
+FbCompareFishingBoatState_1 = require("./FbCompareFishingBoatState");
+FbCompareFishingPrestigeLevelCondition_1 = require("./FbCompareFishingPrestigeLevelCondition");
+FbCompareFishingTechLevel_1 = require("./FbCompareFishingTechLevel");
+FbCompareLevelPlayRewardStateCondition_1 = require("./FbCompareLevelPlayRewardStateCondition");
+FbCompareLiftCondition_1 = require("./FbCompareLiftCondition");
+FbCompareNpcPerformStateCondition_1 = require("./FbCompareNpcPerformStateCondition");
+FbComparePlayerMotionState_1 = require("./FbComparePlayerMotionState");
+FbComparePlayerMotionState2_1 = require("./FbComparePlayerMotionState2");
+FbComparePlayerNumInDungeon_1 = require("./FbComparePlayerNumInDungeon");
+FbCompareTeammateDieCondition_1 = require("./FbCompareTeammateDieCondition");
+FbCompareTimePeriod_1 = require("./FbCompareTimePeriod");
+FbCompareVarCondition_1 = require("./FbCompareVarCondition");
+FbCompareWeather_1 = require("./FbCompareWeather");
+FbCompleteCertainFishingEntrust_1 = require("./FbCompleteCertainFishingEntrust");
+FbCustomJsonCondition_1 = require("./FbCustomJsonCondition");
+FbHasBuff_1 = require("./FbHasBuff");
+FbHourToHourCondition_1 = require("./FbHourToHourCondition");
+FbListenEntitySelfEventCondition_1 = require("./FbListenEntitySelfEventCondition");
+FbListenEntityThroughPortal_1 = require("./FbListenEntityThroughPortal");
+FbQuestStateEqualCondition_1 = require("./FbQuestStateEqualCondition");
+FbRangeSphere_1 = require("./FbRangeSphere");
+class UnionCondition2Helper
+{
+
+    static GetUnionCondition2Object(e)
+    {
+
+        switch (e)
+        {
+
             case fb_condition_1.UnionCondition2.CompareVarCondition:
                 return new fb_condition_1.CompareVarCondition;
             case fb_condition_1.UnionCondition2.QuestStateEqualCondition:
@@ -253,8 +262,12 @@ class UnionCondition2Helper {
                 return
         }
     }
-    static ReadUnionCondition2(e, n) {
-        if (void 0 !== n) switch (e) {
+    static ReadUnionCondition2(e, n)
+    {
+
+        if (void 0 !== n) switch (e)
+        {
+
             case fb_condition_1.UnionCondition2.CompareVarCondition:
                 return FbCompareVarCondition_1.FbCompareVarCondition.Create(n);
             case fb_condition_1.UnionCondition2.QuestStateEqualCondition:

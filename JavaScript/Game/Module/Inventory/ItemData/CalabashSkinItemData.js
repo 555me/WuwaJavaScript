@@ -1,59 +1,98 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CalabashSkinItemData = void 0;
-const ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    ItemDataBase_1 = require("./ItemDataBase");
-class CalabashSkinItemData extends ItemDataBase_1.ItemDataBase {
-    constructor(e, t, a) {
+});
+exports.CalabashSkinItemData = void 0;
+const ConfigManager_1 = require("../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../Manager/ModelManager");
+ItemDataBase_1 = require("./ItemDataBase");
+class CalabashSkinItemData extends ItemDataBase_1.ItemDataBase
+{
+
+    constructor(e, t, a)
+    {
+
         super(e, t, a)
     }
-    GetConfig() {
+    GetConfig()
+    {
+
         return ConfigManager_1.ConfigManager.SkinConfig.GetCalabashSkinConfig(this.ConfigId)
     }
-    GetMainType() {
+    GetMainType()
+    {
+
         var e = this.GetConfig();
         if (e) return e.MainTypeId
     }
-    GetType() {
+    GetType()
+    {
+
         var e = this.GetConfig();
         if (e) return e.ItemType
     }
-    GetMaxStackCount() {
+    GetMaxStackCount()
+    {
+
         return 1
     }
-    GetQuality() {
+    GetQuality()
+    {
+
         return this.GetConfig()?.QualityId
     }
-    GetSortIndex() {
+    GetSortIndex()
+    {
+
         return this.GetConfig()?.SortIndex
     }
-    GetItemAccess() {
+    GetItemAccess()
+    {
+
         return this.GetConfig()?.ItemAccess
     }
-    GetUseCountLimit() {
+    GetUseCountLimit()
+    {
+
         return 1
     }
-    GetRedDotDisableRule() {
+    GetRedDotDisableRule()
+    {
+
         return this.GetConfig().RedDotDisableRule
     }
-    HasRedDot() {
+    HasRedDot()
+    {
+
         var e = this.GetConfigId();
         return ModelManager_1.ModelManager.InventoryModel.IsCommonItemHasRedDot(e)
     }
-    IsValid() {
+    IsValid()
+    {
+
         return !0
     }
-    GetIsShowUseButton() {
+    GetIsShowUseButton()
+    {
+
         return this.GetConfig().ShowUseButton
     }
-    OnIsShowInInventory() {
+    OnIsShowInInventory()
+    {
+
         return 0 !== this.GetType() && this.GetConfig().ShowInInventory
     }
-    GetItemViewDataInfo(e) {
-        var t, a, r = this.GetConfig();
-        if (r) return t = ModelManager_1.ModelManager.InventoryModel, a = this.GetUniqueId(), {
+    GetItemViewDataInfo(e)
+    {
+
+        var t, a;
+        r = this.GetConfig();
+        if (r) return t = ModelManager_1.ModelManager.InventoryModel;
+        a = this.GetUniqueId(),
+        {
+
             ConfigId: r.Id,
             Count: 1,
             QualityId: r.QualityId,

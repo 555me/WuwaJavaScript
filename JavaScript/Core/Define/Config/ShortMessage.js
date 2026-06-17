@@ -1,79 +1,128 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ShortMessage = void 0;
+});
+exports.ShortMessage = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class ShortMessage {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class ShortMessage
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get WhichChat() {
+    get WhichChat()
+    {
+
         return this.whichchat()
     }
-    get FlowParam() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.flowparamLength(), this.flowparam, this)
+    get FlowParam()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.flowparamLength(); this.flowparam, this)
     }
-    get TipType() {
+    get TipType()
+    {
+
         return this.tiptype()
     }
-    get ListenQuestId() {
+    get ListenQuestId()
+    {
+
         return this.listenquestid()
     }
-    get FinallPopType() {
+    get FinallPopType()
+    {
+
         return this.finallpoptype()
     }
-    get DropId() {
+    get DropId()
+    {
+
         return this.dropid()
     }
-    get QuestId() {
+    get QuestId()
+    {
+
         return this.questid()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsShortMessage(t, s) {
+    static getRootAsShortMessage(t, s)
+    {
+
         return (s || new ShortMessage).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    whichchat() {
+    whichchat()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetFlowparamAt(t) {
+    GetFlowparamAt(t)
+    {
+
         return this.flowparam(t)
     }
-    flowparam(t, s) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+    flowparam(t, s)
+    {
+
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    flowparamLength() {
+    flowparamLength()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    tiptype() {
+    tiptype()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    listenquestid() {
+    listenquestid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    finallpoptype() {
+    finallpoptype()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dropid() {
+    dropid()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    questid() {
+    questid()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

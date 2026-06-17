@@ -1,232 +1,357 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PlayerTitle = void 0;
+});
+exports.PlayerTitle = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class PlayerTitle {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class PlayerTitle
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get TitleType() {
+    get TitleType()
+    {
+
         return this.titletype()
     }
-    get LimitTimeId() {
+    get LimitTimeId()
+    {
+
         return this.limittimeid()
     }
-    get TitleStyle() {
+    get TitleStyle()
+    {
+
         return this.titlestyle()
     }
-    get TitleName() {
+    get TitleName()
+    {
+
         return this.titlename()
     }
-    get TitleQuality() {
+    get TitleQuality()
+    {
+
         return this.titlequality()
     }
-    get TitleIcon() {
+    get TitleIcon()
+    {
+
         return this.titleicon()
     }
-    get RoleHeadIcon() {
+    get RoleHeadIcon()
+    {
+
         return this.roleheadicon()
     }
-    get FemaleRoleHeadIcon() {
+    get FemaleRoleHeadIcon()
+    {
+
         return this.femaleroleheadicon()
     }
-    get DecorateLeftIcon() {
+    get DecorateLeftIcon()
+    {
+
         return this.decoratelefticon()
     }
-    get DecorateRightIcon() {
+    get DecorateRightIcon()
+    {
+
         return this.decoraterighticon()
     }
-    get DecorateLeftNiagara() {
+    get DecorateLeftNiagara()
+    {
+
         return this.decorateleftniagara()
     }
-    get DecorateRightNiagara() {
+    get DecorateRightNiagara()
+    {
+
         return this.decoraterightniagara()
     }
-    get DecorateBgNiagara() {
+    get DecorateBgNiagara()
+    {
+
         return this.decoratebgniagara()
     }
-    get TitleBgIcon() {
+    get TitleBgIcon()
+    {
+
         return this.titlebgicon()
     }
-    get StarTitleIcon() {
+    get StarTitleIcon()
+    {
+
         return this.startitleicon()
     }
-    get StarTitleBgIcon() {
+    get StarTitleBgIcon()
+    {
+
         return this.startitlebgicon()
     }
-    get SelectedIcon() {
+    get SelectedIcon()
+    {
+
         return this.selectedicon()
     }
-    get Description() {
+    get Description()
+    {
+
         return this.description()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get HonorDescription() {
+    get HonorDescription()
+    {
+
         return this.honordescription()
     }
-    get SeasonId() {
+    get SeasonId()
+    {
+
         return this.seasonid()
     }
-    get SeasonName() {
+    get SeasonName()
+    {
+
         return this.seasonname()
     }
-    get ActvityName() {
+    get ActvityName()
+    {
+
         return this.actvityname()
     }
-    get IsShowProgress() {
+    get IsShowProgress()
+    {
+
         return this.isshowprogress()
     }
-    get ItemAccess() {
+    get ItemAccess()
+    {
+
         return this.itemaccess()
     }
-    get SortIndex() {
+    get SortIndex()
+    {
+
         return this.sortindex()
     }
-    get IconInTitleInfo() {
+    get IconInTitleInfo()
+    {
+
         return this.iconintitleinfo()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsPlayerTitle(t, i) {
+    static getRootAsPlayerTitle(t, i)
+    {
+
         return (i || new PlayerTitle).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    titletype() {
+    titletype()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    limittimeid() {
+    limittimeid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    titlestyle() {
+    titlestyle()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    titlename(t) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    titlename(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    titlequality() {
+    titlequality()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    titleicon(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    titleicon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    roleheadicon(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    roleheadicon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    femaleroleheadicon(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    femaleroleheadicon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    decoratelefticon(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    decoratelefticon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    decoraterighticon(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    decoraterighticon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    decorateleftniagara(t) {
-        var i = this.J7.__offset(this.z7, 26),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    decorateleftniagara(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 26);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    decoraterightniagara(t) {
-        var i = this.J7.__offset(this.z7, 28),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    decoraterightniagara(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    decoratebgniagara(t) {
-        var i = this.J7.__offset(this.z7, 30),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    decoratebgniagara(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 30);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    titlebgicon(t) {
-        var i = this.J7.__offset(this.z7, 32),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    titlebgicon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 32);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    startitleicon(t) {
-        var i = this.J7.__offset(this.z7, 34),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    startitleicon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 34);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    startitlebgicon(t) {
-        var i = this.J7.__offset(this.z7, 36),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    startitlebgicon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 36);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    selectedicon(t) {
-        var i = this.J7.__offset(this.z7, 38),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    selectedicon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 38);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    description(t) {
-        var i = this.J7.__offset(this.z7, 40),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    description(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 40);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    honordescription(t) {
-        var i = this.J7.__offset(this.z7, 44),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    honordescription(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 44);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    seasonid(t) {
-        var i = this.J7.__offset(this.z7, 46),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    seasonid(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 46);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    seasonname(t) {
-        var i = this.J7.__offset(this.z7, 48),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    seasonname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 48);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    actvityname(t) {
-        var i = this.J7.__offset(this.z7, 50),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    actvityname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 50);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    isshowprogress() {
+    isshowprogress()
+    {
+
         var t = this.J7.__offset(this.z7, 52);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    itemaccess(t) {
-        var i = this.J7.__offset(this.z7, 54),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    itemaccess(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 54);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    sortindex() {
+    sortindex()
+    {
+
         var t = this.J7.__offset(this.z7, 56);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    iconintitleinfo(t) {
-        var i = this.J7.__offset(this.z7, 58),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    iconintitleinfo(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 58);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }

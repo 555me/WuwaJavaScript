@@ -1,151 +1,240 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ShopFixed = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class ShopFixed {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.ShopFixed = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class ShopFixed
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ShopId() {
+    get ShopId()
+    {
+
         return this.shopid()
     }
-    get SortIndex() {
+    get SortIndex()
+    {
+
         return this.sortindex()
     }
-    get ItemId() {
+    get ItemId()
+    {
+
         return this.itemid()
     }
-    get ItemNum() {
+    get ItemNum()
+    {
+
         return this.itemnum()
     }
-    get CondId() {
+    get CondId()
+    {
+
         return this.condid()
     }
-    get VisableCondition() {
+    get VisableCondition()
+    {
+
         return this.visablecondition()
     }
-    get DisableCondition() {
+    get DisableCondition()
+    {
+
         return this.disablecondition()
     }
-    get LimitNum() {
+    get LimitNum()
+    {
+
         return this.limitnum()
     }
-    get OriginalPrice() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.originalpriceLength(), this.originalpriceKey, this.originalpriceValue, this)
+    get OriginalPrice()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.originalpriceLength(); this.originalpriceKey; this.originalpriceValue, this)
     }
-    originalpriceKey(t) {
+    originalpriceKey(t)
+    {
+
         return this.originalprice(t)?.key()
     }
-    originalpriceValue(t) {
+    originalpriceValue(t)
+    {
+
         return this.originalprice(t)?.value()
     }
-    get Price() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.priceLength(), this.priceKey, this.priceValue, this)
+    get Price()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.priceLength(); this.priceKey; this.priceValue, this)
     }
-    priceKey(t) {
+    priceKey(t)
+    {
+
         return this.price(t)?.key()
     }
-    priceValue(t) {
+    priceValue(t)
+    {
+
         return this.price(t)?.value()
     }
-    get Show() {
+    get Show()
+    {
+
         return this.show()
     }
-    get Label() {
+    get Label()
+    {
+
         return this.label()
     }
-    get SwitchText() {
+    get SwitchText()
+    {
+
         return this.switchtext()
     }
-    get PurchaseText() {
+    get PurchaseText()
+    {
+
         return this.purchasetext()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsShopFixed(t, i) {
+    static getRootAsShopFixed(t, i)
+    {
+
         return (i || new ShopFixed).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    shopid() {
+    shopid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sortindex() {
+    sortindex()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    itemid() {
+    itemid()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    itemnum() {
+    itemnum()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    condid() {
+    condid()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    visablecondition() {
+    visablecondition()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    disablecondition() {
+    disablecondition()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    limitnum() {
+    limitnum()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : -1
     }
-    GetOriginalpriceAt(t, i) {
+    GetOriginalpriceAt(t, i)
+    {
+
         return this.originalprice(t)
     }
-    originalprice(t, i) {
+    originalprice(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 22);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    originalpriceLength() {
+    originalpriceLength()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetPriceAt(t, i) {
+    GetPriceAt(t, i)
+    {
+
         return this.price(t)
     }
-    price(t, i) {
+    price(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 24);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    priceLength() {
+    priceLength()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    show() {
+    show()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    label(t) {
-        var i = this.J7.__offset(this.z7, 28),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    label(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    switchtext(t) {
-        var i = this.J7.__offset(this.z7, 30),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    switchtext(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 30);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    purchasetext(t) {
-        var i = this.J7.__offset(this.z7, 32),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    purchasetext(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 32);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }

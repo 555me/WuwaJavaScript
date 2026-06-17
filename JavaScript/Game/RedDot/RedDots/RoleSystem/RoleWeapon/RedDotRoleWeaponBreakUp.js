@@ -1,18 +1,29 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RedDotRoleWeaponBreakUp = void 0;
-const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    ModelManager_1 = require("../../../../Manager/ModelManager"),
-    RedDotBase_1 = require("../../../RedDotBase");
-class RedDotRoleWeaponBreakUp extends RedDotBase_1.RedDotBase {
-    IsMultiple() {
+});
+exports.RedDotRoleWeaponBreakUp = void 0;
+const EventDefine_1 = require("../../../../Common/Event/EventDefine");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+RedDotBase_1 = require("../../../RedDotBase");
+class RedDotRoleWeaponBreakUp extends RedDotBase_1.RedDotBase
+{
+
+    IsMultiple()
+    {
+
         return !0
     }
-    OnGetEvents() {
+    OnGetEvents()
+    {
+
         return [EventDefine_1.EEventName.WeaponLevelUp, EventDefine_1.EEventName.WeaponBreakUp, EventDefine_1.EEventName.WeaponResonanceSuccess]
     }
-    OnCheck(e) {
+    OnCheck(e)
+    {
+
         return !!ModelManager_1.ModelManager.WeaponModel.RedDotWeaponBreachCondition(e) || !!ModelManager_1.ModelManager.WeaponModel.RedDotWeaponResonanceConditionByRole(e) || ModelManager_1.ModelManager.WeaponSkinModel.RedDotWeaponSkinCondition(e)
     }
 }

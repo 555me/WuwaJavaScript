@@ -1,30 +1,58 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MonsterNearbySensory = void 0;
+});
+exports.MonsterNearbySensory = void 0;
 const BaseSensoryInfo_1 = require("./BaseSensoryInfo");
-class MonsterNearbySensory extends BaseSensoryInfo_1.BaseSensoryInfo {
-    constructor() {
-        super(...arguments), this.SensoryInfoType = 1, this.CacheEntityList = [], this.LastFindEntities = new Set, this.OnEnterSensoryRange = void 0, this.OnExitSensoryRange = void 0
+class MonsterNearbySensory extends BaseSensoryInfo_1.BaseSensoryInfo
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.SensoryInfoType = 1;
+        this.CacheEntityList = [];
+        this.LastFindEntities = new Set;
+        this.OnEnterSensoryRange = void 0;
+        this.OnExitSensoryRange = void 0
     }
-    OnInit(...s) {
+    OnInit(...s)
+    {
+
         this.SensoryRange = s[0]
     }
-    OnTick(s) {}
-    OnClear() {
-        this.LastFindEntities.clear(), this.CacheEntityList.length = 0, this.OnEnterSensoryRange = void 0, this.OnExitSensoryRange = void 0
+    OnTick(s)
+    {}
+    OnClear()
+    {
+
+        this.LastFindEntities.clear();
+        this.CacheEntityList.length = 0;
+        this.OnEnterSensoryRange = void 0;
+        this.OnExitSensoryRange = void 0
     }
-    ClearCacheList() {
+    ClearCacheList()
+    {
+
         this.CacheEntityList.length = 0
     }
-    CheckEntity(s) {
+    CheckEntity(s)
+    {
+
         s = s.GetComponent(0);
         return !!s && s.IsMonster() && MonsterNearbySensory.Zrr.has(s.GetEntityCamp())
     }
-    EnterRange(s) {
-        this.InRange = !0, !this.LastFindEntities.has(s.Id) && 1 & this.SensoryInfoType && !this.OnEnterSensoryRange(s) || (this.CacheEntityList.push(s.Id), this.LastFindEntities.delete(s.Id))
+    EnterRange(s)
+    {
+
+        this.InRange = !0, !this.LastFindEntities.has(s.Id) && 1 & this.SensoryInfoType && !this.OnEnterSensoryRange(s) || (this.CacheEntityList.push(s.Id); this.LastFindEntities.delete(s.Id))
     }
-    ExitRange() {
+    ExitRange()
+    {
+
         if (this.InRange = 0 !== this.CacheEntityList.length, 1 & this.SensoryInfoType)
             for (const s of this.LastFindEntities) this.OnExitSensoryRange(s);
         this.LastFindEntities.clear();

@@ -1,30 +1,53 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FunctionInstance = void 0;
-class FunctionInstance {
-    constructor(t, e) {
-        this.rKa = !1, this.ige = t, this.w7t = e
+});
+exports.FunctionInstance = void 0;
+class FunctionInstance
+{
+
+    constructor(t, e)
+    {
+
+        this.rKa = !1;
+        this.ige = t;
+        this.w7t = e
     }
-    GetFunctionId() {
+    GetFunctionId()
+    {
+
         return this.w7t
     }
-    GetIsShow() {
+    GetIsShow()
+    {
+
         return 0 < (1 & this.ige)
     }
-    GetIsOpen() {
+    GetIsOpen()
+    {
+
         return 0 < (2 & this.ige)
     }
-    GetHasManualShowUi() {
+    GetHasManualShowUi()
+    {
+
         return 0 < (4 & this.ige)
     }
-    SetFlag(t) {
+    SetFlag(t)
+    {
+
         this.ige = t
     }
-    SetIsLockByBehaviorTree(t) {
+    SetIsLockByBehaviorTree(t)
+    {
+
         this.rKa = t
     }
-    GetIsLockByBehaviorTree() {
+    GetIsLockByBehaviorTree()
+    {
+
         return this.rKa
     }
 }

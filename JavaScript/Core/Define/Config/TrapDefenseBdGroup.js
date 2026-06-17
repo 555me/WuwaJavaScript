@@ -1,63 +1,102 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TrapDefenseBdGroup = void 0;
+});
+exports.TrapDefenseBdGroup = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class TrapDefenseBdGroup {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class TrapDefenseBdGroup
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get BelongBd() {
+    get BelongBd()
+    {
+
         return this.belongbd()
     }
-    get ShopPrice() {
+    get ShopPrice()
+    {
+
         return this.shopprice()
     }
-    get Quality() {
+    get Quality()
+    {
+
         return this.quality()
     }
-    get PreorderBdGroupIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.preorderbdgroupidsLength(), this.preorderbdgroupids, this)
+    get PreorderBdGroupIds()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.preorderbdgroupidsLength(); this.preorderbdgroupids, this)
     }
-    __init(t, r) {
-        return this.z7 = t, this.J7 = r, this
+    __init(t, r)
+    {
+
+        return this.z7 = t;
+        this.J7 = r, this
     }
-    static getRootAsTrapDefenseBdGroup(t, r) {
+    static getRootAsTrapDefenseBdGroup(t, r)
+    {
+
         return (r || new TrapDefenseBdGroup).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    belongbd() {
+    belongbd()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    shopprice() {
+    shopprice()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 100
     }
-    quality() {
+    quality()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetPreorderbdgroupidsAt(t) {
+    GetPreorderbdgroupidsAt(t)
+    {
+
         return this.preorderbdgroupids(t)
     }
-    preorderbdgroupids(t) {
+    preorderbdgroupids(t)
+    {
+
         var r = this.J7.__offset(this.z7, 12);
         return r ? this.J7.readInt32(this.J7.__vector(this.z7 + r) + 4 * t) : 0
     }
-    preorderbdgroupidsLength() {
+    preorderbdgroupidsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    preorderbdgroupidsArray() {
+    preorderbdgroupidsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.TrapDefenseBdGroup = TrapDefenseBdGroup;

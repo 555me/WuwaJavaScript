@@ -1,41 +1,69 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FloroRanchRarityData = void 0;
-const GOLD_RARITY_ID = 4,
-    SPECIAL_RARITY_ID = 5;
-class FloroRanchRarityData {
-    constructor(t) {
-        this.Lo = void 0, this.Lo = t
+});
+exports.FloroRanchRarityData = void 0;
+const GOLD_RARITY_ID = 4;
+SPECIAL_RARITY_ID = 5;
+class FloroRanchRarityData
+{
+
+    constructor(t)
+    {
+
+        this.Lo = void 0;
+        this.Lo = t
     }
-    get Id() {
+    get Id()
+    {
+
         return this.Lo.Id
     }
-    GetRarityName() {
+    GetRarityName()
+    {
+
         return this.Lo.Name
     }
-    GetRarityColor() {
+    GetRarityColor()
+    {
+
         return this.Lo.Color
     }
-    GetRarityDetailCardBigBg() {
+    GetRarityDetailCardBigBg()
+    {
+
         return this.Lo.DetailCardBigBg
     }
-    GetRarityDetailCardSmallBg() {
+    GetRarityDetailCardSmallBg()
+    {
+
         return this.Lo.DetailCardSmallBg
     }
-    GetRaritySmallBg() {
+    GetRaritySmallBg()
+    {
+
         return this.Lo.SmallCardBg
     }
-    GetRarityShopItemBg() {
+    GetRarityShopItemBg()
+    {
+
         return this.Lo.ShopCardBg
     }
-    GetSelectTexture() {
+    GetSelectTexture()
+    {
+
         return this.Lo.SelectTexture
     }
-    IsGoldRarity() {
+    IsGoldRarity()
+    {
+
         return this.Lo.Id === GOLD_RARITY_ID
     }
-    IsSpecialRarity() {
+    IsSpecialRarity()
+    {
+
         return this.Lo.Id === SPECIAL_RARITY_ID
     }
 }

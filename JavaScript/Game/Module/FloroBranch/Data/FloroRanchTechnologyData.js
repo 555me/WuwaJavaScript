@@ -1,39 +1,68 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FloroRanchTechnologyData = void 0;
-class FloroRanchTechnologyData {
-    constructor(t) {
-        this.Lo = void 0, this.P4e = !1, this.Lo = t
+});
+exports.FloroRanchTechnologyData = void 0;
+class FloroRanchTechnologyData
+{
+
+    constructor(t)
+    {
+
+        this.Lo = void 0;
+        this.P4e = !1;
+        this.Lo = t
     }
-    UpdateUnLockState(t) {
+    UpdateUnLockState(t)
+    {
+
         this.P4e = t
     }
-    get IsUnLock() {
+    get IsUnLock()
+    {
+
         return this.P4e
     }
-    get Id() {
+    get Id()
+    {
+
         return this.Lo.Id
     }
-    get Name() {
+    get Name()
+    {
+
         return this.Lo.Name
     }
-    get Column() {
+    get Column()
+    {
+
         return this.Lo.Column
     }
-    get Row() {
+    get Row()
+    {
+
         return this.Lo.Row
     }
-    get Cost() {
+    get Cost()
+    {
+
         return this.Lo.Cost
     }
-    get Des() {
+    get Des()
+    {
+
         return this.Lo.Desc
     }
-    get PreNode() {
+    get PreNode()
+    {
+
         return this.Lo.PreNode
     }
-    get Icon() {
+    get Icon()
+    {
+
         return this.Lo.Icon
     }
 }

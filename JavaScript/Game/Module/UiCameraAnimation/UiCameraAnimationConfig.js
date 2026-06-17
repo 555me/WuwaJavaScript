@@ -1,38 +1,59 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UiCameraAnimationConfig = void 0;
-const ChildUiCameraMappingAll_1 = require("../../../Core/Define/ConfigQuery/ChildUiCameraMappingAll"),
-    ChildUiCameraMappingByViewName_1 = require("../../../Core/Define/ConfigQuery/ChildUiCameraMappingByViewName"),
-    UiCameraMappingAll_1 = require("../../../Core/Define/ConfigQuery/UiCameraMappingAll"),
-    UiCameraMappingById_1 = require("../../../Core/Define/ConfigQuery/UiCameraMappingById"),
-    UiCameraMappingByViewName_1 = require("../../../Core/Define/ConfigQuery/UiCameraMappingByViewName"),
-    UiShowByViewName_1 = require("../../../Core/Define/ConfigQuery/UiShowByViewName"),
-    ConfigBase_1 = require("../../../Core/Framework/ConfigBase"),
-    DataTableUtil_1 = require("../../../Core/Utils/DataTableUtil");
-class UiCameraAnimationConfig extends ConfigBase_1.ConfigBase {
-    GetViewConfig(e) {
+});
+exports.UiCameraAnimationConfig = void 0;
+const ChildUiCameraMappingAll_1 = require("../../../Core/Define/ConfigQuery/ChildUiCameraMappingAll");
+ChildUiCameraMappingByViewName_1 = require("../../../Core/Define/ConfigQuery/ChildUiCameraMappingByViewName");
+UiCameraMappingAll_1 = require("../../../Core/Define/ConfigQuery/UiCameraMappingAll");
+UiCameraMappingById_1 = require("../../../Core/Define/ConfigQuery/UiCameraMappingById");
+UiCameraMappingByViewName_1 = require("../../../Core/Define/ConfigQuery/UiCameraMappingByViewName");
+UiShowByViewName_1 = require("../../../Core/Define/ConfigQuery/UiShowByViewName");
+ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
+DataTableUtil_1 = require("../../../Core/Utils/DataTableUtil");
+class UiCameraAnimationConfig extends ConfigBase_1.ConfigBase
+{
+
+    GetViewConfig(e)
+    {
+
         return UiShowByViewName_1.configUiShowByViewName.GetConfig(e)
     }
-    GetUiCameraAnimationConfig(e) {
+    GetUiCameraAnimationConfig(e)
+    {
+
         return DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(17, e)
     }
-    GetUiCameraAnimationBlendData(e) {
+    GetUiCameraAnimationBlendData(e)
+    {
+
         return DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(16, e)
     }
-    GetUiCameraMappingConfig(e) {
+    GetUiCameraMappingConfig(e)
+    {
+
         return UiCameraMappingByViewName_1.configUiCameraMappingByViewName.GetConfig(e)
     }
-    GetUiCameraMappingConfigById(e) {
+    GetUiCameraMappingConfigById(e)
+    {
+
         return UiCameraMappingById_1.configUiCameraMappingById.GetConfig(e)
     }
-    GetChildUiCameraMappingConfig(e) {
+    GetChildUiCameraMappingConfig(e)
+    {
+
         return ChildUiCameraMappingByViewName_1.configChildUiCameraMappingByViewName.GetConfig(e)
     }
-    GetAllUiCameraMappingConfig() {
+    GetAllUiCameraMappingConfig()
+    {
+
         return UiCameraMappingAll_1.configUiCameraMappingAll.GetConfigList()
     }
-    GetAllChildUiCameraMappingConfig() {
+    GetAllChildUiCameraMappingConfig()
+    {
+
         return ChildUiCameraMappingAll_1.configChildUiCameraMappingAll.GetConfigList()
     }
 }

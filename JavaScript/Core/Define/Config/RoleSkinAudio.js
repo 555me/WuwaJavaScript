@@ -1,219 +1,336 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RoleSkinAudio = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntString_1 = require("./SubType/DicIntString");
-class RoleSkinAudio {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.RoleSkinAudio = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntString_1 = require("./SubType/DicIntString");
+class RoleSkinAudio
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get FootstepEvent() {
+    get FootstepEvent()
+    {
+
         return this.footstepevent()
     }
-    get FoleyEvent() {
+    get FoleyEvent()
+    {
+
         return this.foleyevent()
     }
-    get FastClimbEvent() {
+    get FastClimbEvent()
+    {
+
         return this.fastclimbevent()
     }
-    get VisionMorphEvent() {
+    get VisionMorphEvent()
+    {
+
         return this.visionmorphevent()
     }
-    get VisionSummonEvent() {
+    get VisionSummonEvent()
+    {
+
         return this.visionsummonevent()
     }
-    get OpenTreasureBoxEvent() {
+    get OpenTreasureBoxEvent()
+    {
+
         return this.opentreasureboxevent()
     }
-    get ScanTreasureBoxEvent() {
+    get ScanTreasureBoxEvent()
+    {
+
         return this.scantreasureboxevent()
     }
-    get JoinTeamEvent() {
+    get JoinTeamEvent()
+    {
+
         return this.jointeamevent()
     }
-    get LostHealthEventMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.losthealtheventmapLength(), this.losthealtheventmapKey, this.losthealtheventmapValue, this)
+    get LostHealthEventMap()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.losthealtheventmapLength(); this.losthealtheventmapKey; this.losthealtheventmapValue, this)
     }
-    losthealtheventmapKey(t) {
+    losthealtheventmapKey(t)
+    {
+
         return this.losthealtheventmap(t)?.key()
     }
-    losthealtheventmapValue(t) {
+    losthealtheventmapValue(t)
+    {
+
         return this.losthealtheventmap(t)?.value()
     }
-    get DeathEvent() {
+    get DeathEvent()
+    {
+
         return this.deathevent()
     }
-    get LowStrengthEvent() {
+    get LowStrengthEvent()
+    {
+
         return this.lowstrengthevent()
     }
-    get BreakUpEventList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.breakupeventlistLength(), this.breakupeventlist, this)
+    get BreakUpEventList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.breakupeventlistLength(); this.breakupeventlist, this)
     }
-    get ExtremeDodgeEvent() {
+    get ExtremeDodgeEvent()
+    {
+
         return this.extremedodgeevent()
     }
-    get ParryEvent() {
+    get ParryEvent()
+    {
+
         return this.parryevent()
     }
-    get EnterBattleEvent() {
+    get EnterBattleEvent()
+    {
+
         return this.enterbattleevent()
     }
-    get UnderAttackEvent() {
+    get UnderAttackEvent()
+    {
+
         return this.underattackevent()
     }
-    get KnockUpEvent() {
+    get KnockUpEvent()
+    {
+
         return this.knockupevent()
     }
-    get EnterGlideEvent() {
+    get EnterGlideEvent()
+    {
+
         return this.enterglideevent()
     }
-    get UseExploreHookEvent() {
+    get UseExploreHookEvent()
+    {
+
         return this.useexplorehookevent()
     }
-    get ClimbLeapEvent() {
+    get ClimbLeapEvent()
+    {
+
         return this.climbleapevent()
     }
-    get AccelerateEvent() {
+    get AccelerateEvent()
+    {
+
         return this.accelerateevent()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsRoleSkinAudio(t, e) {
+    static getRootAsRoleSkinAudio(t, e)
+    {
+
         return (e || new RoleSkinAudio).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var e = this.J7.__offset(this.z7, 6),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    name(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 6);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    footstepevent(t) {
-        var e = this.J7.__offset(this.z7, 8),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    footstepevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 8);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    foleyevent(t) {
-        var e = this.J7.__offset(this.z7, 10),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    foleyevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 10);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    fastclimbevent(t) {
-        var e = this.J7.__offset(this.z7, 12),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    fastclimbevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 12);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    visionmorphevent(t) {
-        var e = this.J7.__offset(this.z7, 14),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    visionmorphevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 14);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    visionsummonevent(t) {
-        var e = this.J7.__offset(this.z7, 16),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    visionsummonevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 16);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    opentreasureboxevent(t) {
-        var e = this.J7.__offset(this.z7, 18),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    opentreasureboxevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 18);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    scantreasureboxevent(t) {
-        var e = this.J7.__offset(this.z7, 20),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    scantreasureboxevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 20);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    jointeamevent(t) {
-        var e = this.J7.__offset(this.z7, 22),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    jointeamevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 22);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    GetLosthealtheventmapAt(t, e) {
+    GetLosthealtheventmapAt(t, e)
+    {
+
         return this.losthealtheventmap(t)
     }
-    losthealtheventmap(t, e) {
+    losthealtheventmap(t, e)
+    {
+
         var i = this.J7.__offset(this.z7, 24);
-        return i ? (e || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (e || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    losthealtheventmapLength() {
+    losthealtheventmapLength()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    deathevent(t) {
-        var e = this.J7.__offset(this.z7, 26),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    deathevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 26);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    lowstrengthevent(t) {
-        var e = this.J7.__offset(this.z7, 28),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    lowstrengthevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 28);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    GetBreakupeventlistAt(t) {
+    GetBreakupeventlistAt(t)
+    {
+
         return this.breakupeventlist(t)
     }
-    breakupeventlist(t, e) {
-        var i = this.J7.__offset(this.z7, 30),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, e) : null;
+    breakupeventlist(t, e)
+    {
+
+        var i = this.J7.__offset(this.z7, 30);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, e) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    breakupeventlistLength() {
+    breakupeventlistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    extremedodgeevent(t) {
-        var e = this.J7.__offset(this.z7, 32),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    extremedodgeevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 32);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    parryevent(t) {
-        var e = this.J7.__offset(this.z7, 34),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    parryevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 34);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    enterbattleevent(t) {
-        var e = this.J7.__offset(this.z7, 36),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    enterbattleevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 36);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    underattackevent(t) {
-        var e = this.J7.__offset(this.z7, 38),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    underattackevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 38);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    knockupevent(t) {
-        var e = this.J7.__offset(this.z7, 40),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    knockupevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 40);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    enterglideevent(t) {
-        var e = this.J7.__offset(this.z7, 42),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    enterglideevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 42);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    useexplorehookevent(t) {
-        var e = this.J7.__offset(this.z7, 44),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    useexplorehookevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 44);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    climbleapevent(t) {
-        var e = this.J7.__offset(this.z7, 46),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    climbleapevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 46);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    accelerateevent(t) {
-        var e = this.J7.__offset(this.z7, 48),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    accelerateevent(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 48);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
 }

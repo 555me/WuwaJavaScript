@@ -1,20 +1,34 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.AdvanceNoticeItemView = void 0;
-const UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
-    LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
-class AdvanceNoticeItemView extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.LevelSequencePlayer = void 0
+});
+exports.AdvanceNoticeItemView = void 0;
+const UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
+class AdvanceNoticeItemView extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.LevelSequencePlayer = void 0
     }
-    OnStart() {
+    OnStart()
+    {
+
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
     }
-    OnAfterShow() {
+    OnAfterShow()
+    {
+
         this.LevelSequencePlayer?.PlayOrReplaySequenceByName("Start")
     }
-    OnBeforeDestroy() {
+    OnBeforeDestroy()
+    {
+
         this.LevelSequencePlayer?.Clear()
     }
 }

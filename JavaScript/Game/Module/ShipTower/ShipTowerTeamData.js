@@ -1,22 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ShipTowerTeamData = void 0;
-const Log_1 = require("../../../Core/Common/Log"),
-    ConfigManager_1 = require("../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    EditFormationDefine_1 = require("../EditFormation/EditFormationDefine"),
-    ShipTowerDefine_1 = require("./ShipTowerDefine");
-class ShipTowerTeamData {
-    constructor() {
-        this.InstId = 0, this.Index = 0, this.RoleList = [], this.BuffData = void 0, this.BuffDataEdit = void 0, this.StageId = 0, this.CurrentScore = 0, this.NewChallengeScore = 0, this.TeamInstName = "", this.AreaName = "", this.TeamName = ""
+});
+exports.ShipTowerTeamData = void 0;
+const Log_1 = require("../../../Core/Common/Log");
+ConfigManager_1 = require("../../Manager/ConfigManager");
+ModelManager_1 = require("../../Manager/ModelManager");
+EditFormationDefine_1 = require("../EditFormation/EditFormationDefine");
+ShipTowerDefine_1 = require("./ShipTowerDefine");
+class ShipTowerTeamData
+{
+
+    constructor()
+    {
+
+        this.InstId = 0;
+        this.Index = 0;
+        this.RoleList = [];
+        this.BuffData = void 0;
+        this.BuffDataEdit = void 0;
+        this.StageId = 0;
+        this.CurrentScore = 0;
+        this.NewChallengeScore = 0;
+        this.TeamInstName = "";
+        this.AreaName = "";
+        this.TeamName = ""
     }
-    Init(e, t, i) {
-        this.InstId = e, this.Index = t, this.StageId = i, this.TeamInstName = this.GetInstanceDungeonCfg()?.MapName ?? "MapName";
-        e = 0 === t ? ShipTowerDefine_1.shipTowerTextKey.TeamName1 : ShipTowerDefine_1.shipTowerTextKey.TeamName2, this.TeamName = e, i = 0 === t ? ShipTowerDefine_1.shipTowerTextKey.TeamAreaNameUp : ShipTowerDefine_1.shipTowerTextKey.TeamAreaNameDown;
+    Init(e, t, i)
+    {
+
+        this.InstId = e;
+        this.Index = t;
+        this.StageId = i;
+        this.TeamInstName = this.GetInstanceDungeonCfg()?.MapName ?? "MapName";
+        e = 0 === t ? ShipTowerDefine_1.shipTowerTextKey.TeamName1 : ShipTowerDefine_1.shipTowerTextKey.TeamName2;
+        this.TeamName = e;
+        i = 0 === t ? ShipTowerDefine_1.shipTowerTextKey.TeamAreaNameUp : ShipTowerDefine_1.shipTowerTextKey.TeamAreaNameDown;
         this.AreaName = i;
-        for (let e = 0; e < EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) {
+        for (let e = 0; e < EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
+        {
+
             var o = {
+
                 RoleId: 0,
                 RoleIdEdit: 0,
                 TeamIndex: t,
@@ -29,247 +56,407 @@ class ShipTowerTeamData {
             this.RoleList.push(o)
         }
     }
-    GetUseRoleList() {
+    GetUseRoleList()
+    {
+
         return this.RoleList
     }
-    UpdateToEdit() {
-        this.RoleList.forEach(e => {
-            this.pA_(e, e.RoleId), e.SkillBranchIdEdit = e.SkillBranchId
-        }), this.vA_(this.BuffData)
+    UpdateToEdit()
+    {
+
+        this.RoleList.forEach(e =>
+        {
+
+            this.pA_(e, e.RoleId);
+            e.SkillBranchIdEdit = e.SkillBranchId
+        });
+        this.vA_(this.BuffData)
     }
-    CopyTeamRoleToEdit(o) {
-        this.RoleList.forEach((e, t) => {
-            var t = o.RoleList[t],
-                i = t?.RoleIdEdit ?? 0;
-            this.pA_(e, i), e.SkillBranchId = t?.SkillBranchId ?? 0
+    CopyTeamRoleToEdit(o)
+    {
+
+        this.RoleList.forEach((e, t) =>
+        {
+
+            var t = o.RoleList[t];
+            i = t?.RoleIdEdit ?? 0;
+            this.pA_(e, i);
+            e.SkillBranchId = t?.SkillBranchId ?? 0
         })
     }
-    CopyIdsToEdit(i) {
-        this.RoleList.forEach((e, t) => {
+    CopyIdsToEdit(i)
+    {
+
+        this.RoleList.forEach((e, t) =>
+        {
+
             this.pA_(e, i[t], !0)
         })
     }
-    UpdateRoleListByModel() {
+    UpdateRoleListByModel()
+    {
+
         const i = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
-        this.RoleList.forEach(e => {
-            var t = this.GetRoleIndexInAllTeam(e.PositionIndex + 1),
-                t = i.get(t)?.GetDataId() ?? 0;
+        this.RoleList.forEach(e =>
+        {
+
+            var t = this.GetRoleIndexInAllTeam(e.PositionIndex + 1);
+            t = i.get(t)?.GetDataId() ?? 0;
             this.pA_(e, t)
         })
     }
-    UpdateRoleListByFormationData(e) {
+    UpdateRoleListByFormationData(e)
+    {
+
         ModelManager_1.ModelManager.RoleSelectModel.ClearData();
         const i = e.GetRoleIdListWithTrial(!1);
-        this.RoleList.forEach((e, t) => {
+        this.RoleList.forEach((e, t) =>
+        {
+
             t = i[t] ?? 0;
-            this.pA_(e, t), this.yA_(e)
-        })
-    }
-    UpdateRoleListToRoleSelectModel() {
-        ModelManager_1.ModelManager.RoleSelectModel.ClearData(), this.RoleList.forEach(e => {
+            this.pA_(e, t);
             this.yA_(e)
         })
     }
-    yA_(e, t = !0) {
+    UpdateRoleListToRoleSelectModel()
+    {
+
+        ModelManager_1.ModelManager.RoleSelectModel.ClearData();
+        this.RoleList.forEach(e =>
+        {
+
+            this.yA_(e)
+        })
+    }
+    yA_(e; t = !0)
+    {
+
         var i = this.GetRoleIndexInAllTeam(e.PositionIndex + 1);
         e.RoleIdEdit ? (e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.RoleIdEdit)) && (ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.set(i, e), t) && ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.add(e.GetDataId()) : ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.delete(i)
     }
-    GetRoleIndexInAllTeam(e) {
+    GetRoleIndexInAllTeam(e)
+    {
+
         return this.Index * EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM + e
     }
-    UpdateOtherTeamRoleToShipTowerModel() {
-        this.RoleList.forEach(e => {
+    UpdateOtherTeamRoleToShipTowerModel()
+    {
+
+        this.RoleList.forEach(e =>
+        {
+
             ModelManager_1.ModelManager.ShipTowerModel.AddOtherTeamRoleData(e)
         })
     }
-    UpdateAllTeamRoleToShipTowerModel() {
-        this.RoleList.forEach(e => {
+    UpdateAllTeamRoleToShipTowerModel()
+    {
+
+        this.RoleList.forEach(e =>
+        {
+
             ModelManager_1.ModelManager.ShipTowerModel.AddAllTeamRoleData(e)
         })
     }
-    UpdateOtherTeamRoleRepeat(e) {
+    UpdateOtherTeamRoleRepeat(e)
+    {
+
         const t = e.GetRoleIdListEdit();
         let i = !1;
-        return this.RoleList.forEach(e => {
-            e.RoleIdEdit && t.includes(e.RoleIdEdit) && (this.pA_(e, 0), i = !0)
+        return this.RoleList.forEach(e =>
+        {
+
+            e.RoleIdEdit && t.includes(e.RoleIdEdit) && (this.pA_(e, 0); i = !0)
         }), i
     }
-    RemoveRoleIdEdit(t) {
-        t && this.RoleList.forEach(e => {
+    RemoveRoleIdEdit(t)
+    {
+
+        t && this.RoleList.forEach(e =>
+        {
+
             e.RoleIdEdit === t && this.pA_(e, 0)
         })
     }
-    UpdateRoleIndexInAllTeam() {
-        this.RoleList.forEach(e => {
+    UpdateRoleIndexInAllTeam()
+    {
+
+        this.RoleList.forEach(e =>
+        {
+
             this.yA_(e, !1)
         })
     }
-    UseBuff(e) {
+    UseBuff(e)
+    {
+
         this.vA_(e)
     }
-    IsSetRoleFinish() {
+    IsSetRoleFinish()
+    {
+
         return this.RoleList.every(e => 0 < e.RoleId)
     }
-    IsSetRoleFinishEdit() {
+    IsSetRoleFinishEdit()
+    {
+
         return this.RoleList.every(e => 0 < e.RoleIdEdit)
     }
-    IsSetBuffFinish() {
+    IsSetBuffFinish()
+    {
+
         return void 0 !== this.BuffData
     }
-    IsSetBuffFinishEdit() {
+    IsSetBuffFinishEdit()
+    {
+
         return void 0 !== this.BuffDataEdit
     }
-    TeamIsEmpty() {
+    TeamIsEmpty()
+    {
+
         return !this.IsSetBuffFinishEdit() && this.RoleList.every(e => 0 === e.RoleIdEdit)
     }
-    ExChangeTeamData(e) {
-        var t = this.BuffDataEdit?.Id,
-            t = (this.vA_(e.BuffDataEdit), e.UpdateBuffIdEdit(t), this.GetRoleIdListEdit());
-        this.CopyIdsToEdit(e.GetRoleIdListEdit()), e.CopyIdsToEdit(t), this.UpdateRoleListToRoleSelectModel()
+    ExChangeTeamData(e)
+    {
+
+        var t = this.BuffDataEdit?.Id;
+        t = (this.vA_(e.BuffDataEdit), e.UpdateBuffIdEdit(t); this.GetRoleIdListEdit());
+        this.CopyIdsToEdit(e.GetRoleIdListEdit()), e.CopyIdsToEdit(t);
+        this.UpdateRoleListToRoleSelectModel()
     }
-    ProtoSetRole(e, t) {
+    ProtoSetRole(e, t)
+    {
+
         var i = this.RoleList[t];
-        i ? (this.SA_(i, e), this.pA_(i, e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ProtoSetRole", ["index", t])
+        i ? (this.SA_(i, e); this.pA_(i, e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ProtoSetRole", ["index", t])
     }
-    ProtoSetBuff(e = 0) {
+    ProtoSetBuff(e = 0)
+    {
+
         e = ModelManager_1.ModelManager.ShipTowerModel.GetBuffDataByBuffId(e);
-        this.MA_(e), this.vA_(e)
+        this.MA_(e);
+        this.vA_(e)
     }
-    ProtoSetSkillBranch(e, t) {
+    ProtoSetSkillBranch(e, t)
+    {
+
         var i = this.RoleList[t];
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoSetSkillBranch", ["roleId", i.RoleId], ["skillBranchId", e], ["index", t]), i && (i.SkillBranchId = e, i.SkillBranchIdEdit = e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoSetSkillBranch", ["roleId", i.RoleId], ["skillBranchId", e], ["index", t]), i && (i.SkillBranchId = e; i.SkillBranchIdEdit = e)
     }
-    UpdateCurrentScore(e) {
+    UpdateCurrentScore(e)
+    {
+
         this.CurrentScore = e
     }
-    GetRoleIdList() {
+    GetRoleIdList()
+    {
+
         return this.RoleList.map(e => e.RoleId)
     }
-    GetRoleIdListEdit() {
+    GetRoleIdListEdit()
+    {
+
         return this.RoleList.map(e => e.RoleIdEdit)
     }
-    ResetStage() {
-        this.RoleList.forEach(e => {
-            this.SA_(e, 0), this.pA_(e, 0), e.SkillBranchId = 0, e.SkillBranchIdEdit = 0
-        }), this.MA_(void 0), this.vA_(void 0), this.UpdateCurrentScore(0)
+    ResetStage()
+    {
+
+        this.RoleList.forEach(e =>
+        {
+
+            this.SA_(e, 0);
+            this.pA_(e, 0);
+            e.SkillBranchId = 0;
+            e.SkillBranchIdEdit = 0
+        });
+        this.MA_(void 0);
+        this.vA_(void 0);
+        this.UpdateCurrentScore(0)
     }
-    CoverChallenge() {
-        this.RoleList.forEach(e => {
-            this.SA_(e, e.RoleIdEdit), e.SkillBranchId = e.SkillBranchIdEdit
-        }), this.MA_(this.BuffDataEdit), this.UpdateCurrentScore(this.NewChallengeScore)
+    CoverChallenge()
+    {
+
+        this.RoleList.forEach(e =>
+        {
+
+            this.SA_(e, e.RoleIdEdit);
+            e.SkillBranchId = e.SkillBranchIdEdit
+        });
+        this.MA_(this.BuffDataEdit);
+        this.UpdateCurrentScore(this.NewChallengeScore)
     }
-    SA_(e, t = 0) {
+    SA_(e; t = 0)
+    {
+
         e.RoleId = t
     }
-    pA_(e, t = 0, i = !1) {
+    pA_(e; t = 0; i = !1)
+    {
+
         (e.RoleIdEdit = t) <= 0 ? e.RoleIdEdit = 0 : i ? e.RoleIdEdit = ModelManager_1.ModelManager.ShipTowerModel.IsCanUseRole(t) ? t : 0 : ModelManager_1.ModelManager.RoleModel?.IsMainRole(t) && (e.RoleIdEdit = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId() ?? t)
     }
-    MA_(e) {
+    MA_(e)
+    {
+
         this.BuffData = e
     }
-    vA_(e) {
+    vA_(e)
+    {
+
         this.BuffDataEdit = e
     }
-    UpdateBuffIdEdit(e = 0) {
+    UpdateBuffIdEdit(e = 0)
+    {
+
         e = ModelManager_1.ModelManager.ShipTowerModel.GetBuffDataByBuffId(e);
         this.vA_(e)
     }
-    CopyBuffIdToEdit(e, t) {
+    CopyBuffIdToEdit(e, t)
+    {
+
         e = ModelManager_1.ModelManager.ShipTowerModel.GetBuffDataByBuffId(e);
         e?.IsCanUse(t) ? this.vA_(e) : this.vA_(void 0)
     }
-    ProtoTeamEditFromResult(e) {
-        e?.RL_.forEach((e, t) => {
+    ProtoTeamEditFromResult(e)
+    {
+
+        e?.RL_.forEach((e, t) =>
+        {
+
             this.pA_(this.RoleList[t], e)
-        }), this.UpdateBuffIdEdit(e?.AL_), e?.sjC.forEach((e, t) => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoTeamEditFromResult", ["roleId", this.RoleList[t].RoleId], ["skillBranchId", e], ["index", t]), this.RoleList[t].SkillBranchIdEdit = e
+        });
+        this.UpdateBuffIdEdit(e?.AL_), e?.sjC.forEach((e, t) =>
+        {
+
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoTeamEditFromResult", ["roleId";
+this.RoleList[t].RoleId], ["skillBranchId", e], ["index", t]);
+            this.RoleList[t].SkillBranchIdEdit = e
         })
     }
-    ProtoSetNewChallengeScore(e) {
+    ProtoSetNewChallengeScore(e)
+    {
+
         this.NewChallengeScore = e
     }
-    GetInstanceDungeonCfg(e) {
+    GetInstanceDungeonCfg(e)
+    {
+
         return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e ?? this.InstId)
     }
-    GetShipTowerStageCfg() {
+    GetShipTowerStageCfg()
+    {
+
         var e = ModelManager_1.ModelManager.ShipTowerModel.CurSeason;
-        let t = void 0,
-            i = 0;
-        for (const o of ConfigManager_1.ConfigManager.ShipTowerConfig.GetStageInfoCfgByInstId(this.InstId)) e >= o.SeasonVersion && o.SeasonVersion >= i && (i = o.SeasonVersion, t = o);
+        let t = void 0;
+        i = 0;
+        for (const o of ConfigManager_1.ConfigManager.ShipTowerConfig.GetStageInfoCfgByInstId(this.InstId)) e >= o.SeasonVersion && o.SeasonVersion >= i && (i = o.SeasonVersion; t = o);
         return t
     }
-    GetInfoAttr() {
-        var e = this.GetInstanceDungeonCfg(),
-            t = ShipTowerDefine_1.shipTowerTextKey.StageMechanism,
-            e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e.DungeonDesc, e.DungeonDesc);
+    GetInfoAttr()
+    {
+
+        var e = this.GetInstanceDungeonCfg();
+        t = ShipTowerDefine_1.shipTowerTextKey.StageMechanism;
+        e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e.DungeonDesc, e.DungeonDesc);
         return {
+
             Title: ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t, t),
-            InfoList: [{
+            InfoList: [
+            {
+
                 Desc: e
-            }]
+}]
         }
     }
-    GetInfoWord() {
+    GetInfoWord()
+    {
+
         var e = this.GetShipTowerStageCfg();
         const i = [];
-        e?.BuffId?.forEach(e => {
+        e?.BuffId?.forEach(e =>
+        {
+
             var t = ConfigManager_1.ConfigManager.ShipTowerConfig.GetWordInfoCfgById(e);
-            t && (e = this.OG_(e, t), t = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t.Desc, t.Desc), i.push({
+            t && (e = this.OG_(e, t); t = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t.Desc, t.Desc), i.push(
+            {
+
                 Desc: t,
                 ...e
             }))
-        }), i.length || (e = ShipTowerDefine_1.shipTowerTextKey.WordNull, e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e, e), i.push({
+        }), i.length || (e = ShipTowerDefine_1.shipTowerTextKey.WordNull; e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e, e), i.push(
+        {
+
             Desc: e
         }));
         e = ShipTowerDefine_1.shipTowerTextKey.MonsterWord;
         return {
+
             Title: ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e, e),
             InfoList: i
         }
     }
-    GetMonsterListItemData() {
+    GetMonsterListItemData()
+    {
+
         var e = ShipTowerDefine_1.shipTowerTextKey.MonsterList;
         return {
+
             Title: ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e, e),
             MonsterInfoList: this.GetMonsterInfoList()
         }
     }
-    GetMonsterInfoList() {
+    GetMonsterInfoList()
+    {
+
         const i = [];
-        var e = this.InstId,
-            t = this.GetShipTowerStageCfg(),
-            o = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel;
+        var e = this.InstId;
+        t = this.GetShipTowerStageCfg();
+        o = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel;
         const r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(e, o);
-        return t?.MonsterId.forEach(e => {
-            var t = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(e),
-                e = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterIcon(e),
-                e = {
-                    Title: t?.Name ?? "",
-                    Level: r,
-                    MonsterIcon: e,
-                    ElementList: t?.ElementIdArray ?? []
-                };
+        return t?.MonsterId.forEach(e =>
+        {
+
+            var t = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(e);
+            e = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterIcon(e);
+            e = {
+
+                Title: t?.Name ?? "",
+                Level: r,
+                MonsterIcon: e,
+                ElementList: t?.ElementIdArray ?? []
+            };
             i.push(e)
         }), i
     }
-    GetWordInfoList() {
+    GetWordInfoList()
+    {
+
         var e = this.GetShipTowerStageCfg();
         const t = [];
-        return e?.BuffId.forEach(e => {
+        return e?.BuffId.forEach(e =>
+        {
+
             e = this.OG_(e);
             e && t.push(e)
         }), t
     }
-    OG_(e, t) {
+    OG_(e, t)
+    {
+
         t = t ?? ConfigManager_1.ConfigManager.ShipTowerConfig.GetWordInfoCfgById(e);
         if (t) return {
+
             Title: ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t.Name, t.Name),
             IconPath: t.Path,
             TitleColor: t.Color
         }
     }
-    UpdateMainRoleToEdit() {
-        this.RoleList.forEach(e => {
+    UpdateMainRoleToEdit()
+    {
+
+        this.RoleList.forEach(e =>
+        {
+
             0 < e.RoleIdEdit && ModelManager_1.ModelManager.RoleModel?.IsMainRole(e.RoleIdEdit) && this.pA_(e, e.RoleIdEdit)
         })
     }

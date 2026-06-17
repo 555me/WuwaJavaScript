@@ -1,119 +1,190 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.HardnessMode = void 0;
+});
+exports.HardnessMode = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class HardnessMode {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class HardnessMode
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ReductionData() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.reductiondataLength(), this.reductiondata, this)
+    get ReductionData()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.reductiondataLength(); this.reductiondata, this)
     }
-    get AttackTypeData() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.attacktypedataLength(), this.attacktypedata, this)
+    get AttackTypeData()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.attacktypedataLength(); this.attacktypedata, this)
     }
-    get CorrectData() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.correctdataLength(), this.correctdata, this)
+    get CorrectData()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.correctdataLength(); this.correctdata, this)
     }
-    get WeaponReduction() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.weaponreductionLength(), this.weaponreduction, this)
+    get WeaponReduction()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.weaponreductionLength(); this.weaponreduction, this)
     }
-    get SkillTypeParam() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.skilltypeparamLength(), this.skilltypeparam, this)
+    get SkillTypeParam()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.skilltypeparamLength(); this.skilltypeparam, this)
     }
-    get Percent() {
+    get Percent()
+    {
+
         return this.percent()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsHardnessMode(t, s) {
+    static getRootAsHardnessMode(t, s)
+    {
+
         return (s || new HardnessMode).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetReductiondataAt(t) {
+    GetReductiondataAt(t)
+    {
+
         return this.reductiondata(t)
     }
-    reductiondata(t) {
+    reductiondata(t)
+    {
+
         var s = this.J7.__offset(this.z7, 6);
         return s ? this.J7.readFloat32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    reductiondataLength() {
+    reductiondataLength()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    reductiondataArray() {
+    reductiondataArray()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetAttacktypedataAt(t) {
+    GetAttacktypedataAt(t)
+    {
+
         return this.attacktypedata(t)
     }
-    attacktypedata(t) {
+    attacktypedata(t)
+    {
+
         var s = this.J7.__offset(this.z7, 8);
         return s ? this.J7.readFloat32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    attacktypedataLength() {
+    attacktypedataLength()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    attacktypedataArray() {
+    attacktypedataArray()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetCorrectdataAt(t) {
+    GetCorrectdataAt(t)
+    {
+
         return this.correctdata(t)
     }
-    correctdata(t) {
+    correctdata(t)
+    {
+
         var s = this.J7.__offset(this.z7, 10);
         return s ? this.J7.readFloat32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    correctdataLength() {
+    correctdataLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    correctdataArray() {
+    correctdataArray()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetWeaponreductionAt(t) {
+    GetWeaponreductionAt(t)
+    {
+
         return this.weaponreduction(t)
     }
-    weaponreduction(t) {
+    weaponreduction(t)
+    {
+
         var s = this.J7.__offset(this.z7, 12);
         return s ? this.J7.readFloat32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    weaponreductionLength() {
+    weaponreductionLength()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    weaponreductionArray() {
+    weaponreductionArray()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetSkilltypeparamAt(t) {
+    GetSkilltypeparamAt(t)
+    {
+
         return this.skilltypeparam(t)
     }
-    skilltypeparam(t) {
+    skilltypeparam(t)
+    {
+
         var s = this.J7.__offset(this.z7, 14);
         return s ? this.J7.readFloat32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    skilltypeparamLength() {
+    skilltypeparamLength()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    skilltypeparamArray() {
+    skilltypeparamArray()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    percent() {
+    percent()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

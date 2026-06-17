@@ -1,16 +1,23 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionCheckFormationRoleInfo = exports.unionToUnionCheckFormationRoleInfo = exports.UnionCheckFormationRoleInfo = void 0;
-const feature_collection_level_js_1 = require("../fb-condition/feature-collection-level.js"),
-    has_equipped_vision_js_1 = require("../fb-condition/has-equipped-vision.js"),
-    has_upgradable_vision_js_1 = require("../fb-condition/has-upgradable-vision.js"),
-    role_level_js_1 = require("../fb-condition/role-level.js"),
-    weapon_level_js_1 = require("../fb-condition/weapon-level.js");
+});
+exports.unionListToUnionCheckFormationRoleInfo = exports.unionToUnionCheckFormationRoleInfo = exports.UnionCheckFormationRoleInfo = void 0;
+const feature_collection_level_js_1 = require("../fb-condition/feature-collection-level.js");
+has_equipped_vision_js_1 = require("../fb-condition/has-equipped-vision.js");
+has_upgradable_vision_js_1 = require("../fb-condition/has-upgradable-vision.js");
+role_level_js_1 = require("../fb-condition/role-level.js");
+weapon_level_js_1 = require("../fb-condition/weapon-level.js");
 var UnionCheckFormationRoleInfo;
 
-function unionToUnionCheckFormationRoleInfo(e, o) {
-    switch (UnionCheckFormationRoleInfo[e]) {
+function unionToUnionCheckFormationRoleInfo(e, o)
+{
+
+    switch (UnionCheckFormationRoleInfo[e])
+    {
+
         case "NONE":
             return;
         case "FeatureCollectionLevel":
@@ -28,8 +35,12 @@ function unionToUnionCheckFormationRoleInfo(e, o) {
     }
 }
 
-function unionListToUnionCheckFormationRoleInfo(e, o, n) {
-    switch (UnionCheckFormationRoleInfo[e]) {
+function unionListToUnionCheckFormationRoleInfo(e, o, n)
+{
+
+    switch (UnionCheckFormationRoleInfo[e])
+    {
+
         case "NONE":
             return;
         case "FeatureCollectionLevel":
@@ -45,7 +56,16 @@ function unionListToUnionCheckFormationRoleInfo(e, o, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.FeatureCollectionLevel = 1] = "FeatureCollectionLevel", e[e.HasEquippedVision = 2] = "HasEquippedVision", e[e.HasUpgradableVision = 3] = "HasUpgradableVision", e[e.RoleLevel = 4] = "RoleLevel", e[e.WeaponLevel = 5] = "WeaponLevel"
-}(UnionCheckFormationRoleInfo = exports.UnionCheckFormationRoleInfo || (exports.UnionCheckFormationRoleInfo = {})), exports.unionToUnionCheckFormationRoleInfo = unionToUnionCheckFormationRoleInfo, exports.unionListToUnionCheckFormationRoleInfo = unionListToUnionCheckFormationRoleInfo;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.FeatureCollectionLevel = 1] = "FeatureCollectionLevel";
+    e[e.HasEquippedVision = 2] = "HasEquippedVision";
+    e[e.HasUpgradableVision = 3] = "HasUpgradableVision";
+    e[e.RoleLevel = 4] = "RoleLevel";
+    e[e.WeaponLevel = 5] = "WeaponLevel"
+}(UnionCheckFormationRoleInfo = exports.UnionCheckFormationRoleInfo || (exports.UnionCheckFormationRoleInfo = {}));
+exports.unionToUnionCheckFormationRoleInfo = unionToUnionCheckFormationRoleInfo;
+exports.unionListToUnionCheckFormationRoleInfo = unionListToUnionCheckFormationRoleInfo;
 //# sourceMappingURL=union-check-formation-role-info.js.map

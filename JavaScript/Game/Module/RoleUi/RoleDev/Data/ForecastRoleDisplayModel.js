@@ -1,19 +1,31 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ForecastRoleDisplayModel = void 0;
-const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    RoleDevUtils_1 = require("../RoleDevUtils"),
-    RoleDevDisplayModelBase_1 = require("./RoleDevDisplayModelBase");
-class ForecastRoleDisplayModel extends RoleDevDisplayModelBase_1.RoleDisplayModelBase {
-    constructor() {
-        super(...arguments), this.JGi = 0
+});
+exports.ForecastRoleDisplayModel = void 0;
+const ConfigManager_1 = require("../../../../Manager/ConfigManager");
+RoleDevUtils_1 = require("../RoleDevUtils");
+RoleDevDisplayModelBase_1 = require("./RoleDevDisplayModelBase");
+class ForecastRoleDisplayModel extends RoleDevDisplayModelBase_1.RoleDisplayModelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.JGi = 0
     }
-    InitByRoleId(e) {
+    InitByRoleId(e)
+    {
+
         this.JGi = e;
-        var s = RoleDevUtils_1.RoleDevUtils.GetRoleTypeTagByRoleId(e),
-            l = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(e);
-        this.InitBase({
+        var s = RoleDevUtils_1.RoleDevUtils.GetRoleTypeTagByRoleId(e);
+        l = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(e);
+        this.InitBase(
+        {
+
             Id: e,
             Name: l.RoleName,
             SkinId: 0,
@@ -25,13 +37,18 @@ class ForecastRoleDisplayModel extends RoleDevDisplayModelBase_1.RoleDisplayMode
             TypeTag: s
         })
     }
-    get RoleId() {
+    get RoleId()
+    {
+
         return this.JGi
     }
-    get SourceType() {
+    get SourceType()
+    {
+
         return 1
     }
-    get OriginRoleData() {}
+    get OriginRoleData()
+    {}
 }
 exports.ForecastRoleDisplayModel = ForecastRoleDisplayModel;
 //# sourceMappingURL=ForecastRoleDisplayModel.js.map

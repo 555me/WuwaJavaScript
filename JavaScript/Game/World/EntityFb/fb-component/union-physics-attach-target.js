@@ -1,14 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionPhysicsAttachTarget = exports.unionToUnionPhysicsAttachTarget = exports.UnionPhysicsAttachTarget = void 0;
-const actor_attach_target_js_1 = require("../fb-component/actor-attach-target.js"),
-    entity_attach_target_js_1 = require("../fb-component/entity-attach-target.js"),
-    point_attach_target_js_1 = require("../fb-component/point-attach-target.js");
+});
+exports.unionListToUnionPhysicsAttachTarget = exports.unionToUnionPhysicsAttachTarget = exports.UnionPhysicsAttachTarget = void 0;
+const actor_attach_target_js_1 = require("../fb-component/actor-attach-target.js");
+entity_attach_target_js_1 = require("../fb-component/entity-attach-target.js");
+point_attach_target_js_1 = require("../fb-component/point-attach-target.js");
 var UnionPhysicsAttachTarget;
 
-function unionToUnionPhysicsAttachTarget(t, a) {
-    switch (UnionPhysicsAttachTarget[t]) {
+function unionToUnionPhysicsAttachTarget(t, a)
+{
+
+    switch (UnionPhysicsAttachTarget[t])
+    {
+
         case "NONE":
             return;
         case "ActorAttachTarget":
@@ -22,8 +29,12 @@ function unionToUnionPhysicsAttachTarget(t, a) {
     }
 }
 
-function unionListToUnionPhysicsAttachTarget(t, a, e) {
-    switch (UnionPhysicsAttachTarget[t]) {
+function unionListToUnionPhysicsAttachTarget(t, a, e)
+{
+
+    switch (UnionPhysicsAttachTarget[t])
+    {
+
         case "NONE":
             return;
         case "ActorAttachTarget":
@@ -35,7 +46,14 @@ function unionListToUnionPhysicsAttachTarget(t, a, e) {
         default:
             return
     }
-}! function(t) {
-    t[t.NONE = 0] = "NONE", t[t.ActorAttachTarget = 1] = "ActorAttachTarget", t[t.EntityAttachTarget = 2] = "EntityAttachTarget", t[t.PointAttachTarget = 3] = "PointAttachTarget"
-}(UnionPhysicsAttachTarget = exports.UnionPhysicsAttachTarget || (exports.UnionPhysicsAttachTarget = {})), exports.unionToUnionPhysicsAttachTarget = unionToUnionPhysicsAttachTarget, exports.unionListToUnionPhysicsAttachTarget = unionListToUnionPhysicsAttachTarget;
+}! function (t)
+{
+
+    t[t.NONE = 0] = "NONE";
+    t[t.ActorAttachTarget = 1] = "ActorAttachTarget";
+    t[t.EntityAttachTarget = 2] = "EntityAttachTarget";
+    t[t.PointAttachTarget = 3] = "PointAttachTarget"
+}(UnionPhysicsAttachTarget = exports.UnionPhysicsAttachTarget || (exports.UnionPhysicsAttachTarget = {}));
+exports.unionToUnionPhysicsAttachTarget = unionToUnionPhysicsAttachTarget;
+exports.unionListToUnionPhysicsAttachTarget = unionListToUnionPhysicsAttachTarget;
 //# sourceMappingURL=union-physics-attach-target.js.map

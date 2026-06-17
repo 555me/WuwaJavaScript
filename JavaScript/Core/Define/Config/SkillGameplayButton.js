@@ -1,106 +1,169 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SkillGameplayButton = void 0;
+});
+exports.SkillGameplayButton = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class SkillGameplayButton {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class SkillGameplayButton
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get GameplayType() {
+    get GameplayType()
+    {
+
         return this.gameplaytype()
     }
-    get ActionName() {
+    get ActionName()
+    {
+
         return this.actionname()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get ButtonType() {
+    get ButtonType()
+    {
+
         return this.buttontype()
     }
-    get ActionType() {
+    get ActionType()
+    {
+
         return this.actiontype()
     }
-    get SkillIcon() {
+    get SkillIcon()
+    {
+
         return this.skillicon()
     }
-    get SkillIconTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.skillicontagsLength(), this.skillicontags, this)
+    get SkillIconTags()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.skillicontagsLength(); this.skillicontags, this)
     }
-    get IsLongPressControlCamera() {
+    get IsLongPressControlCamera()
+    {
+
         return this.islongpresscontrolcamera()
     }
-    get LongPressTime() {
+    get LongPressTime()
+    {
+
         return this.longpresstime()
     }
-    get RoleId() {
+    get RoleId()
+    {
+
         return this.roleid()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsSkillGameplayButton(t, i) {
+    static getRootAsSkillGameplayButton(t, i)
+    {
+
         return (i || new SkillGameplayButton).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    gameplaytype() {
+    gameplaytype()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    actionname(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    actionname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    name(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    buttontype() {
+    buttontype()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    actiontype() {
+    actiontype()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    skillicon(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    skillicon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetSkillicontagsAt(t) {
+    GetSkillicontagsAt(t)
+    {
+
         return this.skillicontags(t)
     }
-    skillicontags(t) {
+    skillicontags(t)
+    {
+
         var i = this.J7.__offset(this.z7, 18);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    skillicontagsLength() {
+    skillicontagsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    skillicontagsArray() {
+    skillicontagsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    islongpresscontrolcamera() {
+    islongpresscontrolcamera()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    longpresstime() {
+    longpresstime()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    roleid() {
+    roleid()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

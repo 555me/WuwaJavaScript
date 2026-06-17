@@ -1,59 +1,96 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.BattlePassUnlockPop = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class BattlePassUnlockPop {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.BattlePassUnlockPop = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class BattlePassUnlockPop
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get TpyeID() {
+    get TpyeID()
+    {
+
         return this.tpyeid()
     }
-    get UnlockTitle() {
+    get UnlockTitle()
+    {
+
         return this.unlocktitle()
     }
-    get UnlockText() {
+    get UnlockText()
+    {
+
         return this.unlocktext()
     }
-    get UnlockReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.unlockrewardLength(), this.unlockrewardKey, this.unlockrewardValue, this)
+    get UnlockReward()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.unlockrewardLength(); this.unlockrewardKey; this.unlockrewardValue, this)
     }
-    unlockrewardKey(t) {
+    unlockrewardKey(t)
+    {
+
         return this.unlockreward(t)?.key()
     }
-    unlockrewardValue(t) {
+    unlockrewardValue(t)
+    {
+
         return this.unlockreward(t)?.value()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsBattlePassUnlockPop(t, s) {
+    static getRootAsBattlePassUnlockPop(t, s)
+    {
+
         return (s || new BattlePassUnlockPop).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    tpyeid() {
+    tpyeid()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unlocktitle(t) {
-        var s = this.J7.__offset(this.z7, 6),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    unlocktitle(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 6);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    unlocktext(t) {
-        var s = this.J7.__offset(this.z7, 8),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    unlocktext(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 8);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    GetUnlockrewardAt(t, s) {
+    GetUnlockrewardAt(t, s)
+    {
+
         return this.unlockreward(t)
     }
-    unlockreward(t, s) {
+    unlockreward(t, s)
+    {
+
         var e = this.J7.__offset(this.z7, 10);
-        return e ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
     }
-    unlockrewardLength() {
+    unlockrewardLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }

@@ -1,71 +1,112 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RhythmBg = void 0;
+});
+exports.RhythmBg = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class RhythmBg {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class RhythmBg
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get BgItemColor() {
+    get BgItemColor()
+    {
+
         return this.bgitemcolor()
     }
-    get BgMaskItemColor() {
+    get BgMaskItemColor()
+    {
+
         return this.bgmaskitemcolor()
     }
-    get StartLevelSequence() {
+    get StartLevelSequence()
+    {
+
         return this.startlevelsequence()
     }
-    get GlowItemTexture() {
+    get GlowItemTexture()
+    {
+
         return this.glowitemtexture()
     }
-    get GlowItemMaterial() {
+    get GlowItemMaterial()
+    {
+
         return this.glowitemmaterial()
     }
-    get NiaSphereParWhiteColor() {
+    get NiaSphereParWhiteColor()
+    {
+
         return this.niasphereparwhitecolor()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsRhythmBg(t, e) {
+    static getRootAsRhythmBg(t, e)
+    {
+
         return (e || new RhythmBg).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    bgitemcolor(t) {
-        var e = this.J7.__offset(this.z7, 6),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    bgitemcolor(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 6);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    bgmaskitemcolor(t) {
-        var e = this.J7.__offset(this.z7, 8),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    bgmaskitemcolor(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 8);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    startlevelsequence(t) {
-        var e = this.J7.__offset(this.z7, 10),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    startlevelsequence(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 10);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    glowitemtexture(t) {
-        var e = this.J7.__offset(this.z7, 12),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    glowitemtexture(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 12);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    glowitemmaterial(t) {
-        var e = this.J7.__offset(this.z7, 14),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    glowitemmaterial(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 14);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    niasphereparwhitecolor(t) {
-        var e = this.J7.__offset(this.z7, 16),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
+    niasphereparwhitecolor(t)
+    {
+
+        var e = this.J7.__offset(this.z7, 16);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
 }

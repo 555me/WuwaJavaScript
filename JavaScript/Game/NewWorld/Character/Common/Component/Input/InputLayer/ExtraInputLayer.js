@@ -1,55 +1,89 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ExtraInputLayer = void 0;
-const UE = require("ue"),
-    Log_1 = require("../../../../../../../Core/Common/Log"),
-    Stats_1 = require("../../../../../../../Core/Common/Stats"),
-    ResourceSystem_1 = require("../../../../../../../Core/Resource/ResourceSystem"),
-    MathUtils_1 = require("../../../../../../../Core/Utils/MathUtils"),
-    InputEnums_1 = require("../../../../../../Input/InputEnums"),
-    InputLayer_1 = require("../../../../../../Input/InputLayer");
-class ExtraInputLayer extends InputLayer_1.InputLayer {
-    constructor() {
-        super(...arguments), this.Aia = void 0, this.Vjd = !1, this.aTm = !1, this.vq = !0
+});
+exports.ExtraInputLayer = void 0;
+const UE = require("ue");
+Log_1 = require("../../../../../../../Core/Common/Log");
+Stats_1 = require("../../../../../../../Core/Common/Stats");
+ResourceSystem_1 = require("../../../../../../../Core/Resource/ResourceSystem");
+MathUtils_1 = require("../../../../../../../Core/Utils/MathUtils");
+InputEnums_1 = require("../../../../../../Input/InputEnums");
+InputLayer_1 = require("../../../../../../Input/InputLayer");
+class ExtraInputLayer extends InputLayer_1.InputLayer
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Aia = void 0;
+        this.Vjd = !1;
+        this.aTm = !1;
+        this.vq = !0
     }
-    Init(s, t) {
+    Init(s, t)
+    {
+
         this.aTm = t;
-        var t = s.Entity,
-            s = t.GetComponent(235),
-            e = s?.GetCharacterLoadTypeList(),
-            a = s?.GetFightInfo()?.BpInputMap;
+        var t = s.Entity;
+        s = t.GetComponent(235);
+        e = s?.GetCharacterLoadTypeList();
+        a = s?.GetFightInfo()?.BpInputMap;
         let n = "";
         if (e && a)
-            for (const r of e) {
+            for (const r of e)
+            {
+
                 var u = a.Get(r);
-                if ((n = u?.AssetPathName.toString() ?? "") && "None" !== n) {
+                if ((n = u?.AssetPathName.toString() ?? "") && "None" !== n)
+                {
+
                     this.Vjd = !0;
                     break
                 }
             }
         if (this.Vjd)
-            if (n) {
+            if (n)
+            {
+
                 {
+
                     const i = t.GetComponent(3).Actor;
-                    ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.Class, s => {
-                        this.Aia = i.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.Aia.OwnerActor = i
+                    ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.Class; s =>
+                    {
+
+                        this.Aia = i.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1);
+                        this.Aia.OwnerActor = i
                     })
                 }
                 t.GetComponent(314)?.IsMorphing() ? this.vq = !1 : this.vq = !0
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[ExtraInputLayer]加载BpInput失败", ["EntityId", t.Id])
+            }
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[ExtraInputLayer]加载BpInput失败", ["EntityId", t.Id])
     }
-    Clear() {
+    Clear()
+    {
+
         this.Aia = void 0
     }
-    GetLayerType() {
+    GetLayerType()
+    {
+
         return 2
     }
-    HandlePress(t, e) {
-        if (this.Aia && this.vq) {
+    HandlePress(t, e)
+    {
+
+        if (this.Aia && this.vq)
+        {
+
             ExtraInputLayer.b0l.Start();
             let s = void 0;
-            switch (t) {
+            switch (t)
+            {
+
                 case InputEnums_1.EInputAction.跳跃:
                     s = this.Aia.跳跃按下(e);
                     break;
@@ -95,11 +129,17 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
             return ExtraInputLayer.b0l.Stop(), !this.aTm || s && 0 !== s.CommandType ? s : ExtraInputLayer.GetSwallowCommand()
         }
     }
-    HandleRelease(t, e) {
-        if (this.Aia && this.vq) {
+    HandleRelease(t, e)
+    {
+
+        if (this.Aia && this.vq)
+        {
+
             ExtraInputLayer.q0l.Start();
             let s = void 0;
-            switch (t) {
+            switch (t)
+            {
+
                 case InputEnums_1.EInputAction.跳跃:
                     s = this.Aia.跳跃抬起(e);
                     break;
@@ -142,10 +182,16 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
             return ExtraInputLayer.q0l.Stop(), !this.aTm || s && 0 !== s.CommandType ? s : ExtraInputLayer.GetSwallowCommand()
         }
     }
-    HandleHold(t, e) {
-        if (this.Aia && this.vq) {
+    HandleHold(t, e)
+    {
+
+        if (this.Aia && this.vq)
+        {
+
             let s = void 0;
-            switch (t) {
+            switch (t)
+            {
+
                 case InputEnums_1.EInputAction.跳跃:
                     s = this.Aia.跳跃长按(e);
                     break;
@@ -191,8 +237,12 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
             return !this.aTm || s && 0 !== s.CommandType ? s : ExtraInputLayer.GetSwallowCommand()
         }
     }
-    DispatchPressEvent(s, t) {
-        if (this.Aia && this.vq) switch (s) {
+    DispatchPressEvent(s, t)
+    {
+
+        if (this.Aia && this.vq) switch (s)
+        {
+
             case InputEnums_1.EInputAction.跳跃:
                 this.Aia.跳跃按下事件(t);
                 break;
@@ -236,8 +286,12 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
                 this.Aia.瞄准按下事件(t)
         }
     }
-    DispatchReleaseEvent(s, t) {
-        if (this.Aia && this.vq) switch (s) {
+    DispatchReleaseEvent(s, t)
+    {
+
+        if (this.Aia && this.vq) switch (s)
+        {
+
             case InputEnums_1.EInputAction.跳跃:
                 this.Aia.跳跃抬起事件(t);
                 break;
@@ -281,26 +335,43 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
                 this.Aia.瞄准抬起事件(t)
         }
     }
-    HandlePressEx(s, t, e = 0) {
-        if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? (ExtraInputLayer.FVg.Start(), e = this.Aia.移动输入按下(t, e), ExtraInputLayer.FVg.Stop(), e) : this.HandlePress(s, t)
+    HandlePressEx(s, t; e = 0)
+    {
+
+        if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? (ExtraInputLayer.FVg.Start(); e = this.Aia.移动输入按下(t, e), ExtraInputLayer.FVg.Stop(), e) : this.HandlePress(s, t)
     }
-    HandleReleaseEx(s, t, e = 0) {
-        if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? (ExtraInputLayer.NVg.Start(), e = this.Aia.移动输入抬起(t, e), ExtraInputLayer.NVg.Stop(), e) : this.HandleRelease(s, t)
+    HandleReleaseEx(s, t; e = 0)
+    {
+
+        if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? (ExtraInputLayer.NVg.Start(); e = this.Aia.移动输入抬起(t, e), ExtraInputLayer.NVg.Stop(), e) : this.HandleRelease(s, t)
     }
-    HandleHoldEx(s, t, e = 0) {
+    HandleHoldEx(s, t; e = 0)
+    {
+
         if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入长按(t, e) : this.HandleHold(s, t)
     }
-    DispatchPressEventEx(s, t, e = 0) {
+    DispatchPressEventEx(s, t; e = 0)
+    {
+
         this.Aia && (s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入按下事件(t, e) : this.DispatchPressEvent(s, t))
     }
-    DispatchReleaseEventEx(s, t, e = 0) {
+    DispatchReleaseEventEx(s, t; e = 0)
+    {
+
         this.Aia && (s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入抬起事件(t, e) : this.DispatchReleaseEvent(s, t))
     }
-    IsValid() {
+    IsValid()
+    {
+
         return this.Vjd
     }
-    SetEnable(s) {
+    SetEnable(s)
+    {
+
         this.vq = s
     }
-}(exports.ExtraInputLayer = ExtraInputLayer).b0l = Stats_1.Stat.Create("ExtraInputLayer.HandlePress"), ExtraInputLayer.q0l = Stats_1.Stat.Create("ExtraInputLayer.HandleRelease"), ExtraInputLayer.FVg = Stats_1.Stat.Create("ExtraInputLayer.HandlePressEx"), ExtraInputLayer.NVg = Stats_1.Stat.Create("ExtraInputLayer.HandleReleaseEx");
+}(exports.ExtraInputLayer = ExtraInputLayer).b0l = Stats_1.Stat.Create("ExtraInputLayer.HandlePress");
+ExtraInputLayer.q0l = Stats_1.Stat.Create("ExtraInputLayer.HandleRelease");
+ExtraInputLayer.FVg = Stats_1.Stat.Create("ExtraInputLayer.HandlePressEx");
+ExtraInputLayer.NVg = Stats_1.Stat.Create("ExtraInputLayer.HandleReleaseEx");
 //# sourceMappingURL=ExtraInputLayer.js.map

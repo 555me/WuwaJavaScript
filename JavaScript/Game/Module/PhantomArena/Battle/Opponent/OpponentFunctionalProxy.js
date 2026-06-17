@@ -1,19 +1,34 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.OpponentFunctionalProxy = void 0;
+});
+exports.OpponentFunctionalProxy = void 0;
 const OpponentFunctionAreaProxy_1 = require("./OpponentFunctionAreaProxy");
-class OpponentFunctionalProxy extends OpponentFunctionAreaProxy_1.OpponentFunctionAreaProxy {
-    constructor() {
-        super(...arguments), this.AreaItem = void 0, this.IsMonster = !1, this.IsNeedPreload = !1
+class OpponentFunctionalProxy extends OpponentFunctionAreaProxy_1.OpponentFunctionAreaProxy
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.AreaItem = void 0;
+        this.IsMonster = !1;
+        this.IsNeedPreload = !1
     }
-    GetCardAttachItem() {
+    GetCardAttachItem()
+    {
+
         return this.AreaItem.GetRootItem()
     }
-    async UseCardSkill(t) {
+    async UseCardSkill(t)
+    {
+
         this.Card = await this.AddCardByCardData(t);
         t = this.ParentArea.ParentArea.HandArea.GetLayoutItem();
-        await this.PlaySetBattleTween(t), await this.Card.MagicUse(), this.Card = void 0
+        await this.PlaySetBattleTween(t), await this.Card.MagicUse();
+        this.Card = void 0
     }
 }
 exports.OpponentFunctionalProxy = OpponentFunctionalProxy;

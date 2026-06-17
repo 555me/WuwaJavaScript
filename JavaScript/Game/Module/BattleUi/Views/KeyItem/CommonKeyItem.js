@@ -1,20 +1,30 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CommonKeyItem = void 0;
-const UE = require("ue"),
-    KeyItemBase_1 = require("./KeyItemBase");
-class CommonKeyItem extends KeyItemBase_1.KeyItemBase {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UITexture]
-        ]
+});
+exports.CommonKeyItem = void 0;
+const UE = require("ue");
+KeyItemBase_1 = require("./KeyItemBase");
+class CommonKeyItem extends KeyItemBase_1.KeyItemBase
+{
+
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UITexture]]
     }
-    GetKeyText() {}
-    GetKeyTexture() {
+    GetKeyText()
+    {}
+    GetKeyTexture()
+    {
+
         return this.GetTexture(0)
     }
-    OnSetGray() {
+    OnSetGray()
+    {
+
         var e = this.GetKeyTexture();
         e.SetChangeColor(this.IsGray, e.changeColor)
     }

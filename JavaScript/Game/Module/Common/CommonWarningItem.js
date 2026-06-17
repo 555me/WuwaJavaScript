@@ -1,37 +1,54 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CommonWarningItem = void 0;
-const UE = require("ue"),
-    UiPanelBase_1 = require("../../Ui/Base/UiPanelBase"),
-    LguiUtil_1 = require("../Util/LguiUtil");
-class CommonWarningItem extends UiPanelBase_1.UiPanelBase {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UITexture],
-            [2, UE.UIText]
-        ]
+});
+exports.CommonWarningItem = void 0;
+const UE = require("ue");
+UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
+LguiUtil_1 = require("../Util/LguiUtil");
+class CommonWarningItem extends UiPanelBase_1.UiPanelBase
+{
+
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture], [2, UE.UIText]]
     }
-    SetWarningIcon(e) {
-        this.SetTextureByPath(e, this.GetTexture(1))
+    SetWarningIcon(e)
+    {
+
+        this.SetTextureByPath(e; this.GetTexture(1))
     }
-    SetIconVisible(e) {
+    SetIconVisible(e)
+    {
+
         this.GetTexture(1)?.SetUIActive(e)
     }
-    SetLocalText(e, ...t) {
+    SetLocalText(e, ...t)
+    {
+
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), e, ...t)
     }
-    SetLocalTextNew(e, ...t) {
+    SetLocalTextNew(e, ...t)
+    {
+
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e, ...t)
     }
-    TrySetLocalTextNew(e, ...t) {
+    TrySetLocalTextNew(e, ...t)
+    {
+
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), e, ...t)
     }
-    SetShowText(e) {
+    SetShowText(e)
+    {
+
         this.GetText(2).SetText(e)
     }
-    SetTextShowState(e) {
+    SetTextShowState(e)
+    {
+
         this.GetText(2).SetUIActive(e)
     }
 }

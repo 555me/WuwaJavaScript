@@ -1,14 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TowerDefenseSubModel = void 0;
+});
+exports.TowerDefenseSubModel = void 0;
 const KscSubModelBase_1 = require("../KscSubModelBase");
-class TowerDefenseSubModel extends KscSubModelBase_1.KscSubModelBase {
-    GetSkillDtPath() {
+class TowerDefenseSubModel extends KscSubModelBase_1.KscSubModelBase
+{
+
+    GetSkillDtPath()
+    {
+
         return TowerDefenseSubModel.SkillDtPath
     }
-    GetEntityDtPath() {
+    GetEntityDtPath()
+    {
+
         return TowerDefenseSubModel.EntityDtPath
     }
-}(exports.TowerDefenseSubModel = TowerDefenseSubModel).SkillDtPath = "/Game/Aki/Data/SimpleCombat/2_6TaFang/Player/AssistMachine/SkillComp/DT_KscSkill_AssistMachine.DT_KscSkill_AssistMachine", TowerDefenseSubModel.EntityDtPath = "/Game/Aki/Data/SimpleCombat/2_6TaFang/Player/DT_KscEntity.DT_KscEntity";
+}(exports.TowerDefenseSubModel = TowerDefenseSubModel).SkillDtPath = "/Game/Aki/Data/SimpleCombat/2_6TaFang/Player/AssistMachine/SkillComp/DT_KscSkill_AssistMachine.DT_KscSkill_AssistMachine";
+TowerDefenseSubModel.EntityDtPath = "/Game/Aki/Data/SimpleCombat/2_6TaFang/Player/DT_KscEntity.DT_KscEntity";
 //# sourceMappingURL=TowerDefenseSubModel.js.map

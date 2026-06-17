@@ -1,13 +1,20 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionRemovePreloadResourceConfig = exports.unionToUnionRemovePreloadResourceConfig = exports.UnionRemovePreloadResourceConfig = void 0;
-const remove_preload_resource_phantom_character_js_1 = require("../fb-action/remove-preload-resource-phantom-character.js"),
-    remove_preload_resource_trial_character_js_1 = require("../fb-action/remove-preload-resource-trial-character.js");
+});
+exports.unionListToUnionRemovePreloadResourceConfig = exports.unionToUnionRemovePreloadResourceConfig = exports.UnionRemovePreloadResourceConfig = void 0;
+const remove_preload_resource_phantom_character_js_1 = require("../fb-action/remove-preload-resource-phantom-character.js");
+remove_preload_resource_trial_character_js_1 = require("../fb-action/remove-preload-resource-trial-character.js");
 var UnionRemovePreloadResourceConfig;
 
-function unionToUnionRemovePreloadResourceConfig(e, r) {
-    switch (UnionRemovePreloadResourceConfig[e]) {
+function unionToUnionRemovePreloadResourceConfig(e, r)
+{
+
+    switch (UnionRemovePreloadResourceConfig[e])
+    {
+
         case "NONE":
             return;
         case "RemovePreloadResourcePhantomCharacter":
@@ -19,8 +26,12 @@ function unionToUnionRemovePreloadResourceConfig(e, r) {
     }
 }
 
-function unionListToUnionRemovePreloadResourceConfig(e, r, o) {
-    switch (UnionRemovePreloadResourceConfig[e]) {
+function unionListToUnionRemovePreloadResourceConfig(e, r, o)
+{
+
+    switch (UnionRemovePreloadResourceConfig[e])
+    {
+
         case "NONE":
             return;
         case "RemovePreloadResourcePhantomCharacter":
@@ -30,7 +41,13 @@ function unionListToUnionRemovePreloadResourceConfig(e, r, o) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.RemovePreloadResourcePhantomCharacter = 1] = "RemovePreloadResourcePhantomCharacter", e[e.RemovePreloadResourceTrialCharacter = 2] = "RemovePreloadResourceTrialCharacter"
-}(UnionRemovePreloadResourceConfig = exports.UnionRemovePreloadResourceConfig || (exports.UnionRemovePreloadResourceConfig = {})), exports.unionToUnionRemovePreloadResourceConfig = unionToUnionRemovePreloadResourceConfig, exports.unionListToUnionRemovePreloadResourceConfig = unionListToUnionRemovePreloadResourceConfig;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.RemovePreloadResourcePhantomCharacter = 1] = "RemovePreloadResourcePhantomCharacter";
+    e[e.RemovePreloadResourceTrialCharacter = 2] = "RemovePreloadResourceTrialCharacter"
+}(UnionRemovePreloadResourceConfig = exports.UnionRemovePreloadResourceConfig || (exports.UnionRemovePreloadResourceConfig = {}));
+exports.unionToUnionRemovePreloadResourceConfig = unionToUnionRemovePreloadResourceConfig;
+exports.unionListToUnionRemovePreloadResourceConfig = unionListToUnionRemovePreloadResourceConfig;
 //# sourceMappingURL=union-remove-preload-resource-config.js.map

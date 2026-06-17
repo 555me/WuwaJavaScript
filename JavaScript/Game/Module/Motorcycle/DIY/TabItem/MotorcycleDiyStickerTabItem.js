@@ -29,7 +29,8 @@ class MotorcycleDiyStickerTabItem extends CommonTabItemBase_1.CommonTabItemBase 
     }
     OnUpdateTabIcon(t) {}
     OnSetToggleState(t, e) {
-        this.GetExtendToggle(1).SetToggleStateForce(t, e), this.hGf(1 === t)
+        this.GetExtendToggle(1)
+            .SetToggleStateForce(t, e), this.hGf(1 === t)
     }
     GetTabToggle() {
         return this.GetExtendToggle(1)
@@ -45,7 +46,8 @@ class MotorcycleDiyStickerTabItem extends CommonTabItemBase_1.CommonTabItemBase 
         this.l4e = t, this.SHf = e, RedDotController_1.RedDotController.BindRedDot(t, o, void 0, e)
     }
     UnBindRedDot() {
-        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(3), this.SHf), this.l4e = void 0, this.SHf = 0)
+        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(3), this.SHf),
+            this.l4e = void 0, this.SHf = 0)
     }
 }
 exports.MotorcycleDiyStickerTabItem = MotorcycleDiyStickerTabItem;

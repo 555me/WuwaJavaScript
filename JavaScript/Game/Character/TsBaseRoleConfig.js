@@ -1,7 +1,12 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.tsBaseRoleConfig = void 0, exports.tsBaseRoleConfig = {
+});
+exports.tsBaseRoleConfig = void 0;
+exports.tsBaseRoleConfig = {
+
     AnimRunSpeed: 400,
     AnimSprintSpeed: 700,
     MinRunStopSpeed: 100,

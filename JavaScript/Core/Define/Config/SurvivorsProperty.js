@@ -1,75 +1,120 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SurvivorsProperty = void 0;
+});
+exports.SurvivorsProperty = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class SurvivorsProperty {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class SurvivorsProperty
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Key() {
+    get Key()
+    {
+
         return this.key()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get IsBasePermyriad() {
+    get IsBasePermyriad()
+    {
+
         return this.isbasepermyriad()
     }
-    get IsPercent() {
+    get IsPercent()
+    {
+
         return this.ispercent()
     }
-    get IsSpecial() {
+    get IsSpecial()
+    {
+
         return this.isspecial()
     }
-    get Priority() {
+    get Priority()
+    {
+
         return this.priority()
     }
-    get Icon() {
+    get Icon()
+    {
+
         return this.icon()
     }
-    __init(t, r) {
-        return this.z7 = t, this.J7 = r, this
+    __init(t, r)
+    {
+
+        return this.z7 = t;
+        this.J7 = r, this
     }
-    static getRootAsSurvivorsProperty(t, r) {
+    static getRootAsSurvivorsProperty(t, r)
+    {
+
         return (r || new SurvivorsProperty).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    key(t) {
-        var r = this.J7.__offset(this.z7, 6),
-            r = r ? this.J7.__string(this.z7 + r, t) : null;
+    key(t)
+    {
+
+        var r = this.J7.__offset(this.z7, 6);
+        r = r ? this.J7.__string(this.z7 + r, t) : null;
         return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
     }
-    name(t) {
-        var r = this.J7.__offset(this.z7, 8),
-            r = r ? this.J7.__string(this.z7 + r, t) : null;
+    name(t)
+    {
+
+        var r = this.J7.__offset(this.z7, 8);
+        r = r ? this.J7.__string(this.z7 + r, t) : null;
         return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
     }
-    isbasepermyriad() {
+    isbasepermyriad()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    ispercent() {
+    ispercent()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    isspecial() {
+    isspecial()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    priority() {
+    priority()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    icon(t) {
-        var r = this.J7.__offset(this.z7, 18),
-            r = r ? this.J7.__string(this.z7 + r, t) : null;
+    icon(t)
+    {
+
+        var r = this.J7.__offset(this.z7, 18);
+        r = r ? this.J7.__string(this.z7 + r, t) : null;
         return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
     }
 }

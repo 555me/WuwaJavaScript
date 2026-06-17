@@ -1,308 +1,479 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.GuideFocusNew = void 0;
+});
+exports.GuideFocusNew = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class GuideFocusNew {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class GuideFocusNew
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get GuideId() {
+    get GuideId()
+    {
+
         return this.guideid()
     }
-    get ViewName() {
+    get ViewName()
+    {
+
         return this.viewname()
     }
-    get DynamicTabName() {
+    get DynamicTabName()
+    {
+
         return this.dynamictabname()
     }
-    get Platform() {
+    get Platform()
+    {
+
         return this.platform()
     }
-    get MultiGuideBox() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.multiguideboxLength(), this.multiguidebox, this)
+    get MultiGuideBox()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.multiguideboxLength(); this.multiguidebox, this)
     }
-    get GuideMarkName() {
+    get GuideMarkName()
+    {
+
         return this.guidemarkname()
     }
-    get GuideMarkNameForShow() {
+    get GuideMarkNameForShow()
+    {
+
         return this.guidemarknameforshow()
     }
-    get HookName() {
+    get HookName()
+    {
+
         return this.hookname()
     }
-    get HookNameForShow() {
+    get HookNameForShow()
+    {
+
         return this.hooknameforshow()
     }
-    get ExtraParam() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.extraparamLength(), this.extraparam, this)
+    get ExtraParam()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.extraparamLength(); this.extraparam, this)
     }
-    get ExtraParamDesc() {
+    get ExtraParamDesc()
+    {
+
         return this.extraparamdesc()
     }
-    get ContentDirection() {
+    get ContentDirection()
+    {
+
         return this.contentdirection()
     }
-    get ShowArrow() {
+    get ShowArrow()
+    {
+
         return this.showarrow()
     }
-    get Content() {
+    get Content()
+    {
+
         return this.content()
     }
-    get Button() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.buttonLength(), this.button, this)
+    get Button()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.buttonLength(); this.button, this)
     }
-    get InputEnums() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.inputenumsLength(), this.inputenums, this)
+    get InputEnums()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.inputenumsLength(); this.inputenums, this)
     }
-    get LimitInputEnums() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.limitinputenumsLength(), this.limitinputenums, this)
+    get LimitInputEnums()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.limitinputenumsLength(); this.limitinputenums, this)
     }
-    get ShowMouse() {
+    get ShowMouse()
+    {
+
         return this.showmouse()
     }
-    get UseMask() {
+    get UseMask()
+    {
+
         return this.usemask()
     }
-    get UseClick() {
+    get UseClick()
+    {
+
         return this.useclick()
     }
-    get ClickAnywhere() {
+    get ClickAnywhere()
+    {
+
         return this.clickanywhere()
     }
-    get ClickAnywhereShowTime() {
+    get ClickAnywhereShowTime()
+    {
+
         return this.clickanywhereshowtime()
     }
-    get EnableHover() {
+    get EnableHover()
+    {
+
         return this.enablehover()
     }
-    get EnableAllToggleState() {
+    get EnableAllToggleState()
+    {
+
         return this.enablealltogglestate()
     }
-    get ExpandClickArea() {
+    get ExpandClickArea()
+    {
+
         return this.expandclickarea()
     }
-    get OnlyFrame() {
+    get OnlyFrame()
+    {
+
         return this.onlyframe()
     }
-    get OnlyText() {
+    get OnlyText()
+    {
+
         return this.onlytext()
     }
-    get RoleHeadId() {
+    get RoleHeadId()
+    {
+
         return this.roleheadid()
     }
-    get HeadImgPath() {
+    get HeadImgPath()
+    {
+
         return this.headimgpath()
     }
-    get TextOffset() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.textoffsetLength(), this.textoffset, this)
+    get TextOffset()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.textoffsetLength(); this.textoffset, this)
     }
-    get TextInScreen() {
+    get TextInScreen()
+    {
+
         return this.textinscreen()
     }
-    get HideWhenOtherPopViewOccur() {
+    get HideWhenOtherPopViewOccur()
+    {
+
         return this.hidewhenotherpopviewoccur()
     }
-    get CheckShowByIsShowOrShowing() {
+    get CheckShowByIsShowOrShowing()
+    {
+
         return this.checkshowbyisshoworshowing()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsGuideFocusNew(t, i) {
+    static getRootAsGuideFocusNew(t, i)
+    {
+
         return (i || new GuideFocusNew).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    guideid() {
+    guideid()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    viewname(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    viewname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    dynamictabname(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    dynamictabname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    platform(t) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    platform(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetMultiguideboxAt(t) {
+    GetMultiguideboxAt(t)
+    {
+
         return this.multiguidebox(t)
     }
-    multiguidebox(t, i) {
-        var s = this.J7.__offset(this.z7, 12),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    multiguidebox(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 12);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    multiguideboxLength() {
+    multiguideboxLength()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    guidemarkname(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    guidemarkname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    guidemarknameforshow(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    guidemarknameforshow(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    hookname(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    hookname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    hooknameforshow(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    hooknameforshow(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetExtraparamAt(t) {
+    GetExtraparamAt(t)
+    {
+
         return this.extraparam(t)
     }
-    extraparam(t, i) {
-        var s = this.J7.__offset(this.z7, 22),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    extraparam(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 22);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    extraparamLength() {
+    extraparamLength()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    extraparamdesc(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    extraparamdesc(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    contentdirection(t) {
-        var i = this.J7.__offset(this.z7, 26),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    contentdirection(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 26);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    showarrow() {
+    showarrow()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    content(t) {
-        var i = this.J7.__offset(this.z7, 30),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    content(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 30);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetButtonAt(t) {
+    GetButtonAt(t)
+    {
+
         return this.button(t)
     }
-    button(t, i) {
-        var s = this.J7.__offset(this.z7, 32),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    button(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 32);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    buttonLength() {
+    buttonLength()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetInputenumsAt(t) {
+    GetInputenumsAt(t)
+    {
+
         return this.inputenums(t)
     }
-    inputenums(t, i) {
-        var s = this.J7.__offset(this.z7, 34),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    inputenums(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 34);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    inputenumsLength() {
+    inputenumsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetLimitinputenumsAt(t) {
+    GetLimitinputenumsAt(t)
+    {
+
         return this.limitinputenums(t)
     }
-    limitinputenums(t, i) {
-        var s = this.J7.__offset(this.z7, 36),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    limitinputenums(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 36);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    limitinputenumsLength() {
+    limitinputenumsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    showmouse() {
+    showmouse()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    usemask() {
+    usemask()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    useclick() {
+    useclick()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    clickanywhere() {
+    clickanywhere()
+    {
+
         var t = this.J7.__offset(this.z7, 44);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    clickanywhereshowtime() {
+    clickanywhereshowtime()
+    {
+
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    enablehover() {
+    enablehover()
+    {
+
         var t = this.J7.__offset(this.z7, 48);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    enablealltogglestate() {
+    enablealltogglestate()
+    {
+
         var t = this.J7.__offset(this.z7, 50);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    expandclickarea() {
+    expandclickarea()
+    {
+
         var t = this.J7.__offset(this.z7, 52);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    onlyframe() {
+    onlyframe()
+    {
+
         var t = this.J7.__offset(this.z7, 54);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    onlytext() {
+    onlytext()
+    {
+
         var t = this.J7.__offset(this.z7, 56);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    roleheadid() {
+    roleheadid()
+    {
+
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    headimgpath(t) {
-        var i = this.J7.__offset(this.z7, 60),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    headimgpath(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 60);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetTextoffsetAt(t) {
+    GetTextoffsetAt(t)
+    {
+
         return this.textoffset(t)
     }
-    textoffset(t) {
+    textoffset(t)
+    {
+
         var i = this.J7.__offset(this.z7, 62);
         return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    textoffsetLength() {
+    textoffsetLength()
+    {
+
         var t = this.J7.__offset(this.z7, 62);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    textoffsetArray() {
+    textoffsetArray()
+    {
+
         var t = this.J7.__offset(this.z7, 62);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    textinscreen() {
+    textinscreen()
+    {
+
         var t = this.J7.__offset(this.z7, 64);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    hidewhenotherpopviewoccur() {
+    hidewhenotherpopviewoccur()
+    {
+
         var t = this.J7.__offset(this.z7, 66);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    checkshowbyisshoworshowing() {
+    checkshowbyisshoworshowing()
+    {
+
         var t = this.J7.__offset(this.z7, 68);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

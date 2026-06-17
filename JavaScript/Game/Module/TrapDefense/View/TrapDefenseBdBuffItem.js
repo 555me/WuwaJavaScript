@@ -1,25 +1,52 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TrapDefenseBdBuffItem = void 0;
-const Macro_1 = require("../../../../Core/Preprocessor/Macro"),
-    GlobalData_1 = require("../../../GlobalData"),
-    LoopScrollMediumItemGrid_1 = require("../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
-class TrapDefenseBdBuffItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
-    constructor() {
-        super(...arguments), this.BdBuffData = void 0, this.OnSelectBuffItemCallback = void 0, this.OnClickBuffItemCallback = void 0, this.CanExecuteChangeCallback = void 0, this.OnIsShowBdBuffLockStateCallback = void 0, this.OnIsNewTagStateCallback = void 0, this.OnGetBdBuffConfig = void 0, this.o1c = !1, this.r5d = () => {
-            this.o1c && (this.o1c = !1, this.UpdateBuffInfo())
+});
+exports.TrapDefenseBdBuffItem = void 0;
+const Macro_1 = require("../../../../Core/Preprocessor/Macro");
+GlobalData_1 = require("../../../GlobalData");
+LoopScrollMediumItemGrid_1 = require("../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
+class TrapDefenseBdBuffItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.BdBuffData = void 0;
+        this.OnSelectBuffItemCallback = void 0;
+        this.OnClickBuffItemCallback = void 0;
+        this.CanExecuteChangeCallback = void 0;
+        this.OnIsShowBdBuffLockStateCallback = void 0;
+        this.OnIsNewTagStateCallback = void 0;
+        this.OnGetBdBuffConfig = void 0;
+        this.o1c = !1;
+        this.r5d = () =>
+        {
+
+            this.o1c && (this.o1c = !1; this.UpdateBuffInfo())
         }
     }
-    OnStart() {
-        this.SetUseFixedAsync(!0), this.AllComponentLoadedCallback = this.r5d
+    OnStart()
+    {
+
+        this.SetUseFixedAsync(!0);
+        this.AllComponentLoadedCallback = this.r5d
     }
-    OnRefresh(t) {
-        this.BdBuffData = t, this.UpdateBuffInfo()
+    OnRefresh(t)
+    {
+
+        this.BdBuffData = t;
+        this.UpdateBuffInfo()
     }
-    UpdateBuffInfo() {
+    UpdateBuffInfo()
+    {
+
         var t, e, i, s;
-        this.IsAnyComponentLoading ? this.o1c = !0 : (t = this.BdBuffData, s = !!this.OnIsShowBdBuffLockStateCallback?.(t), e = this.OnGetBdBuffConfig?.(t) ?? t.BdBuffConfig, i = s ? "TrapDefense_BdBuff_LockShowName" : e.Name, s = {
+        this.IsAnyComponentLoading ? this.o1c = !0 : (t = this.BdBuffData; s = !!this.OnIsShowBdBuffLockStateCallback?.(t); e = this.OnGetBdBuffConfig?.(t) ?? t.BdBuffConfig; i = s ? "TrapDefense_BdBuff_LockShowName" : e.Name; s = {
+
             Type: 4,
             IconPath: e.Icon,
             QualityId: t.Config.Quality,
@@ -30,22 +57,34 @@ class TrapDefenseBdBuffItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
             IsNewVisible: this.OnIsNewTagStateCallback?.(t),
             SubIconPath: e.SubIcon,
             Data: t
-        }, this.Apply(s))
+        }; this.Apply(s))
     }
-    OnSelected() {
-        this.SetSelected(!0), this.OnSelectBuffItemCallback?.(this.BdBuffData, this)
+    OnSelected()
+    {
+
+        this.SetSelected(!0);
+        this.OnSelectBuffItemCallback?.(this.BdBuffData, this)
     }
-    OnDeselected() {
+    OnDeselected()
+    {
+
         this.SetSelected(!1)
     }
-    OnBeforeDestroy() {}
-    OnExtendToggleStateChanged(t) {
-        1 === t ? this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !1) : this.IsSelected && this.SetSelected(!0)
+    OnBeforeDestroy()
+    {}
+    OnExtendToggleStateChanged(t)
+    {
+
+        1 === t ? this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex; this.DisplayIndex, !1) : this.IsSelected && this.SetSelected(!0)
     }
-    OnCanExecuteChange() {
+    OnCanExecuteChange()
+    {
+
         return this.CanExecuteChangeCallback?.(this.BdBuffData) ?? !0
     }
-    OnExtendToggleClicked() {
+    OnExtendToggleClicked()
+    {
+
         this.OnClickBuffItemCallback?.(this.BdBuffData)
     }
 }

@@ -1,73 +1,125 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RoleDevWeaponDevItemDataBase = void 0;
+});
+exports.RoleDevWeaponDevItemDataBase = void 0;
 const RoleDevUtils_1 = require("../../RoleDevUtils");
-class RoleDevWeaponDevItemDataBase {
-    constructor() {
-        this.RoleIdInternal = 0, this.RoleTypeInternal = 0
+class RoleDevWeaponDevItemDataBase
+{
+
+    constructor()
+    {
+
+        this.RoleIdInternal = 0;
+        this.RoleTypeInternal = 0
     }
-    InitByRoleId(e, t) {
-        this.RoleIdInternal = e, this.RoleTypeInternal = t, this.InitByRoleType(e)
+    InitByRoleId(e, t)
+    {
+
+        this.RoleIdInternal = e;
+        this.RoleTypeInternal = t;
+        this.InitByRoleType(e)
     }
-    get RoleId() {
+    get RoleId()
+    {
+
         return this.RoleIdInternal
     }
-    get RoleType() {
+    get RoleType()
+    {
+
         return this.RoleTypeInternal
     }
-    get WeaponLevel() {
+    get WeaponLevel()
+    {
+
         return this.GetWeaponLevel()
     }
-    get WeaponBreachLevel() {
+    get WeaponBreachLevel()
+    {
+
         return this.GetWeaponBreachLevel()
     }
-    get WeaponGoalUpgradeLevel() {
+    get WeaponGoalUpgradeLevel()
+    {
+
         return this.GetWeaponGoalUpgradeLevel()
     }
-    get WeaponGoalBreakLevel() {
+    get WeaponGoalBreakLevel()
+    {
+
         return this.GetWeaponGoalBreakLevel()
     }
-    get DetailItems() {
+    get DetailItems()
+    {
+
         return this.GetDetailItems()
     }
-    get WeaponName() {
+    get WeaponName()
+    {
+
         return this.GetWeaponName()
     }
-    get IsCanUpgrade() {
+    get IsCanUpgrade()
+    {
+
         return this.GetIsCanUpgrade()
     }
-    get IsCanBreach() {
+    get IsCanBreach()
+    {
+
         return this.GetIsCanBreach()
     }
-    get IsCall() {
+    get IsCall()
+    {
+
         return this.GetIsCall()
     }
-    get GachaId() {
+    get GachaId()
+    {
+
         return this.GetGachaId()
     }
-    get WeaponConfigId() {
+    get WeaponConfigId()
+    {
+
         return this.GetWeaponConfigId()
     }
-    get IsHighQuality() {
+    get IsHighQuality()
+    {
+
         return this.GetIsHighQuality()
     }
-    get IsCanShowUpgradeItem() {
+    get IsCanShowUpgradeItem()
+    {
+
         return this.WeaponLevel < this.WeaponGoalUpgradeLevel
     }
-    get IsCanShowBreachItem() {
+    get IsCanShowBreachItem()
+    {
+
         return this.WeaponBreachLevel < this.WeaponGoalBreakLevel
     }
-    get IsFinish() {
+    get IsFinish()
+    {
+
         return !this.IsCanShowUpgradeItem && !this.IsCanShowBreachItem
     }
-    get IsAllMaterialEnough() {
+    get IsAllMaterialEnough()
+    {
+
         return RoleDevUtils_1.RoleDevUtils.CheckAllItemsUp(this.DetailItems)
     }
-    get IsRoleObtained() {
+    get IsRoleObtained()
+    {
+
         return 0 === this.RoleType
     }
-    get WeaponIsMaxLevel() {
+    get WeaponIsMaxLevel()
+    {
+
         return this.WeaponLevel >= this.GetMaxLevel()
     }
 }

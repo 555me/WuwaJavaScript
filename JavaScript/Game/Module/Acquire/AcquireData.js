@@ -1,82 +1,149 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.AcquireData = void 0;
+});
+exports.AcquireData = void 0;
 const UiPopViewData_1 = require("../../Ui/Define/UiPopViewData");
-class AcquireData extends UiPopViewData_1.UiPopViewData {
-    constructor() {
-        super(...arguments), this.RGe = 0, this.UGe = 0, this.AGe = 0, this.PGe = void 0, this.xGe = void 0, this.wGe = void 0, this.BGe = void 0, this.bGe = void 0, this.qGe = void 0, this.GGe = 0, this.NGe = void 0, this.Mne = 0
+class AcquireData extends UiPopViewData_1.UiPopViewData
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.RGe = 0;
+        this.UGe = 0;
+        this.AGe = 0;
+        this.PGe = void 0;
+        this.xGe = void 0;
+        this.wGe = void 0;
+        this.BGe = void 0;
+        this.bGe = void 0;
+        this.qGe = void 0;
+        this.GGe = 0;
+        this.NGe = void 0;
+        this.Mne = 0
     }
-    SetAcquireViewType(t) {
+    SetAcquireViewType(t)
+    {
+
         this.RGe = t
     }
-    GetAcquireViewType() {
+    GetAcquireViewType()
+    {
+
         return this.RGe
     }
-    SetAmount(t) {
+    SetAmount(t)
+    {
+
         this.UGe = t
     }
-    GetAmount() {
+    GetAmount()
+    {
+
         return this.UGe
     }
-    SetMaxAmount(t) {
+    SetMaxAmount(t)
+    {
+
         this.AGe = t
     }
-    SetConfigId(t) {
+    SetConfigId(t)
+    {
+
         this.Mne = t
     }
-    GetMaxAmount() {
+    GetMaxAmount()
+    {
+
         return this.AGe
     }
-    SetLeftButtonFunction(t) {
+    SetLeftButtonFunction(t)
+    {
+
         this.PGe = t
     }
-    SetRightButtonFunction(t) {
+    SetRightButtonFunction(t)
+    {
+
         this.xGe = t
     }
-    SetMidButtonFunction(t) {
+    SetMidButtonFunction(t)
+    {
+
         this.wGe = t
     }
-    GetLeftButtonFunction() {
+    GetLeftButtonFunction()
+    {
+
         return this.PGe
     }
-    GetRightButtonFunction() {
+    GetRightButtonFunction()
+    {
+
         return this.xGe
     }
-    GetMidButtonFunction() {
+    GetMidButtonFunction()
+    {
+
         return this.wGe
     }
-    SetItemData(t) {
+    SetItemData(t)
+    {
+
         this.qGe = t
     }
-    GetItemData() {
+    GetItemData()
+    {
+
         return this.qGe
     }
-    SetLeftButtonTextTableId(t) {
+    SetLeftButtonTextTableId(t)
+    {
+
         this.BGe = t
     }
-    GetLeftButtonTextTableId() {
+    GetLeftButtonTextTableId()
+    {
+
         return this.BGe
     }
-    SetRightButtonTextTableId(t) {
+    SetRightButtonTextTableId(t)
+    {
+
         this.bGe = t
     }
-    GetRightButtonTextTableId() {
+    GetRightButtonTextTableId()
+    {
+
         return this.bGe
     }
-    SetRemainItemCount(t) {
+    SetRemainItemCount(t)
+    {
+
         this.GGe = t
     }
-    GetRemainItemCount() {
+    GetRemainItemCount()
+    {
+
         return this.GGe
     }
-    SetNameText(t) {
+    SetNameText(t)
+    {
+
         this.NGe = t
     }
-    GetConfigId() {
+    GetConfigId()
+    {
+
         return this.Mne
     }
-    GetNameText() {
+    GetNameText()
+    {
+
         return this.NGe
     }
 }

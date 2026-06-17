@@ -1,42 +1,71 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SpringFestivalUnlock = void 0;
-class SpringFestivalUnlock {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.SpringFestivalUnlock = void 0;
+class SpringFestivalUnlock
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get ConditionGroup() {
+    get ConditionGroup()
+    {
+
         return this.conditiongroup()
     }
-    get OpenDay() {
+    get OpenDay()
+    {
+
         return this.openday()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsSpringFestivalUnlock(t, i) {
+    static getRootAsSpringFestivalUnlock(t, i)
+    {
+
         return (i || new SpringFestivalUnlock).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    conditiongroup() {
+    conditiongroup()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    openday() {
+    openday()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

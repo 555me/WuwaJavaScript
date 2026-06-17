@@ -1,96 +1,153 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FlagChallengeArea = void 0;
+});
+exports.FlagChallengeArea = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class FlagChallengeArea {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class FlagChallengeArea
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get LevelId() {
+    get LevelId()
+    {
+
         return this.levelid()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get Desc() {
+    get Desc()
+    {
+
         return this.desc()
     }
-    get Strongholds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.strongholdsLength(), this.strongholds, this)
+    get Strongholds()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.strongholdsLength(); this.strongholds, this)
     }
-    get RecommendLevels() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.recommendlevelsLength(), this.recommendlevels, this)
+    get RecommendLevels()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.recommendlevelsLength(); this.recommendlevels, this)
     }
-    get IconPath() {
+    get IconPath()
+    {
+
         return this.iconpath()
     }
-    get UiPos() {
+    get UiPos()
+    {
+
         return this.uipos()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsFlagChallengeArea(t, s) {
+    static getRootAsFlagChallengeArea(t, s)
+    {
+
         return (s || new FlagChallengeArea).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    levelid() {
+    levelid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var s = this.J7.__offset(this.z7, 8),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    name(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 8);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    desc(t) {
-        var s = this.J7.__offset(this.z7, 10),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    desc(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 10);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    GetStrongholdsAt(t) {
+    GetStrongholdsAt(t)
+    {
+
         return this.strongholds(t)
     }
-    strongholds(t) {
+    strongholds(t)
+    {
+
         var s = this.J7.__offset(this.z7, 12);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    strongholdsLength() {
+    strongholdsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    strongholdsArray() {
+    strongholdsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetRecommendlevelsAt(t) {
+    GetRecommendlevelsAt(t)
+    {
+
         return this.recommendlevels(t)
     }
-    recommendlevels(t) {
+    recommendlevels(t)
+    {
+
         var s = this.J7.__offset(this.z7, 14);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    recommendlevelsLength() {
+    recommendlevelsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    recommendlevelsArray() {
+    recommendlevelsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    iconpath(t) {
-        var s = this.J7.__offset(this.z7, 16),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    iconpath(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 16);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    uipos() {
+    uipos()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

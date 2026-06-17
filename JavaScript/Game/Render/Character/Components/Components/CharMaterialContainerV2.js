@@ -1,155 +1,261 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CharMaterialContainerV2 = void 0;
-const UE = require("ue"),
-    Stats_1 = require("../../../../../Core/Common/Stats"),
-    RenderConfig_1 = require("../../../Config/RenderConfig"),
-    CharRenderBase_1 = require("../../Manager/CharRenderBase"),
-    charMeshName = new UE.FName("CharacterMesh0");
-class CharMaterialContainerV2 extends CharRenderBase_1.CharRenderBase {
-    constructor() {
-        super(...arguments), this.gel = void 0, this.xW = void 0, this.pk1 = void 0, this.IdentifyName = "", this.d91 = void 0, this.pel = void 0
+});
+exports.CharMaterialContainerV2 = void 0;
+const UE = require("ue");
+Stats_1 = require("../../../../../Core/Common/Stats");
+RenderConfig_1 = require("../../../Config/RenderConfig");
+CharRenderBase_1 = require("../../Manager/CharRenderBase");
+charMeshName = new UE.FName("CharacterMesh0");
+class CharMaterialContainerV2 extends CharRenderBase_1.CharRenderBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.gel = void 0;
+        this.xW = void 0;
+        this.pk1 = void 0;
+        this.IdentifyName = "";
+        this.d91 = void 0;
+        this.pel = void 0
     }
-    Start() {
-        var t = this.GetRenderingComponent().GetCachedOwner(),
-            e = this.GetRenderingComponent().RenderType;
-        t && (this.gel = t.GetComponentByClass(UE.KuroMaterialControllerComponent.StaticClass()), this.gel || (this.gel = t.AddComponentByClass(UE.KuroMaterialControllerComponent.StaticClass(), !1, void 0, !1), 6 === e || 7 === e ? this.gel.SetInitTakeOver(!1) : this.gel.SetInitTakeOver(!0), this.gel.InitFromOwner()), 0 === e && this.gel.SetToonCustomStencilValue(1), this.IdentifyName = t.GetClass().GetName(), (e = this.gel.GetRegisteredSkeletalMeshComponent(charMeshName)?.SkeletalMesh) && (this.IdentifyName = this.IdentifyName + "_" + e.GetName()), this.d91 = this.GetRenderingComponent().GetComponent(RenderConfig_1.RenderConfig.IdBodyEffect), this.xW = Stats_1.Stat.CreateNoFlameGraph("CharMaterialContainerV2_Tick_" + this.IdentifyName), this.pk1 = Stats_1.Stat.CreateNoFlameGraph("CharMaterialContainerV2_UpdateEffectOnly_" + this.IdentifyName), this.OnInitSuccess())
+    Start()
+    {
+
+        var t = this.GetRenderingComponent().GetCachedOwner();
+        e = this.GetRenderingComponent().RenderType;
+        t && (this.gel = t.GetComponentByClass(UE.KuroMaterialControllerComponent.StaticClass()); this.gel || (this.gel = t.AddComponentByClass(UE.KuroMaterialControllerComponent.StaticClass(), !1, void 0, !1); 6 === e || 7 === e ? this.gel.SetInitTakeOver(!1) : this.gel.SetInitTakeOver(!0); this.gel.InitFromOwner()); 0 === e && this.gel.SetToonCustomStencilValue(1); this.IdentifyName = t.GetClass().GetName(), (e = this.gel.GetRegisteredSkeletalMeshComponent(charMeshName)?.SkeletalMesh) && (this.IdentifyName = this.IdentifyName + "_" + e.GetName()); this.d91 = this.GetRenderingComponent().GetComponent(RenderConfig_1.RenderConfig.IdBodyEffect); this.xW = Stats_1.Stat.CreateNoFlameGraph("CharMaterialContainerV2_Tick_" + this.IdentifyName); this.pk1 = Stats_1.Stat.CreateNoFlameGraph("CharMaterialContainerV2_UpdateEffectOnly_" + this.IdentifyName); this.OnInitSuccess())
     }
-    Update() {
+    Update()
+    {
+
         this.xW?.Start();
         var t = {
-                LogicalTimeDilation: 1
-            },
-            e = this.RenderComponent.GetTimeDilation(t),
-            i = (this.gel.ManualTick(this.GetDeltaTime() * e, !1, !1, t.LogicalTimeDilation), this.gel.UpdateEffects(), this.gel.SetUpdateForce(!1), this.gel.RemoveDeadEffects());
+
+            LogicalTimeDilation: 1
+        };
+        e = this.RenderComponent.GetTimeDilation(t);
+        i = (this.gel.ManualTick(this.GetDeltaTime() * e, !1, !1, t.LogicalTimeDilation); this.gel.UpdateEffects(); this.gel.SetUpdateForce(!1); this.gel.RemoveDeadEffects());
         if (this.pel)
-            for (let t = 0, e = i.Num(); t < e; ++t)
+            for (let t = 0; e = i.Num(); t < e;
+                ++t)
                 for (const s of this.pel) s(i.Get(t));
-        this.d91 && (e = this.gel.GetBodyOpacity(), this.d91.SetOpacity(e, 1)), this.xW?.Stop()
+        this.d91 && (e = this.gel.GetBodyOpacity(); this.d91.SetOpacity(e, 1));
+        this.xW?.Stop()
     }
-    UpdateEffectsOnly() {
-        this.pk1?.Start(), this.gel.MarkForceUpdateAllOnce(), this.gel.UpdateEffects(), this.pk1?.Stop()
+    UpdateEffectsOnly()
+    {
+
+        this.pk1?.Start();
+        this.gel.MarkForceUpdateAllOnce();
+        this.gel.UpdateEffects();
+        this.pk1?.Stop()
     }
-    ForceUpdateOnce() {
-        this.gel?.MarkForceUpdateAllOnce(), this.gel?.SetUpdateForce(!0)
+    ForceUpdateOnce()
+    {
+
+        this.gel?.MarkForceUpdateAllOnce();
+        this.gel?.SetUpdateForce(!0)
     }
-    AddSkeletalComponent(t, e, i = !1) {
+    AddSkeletalComponent(t, e; i = !1)
+    {
+
         this.gel.AddSkeletalMeshComponent(t, new UE.FName(e), i)
     }
-    GetSkeletalComponent(t) {
+    GetSkeletalComponent(t)
+    {
+
         return this.gel.GetRegisteredSkeletalMeshComponent(new UE.FName(t))
     }
-    GetSkeletalMeshComponentBodyName(t) {
+    GetSkeletalMeshComponentBodyName(t)
+    {
+
         return this.gel.GetSkeletalMeshComponentBodyName(t)
     }
-    RemoveSkeletalComponent(t) {
+    RemoveSkeletalComponent(t)
+    {
+
         this.gel.RemoveSkeletalMeshComponent(new UE.FName(t))
     }
-    AddEffect(t, e, i, s, a = !1) {
+    AddEffect(t, e, i, s; a = !1)
+    {
+
         return this.gel.AddEffect_Ex(t, e, i, s, a)
     }
-    SetEffectLoop(t, e) {
+    SetEffectLoop(t, e)
+    {
+
         this.gel.SetHandleLoop(t, e, !0)
     }
-    SetEffectPause(t, e) {
+    SetEffectPause(t, e)
+    {
+
         this.gel.SetHandlePause(t, e)
     }
-    SetEffectProgress(t, e) {
+    SetEffectProgress(t, e)
+    {
+
         this.gel.SeekHandleFactor(t, e)
     }
-    RemoveEffect(t) {
-        if (this.gel.RemoveEffect(t), this.pel)
+    RemoveEffect(t)
+    {
+
+        if (this.gel.RemoveEffect(t); this.pel)
             for (const e of this.pel) e(t)
     }
-    RemoveAllUnloopedEffects() {
+    RemoveAllUnloopedEffects()
+    {
+
         var i = this.gel.RemoveAllUnloopedEffects();
         if (this.pel)
-            for (let t = 0, e = i.Num(); t < e; ++t)
+            for (let t = 0; e = i.Num(); t < e;
+                ++t)
                 for (const s of this.pel) s(i.Get(t))
     }
-    OnResetRenderState() {
-        this.gel.RemoveAllEffects(), this.gel.UpdateEffects()
+    OnResetRenderState()
+    {
+
+        this.gel.RemoveAllEffects();
+        this.gel.UpdateEffects()
     }
-    SetFloatUpdateParamPermanent(t, e, i, s, a) {
+    SetFloatUpdateParamPermanent(t, e, i, s, a)
+    {
+
         this.gel.AddFloatUpdateParamPermanent(t, e, i, s, a ?? 17)
     }
-    AddFloatUpdateParamPermanentByIndex(t, e, i, s) {
+    AddFloatUpdateParamPermanentByIndex(t, e, i, s)
+    {
+
         this.gel.AddFloatUpdateParamPermanentByIndex(t, e, i, s)
     }
-    SetColorUpdateParamPermanent(t, e, i, s, a) {
+    SetColorUpdateParamPermanent(t, e, i, s, a)
+    {
+
         this.gel.AddColorUpdateParamPermanent(t, e, i, s, a ?? 17)
     }
-    SetTextureUpdateParamPermanent(t, e, i, s, a) {
+    SetTextureUpdateParamPermanent(t, e, i, s, a)
+    {
+
         this.gel.AddTextureUpdateParamPermanent(t, e, i, s, a ?? 17)
     }
-    RemoveFloatUpdateParamPermanent(t, e, i, s) {
+    RemoveFloatUpdateParamPermanent(t, e, i, s)
+    {
+
         this.gel.RemoveFloatUpdateParamPermanent(t, e, i, s ?? 17)
     }
-    RemoveColorUpdateParamPermanent(t, e, i, s) {
+    RemoveColorUpdateParamPermanent(t, e, i, s)
+    {
+
         this.gel.RemoveColorUpdateParamPermanent(t, e, i, s ?? 17)
     }
-    RemoveTextureUpdateParamPermanent(t, e, i, s) {
+    RemoveTextureUpdateParamPermanent(t, e, i, s)
+    {
+
         this.gel.RemoveTextureUpdateParamPermanent(t, e, i, s ?? 17)
     }
-    SetExternalMaterialReplace(t, e, i, s) {
+    SetExternalMaterialReplace(t, e, i, s)
+    {
+
         this.gel.SetExternalMaterialReplace(t, e, i, s ?? 17)
     }
-    SetExternalMaterialReplaceByIndex(t, e, i) {
+    SetExternalMaterialReplaceByIndex(t, e, i)
+    {
+
         this.gel.SetExternalMaterialReplaceByIndex(t, e, i)
     }
-    RemoveExternalMaterialReplace(t, e, i) {
+    RemoveExternalMaterialReplace(t, e, i)
+    {
+
         this.gel.RemoveExternalMaterialReplace(t, e, i ?? 17)
     }
-    RemoveExternalMaterialReplaceByIndex(t, e) {
+    RemoveExternalMaterialReplaceByIndex(t, e)
+    {
+
         this.gel.RemoveExternalMaterialReplaceByIndex(t, e)
     }
-    AddAlphaTestCount(t) {
+    AddAlphaTestCount(t)
+    {
+
         this.gel.AddExternalAlphaTestRefCount(t)
     }
-    AddOutlineStencilTestCount(t) {
+    AddOutlineStencilTestCount(t)
+    {
+
         this.gel.AddExternalOutlineStencilTestRefCount(t)
     }
-    AddBattleCount(t) {
+    AddBattleCount(t)
+    {
+
         this.gel.AddExternalBattleRefCount(t)
     }
-    AddBattleMaskCount(t) {
+    AddBattleMaskCount(t)
+    {
+
         this.gel.AddExternalBattleMaskRefCount(t)
     }
-    RemoveAlphaTestCount(t) {
+    RemoveAlphaTestCount(t)
+    {
+
         this.gel.RemoveExternalAlphaTestRefCount(t)
     }
-    RemoveOutlineStencilTestCount(t) {
+    RemoveOutlineStencilTestCount(t)
+    {
+
         this.gel.RemoveExternalOutlineStencilTestRefCount(t)
     }
-    RemoveBattleCount(t) {
+    RemoveBattleCount(t)
+    {
+
         this.gel.RemoveExternalBattleRefCount(t)
     }
-    RemoveBattleMaskCount(t) {
+    RemoveBattleMaskCount(t)
+    {
+
         this.gel.RemoveExternalBattleMaskRefCount(t)
     }
-    SetNoWater(t) {
+    SetNoWater(t)
+    {
+
         this.gel.SetAllBodyNoWater(t)
     }
-    AddEffectFinishCallback(t) {
-        t && (this.pel || (this.pel = new Set), this.pel.has(t) || this.pel.add(t))
+    AddEffectFinishCallback(t)
+    {
+
+        t && (this.pel || (this.pel = new Set); this.pel.has(t) || this.pel.add(t))
     }
-    RemoveEffectFinishCallback(t) {
+    RemoveEffectFinishCallback(t)
+    {
+
         t && this.pel && this.pel.delete(t)
     }
-    GetAnyUnloopEffect() {
+    GetAnyUnloopEffect()
+    {
+
         return this.gel.GetAnyUnloopEffect()
     }
-    EnableTickGetHeadPosInAllMeshes(e) {
-        var i = this.gel.GetAllRegisteredBodyNames(),
-            s = i.Num();
-        for (let t = 0; t < s; ++t) this.gel.GetRegisteredSkeletalMeshComponent(i.Get(t))?.EnableTickGetHeadBonePos(e)
+    EnableTickGetHeadPosInAllMeshes(e)
+    {
+
+        var i = this.gel.GetAllRegisteredBodyNames();
+        s = i.Num();
+        for (let t = 0; t < s;
+            ++t) this.gel.GetRegisteredSkeletalMeshComponent(i.Get(t))?.EnableTickGetHeadBonePos(e)
     }
-    Destroy() {}
-    GetStatName() {
+    Destroy()
+    {}
+    GetStatName()
+    {
+
         return "CharMaterialContainerV2"
     }
-    GetComponentId() {
+    GetComponentId()
+    {
+
         return RenderConfig_1.RenderConfig.IdMaterialContainerV2
     }
 }

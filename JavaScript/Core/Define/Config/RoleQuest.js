@@ -1,74 +1,119 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RoleQuest = void 0;
+});
+exports.RoleQuest = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class RoleQuest {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class RoleQuest
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get RoleId() {
+    get RoleId()
+    {
+
         return this.roleid()
     }
-    get Region() {
+    get Region()
+    {
+
         return this.region()
     }
-    get IsShow() {
+    get IsShow()
+    {
+
         return this.isshow()
     }
-    get QuestId() {
+    get QuestId()
+    {
+
         return this.questid()
     }
-    get QuestName() {
+    get QuestName()
+    {
+
         return this.questname()
     }
-    get Chapter() {
+    get Chapter()
+    {
+
         return this.chapter()
     }
-    get Consume() {
+    get Consume()
+    {
+
         return this.consume()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsRoleQuest(t, s) {
+    static getRootAsRoleQuest(t, s)
+    {
+
         return (s || new RoleQuest).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    roleid() {
+    roleid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    region(t) {
-        var s = this.J7.__offset(this.z7, 8),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    region(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 8);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    isshow() {
+    isshow()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    questid() {
+    questid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    questname(t) {
-        var s = this.J7.__offset(this.z7, 14),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    questname(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 14);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    chapter(t) {
-        var s = this.J7.__offset(this.z7, 16),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
+    chapter(t)
+    {
+
+        var s = this.J7.__offset(this.z7, 16);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    consume() {
+    consume()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }

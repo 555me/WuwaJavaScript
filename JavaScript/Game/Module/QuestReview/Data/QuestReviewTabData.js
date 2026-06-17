@@ -1,39 +1,66 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.QuestReviewTabData = void 0;
-const LocalStorage_1 = require("../../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine");
-class QuestReviewTabData {
-    constructor(e) {
-        this.Lo = e, this.tVc = !1, this.Y$1 = !1
+});
+exports.QuestReviewTabData = void 0;
+const LocalStorage_1 = require("../../../Common/LocalStorage");
+LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine");
+class QuestReviewTabData
+{
+
+    constructor(e)
+    {
+
+        this.Lo = e;
+        this.tVc = !1;
+        this.Y$1 = !1
     }
-    get Id() {
+    get Id()
+    {
+
         return this.Lo.Id
     }
-    get QuestTree() {
+    get QuestTree()
+    {
+
         return this.Lo.QuestTree
     }
-    get NameId() {
+    get NameId()
+    {
+
         return this.Lo.TabName
     }
-    get IsUnlocked() {
+    get IsUnlocked()
+    {
+
         return this.tVc
     }
-    get IsSelected() {
+    get IsSelected()
+    {
+
         return this.Y$1
     }
-    set IsSelected(e) {
+    set IsSelected(e)
+    {
+
         this.Y$1 = e
     }
-    get IsFirstTimeShow() {
+    get IsFirstTimeShow()
+    {
+
         return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewTabUnlockAnim)?.get(this.Id) ?? !0
     }
-    set IsFirstTimeShow(e) {
+    set IsFirstTimeShow(e)
+    {
+
         let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewTabUnlockAnim);
         (t = t || new Map).set(this.Id, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewTabUnlockAnim, t)
     }
-    UpdateByServerData(e) {
+    UpdateByServerData(e)
+    {
+
         e.sJ1 && (this.tVc = !0)
     }
 }

@@ -1,39 +1,46 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.getBuffExecutionClass = exports.getBuffEffectClass = void 0;
-const ExtraEffectAbnormal_1 = require("./ExtraEffectAbnormal"),
-    ExtraEffectAddBattleFlag_1 = require("./ExtraEffectAddBattleFlag"),
-    ExtraEffectAddBuffOnChangeTeam_1 = require("./ExtraEffectAddBuffOnChangeTeam"),
-    ExtraEffectAddBuffTrigger_1 = require("./ExtraEffectAddBuffTrigger"),
-    ExtraEffectAddBulletTrigger_1 = require("./ExtraEffectAddBulletTrigger"),
-    ExtraEffectAddSkillLimitCount_1 = require("./ExtraEffectAddSkillLimitCount"),
-    ExtraEffectAttributeEvent_1 = require("./ExtraEffectAttributeEvent"),
-    ExtraEffectBehaviorControl_1 = require("./ExtraEffectBehaviorControl"),
-    ExtraEffectBuffCopy_1 = require("./ExtraEffectBuffCopy"),
-    ExtraEffectBuffTransfer_1 = require("./ExtraEffectBuffTransfer"),
-    ExtraEffectDamageAccumulation_1 = require("./ExtraEffectDamageAccumulation"),
-    ExtraEffectDamageAugment_1 = require("./ExtraEffectDamageAugment"),
-    ExtraEffectDamageFilter_1 = require("./ExtraEffectDamageFilter"),
-    ExtraEffectDamageImmune_1 = require("./ExtraEffectDamageImmune"),
-    ExtraEffectDamageModifier_1 = require("./ExtraEffectDamageModifier"),
-    ExtraEffectDamageShare_1 = require("./ExtraEffectDamageShare"),
-    ExtraEffectDamageTransferRecipients_1 = require("./ExtraEffectDamageTransferRecipients"),
-    ExtraEffectDestroyBullet_1 = require("./ExtraEffectDestroyBullet"),
-    ExtraEffectFormationAttribute_1 = require("./ExtraEffectFormationAttribute"),
-    ExtraEffectLevelBuff_1 = require("./ExtraEffectLevelBuff"),
-    ExtraEffectMisc_1 = require("./ExtraEffectMisc"),
-    ExtraEffectModifyCd_1 = require("./ExtraEffectModifyCd"),
-    ExtraEffectRemoveBuff_1 = require("./ExtraEffectRemoveBuff"),
-    ExtraEffectShieldToAttribute_1 = require("./ExtraEffectShieldToAttribute"),
-    ExtraEffectSkillLimitCount_1 = require("./ExtraEffectSkillLimitCount"),
-    ExtraEffectSnapModifier_1 = require("./ExtraEffectSnapModifier"),
-    ExtraEffectSnapReplacer_1 = require("./ExtraEffectSnapReplacer"),
-    ExtraEffectSyncGameplayCue_1 = require("./ExtraEffectSyncGameplayCue"),
-    ExtraExecutionEffect_1 = require("./ExtraExecutionEffect");
+Object.defineProperty(exports, "__esModule",
+{
 
-function getBuffEffectClass(e) {
-    switch (e) {
+    value: !0
+});
+exports.getBuffExecutionClass = exports.getBuffEffectClass = void 0;
+const ExtraEffectAbnormal_1 = require("./ExtraEffectAbnormal");
+ExtraEffectAddBattleFlag_1 = require("./ExtraEffectAddBattleFlag");
+ExtraEffectAddBuffOnChangeTeam_1 = require("./ExtraEffectAddBuffOnChangeTeam");
+ExtraEffectAddBuffTrigger_1 = require("./ExtraEffectAddBuffTrigger");
+ExtraEffectAddBulletTrigger_1 = require("./ExtraEffectAddBulletTrigger");
+ExtraEffectAddSkillLimitCount_1 = require("./ExtraEffectAddSkillLimitCount");
+ExtraEffectAttributeEvent_1 = require("./ExtraEffectAttributeEvent");
+ExtraEffectBehaviorControl_1 = require("./ExtraEffectBehaviorControl");
+ExtraEffectBuffCopy_1 = require("./ExtraEffectBuffCopy");
+ExtraEffectBuffTransfer_1 = require("./ExtraEffectBuffTransfer");
+ExtraEffectDamageAccumulation_1 = require("./ExtraEffectDamageAccumulation");
+ExtraEffectDamageAugment_1 = require("./ExtraEffectDamageAugment");
+ExtraEffectDamageFilter_1 = require("./ExtraEffectDamageFilter");
+ExtraEffectDamageImmune_1 = require("./ExtraEffectDamageImmune");
+ExtraEffectDamageModifier_1 = require("./ExtraEffectDamageModifier");
+ExtraEffectDamageShare_1 = require("./ExtraEffectDamageShare");
+ExtraEffectDamageTransferRecipients_1 = require("./ExtraEffectDamageTransferRecipients");
+ExtraEffectDestroyBullet_1 = require("./ExtraEffectDestroyBullet");
+ExtraEffectFormationAttribute_1 = require("./ExtraEffectFormationAttribute");
+ExtraEffectLevelBuff_1 = require("./ExtraEffectLevelBuff");
+ExtraEffectMisc_1 = require("./ExtraEffectMisc");
+ExtraEffectModifyCd_1 = require("./ExtraEffectModifyCd");
+ExtraEffectRemoveBuff_1 = require("./ExtraEffectRemoveBuff");
+ExtraEffectShieldToAttribute_1 = require("./ExtraEffectShieldToAttribute");
+ExtraEffectSkillLimitCount_1 = require("./ExtraEffectSkillLimitCount");
+ExtraEffectSnapModifier_1 = require("./ExtraEffectSnapModifier");
+ExtraEffectSnapReplacer_1 = require("./ExtraEffectSnapReplacer");
+ExtraEffectSyncGameplayCue_1 = require("./ExtraEffectSyncGameplayCue");
+ExtraExecutionEffect_1 = require("./ExtraExecutionEffect");
+
+function getBuffEffectClass(e)
+{
+
+    switch (e)
+    {
+
         case 1:
             return ExtraEffectSnapModifier_1.CommonSnapshotModify;
         case 18:
@@ -173,8 +180,12 @@ function getBuffEffectClass(e) {
     }
 }
 
-function getBuffExecutionClass(e) {
-    switch (e) {
+function getBuffExecutionClass(e)
+{
+
+    switch (e)
+    {
+
         case 4:
             return ExtraExecutionEffect_1.DamageExecution;
         case 5:
@@ -235,5 +246,6 @@ function getBuffExecutionClass(e) {
             return
     }
 }
-exports.getBuffEffectClass = getBuffEffectClass, exports.getBuffExecutionClass = getBuffExecutionClass;
+exports.getBuffEffectClass = getBuffEffectClass;
+exports.getBuffExecutionClass = getBuffExecutionClass;
 //# sourceMappingURL=ExtraEffectDefine.js.map

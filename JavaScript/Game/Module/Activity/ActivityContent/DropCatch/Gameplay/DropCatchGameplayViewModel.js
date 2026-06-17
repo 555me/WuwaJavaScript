@@ -1,57 +1,103 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.DropCatchGameplayViewModel = void 0;
+});
+exports.DropCatchGameplayViewModel = void 0;
 const ConfigManager_1 = require("../../../../../Manager/ConfigManager");
-class DropCatchGameplayViewModel {
-    constructor() {
-        this.qWg = 0, this.IIn = 0, this.OWg = new Map, this.GWg = [], this.J6C = "", this.Z6C = 0, this.eVC = 0
+class DropCatchGameplayViewModel
+{
+
+    constructor()
+    {
+
+        this.qWg = 0;
+        this.IIn = 0;
+        this.OWg = new Map;
+        this.GWg = [];
+        this.J6C = "";
+        this.Z6C = 0;
+        this.eVC = 0
     }
-    GetCurGameplayId() {
+    GetCurGameplayId()
+    {
+
         return this.qWg
     }
-    SetCurGameplayId(t) {
-        this.qWg = t, this.GWg.length = 0;
+    SetCurGameplayId(t)
+    {
+
+        this.qWg = t;
+        this.GWg.length = 0;
         t = ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchGameplayById(t);
         if (t)
             for (const e of t.RewardIds) this.GWg.push(ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchRewardById(e)?.Score ?? 0)
     }
-    AddScore(t) {
+    AddScore(t)
+    {
+
         this.IIn += t
     }
-    GetCurScore() {
+    GetCurScore()
+    {
+
         return this.IIn
     }
-    GetDropItemRecord() {
+    GetDropItemRecord()
+    {
+
         return this.OWg
     }
-    AddDropItemRecord(t) {
+    AddDropItemRecord(t)
+    {
+
         var e = this.OWg.get(t) ?? 0;
         this.OWg.set(t, ++e)
     }
-    GetScoreLevels() {
+    GetScoreLevels()
+    {
+
         return this.GWg
     }
-    GetGameplayTimeStamp() {
+    GetGameplayTimeStamp()
+    {
+
         return this.J6C
     }
-    SetGameplayTimeStamp(t) {
+    SetGameplayTimeStamp(t)
+    {
+
         this.J6C = t
     }
-    AddSkillTimes() {
+    AddSkillTimes()
+    {
+
         this.Z6C++
     }
-    GetSkillTimes() {
+    GetSkillTimes()
+    {
+
         return this.Z6C
     }
-    AddAddTime(t) {
+    AddAddTime(t)
+    {
+
         this.eVC += t
     }
-    GetAddTime() {
+    GetAddTime()
+    {
+
         return this.eVC
     }
-    Reset() {
-        this.IIn = 0, this.OWg.clear(), this.J6C = "", this.Z6C = 0, this.eVC = 0
+    Reset()
+    {
+
+        this.IIn = 0;
+        this.OWg.clear();
+        this.J6C = "";
+        this.Z6C = 0;
+        this.eVC = 0
     }
 }
 exports.DropCatchGameplayViewModel = DropCatchGameplayViewModel;

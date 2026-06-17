@@ -1,70 +1,111 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.H5CircumUrl = void 0;
+});
+exports.H5CircumUrl = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class H5CircumUrl {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class H5CircumUrl
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get RootUrl() {
+    get RootUrl()
+    {
+
         return this.rooturl()
     }
-    get OverseaRootUrl() {
+    get OverseaRootUrl()
+    {
+
         return this.oversearooturl()
     }
-    get Ps5RootUrl() {
+    get Ps5RootUrl()
+    {
+
         return this.ps5rooturl()
     }
-    get IsInternalBrowser() {
+    get IsInternalBrowser()
+    {
+
         return this.isinternalbrowser()
     }
-    get ScoreText() {
+    get ScoreText()
+    {
+
         return this.scoretext()
     }
-    get BgPath() {
+    get BgPath()
+    {
+
         return this.bgpath()
     }
-    __init(t, r) {
-        return this.z7 = t, this.J7 = r, this
+    __init(t, r)
+    {
+
+        return this.z7 = t;
+        this.J7 = r, this
     }
-    static getRootAsH5CircumUrl(t, r) {
+    static getRootAsH5CircumUrl(t, r)
+    {
+
         return (r || new H5CircumUrl).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rooturl(t) {
-        var r = this.J7.__offset(this.z7, 6),
-            r = r ? this.J7.__string(this.z7 + r, t) : null;
+    rooturl(t)
+    {
+
+        var r = this.J7.__offset(this.z7, 6);
+        r = r ? this.J7.__string(this.z7 + r, t) : null;
         return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
     }
-    oversearooturl(t) {
-        var r = this.J7.__offset(this.z7, 8),
-            r = r ? this.J7.__string(this.z7 + r, t) : null;
+    oversearooturl(t)
+    {
+
+        var r = this.J7.__offset(this.z7, 8);
+        r = r ? this.J7.__string(this.z7 + r, t) : null;
         return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
     }
-    ps5rooturl(t) {
-        var r = this.J7.__offset(this.z7, 10),
-            r = r ? this.J7.__string(this.z7 + r, t) : null;
+    ps5rooturl(t)
+    {
+
+        var r = this.J7.__offset(this.z7, 10);
+        r = r ? this.J7.__string(this.z7 + r, t) : null;
         return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
     }
-    isinternalbrowser() {
+    isinternalbrowser()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    scoretext(t) {
-        var r = this.J7.__offset(this.z7, 14),
-            r = r ? this.J7.__string(this.z7 + r, t) : null;
+    scoretext(t)
+    {
+
+        var r = this.J7.__offset(this.z7, 14);
+        r = r ? this.J7.__string(this.z7 + r, t) : null;
         return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
     }
-    bgpath(t) {
-        var r = this.J7.__offset(this.z7, 16),
-            r = r ? this.J7.__string(this.z7 + r, t) : null;
+    bgpath(t)
+    {
+
+        var r = this.J7.__offset(this.z7, 16);
+        r = r ? this.J7.__string(this.z7 + r, t) : null;
         return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
     }
 }

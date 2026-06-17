@@ -1,26 +1,45 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UiNavigationView = void 0;
+});
+exports.UiNavigationView = void 0;
 const UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
-class UiNavigationView extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.ViewName = ""
+class UiNavigationView extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.ViewName = ""
     }
-    OnBeforeShowImplement() {
+    OnBeforeShowImplement()
+    {
+
         this.Fq()
     }
-    OnAfterShowImplement() {
+    OnAfterShowImplement()
+    {
+
         this.AfterActive()
     }
-    FindDefault() {
+    FindDefault()
+    {
+
         return !0
     }
-    AfterActive() {}
-    OnBeforeDestroyImplement() {
+    AfterActive()
+    {}
+    OnBeforeDestroyImplement()
+    {
+
         this.RootItem?.IsValid() && this.SetActive(!1)
     }
-    Fq() {
+    Fq()
+    {
+
         this.ViewName = this.GetRootItem().GetDisplayName()
     }
 }

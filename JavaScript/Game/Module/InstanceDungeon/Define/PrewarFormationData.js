@@ -1,85 +1,151 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PrewarFormationData = void 0;
+});
+exports.PrewarFormationData = void 0;
 const ModelManager_1 = require("../../../Manager/ModelManager");
-class PrewarFormationData {
-    constructor() {
-        this.j8 = 0, this.Mne = 0, this.BIl = 0, this.B8 = 0, this.Uai = !1, this.Aai = -1, this.Pai = 0, this.xai = 1, this.Xy = 0, this.HYC = 0
+class PrewarFormationData
+{
+
+    constructor()
+    {
+
+        this.j8 = 0;
+        this.Mne = 0;
+        this.BIl = 0;
+        this.B8 = 0;
+        this.Uai = !1;
+        this.Aai = -1;
+        this.Pai = 0;
+        this.xai = 1;
+        this.Xy = 0;
+        this.HYC = 0
     }
-    GetPlayerId() {
+    GetPlayerId()
+    {
+
         return this.j8
     }
-    SetPlayerId(t) {
+    SetPlayerId(t)
+    {
+
         this.j8 = t
     }
-    GetConfigId() {
+    GetConfigId()
+    {
+
         return this.Mne
     }
-    SetConfigId(t) {
+    SetConfigId(t)
+    {
+
         this.Mne = t
     }
-    GetSkinId() {
+    GetSkinId()
+    {
+
         return this.BIl
     }
-    SetSkinId(t) {
+    SetSkinId(t)
+    {
+
         this.BIl = t
     }
-    IsEmpty() {
+    IsEmpty()
+    {
+
         return 0 === this.Mne
     }
-    IsLeader() {
+    IsLeader()
+    {
+
         return this.j8 === ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()?.qVn
     }
-    IsSelf() {
+    IsSelf()
+    {
+
         return this.j8 === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()
     }
-    GetLevel() {
+    GetLevel()
+    {
+
         return this.B8
     }
-    SetLevel(t) {
+    SetLevel(t)
+    {
+
         this.B8 = t
     }
-    GetIsReady() {
+    GetIsReady()
+    {
+
         return this.Uai
     }
-    SetIsReady(t) {
+    SetIsReady(t)
+    {
+
         this.Uai = t
     }
-    GetPlayerName() {
+    GetPlayerName()
+    {
+
         return ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamName(this.j8) ?? ""
     }
-    GetPlayerOnlineId() {
+    GetPlayerOnlineId()
+    {
+
         return ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamOnlineId(this.j8) ?? ""
     }
-    SetOnlineNumber(t) {
+    SetOnlineNumber(t)
+    {
+
         this.Aai = t
     }
-    GetOnlineNumber() {
+    GetOnlineNumber()
+    {
+
         return this.Aai
     }
-    GetLife() {
+    GetLife()
+    {
+
         return this.Pai
     }
-    SetLife(t) {
+    SetLife(t)
+    {
+
         this.Pai = t
     }
-    GetMaxLife() {
+    GetMaxLife()
+    {
+
         return this.xai
     }
-    SetMaxLife(t) {
+    SetMaxLife(t)
+    {
+
         this.xai = t
     }
-    GetIndex() {
+    GetIndex()
+    {
+
         return this.Xy
     }
-    SetIndex(t) {
+    SetIndex(t)
+    {
+
         this.Xy = t
     }
-    GetMultiSkillBranchId() {
+    GetMultiSkillBranchId()
+    {
+
         return this.HYC
     }
-    SetMultiSkillBranchId(t) {
+    SetMultiSkillBranchId(t)
+    {
+
         this.HYC = t
     }
 }

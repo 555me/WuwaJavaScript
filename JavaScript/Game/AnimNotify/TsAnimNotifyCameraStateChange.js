@@ -1,23 +1,37 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
 });
-const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
-    TsBaseCharacter_1 = require("../Character/TsBaseCharacter"),
-    Global_1 = require("../Global"),
-    ControllerHolder_1 = require("../Manager/ControllerHolder");
-class TsAnimNotifyCameraStateChange extends TsAnimNotifyBase_1.default {
-    constructor() {
-        super(...arguments), this.是否为单客户端 = !1, this.是否跟随 = !1
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase");
+TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+Global_1 = require("../Global");
+ControllerHolder_1 = require("../Manager/ControllerHolder");
+class TsAnimNotifyCameraStateChange extends TsAnimNotifyBase_1.default
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.是否为单客户端 = !1;
+        this.是否跟随 = !1
     }
-    Constructor() {
+    Constructor()
+    {
+
         super.Constructor()
     }
-    K2_Notify(e, r) {
+    K2_Notify(e, r)
+    {
+
         e = e.GetOwner();
         return (!this.是否为单客户端 || e instanceof TsBaseCharacter_1.default && e === Global_1.Global.BaseCharacter) && (ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.IsFollowing = this.是否跟随), !0
     }
-    GetNotifyName() {
+    GetNotifyName()
+    {
+
         return "摄像机状态改变"
     }
 }

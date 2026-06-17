@@ -1,67 +1,107 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PayShopRecommendSwitchItem = void 0;
-const UE = require("ue"),
-    ModelManager_1 = require("../../../../Manager/ModelManager"),
-    RedDotController_1 = require("../../../../RedDot/RedDotController"),
-    CommonTabItemBase_1 = require("../../../Common/TabComponent/TabItem/CommonTabItemBase"),
-    UiTabSequence_1 = require("../../../DynamicTab/UiTabViewBehavior/UiTabSequence");
-class PayShopRecommendSwitchItem extends CommonTabItemBase_1.CommonTabItemBase {
-    constructor() {
-        super(...arguments), this.l4e = void 0, this.bD = 0, this.hHe = e => {
+});
+exports.PayShopRecommendSwitchItem = void 0;
+const UE = require("ue");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+RedDotController_1 = require("../../../../RedDot/RedDotController");
+CommonTabItemBase_1 = require("../../../Common/TabComponent/TabItem/CommonTabItemBase");
+UiTabSequence_1 = require("../../../DynamicTab/UiTabViewBehavior/UiTabSequence");
+class PayShopRecommendSwitchItem extends CommonTabItemBase_1.CommonTabItemBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.l4e = void 0;
+        this.bD = 0;
+        this.hHe = e =>
+        {
+
             1 === e && this.SelectedCallBack(this.GridIndex)
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [1, UE.UIExtendToggle],
-            [0, UE.UIText],
-            [2, UE.UIItem],
-            [3, UE.UITexture]
-        ], this.BtnBindInfo = [
-            [1, this.hHe]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[1, UE.UIExtendToggle], [0, UE.UIText], [2, UE.UIItem], [3, UE.UITexture]];
+        this.BtnBindInfo = [[1;
+this.hHe]]
     }
-    Refresh(e, t, i) {
-        this.CurrentData = e, this.OnRefresh(e, t, i), this.GetTabToggle().RootUIComp.SetUIActive(!1), this.GetTabToggle().RootUIComp.SetUIActive(!0)
+    Refresh(e, t, i)
+    {
+
+        this.CurrentData = e;
+        this.OnRefresh(e, t, i);
+        this.GetTabToggle().RootUIComp.SetUIActive(!1);
+        this.GetTabToggle().RootUIComp.SetUIActive(!0)
     }
-    OnStart() {
-        super.OnStart(), this.GetExtendToggle(1).SetToggleState(0)
+    OnStart()
+    {
+
+        super.OnStart();
+        this.GetExtendToggle(1).SetToggleState(0)
     }
-    OnBeforeHide() {
+    OnBeforeHide()
+    {
+
         this.UnBindRedDot()
     }
-    RegisterViewModule(e) {
+    RegisterViewModule(e)
+    {
+
         e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence).SetRootItem(e)
     }
-    OnSetToggleState(e, t) {
+    OnSetToggleState(e, t)
+    {
+
         this.GetExtendToggle(1).SetToggleStateForce(e, t)
     }
-    OnRefresh(e, t, i) {
+    OnRefresh(e, t, i)
+    {
+
         e.Data && this.UpdateTabIcon(e.Data.GetIcon())
     }
-    OnUpdateTabIcon(e) {}
-    GetTabToggle() {
+    OnUpdateTabIcon(e)
+    {}
+    GetTabToggle()
+    {
+
         return this.GetExtendToggle(1)
     }
-    UpdateView(e, t) {
+    UpdateView(e, t)
+    {
+
         e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(e, t);
-        this.GetText(0).SetText(e ? e.Name : ""), this.RootItem.SetUIActive(!!e && e.Enable)
+        this.GetText(0).SetText(e ? e.Name : "");
+        this.RootItem.SetUIActive(!!e && e.Enable)
     }
-    UpdateTitle(e) {
+    UpdateTitle(e)
+    {
+
         this.GetText(0).SetText(e)
     }
-    UpdateTabImage(e) {
-        this.SetTextureByPath(e, this.GetTexture(3))
+    UpdateTabImage(e)
+    {
+
+        this.SetTextureByPath(e; this.GetTexture(3))
     }
-    BindRedDot(e, t = 0) {
+    BindRedDot(e; t = 0)
+    {
+
         this.UnBindRedDot();
         var i = this.GetItem(2);
-        this.l4e = e, this.bD = t, RedDotController_1.RedDotController.BindRedDot(e, i, void 0, t)
+        this.l4e = e;
+        this.bD = t, RedDotController_1.RedDotController.BindRedDot(e, i, void 0, t)
     }
-    UnBindRedDot() {
-        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(2), this.bD), this.l4e = void 0, this.bD = 0)
+    UnBindRedDot()
+    {
+
+        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e; this.GetItem(2); this.bD); this.l4e = void 0; this.bD = 0)
     }
 }
 exports.PayShopRecommendSwitchItem = PayShopRecommendSwitchItem;

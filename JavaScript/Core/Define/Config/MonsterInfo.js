@@ -1,131 +1,204 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MonsterInfo = void 0;
+});
+exports.MonsterInfo = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class MonsterInfo {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class MonsterInfo
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get RarityId() {
+    get RarityId()
+    {
+
         return this.rarityid()
     }
-    get Icon() {
+    get Icon()
+    {
+
         return this.icon()
     }
-    get BigIcon() {
+    get BigIcon()
+    {
+
         return this.bigicon()
     }
-    get Tachine() {
+    get Tachine()
+    {
+
         return this.tachine()
     }
-    get ElementIdArray() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.elementidarrayLength(), this.elementidarray, this)
+    get ElementIdArray()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.elementidarrayLength(); this.elementidarray, this)
     }
-    get MonsterEntityID() {
+    get MonsterEntityID()
+    {
+
         return this.monsterentityid()
     }
-    get MonsterPose() {
+    get MonsterPose()
+    {
+
         return this.monsterpose()
     }
-    get UndiscoveredDes() {
+    get UndiscoveredDes()
+    {
+
         return this.undiscovereddes()
     }
-    get DiscoveredDes() {
+    get DiscoveredDes()
+    {
+
         return this.discovereddes()
     }
-    get PerchId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.perchidLength(), this.perchid, this)
+    get PerchId()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.perchidLength(); this.perchid, this)
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsMonsterInfo(t, i) {
+    static getRootAsMonsterInfo(t, i)
+    {
+
         return (i || new MonsterInfo).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    name(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    rarityid() {
+    rarityid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    icon(t) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    icon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    bigicon(t) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    bigicon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tachine(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    tachine(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetElementidarrayAt(t) {
+    GetElementidarrayAt(t)
+    {
+
         return this.elementidarray(t)
     }
-    elementidarray(t) {
+    elementidarray(t)
+    {
+
         var i = this.J7.__offset(this.z7, 16);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    elementidarrayLength() {
+    elementidarrayLength()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    elementidarrayArray() {
+    elementidarrayArray()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    monsterentityid(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    monsterentityid(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    monsterpose(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    monsterpose(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    undiscovereddes(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    undiscovereddes(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    discovereddes(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    discovereddes(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetPerchidAt(t) {
+    GetPerchidAt(t)
+    {
+
         return this.perchid(t)
     }
-    perchid(t) {
+    perchid(t)
+    {
+
         var i = this.J7.__offset(this.z7, 26);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    perchidLength() {
+    perchidLength()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    perchidArray() {
+    perchidArray()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.MonsterInfo = MonsterInfo;

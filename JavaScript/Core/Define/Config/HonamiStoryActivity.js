@@ -1,343 +1,542 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.HonamiStoryActivity = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class HonamiStoryActivity {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.HonamiStoryActivity = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class HonamiStoryActivity
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get LimitTime() {
+    get LimitTime()
+    {
+
         return this.limittime()
     }
-    get LimitShopItemId() {
+    get LimitShopItemId()
+    {
+
         return this.limitshopitemid()
     }
-    get LimitShopItemMax() {
+    get LimitShopItemMax()
+    {
+
         return this.limitshopitemmax()
     }
-    get ScoreItemId() {
+    get ScoreItemId()
+    {
+
         return this.scoreitemid()
     }
-    get OutCoinItemId() {
+    get OutCoinItemId()
+    {
+
         return this.outcoinitemid()
     }
-    get InnerItemId() {
+    get InnerItemId()
+    {
+
         return this.inneritemid()
     }
-    get FailLeaveCoinRatio() {
+    get FailLeaveCoinRatio()
+    {
+
         return this.failleavecoinratio()
     }
-    get MainLineInstId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.mainlineinstidLength(), this.mainlineinstid, this)
+    get MainLineInstId()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.mainlineinstidLength(); this.mainlineinstid, this)
     }
-    get MainLineInstIdUnlock() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.mainlineinstidunlockLength(), this.mainlineinstidunlockKey, this.mainlineinstidunlockValue, this)
+    get MainLineInstIdUnlock()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.mainlineinstidunlockLength(); this.mainlineinstidunlockKey; this.mainlineinstidunlockValue, this)
     }
-    mainlineinstidunlockKey(t) {
+    mainlineinstidunlockKey(t)
+    {
+
         return this.mainlineinstidunlock(t)?.key()
     }
-    mainlineinstidunlockValue(t) {
+    mainlineinstidunlockValue(t)
+    {
+
         return this.mainlineinstidunlock(t)?.value()
     }
-    get AreaInstId() {
+    get AreaInstId()
+    {
+
         return this.areainstid()
     }
-    get OriAreaDangerLevel() {
+    get OriAreaDangerLevel()
+    {
+
         return this.oriareadangerlevel()
     }
-    get MaxAreaDangerLevel() {
+    get MaxAreaDangerLevel()
+    {
+
         return this.maxareadangerlevel()
     }
-    get TopTowerInstId() {
+    get TopTowerInstId()
+    {
+
         return this.toptowerinstid()
     }
-    get OriTopTowerDangerLevel() {
+    get OriTopTowerDangerLevel()
+    {
+
         return this.oritoptowerdangerlevel()
     }
-    get MaxTopTowerDangerLevel() {
+    get MaxTopTowerDangerLevel()
+    {
+
         return this.maxtoptowerdangerlevel()
     }
-    get TopTowerVarName() {
+    get TopTowerVarName()
+    {
+
         return this.toptowervarname()
     }
-    get LimitShopId() {
+    get LimitShopId()
+    {
+
         return this.limitshopid()
     }
-    get ShopId() {
+    get ShopId()
+    {
+
         return this.shopid()
     }
-    get BottomWeaponLevel() {
+    get BottomWeaponLevel()
+    {
+
         return this.bottomweaponlevel()
     }
-    get BottomRoleLevel() {
+    get BottomRoleLevel()
+    {
+
         return this.bottomrolelevel()
     }
-    get BottomSkillLevel() {
+    get BottomSkillLevel()
+    {
+
         return this.bottomskilllevel()
     }
-    get TalentFuncId() {
+    get TalentFuncId()
+    {
+
         return this.talentfuncid()
     }
-    get MascotFuncId() {
+    get MascotFuncId()
+    {
+
         return this.mascotfuncid()
     }
-    get ItemCollectionFuncId() {
+    get ItemCollectionFuncId()
+    {
+
         return this.itemcollectionfuncid()
     }
-    get SafeLeaveBuyFuncId() {
+    get SafeLeaveBuyFuncId()
+    {
+
         return this.safeleavebuyfuncid()
     }
-    get LifeSupportFuncId() {
+    get LifeSupportFuncId()
+    {
+
         return this.lifesupportfuncid()
     }
-    get LifeSupportUpFuncId() {
+    get LifeSupportUpFuncId()
+    {
+
         return this.lifesupportupfuncid()
     }
-    get EnhanceLevelFuncId() {
+    get EnhanceLevelFuncId()
+    {
+
         return this.enhancelevelfuncid()
     }
-    get AreaTaskFuncId() {
+    get AreaTaskFuncId()
+    {
+
         return this.areataskfuncid()
     }
-    get EquipRoleFuncId() {
+    get EquipRoleFuncId()
+    {
+
         return this.equiprolefuncid()
     }
-    get EquipWeaponFuncId() {
+    get EquipWeaponFuncId()
+    {
+
         return this.equipweaponfuncid()
     }
-    get PreparationFuncId() {
+    get PreparationFuncId()
+    {
+
         return this.preparationfuncid()
     }
-    get PollutionFuncId() {
+    get PollutionFuncId()
+    {
+
         return this.pollutionfuncid()
     }
-    get ChangeDangerFuncId() {
+    get ChangeDangerFuncId()
+    {
+
         return this.changedangerfuncid()
     }
-    get LvSelectOpenFuncId() {
+    get LvSelectOpenFuncId()
+    {
+
         return this.lvselectopenfuncid()
     }
-    get TowerOpenFuncId() {
+    get TowerOpenFuncId()
+    {
+
         return this.toweropenfuncid()
     }
-    get TowerName() {
+    get TowerName()
+    {
+
         return this.towername()
     }
-    get ShopFuncId() {
+    get ShopFuncId()
+    {
+
         return this.shopfuncid()
     }
-    get HelpId() {
+    get HelpId()
+    {
+
         return this.helpid()
     }
-    get MarkId() {
+    get MarkId()
+    {
+
         return this.markid()
     }
-    get MainQuestId() {
+    get MainQuestId()
+    {
+
         return this.mainquestid()
     }
-    get MainDropQuality() {
+    get MainDropQuality()
+    {
+
         return this.maindropquality()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsHonamiStoryActivity(t, i) {
+    static getRootAsHonamiStoryActivity(t, i)
+    {
+
         return (i || new HonamiStoryActivity).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    limittime() {
+    limittime()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    limitshopitemid() {
+    limitshopitemid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    limitshopitemmax() {
+    limitshopitemmax()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    scoreitemid() {
+    scoreitemid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    outcoinitemid() {
+    outcoinitemid()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    inneritemid() {
+    inneritemid()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    failleavecoinratio() {
+    failleavecoinratio()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetMainlineinstidAt(t) {
+    GetMainlineinstidAt(t)
+    {
+
         return this.mainlineinstid(t)
     }
-    mainlineinstid(t) {
+    mainlineinstid(t)
+    {
+
         var i = this.J7.__offset(this.z7, 20);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    mainlineinstidLength() {
+    mainlineinstidLength()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    mainlineinstidArray() {
+    mainlineinstidArray()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetMainlineinstidunlockAt(t, i) {
+    GetMainlineinstidunlockAt(t, i)
+    {
+
         return this.mainlineinstidunlock(t)
     }
-    mainlineinstidunlock(t, i) {
+    mainlineinstidunlock(t, i)
+    {
+
         var e = this.J7.__offset(this.z7, 22);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
     }
-    mainlineinstidunlockLength() {
+    mainlineinstidunlockLength()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    areainstid() {
+    areainstid()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    oriareadangerlevel() {
+    oriareadangerlevel()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    maxareadangerlevel() {
+    maxareadangerlevel()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    toptowerinstid() {
+    toptowerinstid()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    oritoptowerdangerlevel() {
+    oritoptowerdangerlevel()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    maxtoptowerdangerlevel() {
+    maxtoptowerdangerlevel()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    toptowervarname(t) {
-        var i = this.J7.__offset(this.z7, 36),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    toptowervarname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 36);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    limitshopid() {
+    limitshopid()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    shopid() {
+    shopid()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    bottomweaponlevel() {
+    bottomweaponlevel()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    bottomrolelevel() {
+    bottomrolelevel()
+    {
+
         var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    bottomskilllevel() {
+    bottomskilllevel()
+    {
+
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    talentfuncid() {
+    talentfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mascotfuncid() {
+    mascotfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    itemcollectionfuncid() {
+    itemcollectionfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    safeleavebuyfuncid() {
+    safeleavebuyfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 54);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    lifesupportfuncid() {
+    lifesupportfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 56);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    lifesupportupfuncid() {
+    lifesupportupfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    enhancelevelfuncid() {
+    enhancelevelfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 60);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    areataskfuncid() {
+    areataskfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 62);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    equiprolefuncid() {
+    equiprolefuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 64);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    equipweaponfuncid() {
+    equipweaponfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 66);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    preparationfuncid() {
+    preparationfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 68);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    pollutionfuncid() {
+    pollutionfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 70);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    changedangerfuncid() {
+    changedangerfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 72);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    lvselectopenfuncid() {
+    lvselectopenfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 74);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    toweropenfuncid() {
+    toweropenfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 76);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    towername(t) {
-        var i = this.J7.__offset(this.z7, 78),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    towername(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 78);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    shopfuncid() {
+    shopfuncid()
+    {
+
         var t = this.J7.__offset(this.z7, 80);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    helpid() {
+    helpid()
+    {
+
         var t = this.J7.__offset(this.z7, 82);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    markid() {
+    markid()
+    {
+
         var t = this.J7.__offset(this.z7, 84);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mainquestid() {
+    mainquestid()
+    {
+
         var t = this.J7.__offset(this.z7, 86);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    maindropquality() {
+    maindropquality()
+    {
+
         var t = this.J7.__offset(this.z7, 88);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

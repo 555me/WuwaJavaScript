@@ -1,56 +1,93 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RegressBonusReward = void 0;
-class RegressBonusReward {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.RegressBonusReward = void 0;
+class RegressBonusReward
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Grade() {
+    get Grade()
+    {
+
         return this.grade()
     }
-    get NeedScore() {
+    get NeedScore()
+    {
+
         return this.needscore()
     }
-    get Drop() {
+    get Drop()
+    {
+
         return this.drop()
     }
-    get PayDrop() {
+    get PayDrop()
+    {
+
         return this.paydrop()
     }
-    get Version() {
+    get Version()
+    {
+
         return this.version()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsRegressBonusReward(t, s) {
+    static getRootAsRegressBonusReward(t, s)
+    {
+
         return (s || new RegressBonusReward).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    grade() {
+    grade()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    needscore() {
+    needscore()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    drop() {
+    drop()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    paydrop() {
+    paydrop()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    version() {
+    version()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

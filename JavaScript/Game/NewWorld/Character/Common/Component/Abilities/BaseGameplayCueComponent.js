@@ -1,58 +1,68 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, a, r, t) {
-    var u, l = arguments.length,
-        C = l < 3 ? a : null === t ? t = Object.getOwnPropertyDescriptor(a, r) : t;
+var __decorate = this && this.__decorate || function (e, a, r, t)
+{
+
+    var u;
+    l = arguments.length;
+    C = l < 3 ? a : null === t ? t = Object.getOwnPropertyDescriptor(a, r) : t;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) C = Reflect.decorate(e, a, r, t);
     else
         for (var o = e.length - 1; 0 <= o; o--)(u = e[o]) && (C = (l < 3 ? u(C) : 3 < l ? u(a, r, C) : u(a, r)) || C);
     return 3 < l && C && Object.defineProperty(a, r, C), C
 };
-Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.BaseGameplayCueComponent = void 0;
-const Protocol_1 = require("../../../../../../Core/Define/Net/Protocol"),
-    EntityComponent_1 = require("../../../../../../Core/Entity/EntityComponent"),
-    RegisterComponent_1 = require("../../../../../../Core/Entity/RegisterComponent"),
-    MathUtils_1 = require("../../../../../../Core/Utils/MathUtils"),
-    TimeUtil_1 = require("../../../../../Common/TimeUtil"),
-    CombatMessage_1 = require("../../../../../Module/CombatMessage/CombatMessage"),
-    CombatLog_1 = require("../../../../../Utils/CombatLog"),
-    GameplayCueController_1 = require("./GameplayCueSFX/Controller/GameplayCueController"),
-    GameplauCueMotorcycleAssemble_1 = require("./GameplayCueSFX/GameplauCueMotorcycleAssemble"),
-    GameplayCueAdjacent_1 = require("./GameplayCueSFX/GameplayCueAdjacent"),
-    GameplayCueAnimBeam_1 = require("./GameplayCueSFX/GameplayCueAnimBeam"),
-    GameplayCueAudioEvent_1 = require("./GameplayCueSFX/GameplayCueAudioEvent"),
-    GameplayCueBeam_1 = require("./GameplayCueSFX/GameplayCueBeam"),
-    GameplayCueCameraEffect_1 = require("./GameplayCueSFX/GameplayCueCameraEffect"),
-    GameplayCueCharacterAudioEvent_1 = require("./GameplayCueSFX/GameplayCueCharacterAudioEvent"),
-    GameplayCueEffect_1 = require("./GameplayCueSFX/GameplayCueEffect"),
-    GamePlayCueEffectNiagara_1 = require("./GameplayCueSFX/GamePlayCueEffectNiagara"),
-    GameplayCueFixHook_1 = require("./GameplayCueSFX/GameplayCueFixHook"),
-    GameplayCueFollow_1 = require("./GameplayCueSFX/GameplayCueFollow"),
-    GameplayCueFromSummoned_1 = require("./GameplayCueSFX/GameplayCueFromSummoned"),
-    GameplayCueGhost_1 = require("./GameplayCueSFX/GameplayCueGhost"),
-    GameplayCueHideBone_1 = require("./GameplayCueSFX/GameplayCueHideBone"),
-    GameplayCueHideMesh_1 = require("./GameplayCueSFX/GameplayCueHideMesh"),
-    GameplayCueHitEffect_1 = require("./GameplayCueSFX/GameplayCueHitEffect"),
-    GameplayCueHookUp_1 = require("./GameplayCueSFX/GameplayCueHookUp"),
-    GameplayCueManipulateInteract_1 = require("./GameplayCueSFX/GameplayCueManipulateInteract"),
-    GameplayCueMaterial_1 = require("./GameplayCueSFX/GameplayCueMaterial"),
-    GameplayCueMonsterBeam_1 = require("./GameplayCueSFX/GameplayCueMonsterBeam"),
-    GameplayCueMotorcycleFixHook_1 = require("./GameplayCueSFX/GameplayCueMotorcycleFixHook"),
-    GameplayCueMotorcyclePullCollection_1 = require("./GameplayCueSFX/GameplayCueMotorcyclePullCollection"),
-    GameplayCueMoveSpline_1 = require("./GameplayCueSFX/GameplayCueMoveSpline"),
-    GameplayCueReference_1 = require("./GameplayCueSFX/GameplayCueReference"),
-    GameplayCueRopeEffectComponent_1 = require("./GameplayCueSFX/GameplayCueRopeEffectComponent"),
-    GameplayCueRopeVerletPhysics_1 = require("./GameplayCueSFX/GameplayCueRopeVerletPhysics"),
-    GameplayCueRtpc_1 = require("./GameplayCueSFX/GameplayCueRtpc"),
-    GameplayCueSkillTargetBeam_1 = require("./GameplayCueSFX/GameplayCueSkillTargetBeam"),
-    GameplayCueSkinDamage_1 = require("./GameplayCueSFX/GameplayCueSkinDamage"),
-    GameplayCueTargetEffect_1 = require("./GameplayCueSFX/GameplayCueTargetEffect"),
-    GameplayCueTraceRay_1 = require("./GameplayCueSFX/GameplayCueTraceRay"),
-    GameplayCueUIEffect_1 = require("./GameplayCueSFX/GameplayCueUIEffect");
+Object.defineProperty(exports, "__esModule",
+{
 
-function getGameplayCueClass(e, a) {
-    switch (e.CueType) {
+    value: !0
+});
+exports.BaseGameplayCueComponent = void 0;
+const Protocol_1 = require("../../../../../../Core/Define/Net/Protocol");
+EntityComponent_1 = require("../../../../../../Core/Entity/EntityComponent");
+RegisterComponent_1 = require("../../../../../../Core/Entity/RegisterComponent");
+MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
+TimeUtil_1 = require("../../../../../Common/TimeUtil");
+CombatMessage_1 = require("../../../../../Module/CombatMessage/CombatMessage");
+CombatLog_1 = require("../../../../../Utils/CombatLog");
+GameplayCueController_1 = require("./GameplayCueSFX/Controller/GameplayCueController");
+GameplauCueMotorcycleAssemble_1 = require("./GameplayCueSFX/GameplauCueMotorcycleAssemble");
+GameplayCueAdjacent_1 = require("./GameplayCueSFX/GameplayCueAdjacent");
+GameplayCueAnimBeam_1 = require("./GameplayCueSFX/GameplayCueAnimBeam");
+GameplayCueAudioEvent_1 = require("./GameplayCueSFX/GameplayCueAudioEvent");
+GameplayCueBeam_1 = require("./GameplayCueSFX/GameplayCueBeam");
+GameplayCueCameraEffect_1 = require("./GameplayCueSFX/GameplayCueCameraEffect");
+GameplayCueCharacterAudioEvent_1 = require("./GameplayCueSFX/GameplayCueCharacterAudioEvent");
+GameplayCueEffect_1 = require("./GameplayCueSFX/GameplayCueEffect");
+GamePlayCueEffectNiagara_1 = require("./GameplayCueSFX/GamePlayCueEffectNiagara");
+GameplayCueFixHook_1 = require("./GameplayCueSFX/GameplayCueFixHook");
+GameplayCueFollow_1 = require("./GameplayCueSFX/GameplayCueFollow");
+GameplayCueFromSummoned_1 = require("./GameplayCueSFX/GameplayCueFromSummoned");
+GameplayCueGhost_1 = require("./GameplayCueSFX/GameplayCueGhost");
+GameplayCueHideBone_1 = require("./GameplayCueSFX/GameplayCueHideBone");
+GameplayCueHideMesh_1 = require("./GameplayCueSFX/GameplayCueHideMesh");
+GameplayCueHitEffect_1 = require("./GameplayCueSFX/GameplayCueHitEffect");
+GameplayCueHookUp_1 = require("./GameplayCueSFX/GameplayCueHookUp");
+GameplayCueManipulateInteract_1 = require("./GameplayCueSFX/GameplayCueManipulateInteract");
+GameplayCueMaterial_1 = require("./GameplayCueSFX/GameplayCueMaterial");
+GameplayCueMonsterBeam_1 = require("./GameplayCueSFX/GameplayCueMonsterBeam");
+GameplayCueMotorcycleFixHook_1 = require("./GameplayCueSFX/GameplayCueMotorcycleFixHook");
+GameplayCueMotorcyclePullCollection_1 = require("./GameplayCueSFX/GameplayCueMotorcyclePullCollection");
+GameplayCueMoveSpline_1 = require("./GameplayCueSFX/GameplayCueMoveSpline");
+GameplayCueReference_1 = require("./GameplayCueSFX/GameplayCueReference");
+GameplayCueRopeEffectComponent_1 = require("./GameplayCueSFX/GameplayCueRopeEffectComponent");
+GameplayCueRopeVerletPhysics_1 = require("./GameplayCueSFX/GameplayCueRopeVerletPhysics");
+GameplayCueRtpc_1 = require("./GameplayCueSFX/GameplayCueRtpc");
+GameplayCueSkillTargetBeam_1 = require("./GameplayCueSFX/GameplayCueSkillTargetBeam");
+GameplayCueSkinDamage_1 = require("./GameplayCueSFX/GameplayCueSkinDamage");
+GameplayCueTargetEffect_1 = require("./GameplayCueSFX/GameplayCueTargetEffect");
+GameplayCueTraceRay_1 = require("./GameplayCueSFX/GameplayCueTraceRay");
+GameplayCueUIEffect_1 = require("./GameplayCueSFX/GameplayCueUIEffect");
+
+function getGameplayCueClass(e, a)
+{
+
+    switch (e.CueType)
+    {
+
         case 0:
             return e.bSoftFollow ? GameplayCueFollow_1.GameplayCueFollow : GameplayCueEffect_1.GameplayCueEffect;
         case 1:
@@ -127,73 +137,122 @@ function getGameplayCueClass(e, a) {
             return
     }
 }
-let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComponent_1.EntityComponent {
-    constructor() {
-        super(...arguments), this.Sau = new Map, this.Eau = new Map
+let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComponent_1.EntityComponent
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Sau = new Map;
+        this.Eau = new Map
     }
-    OnStart() {
+    OnStart()
+    {
+
         return !0
     }
-    OnEnd() {
+    OnEnd()
+    {
+
         for (const e of this.Sau.keys()) this.RemoveCueByHandle(e);
         return !0
     }
-    OnTick(e) {
+    OnTick(e)
+    {
+
         var a = e * TimeUtil_1.TimeUtil.Millisecond;
         for (const r of this.GetAllCurrentCueRef()) r.Tick(a)
     }
-    AddCue(e, a = {}) {
-        var r, e = this.Iau(e, a);
-        return e ? a.Instant ? GameplayCueController_1.INSTANT_CUE_HANDLE : (r = GameplayCueController_1.GameplayCueController.GenerateHandle(), e.Add(r, a.Buff?.Handle ?? 0), this.Sau.set(r, e), r) : GameplayCueController_1.INVALID_CUE_HANDLE
+    AddCue(e; a = {})
+    {
+
+        var r;
+        e = this.Iau(e, a);
+        return e ? a.Instant ? GameplayCueController_1.INSTANT_CUE_HANDLE : (r = GameplayCueController_1.GameplayCueController.GenerateHandle(), e.Add(r, a.Buff?.Handle ?? 0); this.Sau.set(r, e), r) : GameplayCueController_1.INVALID_CUE_HANDLE
     }
-    RemoveCue(e) {
+    RemoveCue(e)
+    {
+
         for (const a of this.Llu(e)) this.RemoveCueByHandle(a)
     }
-    RemoveCueByHandle(e) {
+    RemoveCueByHandle(e)
+    {
+
         var a = this.Sau.get(e);
-        a && (a.Remove(e), 0 === a.CueHandleIds.size && (a.Destroy(), this.Rau(a)), this.Sau.delete(e))
+        a && (a.Remove(e); 0 === a.CueHandleIds.size && (a.Destroy(); this.Rau(a)); this.Sau.delete(e))
     }
-    AddCueEffectToSet(e, a) {}
-    GetEntityHandle() {}* GetAllCurrentCueRef() {
+    AddCueEffectToSet(e, a)
+    {}
+    GetEntityHandle()
+    {}* GetAllCurrentCueRef()
+    {
+
         var e = new Set;
         for (const a of this.Sau.values()) e.has(a) || (e.add(a), yield a)
     }
-    GetCueByHandle(e) {
+    GetCueByHandle(e)
+    {
+
         return this.Sau.get(e)
     }
-    GetCueByCueId(e) {
+    GetCueByCueId(e)
+    {
+
         for (const a of this.Sau.values())
             if (a.CueConfig.Id === e) return a
     }
-    ChangeBuffHandle(e, a) {
+    ChangeBuffHandle(e, a)
+    {
+
         e = this.Sau.get(e);
         e && e.ChangeBuffHandle(a.Handle)
     }
-    xJs(e) {
+    xJs(e)
+    {
+
         var a = Protocol_1.Aki.Protocol.he_.create();
-        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(16635, this.GetEntityHandle().Entity, a)
+        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(16635; this.GetEntityHandle().Entity, a)
     }
-    static GameplayCueNotify(e, a) {
-        e = e?.GetComponent(23), a = MathUtils_1.MathUtils.LongToNumber(a.TJs);
-        e?.AddCue(a, {
+    static GameplayCueNotify(e, a)
+    {
+
+        e = e?.GetComponent(23);
+        a = MathUtils_1.MathUtils.LongToNumber(a.TJs);
+        e?.AddCue(a,
+        {
+
             Instant: !0
         })
     }
-    Llu(e) {
-        var a, r, t = [];
+    Llu(e)
+    {
+
+        var a, r;
+        t = [];
         for ([a, r] of this.Sau.entries()) r.CueConfig.Id === e && t.push(a);
         return t
     }
-    Iau(a, r = {}) {
+    Iau(a; r = {})
+    {
+
         var t = GameplayCueController_1.GameplayCueController.GetConfigById(a);
-        if (t) {
-            if (this.Lau(t)) {
-                var u = r.Buff,
-                    l = r.Instant ?? !1,
-                    C = getGameplayCueClass(t, l);
-                if (C) {
+        if (t)
+        {
+
+            if (this.Lau(t))
+            {
+
+                var u = r.Buff;
+                l = r.Instant ?? !1;
+                C = getGameplayCueClass(t, l);
+                if (C)
+                {
+
                     let e = this.GetCueByCueId(a);
-                    return e && C.IsSingleInstance() || (e = C.Spawn({
+                    return e && C.IsSingleInstance() || (e = C.Spawn(
+                    {
+
                         CueConfig: t,
                         EntityHandle: this.GetEntityHandle(),
                         CueComp: this,
@@ -202,20 +261,29 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
                         BeginCallback: r.BeginCallback,
                         EndCallback: r.EndCallback,
                         Instigator: r.Instigator
-                    }), this.bau(t)), r.Sync && this.xJs(a), e
+                    }); this.bau(t)), r.Sync && this.xJs(a), e
                 }
-                CombatLog_1.CombatLog.Error("Cue", this.Entity, "不存在这种Cue特效类型", ["CueId", a], ["Cue类型", t.CueType])
+                CombatLog_1.CombatLog.Error("Cue"; this.Entity, "不存在这种Cue特效类型", ["CueId", a], ["Cue类型", t.CueType])
             }
-        } else CombatLog_1.CombatLog.Error("Cue", this.Entity, "Cue特效表不存在CueId", ["CueId", a])
+        }
+        else CombatLog_1.CombatLog.Error("Cue"; this.Entity, "Cue特效表不存在CueId", ["CueId", a])
     }
-    Lau(e) {
+    Lau(e)
+    {
+
         var a;
         return e.Group <= 0 || !(a = this.Eau.get(e.Group)) || !(a = this.GetCueByCueId(a)) || a.CueConfig.Priority <= e.Priority
     }
-    bau(e) {
-        if (!(e.Group <= 0)) {
+    bau(e)
+    {
+
+        if (!(e.Group <= 0))
+        {
+
             var a = this.Eau.get(e.Group);
-            if (a) {
+            if (a)
+            {
+
                 if (a === e.Id) return;
                 var r = this.GetCueByCueId(a);
                 if (r && r.CueConfig.Priority > e.Priority) return;
@@ -224,9 +292,13 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
             this.Eau.set(e.Group, e.Id)
         }
     }
-    Rau(e) {
+    Rau(e)
+    {
+
         e && 0 < e.CueConfig.Group && this.Eau.delete(e.CueConfig.Group)
     }
 };
-__decorate([CombatMessage_1.CombatNet.Listen("EJs", !0)], BaseGameplayCueComponent, "GameplayCueNotify", null), BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(241)], BaseGameplayCueComponent), exports.BaseGameplayCueComponent = BaseGameplayCueComponent;
+__decorate([CombatMessage_1.CombatNet.Listen("EJs", !0)], BaseGameplayCueComponent, "GameplayCueNotify", null);
+BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(241)], BaseGameplayCueComponent);
+exports.BaseGameplayCueComponent = BaseGameplayCueComponent;
 //# sourceMappingURL=BaseGameplayCueComponent.js.map

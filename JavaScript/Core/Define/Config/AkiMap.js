@@ -1,170 +1,267 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.AkiMap = void 0;
+});
+exports.AkiMap = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class AkiMap {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class AkiMap
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get MapId() {
+    get MapId()
+    {
+
         return this.mapid()
     }
-    get MapName() {
+    get MapName()
+    {
+
         return this.mapname()
     }
-    get FatherMap() {
+    get FatherMap()
+    {
+
         return this.fathermap()
     }
-    get GroupMark() {
+    get GroupMark()
+    {
+
         return this.groupmark()
     }
-    get Floor() {
+    get Floor()
+    {
+
         return this.floor()
     }
-    get SwitchCondition() {
+    get SwitchCondition()
+    {
+
         return this.switchcondition()
     }
-    get MapPic3d() {
+    get MapPic3d()
+    {
+
         return this.mappic3d()
     }
-    get MapPic2d() {
+    get MapPic2d()
+    {
+
         return this.mappic2d()
     }
-    get BigMapDefaultScale() {
+    get BigMapDefaultScale()
+    {
+
         return this.bigmapdefaultscale()
     }
-    get BigMapMinScale() {
+    get BigMapMinScale()
+    {
+
         return this.bigmapminscale()
     }
-    get BigMapMaxScale() {
+    get BigMapMaxScale()
+    {
+
         return this.bigmapmaxscale()
     }
-    get LittleMapDefaultScale() {
+    get LittleMapDefaultScale()
+    {
+
         return this.littlemapdefaultscale()
     }
-    get LimitContent() {
+    get LimitContent()
+    {
+
         return this.limitcontent()
     }
-    get IsGravityMap() {
+    get IsGravityMap()
+    {
+
         return this.isgravitymap()
     }
-    get IsNeedCustomizedThumbnail() {
+    get IsNeedCustomizedThumbnail()
+    {
+
         return this.isneedcustomizedthumbnail()
     }
-    get SafeAreaOffset() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.safeareaoffsetLength(), this.safeareaoffset, this)
+    get SafeAreaOffset()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.safeareaoffsetLength(); this.safeareaoffset, this)
     }
-    get ShowMode() {
+    get ShowMode()
+    {
+
         return this.showmode()
     }
-    get FogFullUnlockDungeonList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.fogfullunlockdungeonlistLength(), this.fogfullunlockdungeonlist, this)
+    get FogFullUnlockDungeonList()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.fogfullunlockdungeonlistLength(); this.fogfullunlockdungeonlist, this)
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsAkiMap(t, i) {
+    static getRootAsAkiMap(t, i)
+    {
+
         return (i || new AkiMap).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    mapid() {
+    mapid()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mapname(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    mapname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    fathermap() {
+    fathermap()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    groupmark() {
+    groupmark()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    floor() {
+    floor()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    switchcondition(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    switchcondition(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    mappic3d(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    mappic3d(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    mappic2d(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    mappic2d(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    bigmapdefaultscale() {
+    bigmapdefaultscale()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    bigmapminscale() {
+    bigmapminscale()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    bigmapmaxscale() {
+    bigmapmaxscale()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    littlemapdefaultscale() {
+    littlemapdefaultscale()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    limitcontent(t) {
-        var i = this.J7.__offset(this.z7, 28),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    limitcontent(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    isgravitymap() {
+    isgravitymap()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    isneedcustomizedthumbnail() {
+    isneedcustomizedthumbnail()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    GetSafeareaoffsetAt(t) {
+    GetSafeareaoffsetAt(t)
+    {
+
         return this.safeareaoffset(t)
     }
-    safeareaoffset(t) {
+    safeareaoffset(t)
+    {
+
         var i = this.J7.__offset(this.z7, 34);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    safeareaoffsetLength() {
+    safeareaoffsetLength()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    safeareaoffsetArray() {
+    safeareaoffsetArray()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    showmode() {
+    showmode()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetFogfullunlockdungeonlistAt(t) {
+    GetFogfullunlockdungeonlistAt(t)
+    {
+
         return this.fogfullunlockdungeonlist(t)
     }
-    fogfullunlockdungeonlist(t) {
+    fogfullunlockdungeonlist(t)
+    {
+
         var i = this.J7.__offset(this.z7, 38);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    fogfullunlockdungeonlistLength() {
+    fogfullunlockdungeonlistLength()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    fogfullunlockdungeonlistArray() {
+    fogfullunlockdungeonlistArray()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.AkiMap = AkiMap;

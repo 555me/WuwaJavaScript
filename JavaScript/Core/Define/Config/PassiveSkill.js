@@ -1,199 +1,310 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PassiveSkill = void 0;
+});
+exports.PassiveSkill = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class PassiveSkill {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class PassiveSkill
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get SkillDesc() {
+    get SkillDesc()
+    {
+
         return this.skilldesc()
     }
-    get CDTime() {
+    get CDTime()
+    {
+
         return this.cdtime()
     }
-    get CdThreshold() {
+    get CdThreshold()
+    {
+
         return this.cdthreshold()
     }
-    get ShareGroupId() {
+    get ShareGroupId()
+    {
+
         return this.sharegroupid()
     }
-    get MaxCount() {
+    get MaxCount()
+    {
+
         return this.maxcount()
     }
-    get IsShareAllCdSkill() {
+    get IsShareAllCdSkill()
+    {
+
         return this.isshareallcdskill()
     }
-    get IsDefaultActivated() {
+    get IsDefaultActivated()
+    {
+
         return this.isdefaultactivated()
     }
-    get TriggerType() {
+    get TriggerType()
+    {
+
         return this.triggertype()
     }
-    get ExecuteType() {
+    get ExecuteType()
+    {
+
         return this.executetype()
     }
-    get TriggerPreset() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.triggerpresetLength(), this.triggerpreset, this)
+    get TriggerPreset()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.triggerpresetLength(); this.triggerpreset, this)
     }
-    get TriggerParams() {
+    get TriggerParams()
+    {
+
         return this.triggerparams()
     }
-    get TriggerFormula() {
+    get TriggerFormula()
+    {
+
         return this.triggerformula()
     }
-    get SubSkillAction() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.subskillactionLength(), this.subskillaction, this)
+    get SubSkillAction()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.subskillactionLength(); this.subskillaction, this)
     }
-    get InstigatorType() {
+    get InstigatorType()
+    {
+
         return this.instigatortype()
     }
-    get SkillAction() {
+    get SkillAction()
+    {
+
         return this.skillaction()
     }
-    get SkillActionParams() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.skillactionparamsLength(), this.skillactionparams, this)
+    get SkillActionParams()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.skillactionparamsLength(); this.skillactionparams, this)
     }
-    get ActionScriptParams() {
+    get ActionScriptParams()
+    {
+
         return this.actionscriptparams()
     }
-    get SkillActionScript() {
+    get SkillActionScript()
+    {
+
         return this.skillactionscript()
     }
-    get ActionExecuteFlag() {
+    get ActionExecuteFlag()
+    {
+
         return this.actionexecuteflag()
     }
-    get CDType() {
+    get CDType()
+    {
+
         return this.cdtype()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsPassiveSkill(t, i) {
+    static getRootAsPassiveSkill(t, i)
+    {
+
         return (i || new PassiveSkill).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readFloat64(this.z7 + t) : 0
     }
-    skilldesc(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    skilldesc(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    cdtime() {
+    cdtime()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    cdthreshold() {
+    cdthreshold()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readFloat32(this.z7 + t) : -1
     }
-    sharegroupid() {
+    sharegroupid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    maxcount() {
+    maxcount()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    isshareallcdskill() {
+    isshareallcdskill()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    isdefaultactivated() {
+    isdefaultactivated()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    triggertype(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    triggertype(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    executetype() {
+    executetype()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetTriggerpresetAt(t) {
+    GetTriggerpresetAt(t)
+    {
+
         return this.triggerpreset(t)
     }
-    triggerpreset(t, i) {
-        var s = this.J7.__offset(this.z7, 24),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    triggerpreset(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 24);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    triggerpresetLength() {
+    triggerpresetLength()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    triggerparams(t) {
-        var i = this.J7.__offset(this.z7, 26),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    triggerparams(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 26);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    triggerformula(t) {
-        var i = this.J7.__offset(this.z7, 28),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    triggerformula(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetSubskillactionAt(t) {
+    GetSubskillactionAt(t)
+    {
+
         return this.subskillaction(t)
     }
-    subskillaction(t) {
+    subskillaction(t)
+    {
+
         var i = this.J7.__offset(this.z7, 30);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
-    subskillactionLength() {
+    subskillactionLength()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    subskillactionArray() {
+    subskillactionArray()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    instigatortype(t) {
-        var i = this.J7.__offset(this.z7, 32),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    instigatortype(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 32);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    skillaction(t) {
-        var i = this.J7.__offset(this.z7, 34),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    skillaction(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 34);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetSkillactionparamsAt(t) {
+    GetSkillactionparamsAt(t)
+    {
+
         return this.skillactionparams(t)
     }
-    skillactionparams(t, i) {
-        var s = this.J7.__offset(this.z7, 36),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    skillactionparams(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 36);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    skillactionparamsLength() {
+    skillactionparamsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    actionscriptparams(t) {
-        var i = this.J7.__offset(this.z7, 38),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    actionscriptparams(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 38);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    skillactionscript(t) {
-        var i = this.J7.__offset(this.z7, 40),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    skillactionscript(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 40);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    actionexecuteflag() {
+    actionexecuteflag()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    cdtype(t) {
-        var i = this.J7.__offset(this.z7, 44),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    cdtype(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 44);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }

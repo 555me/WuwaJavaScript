@@ -1,19 +1,33 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TrapDefenseEventTerrainChangeTips = void 0;
+});
+exports.TrapDefenseEventTerrainChangeTips = void 0;
 const UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
-class TrapDefenseEventTerrainChangeTips extends UiViewBase_1.UiViewBase {
-    constructor() {
-        super(...arguments), this.Data = void 0
+class TrapDefenseEventTerrainChangeTips extends UiViewBase_1.UiViewBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Data = void 0
     }
-    OnStart() {
+    OnStart()
+    {
+
         this.Data = this.OpenParam
     }
-    OnFinishShow() {
+    OnFinishShow()
+    {
+
         this.CloseMe()
     }
-    OnBeforeDestroy() {
+    OnBeforeDestroy()
+    {
+
         var e = this.Data?.Callback;
         e && e()
     }

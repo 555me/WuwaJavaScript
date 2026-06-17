@@ -1,42 +1,67 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.GenericPromptConfig = void 0;
-const UE = require("ue"),
-    GenericPromptByTipsId_1 = require("../../../Core/Define/ConfigQuery/GenericPromptByTipsId"),
-    GenericPromptTypesByTypeId_1 = require("../../../Core/Define/ConfigQuery/GenericPromptTypesByTypeId"),
-    ConfigBase_1 = require("../../../Core/Framework/ConfigBase"),
-    LguiUtil_1 = require("../Util/LguiUtil");
-class GenericPromptConfig extends ConfigBase_1.ConfigBase {
-    GetPromptTypeMainTextObj(e) {
+});
+exports.GenericPromptConfig = void 0;
+const UE = require("ue");
+GenericPromptByTipsId_1 = require("../../../Core/Define/ConfigQuery/GenericPromptByTipsId");
+GenericPromptTypesByTypeId_1 = require("../../../Core/Define/ConfigQuery/GenericPromptTypesByTypeId");
+ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
+LguiUtil_1 = require("../Util/LguiUtil");
+class GenericPromptConfig extends ConfigBase_1.ConfigBase
+{
+
+    GetPromptTypeMainTextObj(e)
+    {
+
         return new LguiUtil_1.TableTextArgNew(this.GetPromptTypeInfo(e).GeneralText)
     }
-    GetPromptTypeMainTextColor(e) {
+    GetPromptTypeMainTextColor(e)
+    {
+
         e = this.GetPromptTypeInfo(e).TextColor;
         if (e) return UE.Color.FromHex(e)
     }
-    GetPromptTypeExtraTextObj(e) {
+    GetPromptTypeExtraTextObj(e)
+    {
+
         return new LguiUtil_1.TableTextArgNew(this.GetPromptTypeInfo(e).GeneralExtraText)
     }
-    GetPromptMainTextObj(e) {
+    GetPromptMainTextObj(e)
+    {
+
         return new LguiUtil_1.TableTextArgNew(this.GetPromptInfo(e).TipsText)
     }
-    GetPromptExtraTextObj(e) {
+    GetPromptExtraTextObj(e)
+    {
+
         return new LguiUtil_1.TableTextArgNew(this.GetPromptInfo(e).ExtraText)
     }
-    GetPromptInfo(e) {
+    GetPromptInfo(e)
+    {
+
         return GenericPromptByTipsId_1.configGenericPromptByTipsId.GetConfig(e.toString())
     }
-    GetPromptInfoByRawId(e) {
+    GetPromptInfoByRawId(e)
+    {
+
         return GenericPromptByTipsId_1.configGenericPromptByTipsId.GetConfig(e)
     }
-    GetPromptMainTextObjByRawId(e) {
+    GetPromptMainTextObjByRawId(e)
+    {
+
         return new LguiUtil_1.TableTextArgNew(this.GetPromptInfoByRawId(e).TipsText)
     }
-    GetPromptTypeInfo(e) {
+    GetPromptTypeInfo(e)
+    {
+
         return GenericPromptTypesByTypeId_1.configGenericPromptTypesByTypeId.GetConfig(e)
     }
-    GetPriority(e) {
+    GetPriority(e)
+    {
+
         var r;
         return !e.PromptId || 0 === (r = this.GetPromptInfo(e.PromptId).Priority) ? this.GetPromptTypeInfo(e.TypeId).Priority : r
     }

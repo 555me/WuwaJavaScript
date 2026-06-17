@@ -1,61 +1,101 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ArtemisActivityData = void 0;
-const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    ActivityData_1 = require("../../ActivityData");
-class ArtemisActivityData extends ActivityData_1.ActivityBaseData {
-    constructor() {
-        super(...arguments), this.EIf = 0, this.IIf = 0, this.TIf = 0
+});
+exports.ArtemisActivityData = void 0;
+const ConfigManager_1 = require("../../../../Manager/ConfigManager");
+ActivityData_1 = require("../../ActivityData");
+class ArtemisActivityData extends ActivityData_1.ActivityBaseData
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.EIf = 0;
+        this.IIf = 0;
+        this.TIf = 0
     }
-    get GetCacheActivityId() {
+    get GetCacheActivityId()
+    {
+
         return this.EIf
     }
-    get GetUnlockIndex() {
+    get GetUnlockIndex()
+    {
+
         return this.IIf
     }
-    get GetRewardedIndex() {
+    get GetRewardedIndex()
+    {
+
         return this.TIf
     }
-    PhraseEx(t) {
-        t && (t = t.zEm) && (this.SetCacheActivityId(t.w6n), this.SetUnlockIndex(t.CIf), this.SetRewardedIndex(t.pIf))
+    PhraseEx(t)
+    {
+
+        t && (t = t.zEm) && (this.SetCacheActivityId(t.w6n); this.SetUnlockIndex(t.CIf); this.SetRewardedIndex(t.pIf))
     }
-    SetCacheActivityId(t) {
+    SetCacheActivityId(t)
+    {
+
         this.EIf = t
     }
-    SetUnlockIndex(t) {
+    SetUnlockIndex(t)
+    {
+
         this.IIf = t
     }
-    SetRewardedIndex(t) {
+    SetRewardedIndex(t)
+    {
+
         this.TIf = t
     }
-    GetArtemisStatus(t) {
+    GetArtemisStatus(t)
+    {
+
         t += 1;
-        if (t <= this.IIf) {
+        if (t <= this.IIf)
+        {
+
             if (t <= this.TIf) return 2;
             if (t === this.TIf + 1) return 1
         }
         return 0
     }
-    GetArtemisRewardedIndex() {
+    GetArtemisRewardedIndex()
+    {
+
         return Math.max(this.TIf - 1, 0)
     }
-    GetArtemisUnlockIndex() {
+    GetArtemisUnlockIndex()
+    {
+
         return Math.max(this.IIf - 1, 0)
     }
-    GetArtemisDefaultOpenIndex() {
+    GetArtemisDefaultOpenIndex()
+    {
+
         let t = 0;
         return t = this.IIf > this.TIf ? this.TIf + 1 : this.IIf, Math.max(t - 1, 0)
     }
-    GetCanReceive() {
+    GetCanReceive()
+    {
+
         return this.IIf > this.TIf
     }
-    GetExDataRedPointShowState() {
+    GetExDataRedPointShowState()
+    {
+
         return this.GetCanReceive()
     }
-    GetExDataFinishShowState() {
+    GetExDataFinishShowState()
+    {
+
         var t;
-        return this.IIf === this.TIf && (t = ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisGroupByActivityId(this.EIf), this.IIf === t?.length)
+        return this.IIf === this.TIf && (t = ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisGroupByActivityId(this.EIf); this.IIf === t?.length)
     }
 }
 exports.ArtemisActivityData = ArtemisActivityData;

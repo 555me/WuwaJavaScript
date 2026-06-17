@@ -1,43 +1,70 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ActivityMoraleController = void 0;
-const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
-    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
-    UiManager_1 = require("../../../../Ui/UiManager"),
-    ActivityControllerBase_1 = require("../../ActivityControllerBase"),
-    ActivityManager_1 = require("../../ActivityManager"),
-    ActivityMoraleData_1 = require("./ActivityMoraleData"),
-    ActivitySubViewMorale_1 = require("./ActivitySubViewMorale");
-class ActivityMoraleController extends ActivityControllerBase_1.ActivityControllerBase {
-    constructor() {
-        super(...arguments), this.Data = void 0
+});
+exports.ActivityMoraleController = void 0;
+const Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
+EventDefine_1 = require("../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../Common/Event/EventSystem");
+UiManager_1 = require("../../../../Ui/UiManager");
+ActivityControllerBase_1 = require("../../ActivityControllerBase");
+ActivityManager_1 = require("../../ActivityManager");
+ActivityMoraleData_1 = require("./ActivityMoraleData");
+ActivitySubViewMorale_1 = require("./ActivitySubViewMorale");
+class ActivityMoraleController extends ActivityControllerBase_1.ActivityControllerBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Data = void 0
     }
-    OnGetIsOpeningActivityRelativeView() {
+    OnGetIsOpeningActivityRelativeView()
+    {
+
         return !1
     }
-    OnOpenView(e) {
+    OnOpenView(e)
+    {
+
         e.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MoraleAreaSumView") : (e = e.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
     }
-    OnGetActivityResource(e) {
+    OnGetActivityResource(e)
+    {
+
         return "UiItem_MoraleMain"
     }
-    OnCreateSubPageComponent(e) {
+    OnCreateSubPageComponent(e)
+    {
+
         return new ActivitySubViewMorale_1.ActivitySubViewMorale
     }
-    OnCreateActivityData(e) {
-        return this.Data = new ActivityMoraleData_1.ActivityMoraleData, this.Data
+    OnCreateActivityData(e)
+    {
+
+        return this.Data = new ActivityMoraleData_1.ActivityMoraleData;
+        this.Data
     }
-    OnRegisterNetEvent() {}
-    OnUnRegisterNetEvent() {}
-    static UU_() {
+    OnRegisterNetEvent()
+    {}
+    OnUnRegisterNetEvent()
+    {}
+    static UU_()
+    {
+
         return ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_MoraleActivity)
     }
-    static GetData() {
+    static GetData()
+    {
+
         return this.UU_()?.Data
     }
-    static RefreshActivityRedDot() {
+    static RefreshActivityRedDot()
+    {
+
         var e = this.GetData()?.Id;
         e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e)
     }

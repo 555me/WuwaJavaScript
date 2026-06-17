@@ -1,14 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionRefreshRule = exports.unionToUnionRefreshRule = exports.UnionRefreshRule = void 0;
-const cd_refresh_rule_js_1 = require("../fb-component/cd-refresh-rule.js"),
-    fixed_date_time_refresh_rule_js_1 = require("../fb-component/fixed-date-time-refresh-rule.js"),
-    random_npc_rule_js_1 = require("../fb-component/random-npc-rule.js");
+});
+exports.unionListToUnionRefreshRule = exports.unionToUnionRefreshRule = exports.UnionRefreshRule = void 0;
+const cd_refresh_rule_js_1 = require("../fb-component/cd-refresh-rule.js");
+fixed_date_time_refresh_rule_js_1 = require("../fb-component/fixed-date-time-refresh-rule.js");
+random_npc_rule_js_1 = require("../fb-component/random-npc-rule.js");
 var UnionRefreshRule;
 
-function unionToUnionRefreshRule(e, r) {
-    switch (UnionRefreshRule[e]) {
+function unionToUnionRefreshRule(e, r)
+{
+
+    switch (UnionRefreshRule[e])
+    {
+
         case "NONE":
             return;
         case "CdRefreshRule":
@@ -22,8 +29,12 @@ function unionToUnionRefreshRule(e, r) {
     }
 }
 
-function unionListToUnionRefreshRule(e, r, n) {
-    switch (UnionRefreshRule[e]) {
+function unionListToUnionRefreshRule(e, r, n)
+{
+
+    switch (UnionRefreshRule[e])
+    {
+
         case "NONE":
             return;
         case "CdRefreshRule":
@@ -35,7 +46,14 @@ function unionListToUnionRefreshRule(e, r, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.CdRefreshRule = 1] = "CdRefreshRule", e[e.FixedDateTimeRefreshRule = 2] = "FixedDateTimeRefreshRule", e[e.RandomNpcRule = 3] = "RandomNpcRule"
-}(UnionRefreshRule = exports.UnionRefreshRule || (exports.UnionRefreshRule = {})), exports.unionToUnionRefreshRule = unionToUnionRefreshRule, exports.unionListToUnionRefreshRule = unionListToUnionRefreshRule;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.CdRefreshRule = 1] = "CdRefreshRule";
+    e[e.FixedDateTimeRefreshRule = 2] = "FixedDateTimeRefreshRule";
+    e[e.RandomNpcRule = 3] = "RandomNpcRule"
+}(UnionRefreshRule = exports.UnionRefreshRule || (exports.UnionRefreshRule = {}));
+exports.unionToUnionRefreshRule = unionToUnionRefreshRule;
+exports.unionListToUnionRefreshRule = unionListToUnionRefreshRule;
 //# sourceMappingURL=union-refresh-rule.js.map

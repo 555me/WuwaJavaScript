@@ -1,31 +1,56 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TrapMapEntity = void 0;
+});
+exports.TrapMapEntity = void 0;
 const TrapMapComponentContainer_1 = require("./TrapMapComponentContainer");
-class TrapMapEntity {
-    constructor() {
+class TrapMapEntity
+{
+
+    constructor()
+    {
+
         this.MapComponentContainer = new TrapMapComponentContainer_1.TrapMapComponentContainer
     }
-    Init() {
-        this.OnInit(), this.MapComponentContainer.Init()
+    Init()
+    {
+
+        this.OnInit();
+        this.MapComponentContainer.Init()
     }
-    Tick(t) {
-        this.MapComponentContainer.Tick(t), this.OnTick()
+    Tick(t)
+    {
+
+        this.MapComponentContainer.Tick(t);
+        this.OnTick()
     }
-    Dispose() {
-        this.MapComponentContainer.RemoveAll(), this.OnDispose()
+    Dispose()
+    {
+
+        this.MapComponentContainer.RemoveAll();
+        this.OnDispose()
     }
-    OnInit() {}
-    OnTick() {}
-    OnDispose() {}
-    AddComponent(t) {
+    OnInit()
+    {}
+    OnTick()
+    {}
+    OnDispose()
+    {}
+    AddComponent(t)
+    {
+
         return this.MapComponentContainer.AddComponent(t, this)
     }
-    GetComponent(t) {
+    GetComponent(t)
+    {
+
         return this.MapComponentContainer.GetComponent(t)
     }
-    RemoveComponent(t) {
+    RemoveComponent(t)
+    {
+
         this.MapComponentContainer.RemoveComponent(t)
     }
 }

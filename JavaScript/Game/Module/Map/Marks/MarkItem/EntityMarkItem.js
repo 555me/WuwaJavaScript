@@ -1,27 +1,46 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.EntityMarkItem = void 0;
-const ModelManager_1 = require("../../../../Manager/ModelManager"),
-    EntityMarkItemView_1 = require("../MarkItemView/EntityMarkItemView"),
-    ConfigMarkItem_1 = require("./ConfigMarkItem");
-class EntityMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
-    constructor(e, t, r, i, a, n) {
-        super(e, t, r, a, n, 1), this.TrackTarget = i
+});
+exports.EntityMarkItem = void 0;
+const ModelManager_1 = require("../../../../Manager/ModelManager");
+EntityMarkItemView_1 = require("../MarkItemView/EntityMarkItemView");
+ConfigMarkItem_1 = require("./ConfigMarkItem");
+class EntityMarkItem extends ConfigMarkItem_1.ConfigMarkItem
+{
+
+    constructor(e, t, r, i, a, n)
+    {
+
+        super(e, t, r, a, n, 1);
+        this.TrackTarget = i
     }
-    GetMarkItemViewType() {
+    GetMarkItemViewType()
+    {
+
         return 9
     }
-    CreateView() {
+    CreateView()
+    {
+
         return new EntityMarkItemView_1.EntityMarkItemView(this)
     }
-    InitPosition() {
-        this.TrackTarget || this.SetTrackData(ModelManager_1.ModelManager.MapModel.GetConfigMarkTrackTarget(this.MarkId)), this.UpdateVisibleRelativeState()
+    InitPosition()
+    {
+
+        this.TrackTarget || this.SetTrackData(ModelManager_1.ModelManager.MapModel.GetConfigMarkTrackTarget(this.MarkId));
+        this.UpdateVisibleRelativeState()
     }
-    CheckCanShowView() {
+    CheckCanShowView()
+    {
+
         return ("number" != typeof this.TrackTarget || !!ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(this.TrackTarget)) && super.CheckCanShowView()
     }
-    get MapId() {
+    get MapId()
+    {
+
         return 16 === this.MarkType ? ModelManager_1.ModelManager.MapModel.CurrentMapConfigId : this.MarkConfig.MapId
     }
 }

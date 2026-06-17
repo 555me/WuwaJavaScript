@@ -1,17 +1,26 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LevelEventSendClientEvent = void 0;
-const GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils"),
-    EventDefine_1 = require("../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../Common/Event/EventSystem"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    LevelGeneralBase_1 = require("../LevelGeneralBase");
-class LevelEventSendClientEvent extends LevelGeneralBase_1.LevelEventBase {
-    ExecuteNew(e, t, n) {
+});
+exports.LevelEventSendClientEvent = void 0;
+const GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils");
+EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
+ModelManager_1 = require("../../Manager/ModelManager");
+LevelGeneralBase_1 = require("../LevelGeneralBase");
+class LevelEventSendClientEvent extends LevelGeneralBase_1.LevelEventBase
+{
+
+    ExecuteNew(e, t, n)
+    {
+
         var a = e.Target.Type;
         let r = 0;
-        if ("Self" === a) switch (t.Type) {
+        if ("Self" === a) switch (t.Type)
+        {
+
             case 1:
                 if (!t || !t.EntityId) return;
                 r = t.EntityId;

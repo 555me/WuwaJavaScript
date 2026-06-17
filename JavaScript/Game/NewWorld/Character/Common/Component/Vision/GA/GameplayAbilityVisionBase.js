@@ -1,81 +1,136 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.GameplayAbilityVisionBase = void 0;
+});
+exports.GameplayAbilityVisionBase = void 0;
 const ModelManager_1 = require("../../../../../../Manager/ModelManager");
-class GameplayAbilityVisionBase {
-    constructor(t) {
+class GameplayAbilityVisionBase
+{
+
+    constructor(t)
+    {
+
         this.VisionComponent = t
     }
-    static Spawn(t) {
+    static Spawn(t)
+    {
+
         t = new this(t);
         return t.Create(), t
     }
-    Create() {
+    Create()
+    {
+
         this.OnCreate()
     }
-    Destroy() {
+    Destroy()
+    {
+
         this.OnDestroy()
     }
-    Tick(t) {
+    Tick(t)
+    {
+
         this.OnTick(t)
     }
-    ActivateAbility() {
+    ActivateAbility()
+    {
+
         return this.OnActivateAbility()
     }
-    EndAbility() {
+    EndAbility()
+    {
+
         return this.OnEndAbility()
     }
-    HandlePress(t, e) {
+    HandlePress(t, e)
+    {
+
         return !1
     }
-    TeleportStart() {
+    TeleportStart()
+    {
+
         this.OnTeleportStart()
     }
-    OnCreate() {}
-    OnDestroy() {}
-    OnTick(t) {}
-    OnActivateAbility() {
+    OnCreate()
+    {}
+    OnDestroy()
+    {}
+    OnTick(t)
+    {}
+    OnActivateAbility()
+    {
+
         return !0
     }
-    OnEndAbility() {
+    OnEndAbility()
+    {
+
         return !0
     }
-    OnTeleportStart() {}
-    get Entity() {
+    OnTeleportStart()
+    {}
+    get Entity()
+    {
+
         return this.VisionComponent.Entity
     }
-    get EntityHandle() {
+    get EntityHandle()
+    {
+
         return ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.VisionComponent.Entity.Id)
     }
-    get CreatureDataComponent() {
+    get CreatureDataComponent()
+    {
+
         return this.Entity.GetComponent(0)
     }
-    get ActorComponent() {
+    get ActorComponent()
+    {
+
         return this.Entity.GetComponent(3)
     }
-    get AttributeComponent() {
+    get AttributeComponent()
+    {
+
         return this.Entity.GetComponent(185)
     }
-    get GameplayTagComponent() {
+    get GameplayTagComponent()
+    {
+
         return this.Entity.GetComponent(220)
     }
-    get SkillComponent() {
+    get SkillComponent()
+    {
+
         return this.Entity.GetComponent(45)
     }
-    get BuffComponent() {
+    get BuffComponent()
+    {
+
         return this.Entity.GetComponent(187)
     }
-    get MoveComponent() {
+    get MoveComponent()
+    {
+
         return this.Entity.GetComponent(191)
     }
-    get AudioComponent() {
+    get AudioComponent()
+    {
+
         return this.Entity.GetComponent(56)
     }
-    get TeamComponent() {
+    get TeamComponent()
+    {
+
         return this.Entity.GetComponent(103)
     }
-    get CueComponent() {
+    get CueComponent()
+    {
+
         return this.Entity.GetComponent(23)
     }
 }

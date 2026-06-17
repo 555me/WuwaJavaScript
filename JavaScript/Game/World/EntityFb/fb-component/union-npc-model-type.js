@@ -1,13 +1,20 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionNpcModelType = exports.unionToUnionNpcModelType = exports.UnionNpcModelType = void 0;
-const da_npc_model_js_1 = require("../fb-component/da-npc-model.js"),
-    mesh_npc_model_js_1 = require("../fb-component/mesh-npc-model.js");
+});
+exports.unionListToUnionNpcModelType = exports.unionToUnionNpcModelType = exports.UnionNpcModelType = void 0;
+const da_npc_model_js_1 = require("../fb-component/da-npc-model.js");
+mesh_npc_model_js_1 = require("../fb-component/mesh-npc-model.js");
 var UnionNpcModelType;
 
-function unionToUnionNpcModelType(e, o) {
-    switch (UnionNpcModelType[e]) {
+function unionToUnionNpcModelType(e, o)
+{
+
+    switch (UnionNpcModelType[e])
+    {
+
         case "NONE":
             return;
         case "DaNpcModel":
@@ -19,8 +26,12 @@ function unionToUnionNpcModelType(e, o) {
     }
 }
 
-function unionListToUnionNpcModelType(e, o, n) {
-    switch (UnionNpcModelType[e]) {
+function unionListToUnionNpcModelType(e, o, n)
+{
+
+    switch (UnionNpcModelType[e])
+    {
+
         case "NONE":
             return;
         case "DaNpcModel":
@@ -30,7 +41,13 @@ function unionListToUnionNpcModelType(e, o, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.DaNpcModel = 1] = "DaNpcModel", e[e.MeshNpcModel = 2] = "MeshNpcModel"
-}(UnionNpcModelType = exports.UnionNpcModelType || (exports.UnionNpcModelType = {})), exports.unionToUnionNpcModelType = unionToUnionNpcModelType, exports.unionListToUnionNpcModelType = unionListToUnionNpcModelType;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.DaNpcModel = 1] = "DaNpcModel";
+    e[e.MeshNpcModel = 2] = "MeshNpcModel"
+}(UnionNpcModelType = exports.UnionNpcModelType || (exports.UnionNpcModelType = {}));
+exports.unionToUnionNpcModelType = unionToUnionNpcModelType;
+exports.unionListToUnionNpcModelType = unionListToUnionNpcModelType;
 //# sourceMappingURL=union-npc-model-type.js.map

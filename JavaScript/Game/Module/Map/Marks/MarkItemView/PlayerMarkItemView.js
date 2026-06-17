@@ -1,13 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PlayerMarkItemView = void 0;
+});
+exports.PlayerMarkItemView = void 0;
 const MarkItemView_1 = require("./MarkItemView");
-class PlayerMarkItemView extends MarkItemView_1.MarkItemView {
-    constructor(e) {
+class PlayerMarkItemView extends MarkItemView_1.MarkItemView
+{
+
+    constructor(e)
+    {
+
         super(e)
     }
-    GetInteractiveFlag() {
+    GetInteractiveFlag()
+    {
+
         return !1
     }
 }

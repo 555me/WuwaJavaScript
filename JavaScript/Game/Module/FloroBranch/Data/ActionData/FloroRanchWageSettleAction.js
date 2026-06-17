@@ -1,22 +1,37 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FloroRanchWageSettleAction = void 0;
-const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
-    MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
-    ModelManager_1 = require("../../../../Manager/ModelManager"),
-    FloroRanchDebugLogUtil_1 = require("../../FloroRanchDebugLogUtil"),
-    FloroRanchAsyncActionBase_1 = require("./FloroRanchAsyncActionBase");
-class FloroRanchWageSettleAction extends FloroRanchAsyncActionBase_1.FloroRanchAsyncActionBase {
-    constructor(e) {
-        super(), this.i3u = void 0, this.i3u = e
+});
+exports.FloroRanchWageSettleAction = void 0;
+const Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
+MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+FloroRanchDebugLogUtil_1 = require("../../FloroRanchDebugLogUtil");
+FloroRanchAsyncActionBase_1 = require("./FloroRanchAsyncActionBase");
+class FloroRanchWageSettleAction extends FloroRanchAsyncActionBase_1.FloroRanchAsyncActionBase
+{
+
+    constructor(e)
+    {
+
+        super();
+        this.i3u = void 0;
+        this.i3u = e
     }
-    async OnExecute() {
+    async OnExecute()
+    {
+
         for (const e of this.i3u.kNu) await this.r3u(e)
     }
-    async r3u(e) {
-        var o, t, a = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetEntity(e.wSu);
-        await a.GetUiItemComponent().PlayNormalAnim(), await this.WaitIfPause(), this.IsExit() || (o = a.CheckGetComponent(6), e.h5n === Protocol_1.Aki.Protocol.jSu.Proto_UnitCoin ? (t = Number(MathUtils_1.MathUtils.LongToBigInt(e.RSu)), ModelManager_1.ModelManager.FloroRanchGamePlayModel.CoinData.ChangeAmount(t), a.CheckGetComponent(0).Income += t, ModelManager_1.ModelManager.FloroRanchGamePlayModel.AddLastDayIncome(t), await o.ShowPopupReward(0, t)) : e.h5n === Protocol_1.Aki.Protocol.jSu.Proto_UnitDiamond ? (t = Number(MathUtils_1.MathUtils.LongToBigInt(e.RSu)), ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData.ChangeAmount(t), await o.ShowPopupReward(1, t)) : e.h5n === Protocol_1.Aki.Protocol.jSu.Proto_UnitBaseSalary && (t = Number(MathUtils_1.MathUtils.LongToBigInt(e.RSu)), a.CheckGetComponent(0).DailySaleData.ChangeAmount(t), await o.ShowPopupReward(2, t)), FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogWageSettleActionInfo(e))
+    async r3u(e)
+    {
+
+        var o, t;
+        a = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetEntity(e.wSu);
+        await a.GetUiItemComponent().PlayNormalAnim(), await this.WaitIfPause();
+        this.IsExit() || (o = a.CheckGetComponent(6); e.h5n === Protocol_1.Aki.Protocol.jSu.Proto_UnitCoin ? (t = Number(MathUtils_1.MathUtils.LongToBigInt(e.RSu)), ModelManager_1.ModelManager.FloroRanchGamePlayModel.CoinData.ChangeAmount(t), a.CheckGetComponent(0).Income += t, ModelManager_1.ModelManager.FloroRanchGamePlayModel.AddLastDayIncome(t), await o.ShowPopupReward(0, t)) : e.h5n === Protocol_1.Aki.Protocol.jSu.Proto_UnitDiamond ? (t = Number(MathUtils_1.MathUtils.LongToBigInt(e.RSu)), ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData.ChangeAmount(t), await o.ShowPopupReward(1, t)) : e.h5n === Protocol_1.Aki.Protocol.jSu.Proto_UnitBaseSalary && (t = Number(MathUtils_1.MathUtils.LongToBigInt(e.RSu)), a.CheckGetComponent(0).DailySaleData.ChangeAmount(t), await o.ShowPopupReward(2, t)), FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogWageSettleActionInfo(e))
     }
 }
 exports.FloroRanchWageSettleAction = FloroRanchWageSettleAction;

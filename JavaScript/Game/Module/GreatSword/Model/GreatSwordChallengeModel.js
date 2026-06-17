@@ -1,44 +1,80 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.GreatSwordChallengeModel = void 0;
+});
+exports.GreatSwordChallengeModel = void 0;
 const ModelBase_1 = require("../../../../Core/Framework/ModelBase");
-class GreatSwordChallengeModel extends ModelBase_1.ModelBase {
-    constructor() {
-        super(...arguments), this.FXc = void 0, this.hLt = 0, this.gJc = 0, this.CJc = !1
+class GreatSwordChallengeModel extends ModelBase_1.ModelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.FXc = void 0;
+        this.hLt = 0;
+        this.gJc = 0;
+        this.CJc = !1
     }
-    InitChallenge(e) {
+    InitChallenge(e)
+    {
+
         this.FXc = e
     }
-    GetSubChallenges() {
+    GetSubChallenges()
+    {
+
         return this.FXc?.SubChallenges ?? []
     }
-    SetSubChallengeState(e, t, s) {
-        this.FXc && this.FXc.SubChallenges[e] && (this.FXc.SubChallenges[e].Unlocked = t, this.FXc.SubChallenges[e].Completed = s)
+    SetSubChallengeState(e, t, s)
+    {
+
+        this.FXc && this.FXc.SubChallenges[e] && (this.FXc.SubChallenges[e].Unlocked = t; this.FXc.SubChallenges[e].Completed = s)
     }
-    SetActionIncId(e) {
+    SetActionIncId(e)
+    {
+
         this.gJc = e
     }
-    SetIsStartChallenge(e) {
+    SetIsStartChallenge(e)
+    {
+
         this.CJc = e
     }
-    GetActionIncId() {
+    GetActionIncId()
+    {
+
         return this.gJc
     }
-    GetIsStartChallenge() {
+    GetIsStartChallenge()
+    {
+
         return this.CJc
     }
-    GetChallenge() {
+    GetChallenge()
+    {
+
         return this.FXc
     }
-    GetSelectedIndex() {
+    GetSelectedIndex()
+    {
+
         return this.hLt
     }
-    SetSelectedIndex(e) {
+    SetSelectedIndex(e)
+    {
+
         this.hLt = e
     }
-    ClearData() {
-        this.FXc = void 0, this.hLt = 0, this.gJc = 0, this.CJc = !1
+    ClearData()
+    {
+
+        this.FXc = void 0;
+        this.hLt = 0;
+        this.gJc = 0;
+        this.CJc = !1
     }
 }
 exports.GreatSwordChallengeModel = GreatSwordChallengeModel;

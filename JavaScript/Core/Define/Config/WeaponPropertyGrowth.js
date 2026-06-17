@@ -1,49 +1,82 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.WeaponPropertyGrowth = void 0;
-class WeaponPropertyGrowth {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.WeaponPropertyGrowth = void 0;
+class WeaponPropertyGrowth
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get CurveId() {
+    get CurveId()
+    {
+
         return this.curveid()
     }
-    get Level() {
+    get Level()
+    {
+
         return this.level()
     }
-    get BreachLevel() {
+    get BreachLevel()
+    {
+
         return this.breachlevel()
     }
-    get CurveValue() {
+    get CurveValue()
+    {
+
         return this.curvevalue()
     }
-    __init(t, r) {
-        return this.z7 = t, this.J7 = r, this
+    __init(t, r)
+    {
+
+        return this.z7 = t;
+        this.J7 = r, this
     }
-    static getRootAsWeaponPropertyGrowth(t, r) {
+    static getRootAsWeaponPropertyGrowth(t, r)
+    {
+
         return (r || new WeaponPropertyGrowth).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    curveid() {
+    curveid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    level() {
+    level()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    breachlevel() {
+    breachlevel()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    curvevalue() {
+    curvevalue()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

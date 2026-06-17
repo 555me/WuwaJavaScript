@@ -1,74 +1,85 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.AiStateMachineFactory = void 0;
-const AiStateMachineAction_1 = require("./Action/AiStateMachineAction"),
-    AiStateMachineActionActivateSkillGroup_1 = require("./Action/AiStateMachineActionActivateSkillGroup"),
-    AiStateMachineActionAddBuff_1 = require("./Action/AiStateMachineActionAddBuff"),
-    AiStateMachineActionAddTagCount_1 = require("./Action/AiStateMachineActionAddTagCount"),
-    AiStateMachineActionChangeInstState_1 = require("./Action/AiStateMachineActionChangeInstState"),
-    AiStateMachineActionCue_1 = require("./Action/AiStateMachineActionCue"),
-    AiStateMachineActionDispatchGameEvent_1 = require("./Action/AiStateMachineActionDispatchGameEvent"),
-    AiStateMachineActionEnterFight_1 = require("./Action/AiStateMachineActionEnterFight"),
-    AiStateMachineActionExitHit_1 = require("./Action/AiStateMachineActionExitHit"),
-    AiStateMachineActionRemoveBuff_1 = require("./Action/AiStateMachineActionRemoveBuff"),
-    AiStateMachineActionRemoveTagCount_1 = require("./Action/AiStateMachineActionRemoveTagCount"),
-    AiStateMachineActionResetPart_1 = require("./Action/AiStateMachineActionResetPart"),
-    AiStateMachineActionResetStatus_1 = require("./Action/AiStateMachineActionResetStatus"),
-    AiStateMachineActionSendGameplayEvent_1 = require("./Action/AiStateMachineActionSendGameplayEvent"),
-    AiStateMachineActionSetRageFullAttribute_1 = require("./Action/AiStateMachineActionSetRageFullAttribute"),
-    AiStateMachineActionStopMontage_1 = require("./Action/AiStateMachineActionStopMontage"),
-    AiStateMachineCondition_1 = require("./Condition/AiStateMachineCondition"),
-    AiStateMachineConditionAnd_1 = require("./Condition/AiStateMachineConditionAnd"),
-    AiStateMachineConditionAttribute_1 = require("./Condition/AiStateMachineConditionAttribute"),
-    AiStateMachineConditionAttributeRate_1 = require("./Condition/AiStateMachineConditionAttributeRate"),
-    AiStateMachineConditionBuffStack_1 = require("./Condition/AiStateMachineConditionBuffStack"),
-    AiStateMachineConditionCheckGroupPatrol_1 = require("./Condition/AiStateMachineConditionCheckGroupPatrol"),
-    AiStateMachineConditionCheckInstState_1 = require("./Condition/AiStateMachineConditionCheckInstState"),
-    AiStateMachineConditionCheckLastState_1 = require("./Condition/AiStateMachineConditionCheckLastState"),
-    AiStateMachineConditionCheckPositionState_1 = require("./Condition/AiStateMachineConditionCheckPositionState"),
-    AiStateMachineConditionCheckState_1 = require("./Condition/AiStateMachineConditionCheckState"),
-    AiStateMachineConditionHasMoveInput_1 = require("./Condition/AiStateMachineConditionHasMoveInput"),
-    AiStateMachineConditionHate_1 = require("./Condition/AiStateMachineConditionHate"),
-    AiStateMachineConditionListenBeHit_1 = require("./Condition/AiStateMachineConditionListenBeHit"),
-    AiStateMachineConditionMontageTimeElapsing_1 = require("./Condition/AiStateMachineConditionMontageTimeElapsing"),
-    AiStateMachineConditionMontageTimeRemaining_1 = require("./Condition/AiStateMachineConditionMontageTimeRemaining"),
-    AiStateMachineConditionOr_1 = require("./Condition/AiStateMachineConditionOr"),
-    AiStateMachineConditionPartLife_1 = require("./Condition/AiStateMachineConditionPartLife"),
-    AiStateMachineConditionTag_1 = require("./Condition/AiStateMachineConditionTag"),
-    AiStateMachineConditionTaskFinish_1 = require("./Condition/AiStateMachineConditionTaskFinish"),
-    AiStateMachineConditionTimer_1 = require("./Condition/AiStateMachineConditionTimer"),
-    AiStateMachineConditionTrue_1 = require("./Condition/AiStateMachineConditionTrue"),
-    AiStateMachineState_1 = require("./State/AiStateMachineState"),
-    AiStateMachineStateAiHateConfig_1 = require("./State/AiStateMachineStateAiHateConfig"),
-    AiStateMachineStateAiSenseEnable_1 = require("./State/AiStateMachineStateAiSenseEnable"),
-    AiStateMachineStateBoneCollision_1 = require("./State/AiStateMachineStateBoneCollision"),
-    AiStateMachineStateBoneVisible_1 = require("./State/AiStateMachineStateBoneVisible"),
-    AiStateMachineStateBuff_1 = require("./State/AiStateMachineStateBuff"),
-    AiStateMachineStateCollisionChannel_1 = require("./State/AiStateMachineStateCollisionChannel"),
-    AiStateMachineStateCue_1 = require("./State/AiStateMachineStateCue"),
-    AiStateMachineStateDeathMontage_1 = require("./State/AiStateMachineStateDeathMontage"),
-    AiStateMachineStateDeathMontageByTag_1 = require("./State/AiStateMachineStateDeathMontageByTag"),
-    AiStateMachineStateDisableActor_1 = require("./State/AiStateMachineStateDisableActor"),
-    AiStateMachineStateDisableCollision_1 = require("./State/AiStateMachineStateDisableCollision"),
-    AiStateMachineStateMeshVisible_1 = require("./State/AiStateMachineStateMeshVisible"),
-    AiStateMachineStatePalsy_1 = require("./State/AiStateMachineStatePalsy"),
-    AiStateMachineStatePartPanelVisible_1 = require("./State/AiStateMachineStatePartPanelVisible"),
-    AiStateMachineStateTag_1 = require("./State/AiStateMachineStateTag"),
-    AiStateMachineTask_1 = require("./Task/AiStateMachineTask"),
-    AiStateMachineTaskBeHitMontage_1 = require("./Task/AiStateMachineTaskBeHitMontage"),
-    AiStateMachineTaskGroupPatrol_1 = require("./Task/AiStateMachineTaskGroupPatrol"),
-    AiStateMachineTaskLeaveFight_1 = require("./Task/AiStateMachineTaskLeaveFight"),
-    AiStateMachineTaskMontage_1 = require("./Task/AiStateMachineTaskMontage"),
-    AiStateMachineTaskMoveToTarget_1 = require("./Task/AiStateMachineTaskMoveToTarget"),
-    AiStateMachineTaskPatrol_1 = require("./Task/AiStateMachineTaskPatrol"),
-    AiStateMachineTaskRandomMontage_1 = require("./Task/AiStateMachineTaskRandomMontage"),
-    AiStateMachineTaskSkill_1 = require("./Task/AiStateMachineTaskSkill");
-class AiStateMachineFactory {
-    CreateTask(i, e) {
+});
+exports.AiStateMachineFactory = void 0;
+const AiStateMachineAction_1 = require("./Action/AiStateMachineAction");
+AiStateMachineActionActivateSkillGroup_1 = require("./Action/AiStateMachineActionActivateSkillGroup");
+AiStateMachineActionAddBuff_1 = require("./Action/AiStateMachineActionAddBuff");
+AiStateMachineActionAddTagCount_1 = require("./Action/AiStateMachineActionAddTagCount");
+AiStateMachineActionChangeInstState_1 = require("./Action/AiStateMachineActionChangeInstState");
+AiStateMachineActionCue_1 = require("./Action/AiStateMachineActionCue");
+AiStateMachineActionDispatchGameEvent_1 = require("./Action/AiStateMachineActionDispatchGameEvent");
+AiStateMachineActionEnterFight_1 = require("./Action/AiStateMachineActionEnterFight");
+AiStateMachineActionExitHit_1 = require("./Action/AiStateMachineActionExitHit");
+AiStateMachineActionRemoveBuff_1 = require("./Action/AiStateMachineActionRemoveBuff");
+AiStateMachineActionRemoveTagCount_1 = require("./Action/AiStateMachineActionRemoveTagCount");
+AiStateMachineActionResetPart_1 = require("./Action/AiStateMachineActionResetPart");
+AiStateMachineActionResetStatus_1 = require("./Action/AiStateMachineActionResetStatus");
+AiStateMachineActionSendGameplayEvent_1 = require("./Action/AiStateMachineActionSendGameplayEvent");
+AiStateMachineActionSetRageFullAttribute_1 = require("./Action/AiStateMachineActionSetRageFullAttribute");
+AiStateMachineActionStopMontage_1 = require("./Action/AiStateMachineActionStopMontage");
+AiStateMachineCondition_1 = require("./Condition/AiStateMachineCondition");
+AiStateMachineConditionAnd_1 = require("./Condition/AiStateMachineConditionAnd");
+AiStateMachineConditionAttribute_1 = require("./Condition/AiStateMachineConditionAttribute");
+AiStateMachineConditionAttributeRate_1 = require("./Condition/AiStateMachineConditionAttributeRate");
+AiStateMachineConditionBuffStack_1 = require("./Condition/AiStateMachineConditionBuffStack");
+AiStateMachineConditionCheckGroupPatrol_1 = require("./Condition/AiStateMachineConditionCheckGroupPatrol");
+AiStateMachineConditionCheckInstState_1 = require("./Condition/AiStateMachineConditionCheckInstState");
+AiStateMachineConditionCheckLastState_1 = require("./Condition/AiStateMachineConditionCheckLastState");
+AiStateMachineConditionCheckPositionState_1 = require("./Condition/AiStateMachineConditionCheckPositionState");
+AiStateMachineConditionCheckState_1 = require("./Condition/AiStateMachineConditionCheckState");
+AiStateMachineConditionHasMoveInput_1 = require("./Condition/AiStateMachineConditionHasMoveInput");
+AiStateMachineConditionHate_1 = require("./Condition/AiStateMachineConditionHate");
+AiStateMachineConditionListenBeHit_1 = require("./Condition/AiStateMachineConditionListenBeHit");
+AiStateMachineConditionMontageTimeElapsing_1 = require("./Condition/AiStateMachineConditionMontageTimeElapsing");
+AiStateMachineConditionMontageTimeRemaining_1 = require("./Condition/AiStateMachineConditionMontageTimeRemaining");
+AiStateMachineConditionOr_1 = require("./Condition/AiStateMachineConditionOr");
+AiStateMachineConditionPartLife_1 = require("./Condition/AiStateMachineConditionPartLife");
+AiStateMachineConditionTag_1 = require("./Condition/AiStateMachineConditionTag");
+AiStateMachineConditionTaskFinish_1 = require("./Condition/AiStateMachineConditionTaskFinish");
+AiStateMachineConditionTimer_1 = require("./Condition/AiStateMachineConditionTimer");
+AiStateMachineConditionTrue_1 = require("./Condition/AiStateMachineConditionTrue");
+AiStateMachineState_1 = require("./State/AiStateMachineState");
+AiStateMachineStateAiHateConfig_1 = require("./State/AiStateMachineStateAiHateConfig");
+AiStateMachineStateAiSenseEnable_1 = require("./State/AiStateMachineStateAiSenseEnable");
+AiStateMachineStateBoneCollision_1 = require("./State/AiStateMachineStateBoneCollision");
+AiStateMachineStateBoneVisible_1 = require("./State/AiStateMachineStateBoneVisible");
+AiStateMachineStateBuff_1 = require("./State/AiStateMachineStateBuff");
+AiStateMachineStateCollisionChannel_1 = require("./State/AiStateMachineStateCollisionChannel");
+AiStateMachineStateCue_1 = require("./State/AiStateMachineStateCue");
+AiStateMachineStateDeathMontage_1 = require("./State/AiStateMachineStateDeathMontage");
+AiStateMachineStateDeathMontageByTag_1 = require("./State/AiStateMachineStateDeathMontageByTag");
+AiStateMachineStateDisableActor_1 = require("./State/AiStateMachineStateDisableActor");
+AiStateMachineStateDisableCollision_1 = require("./State/AiStateMachineStateDisableCollision");
+AiStateMachineStateMeshVisible_1 = require("./State/AiStateMachineStateMeshVisible");
+AiStateMachineStatePalsy_1 = require("./State/AiStateMachineStatePalsy");
+AiStateMachineStatePartPanelVisible_1 = require("./State/AiStateMachineStatePartPanelVisible");
+AiStateMachineStateTag_1 = require("./State/AiStateMachineStateTag");
+AiStateMachineTask_1 = require("./Task/AiStateMachineTask");
+AiStateMachineTaskBeHitMontage_1 = require("./Task/AiStateMachineTaskBeHitMontage");
+AiStateMachineTaskGroupPatrol_1 = require("./Task/AiStateMachineTaskGroupPatrol");
+AiStateMachineTaskLeaveFight_1 = require("./Task/AiStateMachineTaskLeaveFight");
+AiStateMachineTaskMontage_1 = require("./Task/AiStateMachineTaskMontage");
+AiStateMachineTaskMoveToTarget_1 = require("./Task/AiStateMachineTaskMoveToTarget");
+AiStateMachineTaskPatrol_1 = require("./Task/AiStateMachineTaskPatrol");
+AiStateMachineTaskRandomMontage_1 = require("./Task/AiStateMachineTaskRandomMontage");
+AiStateMachineTaskSkill_1 = require("./Task/AiStateMachineTaskSkill");
+class AiStateMachineFactory
+{
+
+    CreateTask(i, e)
+    {
+
         let t = void 0;
-        try {
-            switch (e.Type) {
+        try
+        {
+
+            switch (e.Type)
+            {
+
                 case 1:
                 case 2:
                     t = new AiStateMachineTaskSkill_1.AiStateMachineTaskSkill(i, e);
@@ -97,17 +108,32 @@ class AiStateMachineFactory {
                 default:
                     t = new AiStateMachineTask_1.AiStateMachineTask(i, e)
             }
-        } catch (e) {
+        }
+        catch (e)
+        {
+
             let t = "";
-            e instanceof Error && (t = e.message), i.Owner.PushErrorMessage(`初始化主状态失败异常 [${i.Name}|${i.Uuid}]
+            e instanceof Error && (t = e.message), i.Owner.PushErrorMessage(`初始化主状态失败异常 [${
+
+i.Name
+}|${
+
+i.Uuid
+}]
 error:` + t)
         }
         return t?.Init(), t
     }
-    CreateState(i, e) {
+    CreateState(i, e)
+    {
+
         let t = void 0;
-        try {
-            switch (e.Type) {
+        try
+        {
+
+            switch (e.Type)
+            {
+
                 case 1:
                     t = new AiStateMachineStateBuff_1.AiStateMachineStateBuff(i, e);
                     break;
@@ -156,17 +182,32 @@ error:` + t)
                 default:
                     t = new AiStateMachineState_1.AiStateMachineState(i, e)
             }
-        } catch (e) {
+        }
+        catch (e)
+        {
+
             let t = "";
-            e instanceof Error && (t = e.message), i.Owner.PushErrorMessage(`初始化节点绑定状态异常 [${i.Name}|${i.Uuid}]
+            e instanceof Error && (t = e.message), i.Owner.PushErrorMessage(`初始化节点绑定状态异常 [${
+
+i.Name
+}|${
+
+i.Uuid
+}]
 error:` + t)
         }
         return t?.Init(), t
     }
-    CreateAction(i, e) {
+    CreateAction(i, e)
+    {
+
         let t = void 0;
-        try {
-            switch (e.Type) {
+        try
+        {
+
+            switch (e.Type)
+            {
+
                 case 1:
                     t = new AiStateMachineActionAddBuff_1.AiStateMachineActionAddBuff(i, e);
                     break;
@@ -215,17 +256,32 @@ error:` + t)
                 default:
                     t = new AiStateMachineAction_1.AiStateMachineAction(i, e)
             }
-        } catch (e) {
+        }
+        catch (e)
+        {
+
             let t = "";
-            e instanceof Error && (t = e.message), i.Owner.PushErrorMessage(`初始化节点Action失败，初始化异常，node[${i.Name}|${i.Uuid}]
+            e instanceof Error && (t = e.message), i.Owner.PushErrorMessage(`初始化节点Action失败，初始化异常，node[${
+
+i.Name
+}|${
+
+i.Uuid
+}]
 error:` + t)
         }
         return t?.Init(), t
     }
-    CreateCondition(i, a, e, t) {
+    CreateCondition(i, a, e, t)
+    {
+
         let n = void 0;
-        try {
-            switch (a.Type) {
+        try
+        {
+
+            switch (a.Type)
+            {
+
                 case 1:
                     n = new AiStateMachineConditionAnd_1.AiStateMachineConditionAnd(i, a, e);
                     break;
@@ -290,9 +346,24 @@ error:` + t)
                 default:
                     n = new AiStateMachineCondition_1.AiStateMachineCondition(i, a, e)
             }
-        } catch (e) {
+        }
+        catch (e)
+        {
+
             let t = "";
-            e instanceof Error && (t = e.message), i.Node.Owner.PushErrorMessage(`初始化节点条件失败，初始化异常，node[${i.Node.Name}|${i.Node.Uuid}]，name[${a.Name}]，type[${a.Type}]
+            e instanceof Error && (t = e.message), i.Node.Owner.PushErrorMessage(`初始化节点条件失败，初始化异常，node[${
+
+i.Node.Name
+}|${
+
+i.Node.Uuid
+}]，name[${
+
+a.Name
+}]，type[${
+
+a.Type
+}]
 error:` + t)
         }
         return n?.Init(t), n

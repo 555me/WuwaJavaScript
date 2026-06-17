@@ -1,58 +1,70 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MarkItemUtil = void 0;
-const Vector_1 = require("../../../../Core/Utils/Math/Vector"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    MarkFactory_1 = require("../Mark/MarkFactory"),
-    AreaMarkItem_1 = require("./MarkItem/AreaMarkItem"),
-    CaveHoleMarkItem_1 = require("./MarkItem/CaveHoleMarkItem"),
-    ConfigMarkItem_1 = require("./MarkItem/ConfigMarkItem"),
-    CorniceMeetingMarkItem_1 = require("./MarkItem/CorniceMeetingMarkItem"),
-    CustomMarkItem_1 = require("./MarkItem/CustomMarkItem"),
-    DreamLinkRunMarkItem_1 = require("./MarkItem/DreamLinkRunMarkItem"),
-    DynamicEntityMarkItem_1 = require("./MarkItem/DynamicEntityMarkItem"),
-    EnrichmentAreaItem_1 = require("./MarkItem/EnrichmentAreaItem"),
-    EnrichmentCollectProductItem_1 = require("./MarkItem/EnrichmentCollectProductItem"),
-    EntityMarkItem_1 = require("./MarkItem/EntityMarkItem"),
-    FishingPointMarkItem_1 = require("./MarkItem/FishingPointMarkItem"),
-    FishingShipMarkItem_1 = require("./MarkItem/FishingShipMarkItem"),
-    FixedSceneGamePlayMarkItem_1 = require("./MarkItem/FixedSceneGamePlayMarkItem"),
-    FloatLightForestMarkItem_1 = require("./MarkItem/FloatLightForestMarkItem"),
-    GreatSwordChallengeMarkItem_1 = require("./MarkItem/GreatSwordChallengeMarkItem"),
-    HonamiScanItemMarkItem_1 = require("./MarkItem/HonamiScanItemMarkItem"),
-    HonamiScanMarkItem_1 = require("./MarkItem/HonamiScanMarkItem"),
-    InfrObservatoryMarkItem_1 = require("./MarkItem/InfrObservatoryMarkItem"),
-    InfrRoadMarkItem_1 = require("./MarkItem/InfrRoadMarkItem"),
-    LandscapeMark_1 = require("./MarkItem/LandscapeMark"),
-    LevelPlayReportMarkItem_1 = require("./MarkItem/LevelPlayReportMarkItem"),
-    MingSuNpcMarkItem_1 = require("./MarkItem/MingSuNpcMarkItem"),
-    ParkourMarkItem_1 = require("./MarkItem/ParkourMarkItem"),
-    PhantomArenaNpcMarkItem_1 = require("./MarkItem/PhantomArenaNpcMarkItem"),
-    PlayerMarkItem_1 = require("./MarkItem/PlayerMarkItem"),
-    PunishReportMarkItem_1 = require("./MarkItem/PunishReportMarkItem"),
-    SceneGameplayMarkItem_1 = require("./MarkItem/SceneGameplayMarkItem"),
-    ServerMarkItem_1 = require("./MarkItem/ServerMarkItem"),
-    SoundBoxMarkItem_1 = require("./MarkItem/SoundBoxMarkItem"),
-    TaskMarkItem_1 = require("./MarkItem/TaskMarkItem"),
-    TeleportMarkItem_1 = require("./MarkItem/TeleportMarkItem"),
-    TemporaryTeleportMarkItem_1 = require("./MarkItem/TemporaryTeleportMarkItem"),
-    TraceExploreEntityMarkItem_1 = require("./MarkItem/TraceExploreEntityMarkItem"),
-    TreasureBoxDetectorMarkItem_1 = require("./MarkItem/TreasureBoxDetectorMarkItem"),
-    TreasureBoxMarkItem_1 = require("./MarkItem/TreasureBoxMarkItem"),
-    VillageInfrMarkItem_1 = require("./MarkItem/VillageInfrMarkItem"),
-    VillageInfrTreeMarkItem_1 = require("./MarkItem/VillageInfrTreeMarkItem");
-class MarkItemUtil {
-    static Create(r, a, t, k) {
-        if (r) {
+});
+exports.MarkItemUtil = void 0;
+const Vector_1 = require("../../../../Core/Utils/Math/Vector");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../Manager/ModelManager");
+MarkFactory_1 = require("../Mark/MarkFactory");
+AreaMarkItem_1 = require("./MarkItem/AreaMarkItem");
+CaveHoleMarkItem_1 = require("./MarkItem/CaveHoleMarkItem");
+ConfigMarkItem_1 = require("./MarkItem/ConfigMarkItem");
+CorniceMeetingMarkItem_1 = require("./MarkItem/CorniceMeetingMarkItem");
+CustomMarkItem_1 = require("./MarkItem/CustomMarkItem");
+DreamLinkRunMarkItem_1 = require("./MarkItem/DreamLinkRunMarkItem");
+DynamicEntityMarkItem_1 = require("./MarkItem/DynamicEntityMarkItem");
+EnrichmentAreaItem_1 = require("./MarkItem/EnrichmentAreaItem");
+EnrichmentCollectProductItem_1 = require("./MarkItem/EnrichmentCollectProductItem");
+EntityMarkItem_1 = require("./MarkItem/EntityMarkItem");
+FishingPointMarkItem_1 = require("./MarkItem/FishingPointMarkItem");
+FishingShipMarkItem_1 = require("./MarkItem/FishingShipMarkItem");
+FixedSceneGamePlayMarkItem_1 = require("./MarkItem/FixedSceneGamePlayMarkItem");
+FloatLightForestMarkItem_1 = require("./MarkItem/FloatLightForestMarkItem");
+GreatSwordChallengeMarkItem_1 = require("./MarkItem/GreatSwordChallengeMarkItem");
+HonamiScanItemMarkItem_1 = require("./MarkItem/HonamiScanItemMarkItem");
+HonamiScanMarkItem_1 = require("./MarkItem/HonamiScanMarkItem");
+InfrObservatoryMarkItem_1 = require("./MarkItem/InfrObservatoryMarkItem");
+InfrRoadMarkItem_1 = require("./MarkItem/InfrRoadMarkItem");
+LandscapeMark_1 = require("./MarkItem/LandscapeMark");
+LevelPlayReportMarkItem_1 = require("./MarkItem/LevelPlayReportMarkItem");
+MingSuNpcMarkItem_1 = require("./MarkItem/MingSuNpcMarkItem");
+ParkourMarkItem_1 = require("./MarkItem/ParkourMarkItem");
+PhantomArenaNpcMarkItem_1 = require("./MarkItem/PhantomArenaNpcMarkItem");
+PlayerMarkItem_1 = require("./MarkItem/PlayerMarkItem");
+PunishReportMarkItem_1 = require("./MarkItem/PunishReportMarkItem");
+SceneGameplayMarkItem_1 = require("./MarkItem/SceneGameplayMarkItem");
+ServerMarkItem_1 = require("./MarkItem/ServerMarkItem");
+SoundBoxMarkItem_1 = require("./MarkItem/SoundBoxMarkItem");
+TaskMarkItem_1 = require("./MarkItem/TaskMarkItem");
+TeleportMarkItem_1 = require("./MarkItem/TeleportMarkItem");
+TemporaryTeleportMarkItem_1 = require("./MarkItem/TemporaryTeleportMarkItem");
+TraceExploreEntityMarkItem_1 = require("./MarkItem/TraceExploreEntityMarkItem");
+TreasureBoxDetectorMarkItem_1 = require("./MarkItem/TreasureBoxDetectorMarkItem");
+TreasureBoxMarkItem_1 = require("./MarkItem/TreasureBoxMarkItem");
+VillageInfrMarkItem_1 = require("./MarkItem/VillageInfrMarkItem");
+VillageInfrTreeMarkItem_1 = require("./MarkItem/VillageInfrTreeMarkItem");
+class MarkItemUtil
+{
+
+    static Create(r, a, t, k)
+    {
+
+        if (r)
+        {
+
             let e = void 0;
-            switch (r.CreateType) {
+            switch (r.CreateType)
+            {
+
                 case 0:
                     e = MarkItemUtil.CreateConfigMark(r.MarkId, r.MarkConfig, a, t, k);
                     break;
                 case 2:
-                    e = new PlayerMarkItem_1.PlayerMarkItem(k, r, a, t), this.bDl(e, r.Gravity);
+                    e = new PlayerMarkItem_1.PlayerMarkItem(k, r, a, t);
+                    this.bDl(e, r.Gravity);
                     break;
                 case 1:
                     e = MarkItemUtil.CreateDynamicMark(r, a, t, k)
@@ -60,10 +72,16 @@ class MarkItemUtil {
             return e
         }
     }
-    static CreateConfigMark(r, a, t, k, M) {
-        if (a) {
+    static CreateConfigMark(r, a, t, k, M)
+    {
+
+        if (a)
+        {
+
             let e = void 0;
-            switch (a.ObjectType) {
+            switch (a.ObjectType)
+            {
+
                 case 1:
                     e = new AreaMarkItem_1.AreaMarkItem(r, a, M, t, k);
                     break;
@@ -137,10 +155,16 @@ class MarkItemUtil {
             return e && this.Sn_(e), e
         }
     }
-    static CreateDynamicMark(r, a, t, k) {
-        if (r) {
+    static CreateDynamicMark(r, a, t, k)
+    {
+
+        if (r)
+        {
+
             let e = void 0;
-            switch (r.MarkType) {
+            switch (r.MarkType)
+            {
+
                 case 9:
                     e = new CustomMarkItem_1.CustomMarkItem(r, k, a, t);
                     break;
@@ -189,16 +213,26 @@ class MarkItemUtil {
             return e && this.hf1(e, r.MapGravity), e
         }
     }
-    static CreateEntityMark(e, r, a, t, k, M) {
+    static CreateEntityMark(e, r, a, t, k, M)
+    {
+
         r = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(r);
-        if (r) return e = new EntityMarkItem_1.EntityMarkItem(e, r, a, t, k, M), this.bDl(e, r.GravityFlip), e
+        if (r) return e = new EntityMarkItem_1.EntityMarkItem(e, r, a, t, k, M);
+        this.bDl(e, r.GravityFlip), e
     }
-    static CreateDynamicEntityMark(e, r, a, t, k, M) {
+    static CreateDynamicEntityMark(e, r, a, t, k, M)
+    {
+
         r = ConfigManager_1.ConfigManager.MapConfig.GetDynamicConfigMark(r);
-        if (r) return a = new DynamicEntityMarkItem_1.DynamicEntityMarkItem(e, r, a, t, k, M), (k = ModelManager_1.ModelManager.MapModel.GetMark(r.ObjectType, e)) && (a.OverrideMapId = k.MapId), this.kQu(a, k?.MapGravity ?? 0, t), a
+        if (r) return a = new DynamicEntityMarkItem_1.DynamicEntityMarkItem(e, r, a, t, k, M), (k = ModelManager_1.ModelManager.MapModel.GetMark(r.ObjectType, e)) && (a.OverrideMapId = k.MapId);
+        this.kQu(a, k?.MapGravity ?? 0, t), a
     }
-    static IsTrackPointedMarkInCurrentDungeon(e, r = !1) {
-        switch (e.TrackSource) {
+    static IsTrackPointedMarkInCurrentDungeon(e; r = !1)
+    {
+
+        switch (e.TrackSource)
+        {
+
             case 1:
                 return this.Lhf(e, r);
             case 2:
@@ -207,35 +241,54 @@ class MarkItemUtil {
                 return !0
         }
     }
-    static Lhf(e, r = !1) {
+    static Lhf(e; r = !1)
+    {
+
         var a = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.MapConfigId;
-        if (e.Id <= 0) {
+        if (e.Id <= 0)
+        {
+
             const t = ModelManager_1.ModelManager.MapModel.GetDynamicMarkInfoById(e.Id);
             return t && t.MapId ? 12 === t.MarkType || a === t.MapId : r
         }
         const t = ModelManager_1.ModelManager.MapModel.GetDynamicMarkInfoById(e.Id);
         return t && t.MapId ? 12 === t.MarkType || a === t.MapId : (e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e.Id)) && e.MapId ? a === e.MapId : r
     }
-    static Phf(e) {
-        var r, a = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.Id;
+    static Phf(e)
+    {
+
+        var r;
+        a = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.Id;
         return !a || !e.TrackInstanceId || !(!(r = ModelManager_1.ModelManager.MapModel.GetDynamicMarkInfoById(e.Id)) || !r.InstanceDungeonId || 12 !== r.MarkType) || a === e.TrackInstanceId
     }
-    static IsHideTrackInView(e) {
+    static IsHideTrackInView(e)
+    {
+
         return 12 !== e.MarkType && (void 0 !== e.TrackHudEnable ? !e.TrackHudEnable : 1 === e.TrackSource)
     }
-    static CanShowTrackMark(e) {
+    static CanShowTrackMark(e)
+    {
+
         return void 0 !== e && MarkItemUtil.IsTrackPointedMarkInCurrentDungeon(e, !0) && !MarkItemUtil.IsHideTrackInView(e)
     }
-    static bDl(e, r) {
-        e.MarkItemEntity = MarkFactory_1.MarkFactory.CreateAndAssembleMark({
+    static bDl(e, r)
+    {
+
+        e.MarkItemEntity = MarkFactory_1.MarkFactory.CreateAndAssembleMark(
+        {
+
             MarkId: e.MarkId,
             MarkType: e.MarkType,
             Gravity: r,
             MapId: e.MapId
         }), e.Initialize()
     }
-    static Sn_(e) {
-        e.MarkItemEntity = MarkFactory_1.MarkFactory.CreateAndAssembleConfigMark({
+    static Sn_(e)
+    {
+
+        e.MarkItemEntity = MarkFactory_1.MarkFactory.CreateAndAssembleConfigMark(
+        {
+
             MarkId: e.MarkId,
             MarkType: e.MarkType,
             Gravity: e.MarkConfig.GravityFlip,
@@ -244,8 +297,12 @@ class MarkItemUtil {
             MapId: e.MapId
         }), e.Initialize()
     }
-    static hf1(e, r) {
-        e.MarkItemEntity = MarkFactory_1.MarkFactory.CreateAndAssembleServerMark({
+    static hf1(e, r)
+    {
+
+        e.MarkItemEntity = MarkFactory_1.MarkFactory.CreateAndAssembleServerMark(
+        {
+
             MarkId: e.MarkId,
             MarkType: e.MarkType,
             Gravity: r,
@@ -253,8 +310,12 @@ class MarkItemUtil {
             MapId: e.MapId
         }), e.Initialize()
     }
-    static kQu(e, r, a) {
-        e.MarkItemEntity = MarkFactory_1.MarkFactory.CreateAndAssembleDynamicConfigMark({
+    static kQu(e, r, a)
+    {
+
+        e.MarkItemEntity = MarkFactory_1.MarkFactory.CreateAndAssembleDynamicConfigMark(
+        {
+
             MarkId: e.MarkId,
             MarkType: e.MarkType,
             Gravity: r,

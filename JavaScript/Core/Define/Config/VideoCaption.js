@@ -1,94 +1,151 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.VideoCaption = void 0;
+});
+exports.VideoCaption = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class VideoCaption {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class VideoCaption
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get CaptionId() {
+    get CaptionId()
+    {
+
         return this.captionid()
     }
-    get CgName() {
+    get CgName()
+    {
+
         return this.cgname()
     }
-    get ShowMoment() {
+    get ShowMoment()
+    {
+
         return this.showmoment()
     }
-    get Duration() {
+    get Duration()
+    {
+
         return this.duration()
     }
-    get CaptionText() {
+    get CaptionText()
+    {
+
         return this.captiontext()
     }
-    get ShowMomentEn() {
+    get ShowMomentEn()
+    {
+
         return this.showmomenten()
     }
-    get DurationEn() {
+    get DurationEn()
+    {
+
         return this.durationen()
     }
-    get ShowMomentKo() {
+    get ShowMomentKo()
+    {
+
         return this.showmomentko()
     }
-    get DurationKo() {
+    get DurationKo()
+    {
+
         return this.durationko()
     }
-    get ShowMomentJa() {
+    get ShowMomentJa()
+    {
+
         return this.showmomentja()
     }
-    get DurationJa() {
+    get DurationJa()
+    {
+
         return this.durationja()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsVideoCaption(t, i) {
+    static getRootAsVideoCaption(t, i)
+    {
+
         return (i || new VideoCaption).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    captionid() {
+    captionid()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    cgname(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    cgname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    showmoment() {
+    showmoment()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    duration() {
+    duration()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    captiontext(t) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    captiontext(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    showmomenten() {
+    showmomenten()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    durationen() {
+    durationen()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    showmomentko() {
+    showmomentko()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    durationko() {
+    durationko()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    showmomentja() {
+    showmomentja()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    durationja() {
+    durationja()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

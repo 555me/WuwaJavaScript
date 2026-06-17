@@ -1,122 +1,195 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.HonamiStoryDangerLevel = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class HonamiStoryDangerLevel {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.HonamiStoryDangerLevel = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class HonamiStoryDangerLevel
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get Level() {
+    get Level()
+    {
+
         return this.level()
     }
-    get MonsterEnhanceLevel() {
+    get MonsterEnhanceLevel()
+    {
+
         return this.monsterenhancelevel()
     }
-    get ConsumeItems() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.consumeitemsLength(), this.consumeitemsKey, this.consumeitemsValue, this)
+    get ConsumeItems()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.consumeitemsLength(); this.consumeitemsKey; this.consumeitemsValue, this)
     }
-    consumeitemsKey(t) {
+    consumeitemsKey(t)
+    {
+
         return this.consumeitems(t)?.key()
     }
-    consumeitemsValue(t) {
+    consumeitemsValue(t)
+    {
+
         return this.consumeitems(t)?.value()
     }
-    get SafeLeavePrice() {
+    get SafeLeavePrice()
+    {
+
         return this.safeleaveprice()
     }
-    get AddDropLevel() {
+    get AddDropLevel()
+    {
+
         return this.adddroplevel()
     }
-    get DangerLv() {
+    get DangerLv()
+    {
+
         return this.dangerlv()
     }
-    get PollutionGroup() {
+    get PollutionGroup()
+    {
+
         return this.pollutiongroup()
     }
-    get LvShow() {
+    get LvShow()
+    {
+
         return this.lvshow()
     }
-    get FallQuaId() {
+    get FallQuaId()
+    {
+
         return this.fallquaid()
     }
-    get HightQuality() {
+    get HightQuality()
+    {
+
         return this.hightquality()
     }
-    get BoZaiTalk() {
+    get BoZaiTalk()
+    {
+
         return this.bozaitalk()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsHonamiStoryDangerLevel(t, i) {
+    static getRootAsHonamiStoryDangerLevel(t, i)
+    {
+
         return (i || new HonamiStoryDangerLevel).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    level() {
+    level()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    monsterenhancelevel() {
+    monsterenhancelevel()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetConsumeitemsAt(t, i) {
+    GetConsumeitemsAt(t, i)
+    {
+
         return this.consumeitems(t)
     }
-    consumeitems(t, i) {
+    consumeitems(t, i)
+    {
+
         var e = this.J7.__offset(this.z7, 12);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
     }
-    consumeitemsLength() {
+    consumeitemsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    safeleaveprice() {
+    safeleaveprice()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    adddroplevel() {
+    adddroplevel()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dangerlv() {
+    dangerlv()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    pollutiongroup() {
+    pollutiongroup()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    lvshow(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    lvshow(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    fallquaid(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    fallquaid(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    hightquality() {
+    hightquality()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    bozaitalk() {
+    bozaitalk()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

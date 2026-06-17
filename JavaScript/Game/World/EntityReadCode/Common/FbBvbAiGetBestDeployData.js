@@ -1,25 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FbBvbAiGetBestDeployData = void 0;
+});
+exports.FbBvbAiGetBestDeployData = void 0;
 const UnionVarRefHelper_1 = require("../Var/UnionVarRefHelper");
-class FbBvbAiGetBestDeployData {
-    constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.tA1 = !1, this.iA1 = void 0, this.rA1 = !1, this.oA1 = void 0
+class FbBvbAiGetBestDeployData
+{
+
+    constructor(t)
+    {
+
+        this.FbDataInternal = t;
+        this.u_h = !1;
+        this.f8o = void 0;
+        this.tA1 = !1;
+        this.iA1 = void 0;
+        this.rA1 = !1;
+        this.oA1 = void 0
     }
-    static Create(t) {
+    static Create(t)
+    {
+
         if (t) return new FbBvbAiGetBestDeployData(t)
     }
-    get Type() {
-        return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
+    get Type()
+    {
+
+        return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
+        this.f8o
     }
-    get HandCardStored() {
+    get HandCardStored()
+    {
+
         var t, e;
-        return !this.tA1 && (this.tA1 = !0, t = this.FbDataInternal.handCardStoredType(), e = UnionVarRefHelper_1.UnionVarRefHelper.GetUnionVarRefObject(t)) && (this.iA1 = UnionVarRefHelper_1.UnionVarRefHelper.ReadUnionVarRef(t, this.FbDataInternal.handCardStored(e))), this.iA1
+        return !this.tA1 && (this.tA1 = !0; t = this.FbDataInternal.handCardStoredType(); e = UnionVarRefHelper_1.UnionVarRefHelper.GetUnionVarRefObject(t)) && (this.iA1 = UnionVarRefHelper_1.UnionVarRefHelper.ReadUnionVarRef(t; this.FbDataInternal.handCardStored(e)));
+        this.iA1
     }
-    get BoardPosStored() {
+    get BoardPosStored()
+    {
+
         var t, e;
-        return !this.rA1 && (this.rA1 = !0, t = this.FbDataInternal.boardPosStoredType(), e = UnionVarRefHelper_1.UnionVarRefHelper.GetUnionVarRefObject(t)) && (this.oA1 = UnionVarRefHelper_1.UnionVarRefHelper.ReadUnionVarRef(t, this.FbDataInternal.boardPosStored(e))), this.oA1
+        return !this.rA1 && (this.rA1 = !0; t = this.FbDataInternal.boardPosStoredType(); e = UnionVarRefHelper_1.UnionVarRefHelper.GetUnionVarRefObject(t)) && (this.oA1 = UnionVarRefHelper_1.UnionVarRefHelper.ReadUnionVarRef(t; this.FbDataInternal.boardPosStored(e)));
+        this.oA1
     }
 }
 exports.FbBvbAiGetBestDeployData = FbBvbAiGetBestDeployData;

@@ -1,17 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CardDetailActiveSkillItem = void 0;
-const UE = require("ue"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
-    LguiUtil_1 = require("../../../Util/LguiUtil");
-class CardDetailActiveSkillItem extends UiPanelBase_1.UiPanelBase {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIText]
-        ]
+});
+exports.CardDetailActiveSkillItem = void 0;
+const UE = require("ue");
+UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+LguiUtil_1 = require("../../../Util/LguiUtil");
+class CardDetailActiveSkillItem extends UiPanelBase_1.UiPanelBase
+{
+
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIText]]
     }
-    Refresh(e) {
+    Refresh(e)
+    {
+
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Desc, ...e.Params)
     }
 }

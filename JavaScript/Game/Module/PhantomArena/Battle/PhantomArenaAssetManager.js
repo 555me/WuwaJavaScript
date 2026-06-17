@@ -1,48 +1,65 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PhantomArenaAssetManager = void 0;
-const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
-    Log_1 = require("../../../../Core/Common/Log"),
-    LogProfiler_1 = require("../../../../Core/Common/LogProfiler"),
-    StatSeconds_1 = require("../../../../Core/Performance/StatSeconds"),
-    ModelUtil_1 = require("../../../../Core/Utils/ModelUtil"),
-    StringBuilder_1 = require("../../../../Core/Utils/StringBuilder"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    PreloadDefine_1 = require("../../../Preload/PreloadDefine"),
-    GameModePromise_1 = require("../../../World/Define/GameModePromise");
-class PhantomArenaAssetManager {
-    static yy1(e) {
+});
+exports.PhantomArenaAssetManager = void 0;
+const CustomPromise_1 = require("../../../../Core/Common/CustomPromise");
+Log_1 = require("../../../../Core/Common/Log");
+LogProfiler_1 = require("../../../../Core/Common/LogProfiler");
+StatSeconds_1 = require("../../../../Core/Performance/StatSeconds");
+ModelUtil_1 = require("../../../../Core/Utils/ModelUtil");
+StringBuilder_1 = require("../../../../Core/Utils/StringBuilder");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../Manager/ModelManager");
+PreloadDefine_1 = require("../../../Preload/PreloadDefine");
+GameModePromise_1 = require("../../../World/Define/GameModePromise");
+class PhantomArenaAssetManager
+{
+
+    static yy1(e)
+    {
+
         var a = new PreloadDefine_1.ModelAssetElement;
         return PhantomArenaAssetManager.Sy1.set(e, a), a
     }
-    static My1(e) {
+    static My1(e)
+    {
+
         return PhantomArenaAssetManager.Sy1.get(e)
     }
-    static Ey1(e) {
+    static Ey1(e)
+    {
+
         return PhantomArenaAssetManager.Sy1.get(e)?.Clear(), PhantomArenaAssetManager.Sy1.delete(e)
     }
-    static async PreloadPhantomArenaAsset(r, e) {
+    static async PreloadPhantomArenaAsset(r, e)
+    {
+
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "[预加载] 开始预加载", ["modelId", r]);
         const o = ModelManager_1.ModelManager.PreloadModelNew;
-        var a = new CustomPromise_1.CustomPromise,
-            n = StatSeconds_1.StatSecondsAccumulator.Create("modelId:" + r),
-            t = (n.Start(), PhantomArenaAssetManager.Iy1.CreateChild("预加载资源, modelId:" + r, !0)),
-            s = t.CreateChild("预加载主要资源", !0);
+        var a = new CustomPromise_1.CustomPromise;
+        n = StatSeconds_1.StatSecondsAccumulator.Create("modelId:" + r);
+        t = (n.Start(), PhantomArenaAssetManager.Iy1.CreateChild("预加载资源, modelId:" + r, !0));
+        s = t.CreateChild("预加载主要资源", !0);
         const g = t.CreateChild("预加载其他资源", !0);
         t?.Start();
         let m = PhantomArenaAssetManager.My1(r);
         if (m) return Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "[预加载] 重复预加载"), e?.(2), t?.Stop(), n.Stop(), 2;
-        (m = PhantomArenaAssetManager.yy1(r)).LoadState = 0, m.Promise = a.Promise, m.AddCallback(e), m.MainAsset.AddObjectCallback = (e, a) => {
+        (m = PhantomArenaAssetManager.yy1(r)).LoadState = 0;
+        m.Promise = a.Promise, m.AddCallback(e);
+        m.MainAsset.AddObjectCallback = (e, a) =>
+        {
+
             m && !m.IsDestroy && o.HoldPreloadObject.AddEntityAsset(r, e)
         };
         var A = ModelUtil_1.ModelUtil.GetModelConfig(r);
         if (!ControllerHolder_1.ControllerHolder.PreloadControllerNew.CollectAssetByModelId(m, r)) return Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "[预加载]预加载收集模型资源失败", ["modelId", r]), e?.(2), t?.Stop(), n.Stop(), 2;
         s?.Start();
-        var l = new GameModePromise_1.GameModePromise,
-            A = (ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomArena", 10, "[预加载] 开始预加载主要资源", ["ModelId", r], ["Dis", A?.描述], ["BP", A?.蓝图.ToAssetPathName()], ["\nAssets", "\n" + Array.from(m.MainAsset.AssetPathSet).map(e => "" + e).join("\n")]), ControllerHolder_1.ControllerHolder.PreloadControllerNew.LoadAssetAsync(m.MainAsset, m.LoadPriority, !1, l), await l.Promise);
+        var l = new GameModePromise_1.GameModePromise;
+        A = (ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomArena", 10, "[预加载] 开始预加载主要资源", ["ModelId", r], ["Dis", A?.描述], ["BP", A?.蓝图.ToAssetPathName()], ["\nAssets", "\n" + Array.from(m.MainAsset.AssetPathSet).map(e => "" + e).join("\n")]), ControllerHolder_1.ControllerHolder.PreloadControllerNew.LoadAssetAsync(m.MainAsset, m.LoadPriority, !1, l), await l.Promise);
         if (s?.Stop(), !A) return Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "[预加载] 预加载主要资源失败", ["modelId", r]), m.DoCallback(2), e?.(2), t?.Stop(), n.Stop(), 2;
         if (m.IsDestroy) return Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "[预加载] 资源已卸载"), m.DoCallback(4), e?.(4), t?.Stop(), n.Stop(), 4;
         var _ = new Array;
@@ -53,10 +70,14 @@ class PhantomArenaAssetManager {
         if (m.BulletAssetManager.AssetMap.size)
             for (var [M, h] of m.BulletAssetManager.AssetMap) i.set(M, h);
         let L = i.size;
-        for (const [C, c] of i) {
+        for (const [C, c] of i)
+        {
+
             ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomArena", 10, "[预加载] 开始预加载其他资源", ["modelId", r], ["id", C], ["\nAssets", "\n" + Array.from(c.AssetPathSet).map(e => "" + e).join("\n")]);
             var f = new GameModePromise_1.GameModePromise;
-            ControllerHolder_1.ControllerHolder.PreloadControllerNew.LoadAssetAsync(c, m.LoadPriority, !1, f, e => {
+            ControllerHolder_1.ControllerHolder.PreloadControllerNew.LoadAssetAsync(c, m.LoadPriority, !1, f; e =>
+            {
+
                 --L || g?.Stop(), e || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "[预加载] 预加载其他资源失败", ["modelId", r], ["id", C])
             }), _.push(f.Promise)
         }
@@ -66,31 +87,53 @@ class PhantomArenaAssetManager {
         for (const v of l) v || (u = !1);
         return u ? (a.SetResult(3), m.DoCallback(3), t?.Stop(), n.Stop(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "[预加载] 预加载完成", ["modelId", r]), a.Promise) : (Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "[预加载] 预加载其他资源失败"), m.DoCallback(2), e?.(2), t?.Stop(), n.Stop(), 2)
     }
-    static RemovePhantomArenaAsset(e) {
-        var a = ModelManager_1.ModelManager.PreloadModelNew,
-            r = PhantomArenaAssetManager.My1(e);
+    static RemovePhantomArenaAsset(e)
+    {
+
+        var a = ModelManager_1.ModelManager.PreloadModelNew;
+        r = PhantomArenaAssetManager.My1(e);
         r ? 4 !== r.LoadState && (r.LoadState = 4, a.HoldPreloadObject.RemoveEntityAssets(e) || Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "[预加载] 卸载模型还未加载完成", ["Key", e]), PhantomArenaAssetManager.Ey1(e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("PhantomArena", 10, "[预加载]卸载完成", ["modelId", e]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "[预加载] 重复卸载", ["modelId", e])
     }
-    static PreloadPhantomArenaAssetByCardConfigId(e) {
-        var a, r, e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e).EntityConfigId,
-            o = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(e);
-        o ? (a = ModelManager_1.ModelManager.CreatureModel.GetEntityModel(o.BlueprintType)) ? (a = a.ModelId, 0 < (r = PhantomArenaAssetManager.as1.get(a) ?? 0) ? PhantomArenaAssetManager.as1.set(a, r + 1) : (PhantomArenaAssetManager.as1.set(a, 1), PhantomArenaAssetManager.PreloadPhantomArenaAsset(a, () => {}))) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "[Preload]蓝图ID不存在", ["BlueprintType", o.BlueprintType]) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "[Preload]模型ID不存在", ["entityConfigId", e])
+    static PreloadPhantomArenaAssetByCardConfigId(e)
+    {
+
+        var a, r;
+        e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e).EntityConfigId;
+        o = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(e);
+        o ? (a = ModelManager_1.ModelManager.CreatureModel.GetEntityModel(o.BlueprintType)) ? (a = a.ModelId, 0 < (r = PhantomArenaAssetManager.as1.get(a) ?? 0) ? PhantomArenaAssetManager.as1.set(a, r + 1) : (PhantomArenaAssetManager.as1.set(a, 1), PhantomArenaAssetManager.PreloadPhantomArenaAsset(a, () =>
+        {}))) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "[Preload]蓝图ID不存在", ["BlueprintType", o.BlueprintType]) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "[Preload]模型ID不存在", ["entityConfigId", e])
     }
-    static RemovePhantomArenaAssetByCardConfigId(e) {
-        var a, r, e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e).EntityConfigId,
-            o = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(e);
+    static RemovePhantomArenaAssetByCardConfigId(e)
+    {
+
+        var a, r;
+        e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e).EntityConfigId;
+        o = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(e);
         o ? (a = ModelManager_1.ModelManager.CreatureModel.GetEntityModel(o.BlueprintType)) ? (a = a.ModelId, (r = PhantomArenaAssetManager.as1.get(a) ?? 0) <= 0 || (1 < r ? PhantomArenaAssetManager.as1.set(a, r - 1) : (PhantomArenaAssetManager.as1.delete(a), PhantomArenaAssetManager.RemovePhantomArenaAsset(a)))) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "[Remove]蓝图ID不存在", ["BlueprintType", o.BlueprintType]) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "[Remove]模型ID不存在", ["entityConfigId", e])
     }
-    static Clear() {
+    static Clear()
+    {
+
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "[预加载] 清理");
         for (const e of PhantomArenaAssetManager.Sy1.keys()) PhantomArenaAssetManager.RemovePhantomArenaAsset(e);
         PhantomArenaAssetManager.Sy1.clear(), PhantomArenaAssetManager.as1.clear()
     }
-    static ToString() {
-        var e, a, r = new StringBuilder_1.StringBuilder;
+    static ToString()
+    {
+
+        var e, a;
+        r = new StringBuilder_1.StringBuilder;
         r.Append("ModelIdMap: ");
-        for ([e, a] of PhantomArenaAssetManager.as1) r.Append(`[ModelId:${e},Count:${a}]`), r.Append(" ");
+        for ([e, a] of PhantomArenaAssetManager.as1) r.Append(`[ModelId:${
+
+e
+},Count:${
+
+a
+}]`), r.Append(" ");
         return r.ToString()
     }
-}(exports.PhantomArenaAssetManager = PhantomArenaAssetManager).Sy1 = new Map, PhantomArenaAssetManager.as1 = new Map, PhantomArenaAssetManager.Iy1 = new LogProfiler_1.LogProfiler("加载声骸竞技场模型资源");
+}(exports.PhantomArenaAssetManager = PhantomArenaAssetManager).Sy1 = new Map;
+PhantomArenaAssetManager.as1 = new Map;
+PhantomArenaAssetManager.Iy1 = new LogProfiler_1.LogProfiler("加载声骸竞技场模型资源");
 //# sourceMappingURL=PhantomArenaAssetManager.js.map

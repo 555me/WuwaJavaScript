@@ -1,15 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionPortalViewDistanceConfig = exports.unionToUnionPortalViewDistanceConfig = exports.UnionPortalViewDistanceConfig = void 0;
-const custom_view_distance_js_1 = require("../fb-component/custom-view-distance.js"),
-    high_view_distance_js_1 = require("../fb-component/high-view-distance.js"),
-    low_view_distance_js_1 = require("../fb-component/low-view-distance.js"),
-    mid_view_distance_js_1 = require("../fb-component/mid-view-distance.js");
+});
+exports.unionListToUnionPortalViewDistanceConfig = exports.unionToUnionPortalViewDistanceConfig = exports.UnionPortalViewDistanceConfig = void 0;
+const custom_view_distance_js_1 = require("../fb-component/custom-view-distance.js");
+high_view_distance_js_1 = require("../fb-component/high-view-distance.js");
+low_view_distance_js_1 = require("../fb-component/low-view-distance.js");
+mid_view_distance_js_1 = require("../fb-component/mid-view-distance.js");
 var UnionPortalViewDistanceConfig;
 
-function unionToUnionPortalViewDistanceConfig(e, i) {
-    switch (UnionPortalViewDistanceConfig[e]) {
+function unionToUnionPortalViewDistanceConfig(e, i)
+{
+
+    switch (UnionPortalViewDistanceConfig[e])
+    {
+
         case "NONE":
             return;
         case "CustomViewDistance":
@@ -25,8 +32,12 @@ function unionToUnionPortalViewDistanceConfig(e, i) {
     }
 }
 
-function unionListToUnionPortalViewDistanceConfig(e, i, n) {
-    switch (UnionPortalViewDistanceConfig[e]) {
+function unionListToUnionPortalViewDistanceConfig(e, i, n)
+{
+
+    switch (UnionPortalViewDistanceConfig[e])
+    {
+
         case "NONE":
             return;
         case "CustomViewDistance":
@@ -40,7 +51,15 @@ function unionListToUnionPortalViewDistanceConfig(e, i, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.CustomViewDistance = 1] = "CustomViewDistance", e[e.HighViewDistance = 2] = "HighViewDistance", e[e.LowViewDistance = 3] = "LowViewDistance", e[e.MidViewDistance = 4] = "MidViewDistance"
-}(UnionPortalViewDistanceConfig = exports.UnionPortalViewDistanceConfig || (exports.UnionPortalViewDistanceConfig = {})), exports.unionToUnionPortalViewDistanceConfig = unionToUnionPortalViewDistanceConfig, exports.unionListToUnionPortalViewDistanceConfig = unionListToUnionPortalViewDistanceConfig;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.CustomViewDistance = 1] = "CustomViewDistance";
+    e[e.HighViewDistance = 2] = "HighViewDistance";
+    e[e.LowViewDistance = 3] = "LowViewDistance";
+    e[e.MidViewDistance = 4] = "MidViewDistance"
+}(UnionPortalViewDistanceConfig = exports.UnionPortalViewDistanceConfig || (exports.UnionPortalViewDistanceConfig = {}));
+exports.unionToUnionPortalViewDistanceConfig = unionToUnionPortalViewDistanceConfig;
+exports.unionListToUnionPortalViewDistanceConfig = unionListToUnionPortalViewDistanceConfig;
 //# sourceMappingURL=union-portal-view-distance-config.js.map

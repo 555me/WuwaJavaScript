@@ -1,129 +1,204 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PhotoFightActivity = void 0;
+});
+exports.PhotoFightActivity = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class PhotoFightActivity {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class PhotoFightActivity
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get InstId() {
+    get InstId()
+    {
+
         return this.instid()
     }
-    get PreInstId() {
+    get PreInstId()
+    {
+
         return this.preinstid()
     }
-    get SortId() {
+    get SortId()
+    {
+
         return this.sortid()
     }
-    get TrailRole() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.trailroleLength(), this.trailrole, this)
+    get TrailRole()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.trailroleLength(); this.trailrole, this)
     }
-    get TargetRole() {
+    get TargetRole()
+    {
+
         return this.targetrole()
     }
-    get LevelName() {
+    get LevelName()
+    {
+
         return this.levelname()
     }
-    get IsDifficulty() {
+    get IsDifficulty()
+    {
+
         return this.isdifficulty()
     }
-    get RoleBigTexture() {
+    get RoleBigTexture()
+    {
+
         return this.rolebigtexture()
     }
-    get TaskDescriptionText() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.taskdescriptiontextLength(), this.taskdescriptiontext, this)
+    get TaskDescriptionText()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.taskdescriptiontextLength(); this.taskdescriptiontext, this)
     }
-    get NpcHeadIcon() {
+    get NpcHeadIcon()
+    {
+
         return this.npcheadicon()
     }
-    get NpcDialogue() {
+    get NpcDialogue()
+    {
+
         return this.npcdialogue()
     }
-    get LoadingId() {
+    get LoadingId()
+    {
+
         return this.loadingid()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsPhotoFightActivity(t, i) {
+    static getRootAsPhotoFightActivity(t, i)
+    {
+
         return (i || new PhotoFightActivity).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    instid() {
+    instid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    preinstid() {
+    preinstid()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sortid() {
+    sortid()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetTrailroleAt(t) {
+    GetTrailroleAt(t)
+    {
+
         return this.trailrole(t)
     }
-    trailrole(t) {
+    trailrole(t)
+    {
+
         var i = this.J7.__offset(this.z7, 12);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    trailroleLength() {
+    trailroleLength()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    trailroleArray() {
+    trailroleArray()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    targetrole() {
+    targetrole()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    levelname(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    levelname(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    isdifficulty() {
+    isdifficulty()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    rolebigtexture(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    rolebigtexture(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetTaskdescriptiontextAt(t) {
+    GetTaskdescriptiontextAt(t)
+    {
+
         return this.taskdescriptiontext(t)
     }
-    taskdescriptiontext(t, i) {
-        var s = this.J7.__offset(this.z7, 22),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+    taskdescriptiontext(t, i)
+    {
+
+        var s = this.J7.__offset(this.z7, 22);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    taskdescriptiontextLength() {
+    taskdescriptiontextLength()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    npcheadicon(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    npcheadicon(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    npcdialogue(t) {
-        var i = this.J7.__offset(this.z7, 26),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    npcdialogue(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 26);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    loadingid() {
+    loadingid()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

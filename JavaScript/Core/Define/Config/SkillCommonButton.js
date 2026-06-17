@@ -1,335 +1,530 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.SkillCommonButton = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt"),
-    DicIntIntArray_1 = require("./SubType/DicIntIntArray");
-class SkillCommonButton {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.SkillCommonButton = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+DicIntIntArray_1 = require("./SubType/DicIntIntArray");
+class SkillCommonButton
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Name() {
+    get Name()
+    {
+
         return this.name()
     }
-    get ButtonType() {
+    get ButtonType()
+    {
+
         return this.buttontype()
     }
-    get ActionType() {
+    get ActionType()
+    {
+
         return this.actiontype()
     }
-    get SkillId() {
+    get SkillId()
+    {
+
         return this.skillid()
     }
-    get SkillIdTagMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.skillidtagmapLength(), this.skillidtagmapKey, this.skillidtagmapValue, this)
+    get SkillIdTagMap()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.skillidtagmapLength(); this.skillidtagmapKey; this.skillidtagmapValue, this)
     }
-    skillidtagmapKey(t) {
+    skillidtagmapKey(t)
+    {
+
         return this.skillidtagmap(t)?.key()
     }
-    skillidtagmapValue(t) {
+    skillidtagmapValue(t)
+    {
+
         return this.skillidtagmap(t)?.value()
     }
-    get SkillIconTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.skillicontagsLength(), this.skillicontags, this)
+    get SkillIconTags()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.skillicontagsLength(); this.skillicontags, this)
     }
-    get EnableTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.enabletagsLength(), this.enabletags, this)
+    get EnableTags()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.enabletagsLength(); this.enabletags, this)
     }
-    get DisableTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.disabletagsLength(), this.disabletags, this)
+    get DisableTags()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.disabletagsLength(); this.disabletags, this)
     }
-    get DisableSkillIdTags() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.disableskillidtagsLength(), this.disableskillidtagsKey, this.disableskillidtagsValue, this)
+    get DisableSkillIdTags()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.disableskillidtagsLength(); this.disableskillidtagsKey; this.disableskillidtagsValue, this)
     }
-    disableskillidtagsKey(t) {
+    disableskillidtagsKey(t)
+    {
+
         return this.disableskillidtags(t)?.key()
     }
-    disableskillidtagsValue(t) {
+    disableskillidtagsValue(t)
+    {
+
         return this.disableskillidtags(t)?.value()
     }
-    get VisibleTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.visibletagsLength(), this.visibletags, this)
+    get VisibleTags()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.visibletagsLength(); this.visibletags, this)
     }
-    get HiddenTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.hiddentagsLength(), this.hiddentags, this)
+    get HiddenTags()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.hiddentagsLength(); this.hiddentags, this)
     }
-    get IsCdVisible() {
+    get IsCdVisible()
+    {
+
         return this.iscdvisible()
     }
-    get AttributeId() {
+    get AttributeId()
+    {
+
         return this.attributeid()
     }
-    get MaxAttributeId() {
+    get MaxAttributeId()
+    {
+
         return this.maxattributeid()
     }
-    get AttributeIdTagMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.attributeidtagmapLength(), this.attributeidtagmapKey, this.attributeidtagmapValue, this)
+    get AttributeIdTagMap()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.attributeidtagmapLength(); this.attributeidtagmapKey; this.attributeidtagmapValue, this)
     }
-    attributeidtagmapKey(t) {
+    attributeidtagmapKey(t)
+    {
+
         return this.attributeidtagmap(t)?.key()
     }
-    attributeidtagmapValue(t) {
+    attributeidtagmapValue(t)
+    {
+
         return this.attributeidtagmap(t)?.value()
     }
-    get AttributeEnableTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.attributeenabletagsLength(), this.attributeenabletags, this)
+    get AttributeEnableTags()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.attributeenabletagsLength(); this.attributeenabletags, this)
     }
-    get FormationAttributeIdTagMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.formationattributeidtagmapLength(), this.formationattributeidtagmapKey, this.formationattributeidtagmapValue, this)
+    get FormationAttributeIdTagMap()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.formationattributeidtagmapLength(); this.formationattributeidtagmapKey; this.formationattributeidtagmapValue, this)
     }
-    formationattributeidtagmapKey(t) {
+    formationattributeidtagmapKey(t)
+    {
+
         return this.formationattributeidtagmap(t)?.key()
     }
-    formationattributeidtagmapValue(t) {
+    formationattributeidtagmapValue(t)
+    {
+
         return this.formationattributeidtagmap(t)?.value()
     }
-    get MaxAttributeBurstEffectId() {
+    get MaxAttributeBurstEffectId()
+    {
+
         return this.maxattributebursteffectid()
     }
-    get CdCompletedEffectId() {
+    get CdCompletedEffectId()
+    {
+
         return this.cdcompletedeffectid()
     }
-    get IsLongPressControlCamera() {
+    get IsLongPressControlCamera()
+    {
+
         return this.islongpresscontrolcamera()
     }
-    get LongPressTime() {
+    get LongPressTime()
+    {
+
         return this.longpresstime()
     }
-    get DynamicEffectTagMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.dynamiceffecttagmapLength(), this.dynamiceffecttagmapKey, this.dynamiceffecttagmapValue, this)
+    get DynamicEffectTagMap()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToMap(this.dynamiceffecttagmapLength(); this.dynamiceffecttagmapKey; this.dynamiceffecttagmapValue, this)
     }
-    dynamiceffecttagmapKey(t) {
+    dynamiceffecttagmapKey(t)
+    {
+
         return this.dynamiceffecttagmap(t)?.key()
     }
-    dynamiceffecttagmapValue(t) {
+    dynamiceffecttagmapValue(t)
+    {
+
         return this.dynamiceffecttagmap(t)?.value()
     }
-    get ShowLongPressTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.showlongpresstagsLength(), this.showlongpresstags, this)
+    get ShowLongPressTags()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.showlongpresstagsLength(); this.showlongpresstags, this)
     }
-    get CustomHandleId() {
+    get CustomHandleId()
+    {
+
         return this.customhandleid()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsSkillCommonButton(t, i) {
+    static getRootAsSkillCommonButton(t, i)
+    {
+
         return (i || new SkillCommonButton).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
+    name(t)
+    {
+
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    buttontype() {
+    buttontype()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    actiontype() {
+    actiontype()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    skillid() {
+    skillid()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetSkillidtagmapAt(t, i) {
+    GetSkillidtagmapAt(t, i)
+    {
+
         return this.skillidtagmap(t)
     }
-    skillidtagmap(t, i) {
+    skillidtagmap(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 14);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    skillidtagmapLength() {
+    skillidtagmapLength()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetSkillicontagsAt(t) {
+    GetSkillicontagsAt(t)
+    {
+
         return this.skillicontags(t)
     }
-    skillicontags(t) {
+    skillicontags(t)
+    {
+
         var i = this.J7.__offset(this.z7, 16);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    skillicontagsLength() {
+    skillicontagsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    skillicontagsArray() {
+    skillicontagsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetEnabletagsAt(t) {
+    GetEnabletagsAt(t)
+    {
+
         return this.enabletags(t)
     }
-    enabletags(t) {
+    enabletags(t)
+    {
+
         var i = this.J7.__offset(this.z7, 18);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    enabletagsLength() {
+    enabletagsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    enabletagsArray() {
+    enabletagsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetDisabletagsAt(t) {
+    GetDisabletagsAt(t)
+    {
+
         return this.disabletags(t)
     }
-    disabletags(t) {
+    disabletags(t)
+    {
+
         var i = this.J7.__offset(this.z7, 20);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    disabletagsLength() {
+    disabletagsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    disabletagsArray() {
+    disabletagsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetDisableskillidtagsAt(t, i) {
+    GetDisableskillidtagsAt(t, i)
+    {
+
         return this.disableskillidtags(t)
     }
-    disableskillidtags(t, i) {
+    disableskillidtags(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 22);
-        return s ? (i || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    disableskillidtagsLength() {
+    disableskillidtagsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetVisibletagsAt(t) {
+    GetVisibletagsAt(t)
+    {
+
         return this.visibletags(t)
     }
-    visibletags(t) {
+    visibletags(t)
+    {
+
         var i = this.J7.__offset(this.z7, 24);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    visibletagsLength() {
+    visibletagsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    visibletagsArray() {
+    visibletagsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetHiddentagsAt(t) {
+    GetHiddentagsAt(t)
+    {
+
         return this.hiddentags(t)
     }
-    hiddentags(t) {
+    hiddentags(t)
+    {
+
         var i = this.J7.__offset(this.z7, 26);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    hiddentagsLength() {
+    hiddentagsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    hiddentagsArray() {
+    hiddentagsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    iscdvisible() {
+    iscdvisible()
+    {
+
         var t = this.J7.__offset(this.z7, 28);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    attributeid() {
+    attributeid()
+    {
+
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    maxattributeid() {
+    maxattributeid()
+    {
+
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetAttributeidtagmapAt(t, i) {
+    GetAttributeidtagmapAt(t, i)
+    {
+
         return this.attributeidtagmap(t)
     }
-    attributeidtagmap(t, i) {
+    attributeidtagmap(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 34);
-        return s ? (i || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    attributeidtagmapLength() {
+    attributeidtagmapLength()
+    {
+
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetAttributeenabletagsAt(t) {
+    GetAttributeenabletagsAt(t)
+    {
+
         return this.attributeenabletags(t)
     }
-    attributeenabletags(t) {
+    attributeenabletags(t)
+    {
+
         var i = this.J7.__offset(this.z7, 36);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    attributeenabletagsLength() {
+    attributeenabletagsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    attributeenabletagsArray() {
+    attributeenabletagsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 36);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFormationattributeidtagmapAt(t, i) {
+    GetFormationattributeidtagmapAt(t, i)
+    {
+
         return this.formationattributeidtagmap(t)
     }
-    formationattributeidtagmap(t, i) {
+    formationattributeidtagmap(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 38);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    formationattributeidtagmapLength() {
+    formationattributeidtagmapLength()
+    {
+
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    maxattributebursteffectid() {
+    maxattributebursteffectid()
+    {
+
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    cdcompletedeffectid() {
+    cdcompletedeffectid()
+    {
+
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    islongpresscontrolcamera() {
+    islongpresscontrolcamera()
+    {
+
         var t = this.J7.__offset(this.z7, 44);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    longpresstime() {
+    longpresstime()
+    {
+
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetDynamiceffecttagmapAt(t, i) {
+    GetDynamiceffecttagmapAt(t, i)
+    {
+
         return this.dynamiceffecttagmap(t)
     }
-    dynamiceffecttagmap(t, i) {
+    dynamiceffecttagmap(t, i)
+    {
+
         var s = this.J7.__offset(this.z7, 48);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    dynamiceffecttagmapLength() {
+    dynamiceffecttagmapLength()
+    {
+
         var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetShowlongpresstagsAt(t) {
+    GetShowlongpresstagsAt(t)
+    {
+
         return this.showlongpresstags(t)
     }
-    showlongpresstags(t) {
+    showlongpresstags(t)
+    {
+
         var i = this.J7.__offset(this.z7, 50);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    showlongpresstagsLength() {
+    showlongpresstagsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    showlongpresstagsArray() {
+    showlongpresstagsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 50);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    customhandleid() {
+    customhandleid()
+    {
+
         var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

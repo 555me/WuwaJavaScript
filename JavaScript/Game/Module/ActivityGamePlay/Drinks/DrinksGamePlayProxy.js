@@ -1,61 +1,105 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.DrinksPlayProxy = void 0;
+});
+exports.DrinksPlayProxy = void 0;
 const ModelManager_1 = require("../../../Manager/ModelManager");
-class DrinksPlayProxy {
-    constructor() {
+class DrinksPlayProxy
+{
+
+    constructor()
+    {
+
         this.MainView = void 0
     }
-    RegisterMainView(e) {
+    RegisterMainView(e)
+    {
+
         this.MainView = e
     }
-    UpdateGameStep(e) {
+    UpdateGameStep(e)
+    {
+
         e ? this.MainView.OnGameCurrentStepStart() : this.MainView.OnGameCurrentStepEnd()
     }
-    OnDrinkBaseSelected(e, i) {
+    OnDrinkBaseSelected(e, i)
+    {
+
         this.MainView.OnDrinkBaseSelected(e, i)
     }
-    OnBatchingSelected(e, i) {
+    OnBatchingSelected(e, i)
+    {
+
         this.MainView.OnBatchingSelected(e, i)
     }
-    OnNoBatchingConfirm() {
+    OnNoBatchingConfirm()
+    {
+
         this.MainView.OnNoBatchingConfirm()
     }
-    OnOrnamentSelected(e) {
+    OnOrnamentSelected(e)
+    {
+
         this.MainView.OnOrnamentSelected(e)
     }
-    OnEnterDrinkBaseQTE() {
+    OnEnterDrinkBaseQTE()
+    {
+
         this.MainView.OnEnterDrinkBaseQTE()
     }
-    OnLevelSequenceBegin() {
-        ModelManager_1.ModelManager.DrinksModel.GetSceneController().OnStepSequenceStart(), this.UpdateRoleRequire(), this.MainView.UpdateFlavorBubble()
+    OnLevelSequenceBegin()
+    {
+
+        ModelManager_1.ModelManager.DrinksModel.GetSceneController().OnStepSequenceStart();
+        this.UpdateRoleRequire();
+        this.MainView.UpdateFlavorBubble()
     }
-    UpdateRoleRequire() {
+    UpdateRoleRequire()
+    {
+
         this.MainView.UpdateRoleRequire()
     }
-    ActivateDialogBubble(e, i) {
+    ActivateDialogBubble(e, i)
+    {
+
         this.MainView.ActivateDialogBubble(e, i)
     }
-    DeactivateDialogBubble() {
+    DeactivateDialogBubble()
+    {
+
         this.MainView.DeactivateDialogBubble()
     }
-    SetNeedTick(e) {
-        this.MainView.SetNeedTickQTE(e), this.MainView.NeedTickQTE = e
+    SetNeedTick(e)
+    {
+
+        this.MainView.SetNeedTickQTE(e);
+        this.MainView.NeedTickQTE = e
     }
-    OnFinishMixing() {
+    OnFinishMixing()
+    {
+
         this.MainView.OnFinishMixing()
     }
-    OnFinishMixingEnd() {
+    OnFinishMixingEnd()
+    {
+
         this.MainView.OnFinishMixingEnd()
     }
-    BackToPrev(e) {
+    BackToPrev(e)
+    {
+
         return this.MainView.ShowBackMask(e)
     }
-    SetShakeCamera(e) {
+    SetShakeCamera(e)
+    {
+
         this.MainView.SetShakeCamera(e)
     }
-    HideClose() {
+    HideClose()
+    {
+
         this.MainView.HideCaptionClose()
     }
 }

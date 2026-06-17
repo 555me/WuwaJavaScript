@@ -1,96 +1,155 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.KurotatoActivityConfig = void 0;
+});
+exports.KurotatoActivityConfig = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class KurotatoActivityConfig {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class KurotatoActivityConfig
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
+
         return this.activityid()
     }
-    get ScoreItem() {
+    get ScoreItem()
+    {
+
         return this.scoreitem()
     }
-    get CurrencyItemId() {
+    get CurrencyItemId()
+    {
+
         return this.currencyitemid()
     }
-    get UpgradeRewardCount() {
+    get UpgradeRewardCount()
+    {
+
         return this.upgraderewardcount()
     }
-    get ShopProductCount() {
+    get ShopProductCount()
+    {
+
         return this.shopproductcount()
     }
-    get WeaponCount() {
+    get WeaponCount()
+    {
+
         return this.weaponcount()
     }
-    get DamageDefenseConst() {
+    get DamageDefenseConst()
+    {
+
         return this.damagedefenseconst()
     }
-    get HarvestingParams() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.harvestingparamsLength(), this.harvestingparams, this)
+    get HarvestingParams()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.harvestingparamsLength(); this.harvestingparams, this)
     }
-    get ConsecutiveKillMaxTimeInterval() {
+    get ConsecutiveKillMaxTimeInterval()
+    {
+
         return this.consecutivekillmaxtimeinterval()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsKurotatoActivityConfig(t, i) {
+    static getRootAsKurotatoActivityConfig(t, i)
+    {
+
         return (i || new KurotatoActivityConfig).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    scoreitem() {
+    scoreitem()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    currencyitemid() {
+    currencyitemid()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    upgraderewardcount() {
+    upgraderewardcount()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 4
     }
-    shopproductcount() {
+    shopproductcount()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 4
     }
-    weaponcount() {
+    weaponcount()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 6
     }
-    damagedefenseconst() {
+    damagedefenseconst()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readFloat32(this.z7 + t) : 20
     }
-    GetHarvestingparamsAt(t) {
+    GetHarvestingparamsAt(t)
+    {
+
         return this.harvestingparams(t)
     }
-    harvestingparams(t) {
+    harvestingparams(t)
+    {
+
         var i = this.J7.__offset(this.z7, 20);
         return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    harvestingparamsLength() {
+    harvestingparamsLength()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    harvestingparamsArray() {
+    harvestingparamsArray()
+    {
+
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    consecutivekillmaxtimeinterval() {
+    consecutivekillmaxtimeinterval()
+    {
+
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 5
     }

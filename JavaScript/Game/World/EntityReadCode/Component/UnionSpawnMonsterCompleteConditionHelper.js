@@ -1,14 +1,23 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionSpawnMonsterCompleteConditionHelper = void 0;
-const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
-    FbAllKillCondition_1 = require("./FbAllKillCondition"),
-    FbDurationCondition_1 = require("./FbDurationCondition"),
-    FbQuantityRefillCondition_1 = require("./FbQuantityRefillCondition");
-class UnionSpawnMonsterCompleteConditionHelper {
-    static GetUnionSpawnMonsterCompleteConditionObject(n) {
-        switch (n) {
+});
+exports.UnionSpawnMonsterCompleteConditionHelper = void 0;
+const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component");
+FbAllKillCondition_1 = require("./FbAllKillCondition");
+FbDurationCondition_1 = require("./FbDurationCondition");
+FbQuantityRefillCondition_1 = require("./FbQuantityRefillCondition");
+class UnionSpawnMonsterCompleteConditionHelper
+{
+
+    static GetUnionSpawnMonsterCompleteConditionObject(n)
+    {
+
+        switch (n)
+        {
+
             case fb_component_1.UnionSpawnMonsterCompleteCondition.AllKillCondition:
                 return new fb_component_1.AllKillCondition;
             case fb_component_1.UnionSpawnMonsterCompleteCondition.DurationCondition:
@@ -19,8 +28,12 @@ class UnionSpawnMonsterCompleteConditionHelper {
                 return
         }
     }
-    static ReadUnionSpawnMonsterCompleteCondition(n, o) {
-        if (void 0 !== o) switch (n) {
+    static ReadUnionSpawnMonsterCompleteCondition(n, o)
+    {
+
+        if (void 0 !== o) switch (n)
+        {
+
             case fb_component_1.UnionSpawnMonsterCompleteCondition.AllKillCondition:
                 return FbAllKillCondition_1.FbAllKillCondition.Create(o);
             case fb_component_1.UnionSpawnMonsterCompleteCondition.DurationCondition:

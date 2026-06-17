@@ -11,9 +11,12 @@ const UE = require("ue"),
 class WeeklyRogueScoreItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.rV_ = () => {
-            UiManager_1.UiManager.OpenView("ActivityRewardPopUpView", ModelManager_1.ModelManager.WeeklyRogueModel.GetScoreRewardData(), (e, r) => {
-                e && UiManager_1.UiManager.IsViewShow("WeeklyRogueActivityView") && UiManager_1.UiManager.GetViewByName("WeeklyRogueActivityView")?.AddChildViewById(r)
-            })
+            UiManager_1.UiManager.OpenView("ActivityRewardPopUpView", ModelManager_1.ModelManager
+                .WeeklyRogueModel.GetScoreRewardData(), (e, r) => {
+                    e && UiManager_1.UiManager.IsViewShow("WeeklyRogueActivityView") && UiManager_1
+                        .UiManager.GetViewByName("WeeklyRogueActivityView")
+                        ?.AddChildViewById(r)
+                })
         }
     }
     OnRegisterComponent() {
@@ -27,7 +30,8 @@ class WeeklyRogueScoreItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeShow() {
-        this.RefreshScore(), RedDotController_1.RedDotController.BindRedDot("WeeklyRogueScoreReward", this.GetItem(3))
+        this.RefreshScore(), RedDotController_1.RedDotController.BindRedDot("WeeklyRogueScoreReward", this
+            .GetItem(3))
     }
     OnBeforeHide() {
         RedDotController_1.RedDotController.UnBindGivenUi("WeeklyRogueScoreReward", this.GetItem(3))
@@ -35,7 +39,8 @@ class WeeklyRogueScoreItem extends UiPanelBase_1.UiPanelBase {
     RefreshScore() {
         var e = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData,
             r = e.GetCycleConfig();
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "PrefabTextItem_1382682910_Text", e.Score.toString(), r.MaxScore)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "PrefabTextItem_1382682910_Text", e.Score
+            .toString(), r.MaxScore)
     }
 }
 exports.WeeklyRogueScoreItem = WeeklyRogueScoreItem;

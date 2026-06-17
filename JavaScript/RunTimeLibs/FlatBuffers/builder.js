@@ -1,16 +1,23 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: true
 });
 exports.Builder = void 0;
 const byte_buffer_js_1 = require("./byte-buffer");
 const constants_js_1 = require("./constants");
-require("./../text-encoding/encoding"); // Kuro add：用于 import TextEncoder， 由于在./byte-buffer.js中删掉了，所以这里需要重新引入
-class Builder {
+require("./../text-encoding/encoding");
+// Kuro add：用于 import TextEncoder， 由于在./byte-buffer.js中删掉了，所以这里需要重新引入
+class Builder
+{
+
     /**
      * Create a FlatBufferBuilder.
      */
-    constructor(opt_initial_size) {
+    constructor(opt_initial_size)
+    {
+
         /** Minimum alignment encountered so far. */
         this.minalign = 1;
         /** The vtable for the current table. */
@@ -30,19 +37,29 @@ class Builder {
         this.string_maps = null;
         this.text_encoder = new TextEncoder();
         let initial_size;
-        if (!opt_initial_size) {
+        if (!opt_initial_size)
+        {
+
             initial_size = 1024;
-        } else {
+        }
+        else
+        {
+
             initial_size = opt_initial_size;
         }
         /**
-         * @type {ByteBuffer}
+         * @type {
+
+ByteBuffer
+}
          * @private
          */
         this.bb = byte_buffer_js_1.ByteBuffer.allocate(initial_size);
         this.space = initial_size;
     }
-    clear() {
+    clear()
+    {
+
         this.bb.clear();
         this.space = this.bb.capacity();
         this.minalign = 1;
@@ -62,7 +79,9 @@ class Builder {
      *
      * @param forceDefaults true always serializes default values
      */
-    forceDefaults(forceDefaults) {
+    forceDefaults(forceDefaults)
+    {
+
         this.force_defaults = forceDefaults;
     }
     /**
@@ -70,15 +89,19 @@ class Builder {
      * called finish(). The actual data starts at the ByteBuffer's current position,
      * not necessarily at 0.
      */
-    dataBuffer() {
+    dataBuffer()
+    {
+
         return this.bb;
     }
     /**
      * Get the bytes representing the FlatBuffer. Only call this after you've
      * called finish().
      */
-    asUint8Array() {
-        return this.bb.bytes().subarray(this.bb.position(), this.bb.position() + this.offset());
+    asUint8Array()
+    {
+
+        return this.bb.bytes().subarray(this.bb.position(); this.bb.position() + this.offset());
     }
     /**
      * Prepare to write an element of `size` after `additional_bytes` have been
@@ -89,50 +112,74 @@ class Builder {
      * @param size This is the of the new element to write
      * @param additional_bytes The padding size
      */
-    prep(size, additional_bytes) {
+    prep(size, additional_bytes)
+    {
+
         // Track the biggest thing we've ever aligned to.
-        if (size > this.minalign) {
+        if (size > this.minalign)
+        {
+
             this.minalign = size;
         }
         // Find the amount of alignment needed such that `size` is properly
         // aligned after `additional_bytes`
         const align_size = ((~(this.bb.capacity() - this.space + additional_bytes)) + 1) & (size - 1);
         // Reallocate the buffer if needed.
-        while (this.space < align_size + size + additional_bytes) {
+        while (this.space < align_size + size + additional_bytes)
+        {
+
             const old_buf_size = this.bb.capacity();
             this.bb = Builder.growByteBuffer(this.bb);
             this.space += this.bb.capacity() - old_buf_size;
         }
         this.pad(align_size);
     }
-    pad(byte_size) {
-        for (let i = 0; i < byte_size; i++) {
+    pad(byte_size)
+    {
+
+        for (let i = 0; i < byte_size; i++)
+        {
+
             this.bb.writeInt8(--this.space, 0);
         }
     }
-    writeInt8(value) {
+    writeInt8(value)
+    {
+
         this.bb.writeInt8(this.space -= 1, value);
     }
-    writeInt16(value) {
+    writeInt16(value)
+    {
+
         this.bb.writeInt16(this.space -= 2, value);
     }
-    writeInt32(value) {
+    writeInt32(value)
+    {
+
         this.bb.writeInt32(this.space -= 4, value);
     }
-    writeInt64(value) {
+    writeInt64(value)
+    {
+
         this.bb.writeInt64(this.space -= 8, value);
     }
-    writeFloat32(value) {
+    writeFloat32(value)
+    {
+
         this.bb.writeFloat32(this.space -= 4, value);
     }
-    writeFloat64(value) {
+    writeFloat64(value)
+    {
+
         this.bb.writeFloat64(this.space -= 8, value);
     }
     /**
      * Add an `int8` to the buffer, properly aligned, and grows the buffer (if necessary).
      * @param value The `int8` to add the buffer.
      */
-    addInt8(value) {
+    addInt8(value)
+    {
+
         this.prep(1, 0);
         this.writeInt8(value);
     }
@@ -140,7 +187,9 @@ class Builder {
      * Add an `int16` to the buffer, properly aligned, and grows the buffer (if necessary).
      * @param value The `int16` to add the buffer.
      */
-    addInt16(value) {
+    addInt16(value)
+    {
+
         this.prep(2, 0);
         this.writeInt16(value);
     }
@@ -148,7 +197,9 @@ class Builder {
      * Add an `int32` to the buffer, properly aligned, and grows the buffer (if necessary).
      * @param value The `int32` to add the buffer.
      */
-    addInt32(value) {
+    addInt32(value)
+    {
+
         this.prep(4, 0);
         this.writeInt32(value);
     }
@@ -156,7 +207,9 @@ class Builder {
      * Add an `int64` to the buffer, properly aligned, and grows the buffer (if necessary).
      * @param value The `int64` to add the buffer.
      */
-    addInt64(value) {
+    addInt64(value)
+    {
+
         this.prep(8, 0);
         this.writeInt64(value);
     }
@@ -164,7 +217,9 @@ class Builder {
      * Add a `float32` to the buffer, properly aligned, and grows the buffer (if necessary).
      * @param value The `float32` to add the buffer.
      */
-    addFloat32(value) {
+    addFloat32(value)
+    {
+
         this.prep(4, 0);
         this.writeFloat32(value);
     }
@@ -172,48 +227,78 @@ class Builder {
      * Add a `float64` to the buffer, properly aligned, and grows the buffer (if necessary).
      * @param value The `float64` to add the buffer.
      */
-    addFloat64(value) {
+    addFloat64(value)
+    {
+
         this.prep(8, 0);
         this.writeFloat64(value);
     }
-    addFieldInt8(voffset, value, defaultValue) {
-        if (this.force_defaults || value != defaultValue) {
+    addFieldInt8(voffset, value, defaultValue)
+    {
+
+        if (this.force_defaults || value != defaultValue)
+        {
+
             this.addInt8(value);
             this.slot(voffset);
         }
     }
-    addFieldInt16(voffset, value, defaultValue) {
-        if (this.force_defaults || value != defaultValue) {
+    addFieldInt16(voffset, value, defaultValue)
+    {
+
+        if (this.force_defaults || value != defaultValue)
+        {
+
             this.addInt16(value);
             this.slot(voffset);
         }
     }
-    addFieldInt32(voffset, value, defaultValue) {
-        if (this.force_defaults || value != defaultValue) {
+    addFieldInt32(voffset, value, defaultValue)
+    {
+
+        if (this.force_defaults || value != defaultValue)
+        {
+
             this.addInt32(value);
             this.slot(voffset);
         }
     }
-    addFieldInt64(voffset, value, defaultValue) {
-        if (this.force_defaults || value !== defaultValue) {
+    addFieldInt64(voffset, value, defaultValue)
+    {
+
+        if (this.force_defaults || value !== defaultValue)
+        {
+
             this.addInt64(value);
             this.slot(voffset);
         }
     }
-    addFieldFloat32(voffset, value, defaultValue) {
-        if (this.force_defaults || value != defaultValue) {
+    addFieldFloat32(voffset, value, defaultValue)
+    {
+
+        if (this.force_defaults || value != defaultValue)
+        {
+
             this.addFloat32(value);
             this.slot(voffset);
         }
     }
-    addFieldFloat64(voffset, value, defaultValue) {
-        if (this.force_defaults || value != defaultValue) {
+    addFieldFloat64(voffset, value, defaultValue)
+    {
+
+        if (this.force_defaults || value != defaultValue)
+        {
+
             this.addFloat64(value);
             this.slot(voffset);
         }
     }
-    addFieldOffset(voffset, value, defaultValue) {
-        if (this.force_defaults || value != defaultValue) {
+    addFieldOffset(voffset, value, defaultValue)
+    {
+
+        if (this.force_defaults || value != defaultValue)
+        {
+
             this.addOffset(value);
             this.slot(voffset);
         }
@@ -221,8 +306,12 @@ class Builder {
     /**
      * Structs are stored inline, so nothing additional is being added. `d` is always 0.
      */
-    addFieldStruct(voffset, value, defaultValue) {
-        if (value != defaultValue) {
+    addFieldStruct(voffset, value, defaultValue)
+    {
+
+        if (value != defaultValue)
+        {
+
             this.nested(value);
             this.slot(voffset);
         }
@@ -232,8 +321,12 @@ class Builder {
      * where they're used.  You'll get this assertion failure if you
      * created it elsewhere.
      */
-    nested(obj) {
-        if (obj != this.offset()) {
+    nested(obj)
+    {
+
+        if (obj != this.offset())
+        {
+
             throw new TypeError('FlatBuffers: struct must be serialized inline.');
         }
     }
@@ -241,22 +334,30 @@ class Builder {
      * Should not be creating any other object, string or vector
      * while an object is being constructed
      */
-    notNested() {
-        if (this.isNested) {
+    notNested()
+    {
+
+        if (this.isNested)
+        {
+
             throw new TypeError('FlatBuffers: object serialization must not be nested.');
         }
     }
     /**
      * Set the current vtable at `voffset` to the current location in the buffer.
      */
-    slot(voffset) {
+    slot(voffset)
+    {
+
         if (this.vtable !== null)
             this.vtable[voffset] = this.offset();
     }
     /**
      * @returns Offset relative to the end of the buffer.
      */
-    offset() {
+    offset()
+    {
+
         return this.bb.capacity() - this.space;
     }
     /**
@@ -267,14 +368,24 @@ class Builder {
      * @returns A new byte buffer with the old data copied
      * to it. The data is located at the end of the buffer.
      *
-     * uint8Array.set() formally takes {Array<number>|ArrayBufferView}, so to pass
+     * uint8Array.set() formally takes {
+
+Array<number>|ArrayBufferView
+}, so to pass
      * it a uint8Array we need to suppress the type check:
-     * @suppress {checkTypes}
+     * @suppress {
+
+checkTypes
+}
      */
-    static growByteBuffer(bb) {
+    static growByteBuffer(bb)
+    {
+
         const old_buf_size = bb.capacity();
         // Ensure we don't grow beyond what fits in an int.
-        if (old_buf_size & 0xC0000000) {
+        if (old_buf_size & 0xC0000000)
+        {
+
             throw new Error('FlatBuffers: cannot grow buffer beyond 2 gigabytes.');
         }
         const new_buf_size = old_buf_size << 1;
@@ -288,8 +399,11 @@ class Builder {
      *
      * @param offset The offset to add.
      */
-    addOffset(offset) {
-        this.prep(constants_js_1.SIZEOF_INT, 0); // Ensure alignment is already done.
+    addOffset(offset)
+    {
+
+        this.prep(constants_js_1.SIZEOF_INT, 0);
+        // Ensure alignment is already done.
         this.writeInt32(this.offset() - offset + constants_js_1.SIZEOF_INT);
     }
     /**
@@ -297,14 +411,21 @@ class Builder {
      * call this directly. The FlatBuffers compiler will generate helper methods
      * that call this method internally.
      */
-    startObject(numfields) {
+    startObject(numfields)
+    {
+
         this.notNested();
-        if (this.vtable == null) {
+        if (this.vtable == null)
+        {
+
             this.vtable = [];
         }
         this.vtable_in_use = numfields;
-        for (let i = 0; i < numfields; i++) {
-            this.vtable[i] = 0; // This will push additional elements as needed
+        for (let i = 0; i < numfields; i++)
+        {
+
+            this.vtable[i] = 0;
+            // This will push additional elements as needed
         }
         this.isNested = true;
         this.object_start = this.offset();
@@ -314,8 +435,12 @@ class Builder {
      *
      * @returns The offset to the object inside `dataBuffer`
      */
-    endObject() {
-        if (this.vtable == null || !this.isNested) {
+    endObject()
+    {
+
+        if (this.vtable == null || !this.isNested)
+        {
+
             throw new Error('FlatBuffers: endObject called without startObject');
         }
         this.addInt32(0);
@@ -323,25 +448,37 @@ class Builder {
         // Trim trailing zeroes.
         let i = this.vtable_in_use - 1;
         // eslint-disable-next-line no-empty
-        for (; i >= 0 && this.vtable[i] == 0; i--) {}
+        for (; i >= 0 && this.vtable[i] == 0; i--)
+        {}
         const trimmed_size = i + 1;
         // Write out the current vtable.
-        for (; i >= 0; i--) {
+        for (; i >= 0; i--)
+        {
+
             // Offset relative to the start of the table.
             this.addInt16(this.vtable[i] != 0 ? vtableloc - this.vtable[i] : 0);
         }
-        const standard_fields = 2; // The fields below:
+        const standard_fields = 2;
+        // The fields below:
         this.addInt16(vtableloc - this.object_start);
         const len = (trimmed_size + standard_fields) * constants_js_1.SIZEOF_SHORT;
         this.addInt16(len);
         // Search for an existing vtable that matches the current one.
         let existing_vtable = 0;
         const vt1 = this.space;
-        outer_loop: for (i = 0; i < this.vtables.length; i++) {
+        outer_loop: for (i = 0; i < this.vtables.length; i++)
+        {
+
             const vt2 = this.bb.capacity() - this.vtables[i];
-            if (len == this.bb.readInt16(vt2)) {
-                for (let j = constants_js_1.SIZEOF_SHORT; j < len; j += constants_js_1.SIZEOF_SHORT) {
-                    if (this.bb.readInt16(vt1 + j) != this.bb.readInt16(vt2 + j)) {
+            if (len == this.bb.readInt16(vt2))
+            {
+
+                for (let j = constants_js_1.SIZEOF_SHORT; j < len; j += constants_js_1.SIZEOF_SHORT)
+                {
+
+                    if (this.bb.readInt16(vt1 + j) != this.bb.readInt16(vt2 + j))
+                    {
+
                         continue outer_loop;
                     }
                 }
@@ -349,18 +486,23 @@ class Builder {
                 break;
             }
         }
-        if (existing_vtable) {
+        if (existing_vtable)
+        {
+
             // Found a match:
             // Remove the current vtable.
             this.space = this.bb.capacity() - vtableloc;
             // Point table to existing vtable.
             this.bb.writeInt32(this.space, existing_vtable - vtableloc);
-        } else {
+        }
+        else
+        {
+
             // No match:
             // Add the location of the current vtable to the list of vtables.
             this.vtables.push(this.offset());
             // Point table to current vtable.
-            this.bb.writeInt32(this.bb.capacity() - vtableloc, this.offset() - vtableloc);
+            this.bb.writeInt32(this.bb.capacity() - vtableloc; this.offset() - vtableloc);
         }
         this.isNested = false;
         return vtableloc;
@@ -368,23 +510,33 @@ class Builder {
     /**
      * Finalize a buffer, poiting to the given `root_table`.
      */
-    finish(root_table, opt_file_identifier, opt_size_prefix) {
+    finish(root_table, opt_file_identifier, opt_size_prefix)
+    {
+
         const size_prefix = opt_size_prefix ? constants_js_1.SIZE_PREFIX_LENGTH : 0;
-        if (opt_file_identifier) {
+        if (opt_file_identifier)
+        {
+
             const file_identifier = opt_file_identifier;
             this.prep(this.minalign, constants_js_1.SIZEOF_INT +
                 constants_js_1.FILE_IDENTIFIER_LENGTH + size_prefix);
-            if (file_identifier.length != constants_js_1.FILE_IDENTIFIER_LENGTH) {
+            if (file_identifier.length != constants_js_1.FILE_IDENTIFIER_LENGTH)
+            {
+
                 throw new TypeError('FlatBuffers: file identifier must be length ' +
                     constants_js_1.FILE_IDENTIFIER_LENGTH);
             }
-            for (let i = constants_js_1.FILE_IDENTIFIER_LENGTH - 1; i >= 0; i--) {
+            for (let i = constants_js_1.FILE_IDENTIFIER_LENGTH - 1; i >= 0; i--)
+            {
+
                 this.writeInt8(file_identifier.charCodeAt(i));
             }
         }
         this.prep(this.minalign, constants_js_1.SIZEOF_INT + size_prefix);
         this.addOffset(root_table);
-        if (size_prefix) {
+        if (size_prefix)
+        {
+
             this.addInt32(this.bb.capacity() - this.space);
         }
         this.bb.setPosition(this.space);
@@ -392,20 +544,26 @@ class Builder {
     /**
      * Finalize a size prefixed buffer, pointing to the given `root_table`.
      */
-    finishSizePrefixed(root_table, opt_file_identifier) {
+    finishSizePrefixed(root_table, opt_file_identifier)
+    {
+
         this.finish(root_table, opt_file_identifier, true);
     }
     /**
      * This checks a required field has been set in a given table that has
      * just been constructed.
      */
-    requiredField(table, field) {
+    requiredField(table, field)
+    {
+
         const table_start = this.bb.capacity() - table;
         const vtable_start = table_start - this.bb.readInt32(table_start);
         const ok = field < this.bb.readInt16(vtable_start) &&
             this.bb.readInt16(vtable_start + field) != 0;
         // If this fails, the caller will show what field needs to be set.
-        if (!ok) {
+        if (!ok)
+        {
+
             throw new TypeError('FlatBuffers: field ' + field + ' must be set');
         }
     }
@@ -418,11 +576,14 @@ class Builder {
      * @param num_elems The number of elements in the array
      * @param alignment The alignment of the array
      */
-    startVector(elem_size, num_elems, alignment) {
+    startVector(elem_size, num_elems, alignment)
+    {
+
         this.notNested();
         this.vector_num_elems = num_elems;
         this.prep(constants_js_1.SIZEOF_INT, elem_size * num_elems);
-        this.prep(alignment, elem_size * num_elems); // Just in case alignment > int.
+        this.prep(alignment, elem_size * num_elems);
+        // Just in case alignment > int.
     }
     /**
      * Finish off the creation of an array and all its elements. The array must be
@@ -431,7 +592,9 @@ class Builder {
      * @returns The offset at which the newly created array
      * starts.
      */
-    endVector() {
+    endVector()
+    {
+
         this.writeInt32(this.vector_num_elems);
         return this.offset();
     }
@@ -442,14 +605,22 @@ class Builder {
      * @param s The string to encode
      * @return The offset in the buffer where the encoded string starts
      */
-    createSharedString(s) {
-        if (!s) {
+    createSharedString(s)
+    {
+
+        if (!s)
+        {
+
             return 0;
         }
-        if (!this.string_maps) {
+        if (!this.string_maps)
+        {
+
             this.string_maps = new Map();
         }
-        if (this.string_maps.has(s)) {
+        if (this.string_maps.has(s))
+        {
+
             return this.string_maps.get(s);
         }
         const offset = this.createString(s);
@@ -463,20 +634,31 @@ class Builder {
      * @param s The string to encode
      * @return The offset in the buffer where the encoded string starts
      */
-    createString(s) {
-        if (s === null || s === undefined) {
+    createString(s)
+    {
+
+        if (s === null || s === undefined)
+        {
+
             return 0;
         }
         let utf8;
-        if (s instanceof Uint8Array) {
+        if (s instanceof Uint8Array)
+        {
+
             utf8 = s;
-        } else {
+        }
+        else
+        {
+
             utf8 = this.text_encoder.encode(s);
         }
         this.addInt8(0);
         this.startVector(1, utf8.length, 1);
         this.bb.setPosition(this.space -= utf8.length);
-        for (let i = 0, offset = this.space, bytes = this.bb.bytes(); i < utf8.length; i++) {
+        for (let i = 0; offset = this.space; bytes = this.bb.bytes(); i < utf8.length; i++)
+        {
+
             bytes[offset++] = utf8[i];
         }
         return this.endVector();
@@ -486,13 +668,22 @@ class Builder {
      *
      * @returns offset of obj
      */
-    createObjectOffset(obj) {
-        if (obj === null) {
+    createObjectOffset(obj)
+    {
+
+        if (obj === null)
+        {
+
             return 0;
         }
-        if (typeof obj === 'string') {
+        if (typeof obj === 'string')
+        {
+
             return this.createString(obj);
-        } else {
+        }
+        else
+        {
+
             return obj.pack(this);
         }
     }
@@ -501,19 +692,31 @@ class Builder {
      *
      * @returns list of offsets of each non null object
      */
-    createObjectOffsetList(list) {
+    createObjectOffsetList(list)
+    {
+
         const ret = [];
-        for (let i = 0; i < list.length; ++i) {
+        for (let i = 0; i < list.length;
+            ++i)
+        {
+
             const val = list[i];
-            if (val !== null) {
+            if (val !== null)
+            {
+
                 ret.push(this.createObjectOffset(val));
-            } else {
+            }
+            else
+            {
+
                 throw new TypeError('FlatBuffers: Argument for createObjectOffsetList cannot contain null.');
             }
         }
         return ret;
     }
-    createStructOffsetList(list, startFunc) {
+    createStructOffsetList(list, startFunc)
+    {
+
         startFunc(this, list.length);
         this.createObjectOffsetList(list.slice().reverse());
         return this.endVector();

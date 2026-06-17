@@ -1,58 +1,74 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.newNodeObj = exports.childQuestNodeType = exports.NodeTypeData = void 0;
-const IQuest_1 = require("../../../../UniverseEditor/Interface/IQuest"),
-    TimerNode_1 = require("../../TimerNode"),
-    AtomicProcessBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/AtomicProcessBehaviorNode"),
-    AwakeAndLoadEntityNode_1 = require("../BehaviorNode/ChildQuestNode/AwakeAndLoadEntityNode"),
-    CheckCombatStateBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/CheckCombatStateBehaviorNode"),
-    CheckEntityStateNode_1 = require("../BehaviorNode/ChildQuestNode/CheckEntityStateNode"),
-    CheckLevelPlayBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/CheckLevelPlayBehaviorNode"),
-    CheckPlayerInputBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/CheckPlayerInputBehaviorNode"),
-    CommunicateNode_1 = require("../BehaviorNode/ChildQuestNode/CommunicateNode"),
-    CompareDemoActorVarChildQuestNode_1 = require("../BehaviorNode/ChildQuestNode/CompareDemoActorVarChildQuestNode"),
-    DeliverBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/DeliverBehaviorNode"),
-    EntityPhotoBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/EntityPhotoBehaviorNode"),
-    FinishArcadeGameplayNode_1 = require("../BehaviorNode/ChildQuestNode/FinishArcadeGameplayNode"),
-    GuideFinishBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/GuideFinishBehaviorNode"),
-    InteractBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/InteractBehaviorNode"),
-    KillBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/KillBehaviorNode"),
-    MonsterCreatorBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/MonsterCreatorBehaviorNode"),
-    ParallaxBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ParallaxBehaviorNode"),
-    ParkourBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ParkourBehaviorNode"),
-    PlayFlowBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/PlayFlowBehaviorNode"),
-    ReachAreaBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ReachAreaBehaviorNode"),
-    ReadMailBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ReadMailBehaviorNode"),
-    ReadPhoneMessageBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ReadPhoneMessageBehaviorNode"),
-    RhythmGameNode_1 = require("../BehaviorNode/ChildQuestNode/RhythmGameNode"),
-    ServerAchieveChildQuestNode_1 = require("../BehaviorNode/ChildQuestNode/ServerAchieveChildQuestNode"),
-    ShowUiBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ShowUiBehaviorNode"),
-    SlidingBlocksNode_1 = require("../BehaviorNode/ChildQuestNode/SlidingBlocksNode"),
-    SpringManorGameplayCloseNode_1 = require("../BehaviorNode/ChildQuestNode/SpringManorGameplayCloseNode"),
-    TakePicturesWithTimeScaleChildQuestNode_1 = require("../BehaviorNode/ChildQuestNode/TakePicturesWithTimeScaleChildQuestNode"),
-    UseItemBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/UseItemBehaviorNode"),
-    WaitSceneReferenceEntityPlaySequenceNode_1 = require("../BehaviorNode/ChildQuestNode/WaitSceneReferenceEntityPlaySequenceNode"),
-    WalkingPatternBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/WalkingPatternBehaviorNode"),
-    ParallelSelectNode_1 = require("../BehaviorNode/LogicNode/ParallelSelectNode"),
-    SequenceNode_1 = require("../BehaviorNode/LogicNode/SequenceNode"),
-    QuestFailedBehaviorNode_1 = require("../BehaviorNode/QuestFailedBehaviorNode");
-class NodeTypeData {
-    constructor(e) {
+});
+exports.newNodeObj = exports.childQuestNodeType = exports.NodeTypeData = void 0;
+const IQuest_1 = require("../../../../UniverseEditor/Interface/IQuest");
+TimerNode_1 = require("../../TimerNode");
+AtomicProcessBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/AtomicProcessBehaviorNode");
+AwakeAndLoadEntityNode_1 = require("../BehaviorNode/ChildQuestNode/AwakeAndLoadEntityNode");
+CheckCombatStateBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/CheckCombatStateBehaviorNode");
+CheckEntityStateNode_1 = require("../BehaviorNode/ChildQuestNode/CheckEntityStateNode");
+CheckLevelPlayBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/CheckLevelPlayBehaviorNode");
+CheckPlayerInputBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/CheckPlayerInputBehaviorNode");
+CommunicateNode_1 = require("../BehaviorNode/ChildQuestNode/CommunicateNode");
+CompareDemoActorVarChildQuestNode_1 = require("../BehaviorNode/ChildQuestNode/CompareDemoActorVarChildQuestNode");
+DeliverBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/DeliverBehaviorNode");
+EntityPhotoBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/EntityPhotoBehaviorNode");
+FinishArcadeGameplayNode_1 = require("../BehaviorNode/ChildQuestNode/FinishArcadeGameplayNode");
+GuideFinishBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/GuideFinishBehaviorNode");
+InteractBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/InteractBehaviorNode");
+KillBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/KillBehaviorNode");
+MonsterCreatorBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/MonsterCreatorBehaviorNode");
+ParallaxBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ParallaxBehaviorNode");
+ParkourBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ParkourBehaviorNode");
+PlayFlowBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/PlayFlowBehaviorNode");
+ReachAreaBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ReachAreaBehaviorNode");
+ReadMailBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ReadMailBehaviorNode");
+ReadPhoneMessageBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ReadPhoneMessageBehaviorNode");
+RhythmGameNode_1 = require("../BehaviorNode/ChildQuestNode/RhythmGameNode");
+ServerAchieveChildQuestNode_1 = require("../BehaviorNode/ChildQuestNode/ServerAchieveChildQuestNode");
+ShowUiBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/ShowUiBehaviorNode");
+SlidingBlocksNode_1 = require("../BehaviorNode/ChildQuestNode/SlidingBlocksNode");
+SpringManorGameplayCloseNode_1 = require("../BehaviorNode/ChildQuestNode/SpringManorGameplayCloseNode");
+TakePicturesWithTimeScaleChildQuestNode_1 = require("../BehaviorNode/ChildQuestNode/TakePicturesWithTimeScaleChildQuestNode");
+UseItemBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/UseItemBehaviorNode");
+WaitSceneReferenceEntityPlaySequenceNode_1 = require("../BehaviorNode/ChildQuestNode/WaitSceneReferenceEntityPlaySequenceNode");
+WalkingPatternBehaviorNode_1 = require("../BehaviorNode/ChildQuestNode/WalkingPatternBehaviorNode");
+ParallelSelectNode_1 = require("../BehaviorNode/LogicNode/ParallelSelectNode");
+SequenceNode_1 = require("../BehaviorNode/LogicNode/SequenceNode");
+QuestFailedBehaviorNode_1 = require("../BehaviorNode/QuestFailedBehaviorNode");
+class NodeTypeData
+{
+
+    constructor(e)
+    {
+
         this.Ctor = e
     }
 }
 const defaultNodeType = new(exports.NodeTypeData = NodeTypeData)(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode);
 
-function newNodeObj(d) {
-    if (d) {
+function newNodeObj(d)
+{
+
+    if (d)
+    {
+
         let o = void 0;
         var a = d.Id;
-        switch (d.Type) {
-            case "ChildQuest": {
+        switch (d.Type)
+        {
+
+            case "ChildQuest":
+            {
+
                 var i = d.Condition.Type;
                 let e = exports.childQuestNodeType[i];
-                e = e || defaultNodeType, o = new e.Ctor(a);
+                e = e || defaultNodeType;
+                o = new e.Ctor(a);
                 break
             }
             case "QuestFailed":
@@ -68,7 +84,8 @@ function newNodeObj(d) {
     }
 }
 exports.childQuestNodeType = {
-    [IQuest_1.EChildQuest.DoInteract]: new NodeTypeData(InteractBehaviorNode_1.InteractBehaviorNode),
+
+[IQuest_1.EChildQuest.DoInteract]: new NodeTypeData(InteractBehaviorNode_1.InteractBehaviorNode),
     [IQuest_1.EChildQuest.Kill]: new NodeTypeData(KillBehaviorNode_1.KillBehaviorNode),
     [IQuest_1.EChildQuest.ReachArea]: new NodeTypeData(ReachAreaBehaviorNode_1.ReachAreaBehaviorNode),
     [IQuest_1.EChildQuest.PlayFlow]: new NodeTypeData(PlayFlowBehaviorNode_1.PlayFlowBehaviorNode),
@@ -125,5 +142,6 @@ exports.childQuestNodeType = {
     [IQuest_1.EChildQuest.FinishKurotato]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
     [IQuest_1.EChildQuest.FinishTetris]: new NodeTypeData(SlidingBlocksNode_1.SlidingBlocksNode),
     [IQuest_1.EChildQuest.FinishArcadeGameplay]: new NodeTypeData(FinishArcadeGameplayNode_1.FinishArcadeGameplayNode)
-}, exports.newNodeObj = newNodeObj;
+};
+exports.newNodeObj = newNodeObj;
 //# sourceMappingURL=NodeTypeDefine.js.map

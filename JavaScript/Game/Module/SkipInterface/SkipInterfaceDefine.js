@@ -1,103 +1,58 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.getSkipClassMap = void 0;
-const SkipTaskActivity_1 = require("./SkipTask/SkipTaskActivity"),
-    SkipTaskAdventureGuide_1 = require("./SkipTask/SkipTaskAdventureGuide"),
-    SkipTaskCommonView_1 = require("./SkipTask/SkipTaskCommonView"),
-    SkipTaskCyberPunkAdamSmasher_1 = require("./SkipTask/SkipTaskCyberPunkAdamSmasher"),
-    SkipTaskDailyTask_1 = require("./SkipTask/SkipTaskDailyTask"),
-    SkipTaskDetectionMaterial_1 = require("./SkipTask/SkipTaskDetectionMaterial"),
-    SkipTaskEnterEntrance_1 = require("./SkipTask/SkipTaskEnterEntrance"),
-    SkipTaskFishingRelatedView_1 = require("./SkipTask/SkipTaskFishingRelatedView"),
-    SkipTaskFloroRanchRelatedView_1 = require("./SkipTask/SkipTaskFloroRanchRelatedView"),
-    SkipTaskHelp_1 = require("./SkipTask/SkipTaskHelp"),
-    SkipTaskInventoryGiftView_1 = require("./SkipTask/SkipTaskInventoryGiftView"),
-    SkipTaskMapWithMarkCheck_1 = require("./SkipTask/SkipTaskMapWithMarkCheck"),
-    SkipTaskMotorcycleView_1 = require("./SkipTask/SkipTaskMotorcycleView"),
-    SkipTaskPayShop_1 = require("./SkipTask/SkipTaskPayShop"),
-    SkipTaskPayShopToSpecifyTab_1 = require("./SkipTask/SkipTaskPayShopToSpecifyTab"),
-    SkipTaskQuest_1 = require("./SkipTask/SkipTaskQuest"),
-    SkipTaskQuestByType_1 = require("./SkipTask/SkipTaskQuestByType"),
-    SkipTaskQuestTreeNode_1 = require("./SkipTask/SkipTaskQuestTreeNode"),
-    SkipTaskRogueActivity_1 = require("./SkipTask/SkipTaskRogueActivity"),
-    SkipTaskRole_1 = require("./SkipTask/SkipTaskRole"),
-    SkipTaskRouletteAssembly_1 = require("./SkipTask/SkipTaskRouletteAssembly"),
-    SkipTaskTrackNewSoundArea_1 = require("./SkipTask/SkipTaskTrackNewSoundArea"),
-    SkipTaskVisionIntensifyView_1 = require("./SkipTask/SkipTaskVisionIntensifyView"),
-    SkipTaskWeaponRoot_1 = require("./SkipTask/SkipTaskWeaponRoot"),
-    SkipTaskWeeklyRogue_1 = require("./SkipTask/SkipTaskWeeklyRogue"),
-    SkipTaskWorldMap_1 = require("./SkipTask/SkipTaskWorldMap"),
-    SkipToBuildingView_1 = require("./SkipTask/SkipToBuildingView"),
-    SkipToBusinessMainView_1 = require("./SkipTask/SkipToBusinessMainView"),
-    SkipToBusinessMainViewDirect_1 = require("./SkipTask/SkipToBusinessMainViewDirect"),
-    SkipToBusinessRoleView_1 = require("./SkipTask/SkipToBusinessRoleView"),
-    SkipToCompose_1 = require("./SkipTask/SkipToCompose"),
-    SkipToComposeExchange_1 = require("./SkipTask/SkipToComposeExchange"),
-    SkipToDailyActivityWeeklyTab_1 = require("./SkipTask/SkipToDailyActivityWeeklyTab"),
-    SkipToDyMarkEntity_1 = require("./SkipTask/SkipToDyMarkEntity"),
-    SkipToEnrichmentArea_1 = require("./SkipTask/SkipToEnrichmentArea"),
-    SkipToExploreAreaDetailView_1 = require("./SkipTask/SkipToExploreAreaDetailView"),
-    SkipToExploreAreaPlayPoint_1 = require("./SkipTask/SkipToExploreAreaPlayPoint"),
-    SkipToFishingTech_1 = require("./SkipTask/SkipToFishingTech"),
-    SkipToFloroRanchWeekly_1 = require("./SkipTask/SkipToFloroRanchWeekly"),
-    SkipToGachaView_1 = require("./SkipTask/SkipToGachaView"),
-    SkipToInfrastructureMainView_1 = require("./SkipTask/SkipToInfrastructureMainView"),
-    SkipToMapTempMark_1 = require("./SkipTask/SkipToMapTempMark"),
-    SkipToMapWithPhantomAreaChallenge_1 = require("./SkipTask/SkipToMapWithPhantomAreaChallenge"),
-    SkipToShopRecommendId_1 = require("./SkipTask/SkipToShopRecommendId"),
-    SkipToTaskView_1 = require("./SkipTask/SkipToTaskView"),
-    SkipToTaskViewDirect_1 = require("./SkipTask/SkipToTaskViewDirect"),
-    SkipToVillageInfrMainView_1 = require("./SkipTask/SkipToVillageInfrMainView");
+});
+exports.getSkipClassMap = void 0;
+const SkipTaskActivity_1 = require("./SkipTask/SkipTaskActivity");
+SkipTaskAdventureGuide_1 = require("./SkipTask/SkipTaskAdventureGuide");
+SkipTaskCommonView_1 = require("./SkipTask/SkipTaskCommonView");
+SkipTaskCyberPunkAdamSmasher_1 = require("./SkipTask/SkipTaskCyberPunkAdamSmasher");
+SkipTaskDailyTask_1 = require("./SkipTask/SkipTaskDailyTask");
+SkipTaskDetectionMaterial_1 = require("./SkipTask/SkipTaskDetectionMaterial");
+SkipTaskEnterEntrance_1 = require("./SkipTask/SkipTaskEnterEntrance");
+SkipTaskFishingRelatedView_1 = require("./SkipTask/SkipTaskFishingRelatedView");
+SkipTaskFloroRanchRelatedView_1 = require("./SkipTask/SkipTaskFloroRanchRelatedView");
+SkipTaskHelp_1 = require("./SkipTask/SkipTaskHelp");
+SkipTaskInventoryGiftView_1 = require("./SkipTask/SkipTaskInventoryGiftView");
+SkipTaskMapWithMarkCheck_1 = require("./SkipTask/SkipTaskMapWithMarkCheck");
+SkipTaskMotorcycleView_1 = require("./SkipTask/SkipTaskMotorcycleView");
+SkipTaskPayShop_1 = require("./SkipTask/SkipTaskPayShop");
+SkipTaskPayShopToSpecifyTab_1 = require("./SkipTask/SkipTaskPayShopToSpecifyTab");
+SkipTaskQuest_1 = require("./SkipTask/SkipTaskQuest");
+SkipTaskQuestByType_1 = require("./SkipTask/SkipTaskQuestByType");
+SkipTaskQuestTreeNode_1 = require("./SkipTask/SkipTaskQuestTreeNode");
+SkipTaskRogueActivity_1 = require("./SkipTask/SkipTaskRogueActivity");
+SkipTaskRole_1 = require("./SkipTask/SkipTaskRole");
+SkipTaskRouletteAssembly_1 = require("./SkipTask/SkipTaskRouletteAssembly");
+SkipTaskTrackNewSoundArea_1 = require("./SkipTask/SkipTaskTrackNewSoundArea");
+SkipTaskVisionIntensifyView_1 = require("./SkipTask/SkipTaskVisionIntensifyView");
+SkipTaskWeaponRoot_1 = require("./SkipTask/SkipTaskWeaponRoot");
+SkipTaskWeeklyRogue_1 = require("./SkipTask/SkipTaskWeeklyRogue");
+SkipTaskWorldMap_1 = require("./SkipTask/SkipTaskWorldMap");
+SkipToBuildingView_1 = require("./SkipTask/SkipToBuildingView");
+SkipToBusinessMainView_1 = require("./SkipTask/SkipToBusinessMainView");
+SkipToBusinessMainViewDirect_1 = require("./SkipTask/SkipToBusinessMainViewDirect");
+SkipToBusinessRoleView_1 = require("./SkipTask/SkipToBusinessRoleView");
+SkipToCompose_1 = require("./SkipTask/SkipToCompose");
+SkipToComposeExchange_1 = require("./SkipTask/SkipToComposeExchange");
+SkipToDailyActivityWeeklyTab_1 = require("./SkipTask/SkipToDailyActivityWeeklyTab");
+SkipToDyMarkEntity_1 = require("./SkipTask/SkipToDyMarkEntity");
+SkipToEnrichmentArea_1 = require("./SkipTask/SkipToEnrichmentArea");
+SkipToExploreAreaDetailView_1 = require("./SkipTask/SkipToExploreAreaDetailView");
+SkipToExploreAreaPlayPoint_1 = require("./SkipTask/SkipToExploreAreaPlayPoint");
+SkipToFishingTech_1 = require("./SkipTask/SkipToFishingTech");
+SkipToFloroRanchWeekly_1 = require("./SkipTask/SkipToFloroRanchWeekly");
+SkipToGachaView_1 = require("./SkipTask/SkipToGachaView");
+SkipToInfrastructureMainView_1 = require("./SkipTask/SkipToInfrastructureMainView");
+SkipToMapTempMark_1 = require("./SkipTask/SkipToMapTempMark");
+SkipToMapWithPhantomAreaChallenge_1 = require("./SkipTask/SkipToMapWithPhantomAreaChallenge");
+SkipToShopRecommendId_1 = require("./SkipTask/SkipToShopRecommendId");
+SkipToTaskView_1 = require("./SkipTask/SkipToTaskView");
+SkipToTaskViewDirect_1 = require("./SkipTask/SkipToTaskViewDirect");
+SkipToVillageInfrMainView_1 = require("./SkipTask/SkipToVillageInfrMainView");
 let skipClassMap = void 0;
-const getSkipClassMap = () => skipClassMap = skipClassMap || new Map([
-    [0, SkipTaskWorldMap_1.SkipTaskWorldMap],
-    [1, SkipTaskAdventureGuide_1.SkipTaskAdventureGuide],
-    [2, SkipTaskEnterEntrance_1.SkipTaskEnterEntrance],
-    [3, SkipTaskPayShop_1.SkipTaskPayShop],
-    [4, SkipTaskWeaponRoot_1.SkipTaskWeaponRoot],
-    [5, SkipTaskVisionIntensifyView_1.SkipTaskVisionIntensifyView],
-    [6, SkipTaskRogueActivity_1.SkipTaskRogueActivity],
-    [7, SkipTaskQuest_1.SkipTaskQuest],
-    [8, SkipToDyMarkEntity_1.SkipToDyMarkEntity],
-    [9, SkipToBusinessMainView_1.SkipToBusinessMainView],
-    [10, SkipToBusinessRoleView_1.SkipToBusinessRoleView],
-    [11, SkipToBuildingView_1.SkipToBuildingView],
-    [12, SkipToTaskView_1.SkipToTaskView],
-    [13, SkipToBusinessMainViewDirect_1.SkipToBusinessMainViewDirect],
-    [14, SkipToTaskViewDirect_1.SkipToTaskViewDirect],
-    [15, SkipToEnrichmentArea_1.SkipToEnrichmentArea],
-    [16, SkipTaskHelp_1.SkipTaskHelp],
-    [17, SkipTaskActivity_1.SkipTaskActivity],
-    [18, SkipTaskRole_1.SkipTaskRole],
-    [19, SkipToMapTempMark_1.SkipToMapTempMark],
-    [20, SkipTaskPayShopToSpecifyTab_1.SkipTaskPayShopToSpecifyTab],
-    [21, SkipToCompose_1.SkipToCompose],
-    [22, SkipToComposeExchange_1.SkipToComposeExchange],
-    [23, SkipToExploreAreaDetailView_1.SkipToExploreAreaDetailView],
-    [24, SkipToExploreAreaPlayPoint_1.SkipToExploreAreaPlayPoint],
-    [25, SkipToFishingTech_1.SkipToFishingTech],
-    [26, SkipTaskTrackNewSoundArea_1.SkipTaskTrackNewSoundArea],
-    [27, SkipTaskFishingRelatedView_1.SkipTaskFishingRelatedView],
-    [28, SkipTaskInventoryGiftView_1.SkipToInventoryGiftView],
-    [29, SkipToGachaView_1.SkipToGachaView],
-    [30, SkipTaskFloroRanchRelatedView_1.SkipTaskFloroRanchRelatedView],
-    [31, SkipTaskDailyTask_1.SkipTaskDailyTask],
-    [32, SkipTaskQuestByType_1.SkipTaskQuestByType],
-    [33, SkipTaskMapWithMarkCheck_1.SkipToMapWithMarkCheck],
-    [34, SkipToMapWithPhantomAreaChallenge_1.SkipToMapWithPhantomAreaChallenge],
-    [35, SkipToInfrastructureMainView_1.SkipToInfrastructureMainView],
-    [36, SkipTaskMotorcycleView_1.SkipTaskMotorcycleView],
-    [37, SkipTaskDetectionMaterial_1.SkipTaskDetectionMaterial],
-    [38, SkipTaskCommonView_1.SkipTaskCommonView],
-    [39, SkipToVillageInfrMainView_1.SkipToVillageInfrMainView],
-    [40, SkipTaskRouletteAssembly_1.SkipTaskRouletteAssembly],
-    [41, SkipToShopRecommendId_1.SkipToShopRecommendId],
-    [42, SkipToFloroRanchWeekly_1.SkipToFloroRanchWeekly],
-    [43, SkipTaskWeeklyRogue_1.SkipTaskWeeklyRogue],
-    [44, SkipTaskQuestTreeNode_1.SkipTaskQuestTreeNode],
-    [45, SkipToDailyActivityWeeklyTab_1.SkipToDailyActivityWeeklyTab],
-    [47, SkipTaskCyberPunkAdamSmasher_1.SkipTaskCyberPunkAdamSmasher]
-]);
+const getSkipClassMap = () => skipClassMap = skipClassMap || new Map([[0, SkipTaskWorldMap_1.SkipTaskWorldMap], [1, SkipTaskAdventureGuide_1.SkipTaskAdventureGuide], [2, SkipTaskEnterEntrance_1.SkipTaskEnterEntrance], [3, SkipTaskPayShop_1.SkipTaskPayShop], [4, SkipTaskWeaponRoot_1.SkipTaskWeaponRoot], [5, SkipTaskVisionIntensifyView_1.SkipTaskVisionIntensifyView], [6, SkipTaskRogueActivity_1.SkipTaskRogueActivity], [7, SkipTaskQuest_1.SkipTaskQuest], [8, SkipToDyMarkEntity_1.SkipToDyMarkEntity], [9, SkipToBusinessMainView_1.SkipToBusinessMainView], [10, SkipToBusinessRoleView_1.SkipToBusinessRoleView], [11, SkipToBuildingView_1.SkipToBuildingView], [12, SkipToTaskView_1.SkipToTaskView], [13, SkipToBusinessMainViewDirect_1.SkipToBusinessMainViewDirect], [14, SkipToTaskViewDirect_1.SkipToTaskViewDirect], [15, SkipToEnrichmentArea_1.SkipToEnrichmentArea], [16, SkipTaskHelp_1.SkipTaskHelp], [17, SkipTaskActivity_1.SkipTaskActivity], [18, SkipTaskRole_1.SkipTaskRole], [19, SkipToMapTempMark_1.SkipToMapTempMark], [20, SkipTaskPayShopToSpecifyTab_1.SkipTaskPayShopToSpecifyTab], [21, SkipToCompose_1.SkipToCompose], [22, SkipToComposeExchange_1.SkipToComposeExchange], [23, SkipToExploreAreaDetailView_1.SkipToExploreAreaDetailView], [24, SkipToExploreAreaPlayPoint_1.SkipToExploreAreaPlayPoint], [25, SkipToFishingTech_1.SkipToFishingTech], [26, SkipTaskTrackNewSoundArea_1.SkipTaskTrackNewSoundArea], [27, SkipTaskFishingRelatedView_1.SkipTaskFishingRelatedView], [28, SkipTaskInventoryGiftView_1.SkipToInventoryGiftView], [29, SkipToGachaView_1.SkipToGachaView], [30, SkipTaskFloroRanchRelatedView_1.SkipTaskFloroRanchRelatedView], [31, SkipTaskDailyTask_1.SkipTaskDailyTask], [32, SkipTaskQuestByType_1.SkipTaskQuestByType], [33, SkipTaskMapWithMarkCheck_1.SkipToMapWithMarkCheck], [34, SkipToMapWithPhantomAreaChallenge_1.SkipToMapWithPhantomAreaChallenge], [35, SkipToInfrastructureMainView_1.SkipToInfrastructureMainView], [36, SkipTaskMotorcycleView_1.SkipTaskMotorcycleView], [37, SkipTaskDetectionMaterial_1.SkipTaskDetectionMaterial], [38, SkipTaskCommonView_1.SkipTaskCommonView], [39, SkipToVillageInfrMainView_1.SkipToVillageInfrMainView], [40, SkipTaskRouletteAssembly_1.SkipTaskRouletteAssembly], [41, SkipToShopRecommendId_1.SkipToShopRecommendId], [42, SkipToFloroRanchWeekly_1.SkipToFloroRanchWeekly], [43, SkipTaskWeeklyRogue_1.SkipTaskWeeklyRogue], [44, SkipTaskQuestTreeNode_1.SkipTaskQuestTreeNode], [45, SkipToDailyActivityWeeklyTab_1.SkipToDailyActivityWeeklyTab], [47, SkipTaskCyberPunkAdamSmasher_1.SkipTaskCyberPunkAdamSmasher]]);
 exports.getSkipClassMap = getSkipClassMap;
 //# sourceMappingURL=SkipInterfaceDefine.js.map

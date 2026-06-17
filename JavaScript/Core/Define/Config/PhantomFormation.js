@@ -1,42 +1,69 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.PhantomFormation = void 0;
+});
+exports.PhantomFormation = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class PhantomFormation {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class PhantomFormation
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get Roles() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.rolesLength(), this.roles, this)
+    get Roles()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.rolesLength(); this.roles, this)
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsPhantomFormation(t, s) {
+    static getRootAsPhantomFormation(t, s)
+    {
+
         return (s || new PhantomFormation).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetRolesAt(t) {
+    GetRolesAt(t)
+    {
+
         return this.roles(t)
     }
-    roles(t) {
+    roles(t)
+    {
+
         var s = this.J7.__offset(this.z7, 6);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    rolesLength() {
+    rolesLength()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    rolesArray() {
+    rolesArray()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.PhantomFormation = PhantomFormation;

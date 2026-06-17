@@ -1,18 +1,27 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionExploreSkillInteractOptionHelper = void 0;
-const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
-    FbExploreSkillCustom_1 = require("./FbExploreSkillCustom"),
-    FbExploreSkillLonelyDollPollutant_1 = require("./FbExploreSkillLonelyDollPollutant"),
-    FbExploreSkillPullGiant_1 = require("./FbExploreSkillPullGiant"),
-    FbExploreSkillPullStatue_1 = require("./FbExploreSkillPullStatue"),
-    FbExploreSkillRagDollCrushingRock_1 = require("./FbExploreSkillRagDollCrushingRock"),
-    FbExploreSkillRagDollDestroySolidRock_1 = require("./FbExploreSkillRagDollDestroySolidRock"),
-    FbExploreSkillStatueInteractPoint_1 = require("./FbExploreSkillStatueInteractPoint");
-class UnionExploreSkillInteractOptionHelper {
-    static GetUnionExploreSkillInteractOptionObject(e) {
-        switch (e) {
+});
+exports.UnionExploreSkillInteractOptionHelper = void 0;
+const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component");
+FbExploreSkillCustom_1 = require("./FbExploreSkillCustom");
+FbExploreSkillLonelyDollPollutant_1 = require("./FbExploreSkillLonelyDollPollutant");
+FbExploreSkillPullGiant_1 = require("./FbExploreSkillPullGiant");
+FbExploreSkillPullStatue_1 = require("./FbExploreSkillPullStatue");
+FbExploreSkillRagDollCrushingRock_1 = require("./FbExploreSkillRagDollCrushingRock");
+FbExploreSkillRagDollDestroySolidRock_1 = require("./FbExploreSkillRagDollDestroySolidRock");
+FbExploreSkillStatueInteractPoint_1 = require("./FbExploreSkillStatueInteractPoint");
+class UnionExploreSkillInteractOptionHelper
+{
+
+    static GetUnionExploreSkillInteractOptionObject(e)
+    {
+
+        switch (e)
+        {
+
             case fb_component_1.UnionExploreSkillInteractOption.ExploreSkillCustom:
                 return new fb_component_1.ExploreSkillCustom;
             case fb_component_1.UnionExploreSkillInteractOption.ExploreSkillLonelyDollPollutant:
@@ -31,8 +40,12 @@ class UnionExploreSkillInteractOptionHelper {
                 return
         }
     }
-    static ReadUnionExploreSkillInteractOption(e, l) {
-        if (void 0 !== l) switch (e) {
+    static ReadUnionExploreSkillInteractOption(e, l)
+    {
+
+        if (void 0 !== l) switch (e)
+        {
+
             case fb_component_1.UnionExploreSkillInteractOption.ExploreSkillCustom:
                 return FbExploreSkillCustom_1.FbExploreSkillCustom.Create(l);
             case fb_component_1.UnionExploreSkillInteractOption.ExploreSkillLonelyDollPollutant:

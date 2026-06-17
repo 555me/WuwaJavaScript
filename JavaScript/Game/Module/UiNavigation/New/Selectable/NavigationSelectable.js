@@ -1,10 +1,17 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.NavigationSelectable = void 0;
+});
+exports.NavigationSelectable = void 0;
 const NavigationSelectableBase_1 = require("./NavigationSelectableBase");
-class NavigationSelectable extends NavigationSelectableBase_1.NavigationSelectableBase {
-    OnHandlePointerSelect(e) {
+class NavigationSelectable extends NavigationSelectableBase_1.NavigationSelectableBase
+{
+
+    OnHandlePointerSelect(e)
+    {
+
         return !1
     }
 }

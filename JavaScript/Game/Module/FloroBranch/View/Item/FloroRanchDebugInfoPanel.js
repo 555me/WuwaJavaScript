@@ -1,46 +1,71 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FloroRanchDebugInfoPanel = void 0;
-const UE = require("ue"),
-    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
-    ModelManager_1 = require("../../../../Manager/ModelManager"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
-    LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView"),
-    FloroRanchDebugInfoItem_1 = require("./FloroRanchDebugInfoItem");
-class FloroRanchDebugInfoPanel extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.LoopScrollView = void 0, this.OnClickCloseButton = () => {
+});
+exports.FloroRanchDebugInfoPanel = void 0;
+const UE = require("ue");
+EventDefine_1 = require("../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../Common/Event/EventSystem");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView");
+FloroRanchDebugInfoItem_1 = require("./FloroRanchDebugInfoItem");
+class FloroRanchDebugInfoPanel extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.LoopScrollView = void 0;
+        this.OnClickCloseButton = () =>
+        {
+
             this.Hide()
-        }, this.InitItem = () => {
+        };
+        this.InitItem = () =>
+        {
+
             return new FloroRanchDebugInfoItem_1.FloroRanchDebugInfoItem
-        }, this.OnDebugInfoRefresh = () => {
+        };
+        this.OnDebugInfoRefresh = () =>
+        {
+
             var e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActionInfoList;
-            this.LoopScrollView.RefreshByData(e), this.LoopScrollView.ScrollToGridIndex(e.length - 1)
+            this.LoopScrollView.RefreshByData(e);
+            this.LoopScrollView.ScrollToGridIndex(e.length - 1)
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIButtonComponent],
-            [1, UE.UILoopScrollViewComponent],
-            [2, UE.UIItem]
-        ], this.BtnBindInfo = [
-            [0, this.OnClickCloseButton]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UILoopScrollViewComponent], [2, UE.UIItem]];
+        this.BtnBindInfo = [[0;
+this.OnClickCloseButton]]
     }
-    OnStart() {
-        this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.InitItem)
+    OnStart()
+    {
+
+        this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.InitItem)
     }
-    async OnBeforeShowAsyncImplement() {
+    async OnBeforeShowAsyncImplement()
+    {
+
         var e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActionInfoList;
-        await this.LoopScrollView.RefreshByDataAsync(e), this.LoopScrollView.ScrollToGridIndex(e.length - 1)
+        await this.LoopScrollView.RefreshByDataAsync(e);
+        this.LoopScrollView.ScrollToGridIndex(e.length - 1)
     }
-    OnBeforeShow() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFloroRanchDebugInfoRefresh, this.OnDebugInfoRefresh)
+    OnBeforeShow()
+    {
+
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFloroRanchDebugInfoRefresh; this.OnDebugInfoRefresh)
     }
-    OnBeforeHide() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFloroRanchDebugInfoRefresh, this.OnDebugInfoRefresh)
+    OnBeforeHide()
+    {
+
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFloroRanchDebugInfoRefresh; this.OnDebugInfoRefresh)
     }
 }
 exports.FloroRanchDebugInfoPanel = FloroRanchDebugInfoPanel;

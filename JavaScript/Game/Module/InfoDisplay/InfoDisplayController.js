@@ -1,55 +1,82 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.InfoDisplayController = exports.INFO_DISPLAY_ITEM_TYPE = void 0;
-const Log_1 = require("../../../Core/Common/Log"),
-    Time_1 = require("../../../Core/Common/Time"),
-    CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
-    Protocol_1 = require("../../../Core/Define/Net/Protocol"),
-    ControllerBase_1 = require("../../../Core/Framework/ControllerBase"),
-    Net_1 = require("../../../Core/Net/Net"),
-    EventDefine_1 = require("../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../Common/Event/EventSystem"),
-    ConfigManager_1 = require("../../Manager/ConfigManager"),
-    ControllerHolder_1 = require("../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    UiManager_1 = require("../../Ui/UiManager");
+});
+exports.InfoDisplayController = exports.INFO_DISPLAY_ITEM_TYPE = void 0;
+const Log_1 = require("../../../Core/Common/Log");
+Time_1 = require("../../../Core/Common/Time");
+CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById");
+Protocol_1 = require("../../../Core/Define/Net/Protocol");
+ControllerBase_1 = require("../../../Core/Framework/ControllerBase");
+Net_1 = require("../../../Core/Net/Net");
+EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
+ConfigManager_1 = require("../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../Manager/ControllerHolder");
+ModelManager_1 = require("../../Manager/ModelManager");
+UiManager_1 = require("../../Ui/UiManager");
 exports.INFO_DISPLAY_ITEM_TYPE = 12;
-class InfoDisplayController extends ControllerBase_1.ControllerBase {
-    static OpenInfoDisplay(e, o, r, n = !1, i) {
+class InfoDisplayController extends ControllerBase_1.ControllerBase
+{
+
+    static OpenInfoDisplay(e, o, r; n = !1, i)
+    {
+
         if (UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeOneView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeTwoView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeThreeView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeFourNewView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeFiveView")) return !1;
         var a = CommonParamById_1.configCommonParamById.GetIntConfig("infodisplay_use_item_cd");
         if (0 !== InfoDisplayController.njt && Time_1.Time.Now - InfoDisplayController.njt <= 1e3 * a) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd"), !1;
         let t = void 0;
         ModelManager_1.ModelManager.InfoDisplayModel.SetCurrentOpenInformationId(e);
         a = ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayType(e);
-        return 1 === a ? t = "InfoDisplayTypeOneView" : 2 === a ? t = "InfoDisplayTypeTwoView" : 3 === a ? t = "InfoDisplayTypeThreeView" : 4 === a ? t = "InfoDisplayTypeFourNewView" : 5 === a && (t = "InfoDisplayTypeFiveView"), n ? UiManager_1.UiManager.OpenViewByPlot(t, r, o) : i ? UiManager_1.UiManager.OpenViewWithLayer(t, i, void 0, o) : UiManager_1.UiManager.OpenView(t, void 0, o), InfoDisplayController.njt = Time_1.Time.Now, !0
+        return 1 === a ? t = "InfoDisplayTypeOneView" : 2 === a ? t = "InfoDisplayTypeTwoView" : 3 === a ? t = "InfoDisplayTypeThreeView" : 4 === a ? t = "InfoDisplayTypeFourNewView" : 5 === a && (t = "InfoDisplayTypeFiveView"), n ? UiManager_1.UiManager.OpenViewByPlot(t, r, o) : i ? UiManager_1.UiManager.OpenViewWithLayer(t, i, void 0, o) : UiManager_1.UiManager.OpenView(t, void 0, o);
+        InfoDisplayController.njt = Time_1.Time.Now, !0
     }
-    static OpenInfoDisplayImgView() {
+    static OpenInfoDisplayImgView()
+    {
+
         UiManager_1.UiManager.OpenView("InfoDisplayImgView")
     }
-    static OpenInfoDisplayAttachmentBigImgView() {
+    static OpenInfoDisplayAttachmentBigImgView()
+    {
+
         UiManager_1.UiManager.OpenView("InfoDisplayAttachmentBigImgView")
     }
-    static OnInit() {
+    static OnInit()
+    {
+
         return this.OnAddEvents(), !0
     }
-    static OnClear() {
+    static OnClear()
+    {
+
         return this.OnRemoveEvents(), !0
     }
-    static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemUse, this.OnItemUse)
+    static OnAddEvents()
+    {
+
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemUse; this.OnItemUse)
     }
-    static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse, this.OnItemUse)
+    static OnRemoveEvents()
+    {
+
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse; this.OnItemUse)
     }
-    static RequestReadDisplayInfo(e) {
+    static RequestReadDisplayInfo(e)
+    {
+
         var o = new Protocol_1.Aki.Protocol.bos;
-        o.T9n = e, Net_1.Net.Call(18925, o, e => {
+        o.T9n = e, Net_1.Net.Call(18925, o; e =>
+        {
+
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("InfoDisplay", 27, "协议接收", ["协议id", "10162"]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23410)
         })
     }
-}(exports.InfoDisplayController = InfoDisplayController).njt = 0, InfoDisplayController.OnItemUse = (e, o) => {
+}(exports.InfoDisplayController = InfoDisplayController).njt = 0;
+InfoDisplayController.OnItemUse = (e, o) =>
+{
+
     var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e);
     0 < e.Parameters.size && void 0 !== (e = e.Parameters.get(exports.INFO_DISPLAY_ITEM_TYPE)) && 0 !== e && InfoDisplayController.OpenInfoDisplay(e)
 };

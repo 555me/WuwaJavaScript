@@ -1,115 +1,184 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.InstanceTrialRoleConfig = void 0;
+});
+exports.InstanceTrialRoleConfig = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class InstanceTrialRoleConfig {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class InstanceTrialRoleConfig
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get MaleFormation() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.maleformationLength(), this.maleformation, this)
+    get MaleFormation()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.maleformationLength(); this.maleformation, this)
     }
-    get FemaleFormation() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.femaleformationLength(), this.femaleformation, this)
+    get FemaleFormation()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.femaleformationLength(); this.femaleformation, this)
     }
-    get MaleDelayFormation() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.maledelayformationLength(), this.maledelayformation, this)
+    get MaleDelayFormation()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.maledelayformationLength(); this.maledelayformation, this)
     }
-    get FemaleDelayFormation() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.femaledelayformationLength(), this.femaledelayformation, this)
+    get FemaleDelayFormation()
+    {
+
+        return GameUtils_1.GameUtils.ConvertToArray(this.femaledelayformationLength(); this.femaledelayformation, this)
     }
-    get OnlyTrial() {
+    get OnlyTrial()
+    {
+
         return this.onlytrial()
     }
-    get AutoChange() {
+    get AutoChange()
+    {
+
         return this.autochange()
     }
-    get ShowInEntrance() {
+    get ShowInEntrance()
+    {
+
         return this.showinentrance()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsInstanceTrialRoleConfig(t, i) {
+    static getRootAsInstanceTrialRoleConfig(t, i)
+    {
+
         return (i || new InstanceTrialRoleConfig).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetMaleformationAt(t) {
+    GetMaleformationAt(t)
+    {
+
         return this.maleformation(t)
     }
-    maleformation(t) {
+    maleformation(t)
+    {
+
         var i = this.J7.__offset(this.z7, 6);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    maleformationLength() {
+    maleformationLength()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    maleformationArray() {
+    maleformationArray()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFemaleformationAt(t) {
+    GetFemaleformationAt(t)
+    {
+
         return this.femaleformation(t)
     }
-    femaleformation(t) {
+    femaleformation(t)
+    {
+
         var i = this.J7.__offset(this.z7, 8);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    femaleformationLength() {
+    femaleformationLength()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    femaleformationArray() {
+    femaleformationArray()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetMaledelayformationAt(t) {
+    GetMaledelayformationAt(t)
+    {
+
         return this.maledelayformation(t)
     }
-    maledelayformation(t) {
+    maledelayformation(t)
+    {
+
         var i = this.J7.__offset(this.z7, 10);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    maledelayformationLength() {
+    maledelayformationLength()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    maledelayformationArray() {
+    maledelayformationArray()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFemaledelayformationAt(t) {
+    GetFemaledelayformationAt(t)
+    {
+
         return this.femaledelayformation(t)
     }
-    femaledelayformation(t) {
+    femaledelayformation(t)
+    {
+
         var i = this.J7.__offset(this.z7, 12);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    femaledelayformationLength() {
+    femaledelayformationLength()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    femaledelayformationArray() {
+    femaledelayformationArray()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    onlytrial() {
+    onlytrial()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    autochange() {
+    autochange()
+    {
+
         var t = this.J7.__offset(this.z7, 16);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    showinentrance() {
+    showinentrance()
+    {
+
         var t = this.J7.__offset(this.z7, 18);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

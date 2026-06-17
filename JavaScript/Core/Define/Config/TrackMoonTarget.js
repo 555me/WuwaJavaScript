@@ -1,51 +1,84 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TrackMoonTarget = void 0;
+});
+exports.TrackMoonTarget = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class TrackMoonTarget {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class TrackMoonTarget
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get TargetName() {
+    get TargetName()
+    {
+
         return this.targetname()
     }
-    get Type() {
+    get Type()
+    {
+
         return this.type()
     }
-    get TargetReward() {
+    get TargetReward()
+    {
+
         return this.targetreward()
     }
-    get TargetFunc() {
+    get TargetFunc()
+    {
+
         return this.targetfunc()
     }
-    __init(t, r) {
-        return this.z7 = t, this.J7 = r, this
+    __init(t, r)
+    {
+
+        return this.z7 = t;
+        this.J7 = r, this
     }
-    static getRootAsTrackMoonTarget(t, r) {
+    static getRootAsTrackMoonTarget(t, r)
+    {
+
         return (r || new TrackMoonTarget).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    targetname(t) {
-        var r = this.J7.__offset(this.z7, 6),
-            r = r ? this.J7.__string(this.z7 + r, t) : null;
+    targetname(t)
+    {
+
+        var r = this.J7.__offset(this.z7, 6);
+        r = r ? this.J7.__string(this.z7 + r, t) : null;
         return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
     }
-    type() {
+    type()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    targetreward() {
+    targetreward()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    targetfunc() {
+    targetfunc()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

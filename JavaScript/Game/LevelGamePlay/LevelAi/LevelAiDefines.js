@@ -1,5 +1,9 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LEVEL_AI_DEBUG_MODE = void 0, exports.LEVEL_AI_DEBUG_MODE = !1;
+});
+exports.LEVEL_AI_DEBUG_MODE = void 0;
+exports.LEVEL_AI_DEBUG_MODE = !1;
 //# sourceMappingURL=LevelAiDefines.js.map

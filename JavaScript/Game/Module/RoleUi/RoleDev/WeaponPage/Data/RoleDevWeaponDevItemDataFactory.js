@@ -1,15 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RoleDevWeaponDevItemDataFactory = void 0;
-const RoleDevUtils_1 = require("../../RoleDevUtils"),
-    ForecastRoleDevWeaponDevData_1 = require("./ForecastRoleDevWeaponDevData"),
-    NotObtainedRoleDevWeaponDevData_1 = require("./NotObtainedRoleDevWeaponDevData"),
-    ObtainedRoleDevWeaponDevData_1 = require("./ObtainedRoleDevWeaponDevData");
-class RoleDevWeaponDevItemDataFactory {
-    static Create(e) {
+});
+exports.RoleDevWeaponDevItemDataFactory = void 0;
+const RoleDevUtils_1 = require("../../RoleDevUtils");
+ForecastRoleDevWeaponDevData_1 = require("./ForecastRoleDevWeaponDevData");
+NotObtainedRoleDevWeaponDevData_1 = require("./NotObtainedRoleDevWeaponDevData");
+ObtainedRoleDevWeaponDevData_1 = require("./ObtainedRoleDevWeaponDevData");
+class RoleDevWeaponDevItemDataFactory
+{
+
+    static Create(e)
+    {
+
         let a = void 0;
-        switch (RoleDevUtils_1.RoleDevUtils.GetRoleDevDataTypeByRoleId(e)) {
+        switch (RoleDevUtils_1.RoleDevUtils.GetRoleDevDataTypeByRoleId(e))
+        {
+
             case 0:
                 (a = new ObtainedRoleDevWeaponDevData_1.ObtainedRoleDevWeaponDevData).InitByRoleId(e, 0);
                 break;

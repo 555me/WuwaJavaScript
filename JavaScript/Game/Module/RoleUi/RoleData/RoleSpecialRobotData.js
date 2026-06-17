@@ -1,31 +1,55 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RoleSpecialRobotData = void 0;
+});
+exports.RoleSpecialRobotData = void 0;
 const RoleRobotData_1 = require("./RoleRobotData");
-class RoleSpecialRobotData extends RoleRobotData_1.RoleRobotData {
-    constructor() {
-        super(...arguments), this.IsUnlockInternal = !1, this.IsVisibleInFormationInternal = !1, this.IsVisibleInRoleSystemInternal = !1
+class RoleSpecialRobotData extends RoleRobotData_1.RoleRobotData
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.IsUnlockInternal = !1;
+        this.IsVisibleInFormationInternal = !1;
+        this.IsVisibleInRoleSystemInternal = !1
     }
-    IsUnlock() {
+    IsUnlock()
+    {
+
         return this.IsUnlockInternal
     }
-    SetIsUnlock(t) {
+    SetIsUnlock(t)
+    {
+
         this.IsUnlockInternal = t
     }
-    CanEditInFormation() {
+    CanEditInFormation()
+    {
+
         return !0
     }
-    IsVisibleInFormation() {
+    IsVisibleInFormation()
+    {
+
         return this.IsVisibleInFormationInternal
     }
-    SetIsVisibleInFormation(t) {
+    SetIsVisibleInFormation(t)
+    {
+
         this.IsVisibleInFormationInternal = t
     }
-    IsVisibleInRoleSystem() {
+    IsVisibleInRoleSystem()
+    {
+
         return this.IsVisibleInRoleSystemInternal
     }
-    SetIsVisibleInRoleSystem(t) {
+    SetIsVisibleInRoleSystem(t)
+    {
+
         this.IsVisibleInRoleSystemInternal = t
     }
 }

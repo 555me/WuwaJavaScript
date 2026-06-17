@@ -1,29 +1,41 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RoguelikeActivityNormalInstButton = void 0;
-const UE = require("ue"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
-class RoguelikeActivityNormalInstButton extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.Ee0 = void 0, this.Ie0 = () => {
+});
+exports.RoguelikeActivityNormalInstButton = void 0;
+const UE = require("ue");
+UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+class RoguelikeActivityNormalInstButton extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Ee0 = void 0;
+        this.Ie0 = () =>
+        {
+
             this.Ee0?.()
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIButtonComponent],
-            [1, UE.UIText],
-            [2, UE.UIItem],
-            [3, UE.UIItem]
-        ], this.BtnBindInfo = [
-            [0, this.Ie0]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem]];
+        this.BtnBindInfo = [[0;
+this.Ie0]]
     }
-    SetButtonCallback(t) {
+    SetButtonCallback(t)
+    {
+
         this.Ee0 = t
     }
-    SetProcessingState(t) {
+    SetProcessingState(t)
+    {
+
         this.GetItem(3).SetUIActive(t)
     }
 }

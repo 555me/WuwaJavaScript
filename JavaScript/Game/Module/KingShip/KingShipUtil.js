@@ -1,17 +1,30 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.KingShipUtil = void 0;
+});
+exports.KingShipUtil = void 0;
 const ConfigManager_1 = require("../../Manager/ConfigManager");
-class KingShipUtil {
-    static CheckEndingList(e, r, n) {
-        for (const a of e) {
+class KingShipUtil
+{
+
+    static CheckEndingList(e, r, n)
+    {
+
+        for (const a of e)
+        {
+
             var i = 1 === a.Conditions.ConditionType;
             let t = !1;
-            for (const s of a.Conditions.Conditions) {
+            for (const s of a.Conditions.Conditions)
+            {
+
                 let e = this.JMu(r.get(s.PropertyId) ?? 0, s.Target, s.Compare);
                 if (!a.IsSuccess && n.includes(s.PropertyId) && (e = !1), i && e) return a;
-                if (!i && !e) {
+                if (!i && !e)
+                {
+
                     t = !0;
                     break
                 }
@@ -19,8 +32,12 @@ class KingShipUtil {
             if (!i && !t) return a
         }
     }
-    static JMu(e, t, r) {
-        switch (r) {
+    static JMu(e, t, r)
+    {
+
+        switch (r)
+        {
+
             case "Eq":
                 return e === t;
             case "Ne":
@@ -36,12 +53,19 @@ class KingShipUtil {
         }
         return !1
     }
-    static GetKingShipOpenData(e) {
+    static GetKingShipOpenData(e)
+    {
+
         var t = ConfigManager_1.ConfigManager.KingShipConfig?.GetReigns(e);
-        if (t) {
+        if (t)
+        {
+
             var r = [];
-            for (const a of JSON.parse(t.BaseProperty)) {
+            for (const a of JSON.parse(t.BaseProperty))
+            {
+
                 var n = {
+
                     AttributeId: a.Id,
                     MaxCount: a.MaxValue,
                     MinCount: -a.MaxValue,
@@ -52,6 +76,7 @@ class KingShipUtil {
             }
             var i = JSON.parse(t.EndingList);
             return {
+
                 ReignsId: e,
                 NextReignsId: t.NextReignsId,
                 BaseAttribute: r,

@@ -1,26 +1,40 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ForgingMediumItemGrid = void 0;
-const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid"),
-    ForgingController_1 = require("../ForgingController");
-class ForgingMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
-    OnSelected(e) {
+});
+exports.ForgingMediumItemGrid = void 0;
+const ConfigManager_1 = require("../../../../Manager/ConfigManager");
+LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
+ForgingController_1 = require("../ForgingController");
+class ForgingMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
+{
+
+    OnSelected(e)
+    {
+
         this.SetSelected(!0)
     }
-    OnDeselected(e) {
+    OnDeselected(e)
+    {
+
         this.SetSelected(!1)
     }
-    OnRefresh(i, r, e) {
-        var o = i.ItemId,
-            t = ConfigManager_1.ConfigManager.ForgingConfig.GetForgeFormulaById(o).ItemId,
-            l = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t);
-        if (l) {
+    OnRefresh(i, r, e)
+    {
+
+        var o = i.ItemId;
+        t = ConfigManager_1.ConfigManager.ForgingConfig.GetForgeFormulaById(o).ItemId;
+        l = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t);
+        if (l)
+        {
+
             var n = i.IsUnlock;
             let e = !1;
             e = n ? ForgingController_1.ForgingController.CheckCanForging(o) : ForgingController_1.ForgingController.CheckCanUnlock(o);
             o = {
+
                 Type: 4,
                 Data: i,
                 ItemConfigId: t,
@@ -33,7 +47,8 @@ class ForgingMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
                 IsOmitBottomText: !0,
                 IsTimeFlagVisible: 0 < i.ExistEndTime
             };
-            this.Apply(o), this.SetSelected(r)
+            this.Apply(o);
+            this.SetSelected(r)
         }
     }
 }

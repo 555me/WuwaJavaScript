@@ -1,70 +1,119 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ItemHintModel = exports.ItemRewardData = exports.MainInterfaceData = exports.InsideInterfaceData = exports.InterfaceDataUnit = void 0;
-const Log_1 = require("../../../Core/Common/Log"),
-    Protocol_1 = require("../../../Core/Define/Net/Protocol"),
-    ModelBase_1 = require("../../../Core/Framework/ModelBase"),
-    ConfigManager_1 = require("../../Manager/ConfigManager"),
-    ItemHintDefines_1 = require("./Data/ItemHintDefines"),
-    HIGH_QUALITY = 4;
-class InterfaceDataUnit {
-    constructor(t) {
-        this.Index = 0, this.Mode = 0, this.WaitList = new Array, this.Index = t
+});
+exports.ItemHintModel = exports.ItemRewardData = exports.MainInterfaceData = exports.InsideInterfaceData = exports.InterfaceDataUnit = void 0;
+const Log_1 = require("../../../Core/Common/Log");
+Protocol_1 = require("../../../Core/Define/Net/Protocol");
+ModelBase_1 = require("../../../Core/Framework/ModelBase");
+ConfigManager_1 = require("../../Manager/ConfigManager");
+ItemHintDefines_1 = require("./Data/ItemHintDefines");
+HIGH_QUALITY = 4;
+class InterfaceDataUnit
+{
+
+    constructor(t)
+    {
+
+        this.Index = 0;
+        this.Mode = 0;
+        this.WaitList = new Array;
+        this.Index = t
     }
-    GetMaxCount() {
+    GetMaxCount()
+    {
+
         let t = 1;
         return 0 === this.Mode ? t = ConfigManager_1.ConfigManager.RewardConfig.GetLowModeCount() : 1 === this.Mode && (t = ConfigManager_1.ConfigManager.RewardConfig.GetFastModeCount()), t
     }
-    GetAddItemTime() {
+    GetAddItemTime()
+    {
+
         let t = 0;
         return 0 === this.Mode ? t = ConfigManager_1.ConfigManager.RewardConfig.GetLowModeNextAddItemTime() : 1 === this.Mode && (t = ConfigManager_1.ConfigManager.RewardConfig.GetFastModeNextAddItemTime()), t
     }
 }
 exports.InterfaceDataUnit = InterfaceDataUnit;
-class InsideInterfaceData {
-    constructor() {
-        this.Kei = 0, this.Fgi = void 0, this.Vgi = new Array
+class InsideInterfaceData
+{
+
+    constructor()
+    {
+
+        this.Kei = 0;
+        this.Fgi = void 0;
+        this.Vgi = new Array
     }
-    Clear() {
-        this.Kei = 0, this.Vgi = new Array
+    Clear()
+    {
+
+        this.Kei = 0;
+        this.Vgi = new Array
     }
-    IsEmpty() {
+    IsEmpty()
+    {
+
         return !this.Fgi || this.Fgi.WaitList.length <= 0
     }
-    ShiftFirstData() {
+    ShiftFirstData()
+    {
+
         if (this.Fgi) return this.Fgi.WaitList.shift()
     }
-    GetMaxCount() {
+    GetMaxCount()
+    {
+
         return this.Fgi ? this.Fgi.GetMaxCount() : (Log_1.Log.CheckError() && Log_1.Log.Error("ItemHint", 8, "里列表当前单元无效!"), 0)
     }
-    GetAddItemTime() {
+    GetAddItemTime()
+    {
+
         return this.Fgi ? this.Fgi.GetAddItemTime() : (Log_1.Log.CheckError() && Log_1.Log.Error("ItemHint", 8, "里列表当前单元无效!"), 0)
     }
-    PostBattleViewOpen() {
-        this.Hgi(), this.jgi()
+    PostBattleViewOpen()
+    {
+
+        this.Hgi();
+        this.jgi()
     }
-    Hgi() {
+    Hgi()
+    {
+
         this.Kei++
     }
-    jgi() {
+    jgi()
+    {
+
         for (const t of this.Vgi) t.Mode = 1
     }
-    ShiftFirstUnit() {
-        this.Fgi ? (0 < this.Fgi.WaitList.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("ItemHint", 8, "里列表关闭时, 还有数据在队列中未开始播放!"), this.Vgi.shift(), this.Fgi = void 0, this.Wgi()) : Log_1.Log.CheckInfo() && Log_1.Log.Info("ItemHint", 10, "里列表关闭时没有数据可以拿")
+    ShiftFirstUnit()
+    {
+
+        this.Fgi ? (0 < this.Fgi.WaitList.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("ItemHint", 8, "里列表关闭时, 还有数据在队列中未开始播放!"); this.Vgi.shift(); this.Fgi = void 0; this.Wgi()) : Log_1.Log.CheckInfo() && Log_1.Log.Info("ItemHint", 10, "里列表关闭时没有数据可以拿")
     }
-    InsertItemRewardInfo(t) {
+    InsertItemRewardInfo(t)
+    {
+
         var e = this.Kgi();
-        for (const s of t) {
-            var i, r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(s.s5n);
-            r && r.ShowInBag && ((i = new ItemHintDefines_1.ItemRewardInfo).ItemCount = s.m9n, i.ItemId = s.s5n, i.Quality = r.QualityId, e.WaitList.push(i))
+        for (const s of t)
+        {
+
+            var i;
+            r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(s.s5n);
+            r && r.ShowInBag && ((i = new ItemHintDefines_1.ItemRewardInfo).ItemCount = s.m9n; i.ItemId = s.s5n; i.Quality = r.QualityId, e.WaitList.push(i))
         }
         this.Wgi()
     }
-    Wgi() {
+    Wgi()
+    {
+
         !this.Fgi && 0 < this.Vgi.length && (this.Fgi = this.Vgi[0])
     }
-    Kgi() {
+    Kgi()
+    {
+
         for (const t of this.Vgi)
             if (t.Index === this.Kei) return t;
         const t = new InterfaceDataUnit(this.Kei);
@@ -72,109 +121,194 @@ class InsideInterfaceData {
     }
 }
 exports.InsideInterfaceData = InsideInterfaceData;
-class MainInterfaceData {
-    constructor() {
+class MainInterfaceData
+{
+
+    constructor()
+    {
+
         this.WaitList = new Array
     }
-    InsertItemRewardInfo(t) {
-        for (const r of t) {
-            var e, i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(r.s5n);
-            i && i.ShowInBag && ((e = new ItemHintDefines_1.ItemRewardInfo).ItemCount = r.m9n, e.ItemId = r.s5n, e.Quality = i.QualityId, this.WaitList.push(e))
+    InsertItemRewardInfo(t)
+    {
+
+        for (const r of t)
+        {
+
+            var e;
+            i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(r.s5n);
+            i && i.ShowInBag && ((e = new ItemHintDefines_1.ItemRewardInfo).ItemCount = r.m9n; e.ItemId = r.s5n; e.Quality = i.QualityId; this.WaitList.push(e))
         }
         this.WaitList.sort((t, e) => e.Quality - t.Quality)
     }
-    AddItemRewardInfo(t) {
+    AddItemRewardInfo(t)
+    {
+
         this.WaitList.push(t)
     }
-    SortWaitList() {
+    SortWaitList()
+    {
+
         this.WaitList.sort((t, e) => e.Quality - t.Quality)
     }
-    Clear() {}
+    Clear()
+    {}
 }
 exports.MainInterfaceData = MainInterfaceData;
-class ItemRewardData {
-    constructor() {
+class ItemRewardData
+{
+
+    constructor()
+    {
+
         this.ItemReward = void 0
     }
 }
 exports.ItemRewardData = ItemRewardData;
-class ItemHintModel extends ModelBase_1.ModelBase {
-    constructor() {
-        super(...arguments), this.Qgi = new MainInterfaceData, this.Xgi = new MainInterfaceData, this.$gi = new Array, this.Ygi = new Array, this.Jgi = !1
+class ItemHintModel extends ModelBase_1.ModelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Qgi = new MainInterfaceData;
+        this.Xgi = new MainInterfaceData;
+        this.$gi = new Array;
+        this.Ygi = new Array;
+        this.Jgi = !1
     }
-    get Visibility() {
+    get Visibility()
+    {
+
         return this.Jgi
     }
-    set Visibility(t) {
+    set Visibility(t)
+    {
+
         this.Jgi = t
     }
-    OnInit() {
+    OnInit()
+    {
+
         return this.Jgi = !0
     }
-    OnClear() {
-        return this.Qgi.Clear(), this.Xgi.Clear(), this.$gi = new Array, !0
+    OnClear()
+    {
+
+        return this.Qgi.Clear();
+        this.Xgi.Clear();
+        this.$gi = new Array, !0
     }
-    AddItemRewardList(t) {
+    AddItemRewardList(t)
+    {
+
         var e = new ItemRewardData;
-        e.ItemReward = t, this.$gi.push(e)
+        e.ItemReward = t;
+        this.$gi.push(e)
     }
-    AddAchievementItemRewardList(t) {
+    AddAchievementItemRewardList(t)
+    {
+
         var e = new ItemRewardData;
-        e.ItemReward = t, this.Ygi.push(e)
+        e.ItemReward = t;
+        this.Ygi.push(e)
     }
-    AddItemRewardTest() {
-        var t = Protocol_1.Aki.Protocol.cns.create(),
-            e = Protocol_1.Aki.Protocol.X6s.create(),
-            e = (e.m9n = 1, e.L8n = 21010014, e.W9n = 3, t.gws = {
-                0: {
-                    O9n: [e]
-                }
-            }, new ItemRewardData);
-        e.ItemReward = t, this.$gi.push(e)
+    AddItemRewardTest()
+    {
+
+        var t = Protocol_1.Aki.Protocol.cns.create();
+        e = Protocol_1.Aki.Protocol.X6s.create();
+        e = (e.m9n = 1; e.L8n = 21010014; e.W9n = 3; t.gws = {
+
+            0:
+            {
+
+                O9n: [e]
+            }
+        }, new ItemRewardData);
+        e.ItemReward = t;
+        this.$gi.push(e)
     }
-    ShiftItemRewardListFirst() {
+    ShiftItemRewardListFirst()
+    {
+
         return this.$gi.shift()
     }
-    ShiftAchievementItemRewardListFirst() {
+    ShiftAchievementItemRewardListFirst()
+    {
+
         return this.Ygi.shift()
     }
-    PeekItemRewardListFirst() {
+    PeekItemRewardListFirst()
+    {
+
         return this.$gi[0]
     }
-    CleanItemRewardList() {
+    CleanItemRewardList()
+    {
+
         this.$gi = new Array
     }
-    get IsItemRewardListEmpty() {
+    get IsItemRewardListEmpty()
+    {
+
         return this.$gi.length <= 0
     }
-    get IsAchievementItemRewardListEmpty() {
+    get IsAchievementItemRewardListEmpty()
+    {
+
         return this.Ygi.length <= 0
     }
-    MainInterfaceInsertItemRewardInfo(t) {
-        for (const r of t) {
-            var e, i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(r.s5n);
-            i && i.ShowInBag && ((e = new ItemHintDefines_1.ItemRewardInfo).ItemCount = r.m9n, e.ItemId = r.s5n, e.Quality = i.QualityId, (9 === i.ItemType || e.Quality >= HIGH_QUALITY ? this.Xgi : this.Qgi).AddItemRewardInfo(e))
+    MainInterfaceInsertItemRewardInfo(t)
+    {
+
+        for (const r of t)
+        {
+
+            var e;
+            i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(r.s5n);
+            i && i.ShowInBag && ((e = new ItemHintDefines_1.ItemRewardInfo).ItemCount = r.m9n; e.ItemId = r.s5n; e.Quality = i.QualityId, (9 === i.ItemType || e.Quality >= HIGH_QUALITY ? this.Xgi : this.Qgi).AddItemRewardInfo(e))
         }
-        this.Qgi.SortWaitList(), this.Xgi.SortWaitList()
+        this.Qgi.SortWaitList();
+        this.Xgi.SortWaitList()
     }
-    AddItemToPriorInterfaceData(t, e, i) {
+    AddItemToPriorInterfaceData(t, e, i)
+    {
+
         var r = new ItemHintDefines_1.ItemRewardInfo;
-        r.ItemId = t, r.ItemCount = e, r.Quality = i, this.Xgi.AddItemRewardInfo(r)
+        r.ItemId = t;
+        r.ItemCount = e;
+        r.Quality = i;
+        this.Xgi.AddItemRewardInfo(r)
     }
-    get IsMainInterfaceDataEmpty() {
+    get IsMainInterfaceDataEmpty()
+    {
+
         return this.Qgi.WaitList.length <= 0
     }
-    get IsPriorInterfaceDataEmpty() {
+    get IsPriorInterfaceDataEmpty()
+    {
+
         return this.Xgi.WaitList.length <= 0
     }
-    ShiftMainInterfaceData() {
+    ShiftMainInterfaceData()
+    {
+
         return this.Qgi.WaitList.shift()
     }
-    ShiftPriorInterfaceData() {
+    ShiftPriorInterfaceData()
+    {
+
         return this.Xgi.WaitList.shift()
     }
-    GmClear() {
-        this.Qgi.WaitList.length = 0, this.Xgi.WaitList.length = 0, this.CleanItemRewardList(), this.Ygi.length = 0
+    GmClear()
+    {
+
+        this.Qgi.WaitList.length = 0;
+        this.Xgi.WaitList.length = 0;
+        this.CleanItemRewardList();
+        this.Ygi.length = 0
     }
 }
 exports.ItemHintModel = ItemHintModel;

@@ -1,55 +1,92 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TaskGraphVisualizer = void 0;
-class TaskGraphVisualizer {
-    constructor(t) {
-        if (this.NK1 = t, this.VK1 = new Map, this.jK1 = [], this.HK1 = new Map, 0 === t.length) throw new Error("依赖列表不能为空")
+});
+exports.TaskGraphVisualizer = void 0;
+class TaskGraphVisualizer
+{
+
+    constructor(t)
+    {
+
+        if (this.NK1 = t; this.VK1 = new Map; this.jK1 = []; this.HK1 = new Map; 0 === t.length) throw new Error("依赖列表不能为空")
     }
-    $K1() {
-        this.NK1.forEach(([t, r]) => {
-            this.VK1.has(t) || this.VK1.set(t, {
-                Parents: [],
-                Children: []
-            }), this.VK1.has(r) || this.VK1.set(r, {
+    $K1()
+    {
+
+        this.NK1.forEach(([t, r]) =>
+        {
+
+            this.VK1.has(t) || this.VK1.set(t,
+            {
+
                 Parents: [],
                 Children: []
             });
-            var a = this.VK1.get(t),
-                a = (a.Children.includes(r) || a.Children.push(r), this.VK1.get(r));
+            this.VK1.has(r) || this.VK1.set(r,
+            {
+
+                Parents: [],
+                Children: []
+            });
+            var a = this.VK1.get(t);
+            a = (a.Children.includes(r) || a.Children.push(r); this.VK1.get(r));
             a.Parents.includes(t) || a.Parents.push(t)
         })
     }
-    WK1() {
-        const s = new Map,
-            h = t => {
-                if (s.has(t)) return s.get(t);
-                let r = -1;
-                this.VK1.get(t).Parents.forEach(t => {
-                    r = Math.max(r, h(t))
-                });
-                var a = r + 1;
-                return s.set(t, a), a
-            };
-        this.VK1.forEach((t, r) => {
+    WK1()
+    {
+
+        const s = new Map;
+        h = t =>
+        {
+
+            if (s.has(t)) return s.get(t);
+            let r = -1;
+            this.VK1.get(t).Parents.forEach(t =>
+            {
+
+                r = Math.max(r, h(t))
+            });
+            var a = r + 1;
+            return s.set(t, a), a
+        };
+        this.VK1.forEach((t, r) =>
+        {
+
             s.has(r) || h(r)
         });
         var t = Math.max(...Array.from(s.values()));
-        this.jK1 = Array.from({
+        this.jK1 = Array.from(
+        {
+
             length: t + 1
-        }, () => []), s.forEach((t, r) => {
+        }, () => []), s.forEach((t, r) =>
+        {
+
             this.jK1[t].push(r)
-        }), this.jK1 = this.jK1.filter(t => 0 < t.length).reverse()
+        });
+        this.jK1 = this.jK1.filter(t => 0 < t.length).reverse()
     }
-    QK1() {
+    QK1()
+    {
+
         var t = this.jK1.map(t => t.reduce((t, r) => t + r.length + 4, 0));
         const h = Math.max(...t, 10);
-        this.jK1.forEach((t, a) => {
+        this.jK1.forEach((t, a) =>
+        {
+
             var r = t.reduce((t, r) => t + r.length + 4, 0);
             let s = Math.floor((h - r) / 2);
-            s = Math.max(s, 0), t.forEach(t => {
+            s = Math.max(s, 0), t.forEach(t =>
+            {
+
                 var r = t.length;
-                this.HK1.set(t, {
+                this.HK1.set(t,
+                {
+
                     X: s + Math.ceil(r / 2),
                     Y: 3 * a,
                     Width: r
@@ -57,42 +94,63 @@ class TaskGraphVisualizer {
             })
         })
     }
-    KK1() {
+    KK1()
+    {
+
         var t = 3 * this.jK1.length + 2;
         const r = this.jK1.reduce((t, r) => Math.max(t, ...r.map(t => this.HK1.get(t).X + Math.ceil(t.length / 2) + 2)), 10);
-        return Array.from({
+        return Array.from(
+        {
+
             length: t
         }, () => Array(r).fill(" "))
     }
-    XK1(h) {
-        this.HK1.forEach((a, t) => {
+    XK1(h)
+    {
+
+        this.HK1.forEach((a, t) =>
+        {
+
             const s = a.X - Math.floor(a.Width / 2);
-            t.split("").forEach((t, r) => {
+            t.split("").forEach((t, r) =>
+            {
+
                 r = s + r;
                 0 <= r && r < h[0].length && (h[a.Y][r] = t)
             })
         })
     }
-    YK1(l) {
-        this.NK1.forEach(([r, a]) => {
-            var s = this.HK1.get(r),
-                h = this.HK1.get(a),
-                r = Math.min(s.Y + 1, l.length - 1),
-                i = Math.min(h.Y - 1, l.length - 1);
+    YK1(l)
+    {
+
+        this.NK1.forEach(([r, a]) =>
+        {
+
+            var s = this.HK1.get(r);
+            h = this.HK1.get(a);
+            r = Math.min(s.Y + 1, l.length - 1);
+            i = Math.min(h.Y - 1, l.length - 1);
             for (let t = r; t <= i; t++) 0 <= s.X && s.X < l[0].length && (l[t][s.X] = " " === l[t][s.X] ? "│" : "║");
             var e = s.Y + 1;
-            if (e < l.length) {
-                var a = Math.min(s.X, h.X),
-                    n = Math.max(s.X, h.X);
+            if (e < l.length)
+            {
+
+                var a = Math.min(s.X, h.X);
+                n = Math.max(s.X, h.X);
                 for (let t = a; t <= n; t++) 0 <= t && t < l[0].length && (l[e][t] = t === s.X ? "┬" : t === h.X ? "┐" : "─")
             }
             0 <= h.Y - 1 && h.X < l[0].length && (l[h.Y - 1][h.X] = "┘")
         })
     }
-    Visualize() {
-        this.$K1(), this.WK1(), this.QK1();
+    Visualize()
+    {
+
+        this.$K1();
+        this.WK1();
+        this.QK1();
         var t = this.KK1();
-        return this.YK1(t), this.XK1(t), "\n" + t.map(t => t.join("").replace(/┬─┐/g, "┬─┬").replace(/┘/g, " ").replace(/\s+$/gm, "")).join("\n")
+        return this.YK1(t);
+        this.XK1(t), "\n" + t.map(t => t.join("").replace(/┬─┐/g, "┬─┬").replace(/┘/g, " ").replace(/\s+$/gm, "")).join("\n")
     }
 }
 exports.TaskGraphVisualizer = TaskGraphVisualizer;

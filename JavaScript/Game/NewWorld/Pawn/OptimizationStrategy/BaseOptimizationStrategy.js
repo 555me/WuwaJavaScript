@@ -1,39 +1,73 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.BaseOptimizationStrategy = void 0;
-class BaseOptimizationStrategy {
-    constructor() {
-        this.qW = !1, this._5u = !1, this.u5u = !1, this.GW = !1, this.qW = this.OnEnable !== BaseOptimizationStrategy.prototype.OnEnable, this._5u = this.OnMyPlayerInOutRangeLocal !== BaseOptimizationStrategy.prototype.OnMyPlayerInOutRangeLocal, this.u5u = this.OnEntityInOutRangeLocal !== BaseOptimizationStrategy.prototype.OnEntityInOutRangeLocal, this.GW = this.OnDisable !== BaseOptimizationStrategy.prototype.OnDisable
+});
+exports.BaseOptimizationStrategy = void 0;
+class BaseOptimizationStrategy
+{
+
+    constructor()
+    {
+
+        this.qW = !1;
+        this._5u = !1;
+        this.u5u = !1;
+        this.GW = !1;
+        this.qW = this.OnEnable !== BaseOptimizationStrategy.prototype.OnEnable;
+        this._5u = this.OnMyPlayerInOutRangeLocal !== BaseOptimizationStrategy.prototype.OnMyPlayerInOutRangeLocal;
+        this.u5u = this.OnEntityInOutRangeLocal !== BaseOptimizationStrategy.prototype.OnEntityInOutRangeLocal;
+        this.GW = this.OnDisable !== BaseOptimizationStrategy.prototype.OnDisable
     }
-    get NeedEnable() {
+    get NeedEnable()
+    {
+
         return this.qW
     }
-    get NeedTriggerMyPlayerInOutRange() {
+    get NeedTriggerMyPlayerInOutRange()
+    {
+
         return this._5u
     }
-    get NeedTriggerEntityInOutRange() {
+    get NeedTriggerEntityInOutRange()
+    {
+
         return this.u5u
     }
-    get NeedDisable() {
+    get NeedDisable()
+    {
+
         return this.GW
     }
-    Enable() {
+    Enable()
+    {
+
         this.qW && this.OnEnable()
     }
-    MyPlayerEntityInOutRange(t) {
+    MyPlayerEntityInOutRange(t)
+    {
+
         this._5u && this.OnMyPlayerInOutRangeLocal(t)
     }
-    EntityInOutRange(t, e) {
+    EntityInOutRange(t, e)
+    {
+
         this.u5u && this.OnEntityInOutRangeLocal(t, e)
     }
-    Disable() {
+    Disable()
+    {
+
         this.GW && this.OnDisable()
     }
-    OnEnable() {}
-    OnMyPlayerInOutRangeLocal(t) {}
-    OnEntityInOutRangeLocal(t, e) {}
-    OnDisable() {}
+    OnEnable()
+    {}
+    OnMyPlayerInOutRangeLocal(t)
+    {}
+    OnEntityInOutRangeLocal(t, e)
+    {}
+    OnDisable()
+    {}
 }
 exports.BaseOptimizationStrategy = BaseOptimizationStrategy;
 //# sourceMappingURL=BaseOptimizationStrategy.js.map

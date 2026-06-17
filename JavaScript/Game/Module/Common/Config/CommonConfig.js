@@ -1,129 +1,210 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CommonConfig = void 0;
-const Info_1 = require("../../../../Core/Common/Info"),
-    ConfigCommon_1 = require("../../../../Core/Config/ConfigCommon"),
-    CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById"),
-    ElementInfoById_1 = require("../../../../Core/Define/ConfigQuery/ElementInfoById"),
-    LongPressConfigById_1 = require("../../../../Core/Define/ConfigQuery/LongPressConfigById"),
-    QualityInfoAll_1 = require("../../../../Core/Define/ConfigQuery/QualityInfoAll"),
-    QualityInfoById_1 = require("../../../../Core/Define/ConfigQuery/QualityInfoById"),
-    ConfigBase_1 = require("../../../../Core/Framework/ConfigBase");
-class CommonConfig extends ConfigBase_1.ConfigBase {
-    GetSelectablePropItemTickMaxTime() {
+});
+exports.CommonConfig = void 0;
+const Info_1 = require("../../../../Core/Common/Info");
+ConfigCommon_1 = require("../../../../Core/Config/ConfigCommon");
+CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById");
+ElementInfoById_1 = require("../../../../Core/Define/ConfigQuery/ElementInfoById");
+LongPressConfigById_1 = require("../../../../Core/Define/ConfigQuery/LongPressConfigById");
+QualityInfoAll_1 = require("../../../../Core/Define/ConfigQuery/QualityInfoAll");
+QualityInfoById_1 = require("../../../../Core/Define/ConfigQuery/QualityInfoById");
+ConfigBase_1 = require("../../../../Core/Framework/ConfigBase");
+class CommonConfig extends ConfigBase_1.ConfigBase
+{
+
+    GetSelectablePropItemTickMaxTime()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("additem_accumulate_initialtime")
     }
-    GetSelectablePropItemTickMinTime() {
+    GetSelectablePropItemTickMinTime()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("additem_accumulate_mintime")
     }
-    GetSelectablePropItemTickIntervalTime() {
+    GetSelectablePropItemTickIntervalTime()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("additem_accumulate_deltaspeed")
     }
-    GetAutoAttachVelocityTime() {
+    GetAutoAttachVelocityTime()
+    {
+
         return CommonParamById_1.configCommonParamById.GetFloatConfig("AutoAttachVelocityTime")
     }
-    GetAutoAttachInertiaTime() {
+    GetAutoAttachInertiaTime()
+    {
+
         return CommonParamById_1.configCommonParamById.GetFloatConfig("AutoAttachInertiaTime")
     }
-    GetNetGoodSprite() {
+    GetNetGoodSprite()
+    {
+
         return CommonParamById_1.configCommonParamById.GetStringConfig("NetGood")
     }
-    GetNetMiddleSprite() {
+    GetNetMiddleSprite()
+    {
+
         return CommonParamById_1.configCommonParamById.GetStringConfig("NetMiddle")
     }
-    GetNetBadSprite() {
+    GetNetBadSprite()
+    {
+
         return CommonParamById_1.configCommonParamById.GetStringConfig("NetBad")
     }
-    GetNetGoodSpriteMobile() {
+    GetNetGoodSpriteMobile()
+    {
+
         return CommonParamById_1.configCommonParamById.GetStringConfig("NetGoodMobile")
     }
-    GetNetMiddleSpriteMobile() {
+    GetNetMiddleSpriteMobile()
+    {
+
         return CommonParamById_1.configCommonParamById.GetStringConfig("NetMiddleMobile")
     }
-    GetNetBadSpriteMobile() {
+    GetNetBadSpriteMobile()
+    {
+
         return CommonParamById_1.configCommonParamById.GetStringConfig("NetBadMobile")
     }
-    GetItemQualityList() {
+    GetItemQualityList()
+    {
+
         var e = ConfigCommon_1.ConfigCommon.ToList(QualityInfoAll_1.configQualityInfoAll.GetConfigList());
         return e.sort((e, o) => e.Id - o.Id), e
     }
-    GetItemQualityById(e) {
+    GetItemQualityById(e)
+    {
+
         return QualityInfoById_1.configQualityInfoById.GetConfig(e)
     }
-    GetElementConfig(e) {
+    GetElementConfig(e)
+    {
+
         return ElementInfoById_1.configElementInfoById.GetConfig(e)
     }
-    GetLongPressConfig(e) {
+    GetLongPressConfig(e)
+    {
+
         return LongPressConfigById_1.configLongPressConfigById.GetConfig(e)
     }
-    GetDebugGmViewPath(e) {
+    GetDebugGmViewPath(e)
+    {
+
         return "GmView" === e ? Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetStringConfig("GmViewPath") : CommonParamById_1.configCommonParamById.GetStringConfig("GmPcViewPath") : "LoginDebugView" === e ? Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetStringConfig("GmLoginViewPath") : CommonParamById_1.configCommonParamById.GetStringConfig("GmPcLoginViewPath") : void 0
     }
-    GetNewMailGap() {
+    GetNewMailGap()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("NewMailGap")
     }
-    GetPingUnChangeValue() {
+    GetPingUnChangeValue()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("PingUnChangeValue")
     }
-    GetBetaBlockRecharge() {
+    GetBetaBlockRecharge()
+    {
+
         return CommonParamById_1.configCommonParamById.GetBoolConfig("BlockPay")
     }
-    GetPioneerFlag() {
+    GetPioneerFlag()
+    {
+
         return CommonParamById_1.configCommonParamById.GetBoolConfig("PioneerFlag")
     }
-    GetShareGap() {
+    GetShareGap()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("ShareGap")
     }
-    GetIosReviewShieldMenuArray() {
+    GetIosReviewShieldMenuArray()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("BlockOnIosCheckServer")
     }
-    GetKoShopRuleUrl() {
+    GetKoShopRuleUrl()
+    {
+
         return CommonParamById_1.configCommonParamById.GetStringConfig("KoShopRuleUrl")
     }
-    GetJaShopRuleUrl() {
+    GetJaShopRuleUrl()
+    {
+
         return CommonParamById_1.configCommonParamById.GetStringConfig("JaShopRuleUrl")
     }
-    GetReviewCd() {
+    GetReviewCd()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("ReviewCd")
     }
-    OpenReviewDelay() {
+    OpenReviewDelay()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("OpenReviewDelay")
     }
-    GetPlayPointTrackRange() {
+    GetPlayPointTrackRange()
+    {
+
         return CommonParamById_1.configCommonParamById.GetFloatConfig("PlayPointTrackExtraRadius") ?? 0
     }
-    GetDiceItemId() {
+    GetDiceItemId()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("DangoMonopolyDiceItemId") ?? 0
     }
-    GetDangoMonopolyRangeSpeed() {
+    GetDangoMonopolyRangeSpeed()
+    {
+
         return CommonParamById_1.configCommonParamById.GetFloatArrayConfig("DangoMonopolySpeed") ?? [1, 2]
     }
-    GetAutoOpenNoticePatchSize() {
+    GetAutoOpenNoticePatchSize()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("AutoOpenNotifyPatchSize") ?? 0
     }
-    GetGameIntroductionUrl() {
+    GetGameIntroductionUrl()
+    {
+
         return CommonParamById_1.configCommonParamById.GetStringConfig("GameIntroductionUrl") ?? ""
     }
-    GetGameIntroductionGlobalUrl() {
+    GetGameIntroductionGlobalUrl()
+    {
+
         return CommonParamById_1.configCommonParamById.GetStringConfig("GameIntroductionGlobalUrl") ?? ""
     }
-    GetGuideMainlandLinkUrl() {
+    GetGuideMainlandLinkUrl()
+    {
+
         return CommonParamById_1.configCommonParamById.GetStringConfig("GuideMainlandLink") ?? ""
     }
-    GetGuideOverseaLinkUrl() {
+    GetGuideOverseaLinkUrl()
+    {
+
         return CommonParamById_1.configCommonParamById.GetStringConfig("GuideOverseaLink") ?? ""
     }
-    GetPhantomArenaBattleSpeed() {
+    GetPhantomArenaBattleSpeed()
+    {
+
         return CommonParamById_1.configCommonParamById.GetFloatArrayConfig("PhantomArenaBattleSpeed") ?? [1, 1.5, 2]
     }
-    GetGiftMaxNineNineNine() {
+    GetGiftMaxNineNineNine()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("GiftMaxNineNineNine") ?? 0
     }
-    GetPioneerPkgIdList() {
+    GetPioneerPkgIdList()
+    {
+
         return CommonParamById_1.configCommonParamById.GetStringArrayConfig("PioneerPkgIdList") ?? []
     }
-    GetGachaJumpShopTabId() {
+    GetGachaJumpShopTabId()
+    {
+
         return CommonParamById_1.configCommonParamById.GetIntConfig("GachaJumpShopTabId") ?? 0
     }
 }

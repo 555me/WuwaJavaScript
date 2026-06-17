@@ -1,18 +1,27 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionBlackBoardHelper = void 0;
-const fb_var_1 = require("../../../../Game/World/EntityFb/fb-var"),
-    FbBlackBoardBoolean_1 = require("./FbBlackBoardBoolean"),
-    FbBlackBoardEntityId_1 = require("./FbBlackBoardEntityId"),
-    FbBlackBoardEntityPos_1 = require("./FbBlackBoardEntityPos"),
-    FbBlackBoardFloat_1 = require("./FbBlackBoardFloat"),
-    FbBlackBoardInt_1 = require("./FbBlackBoardInt"),
-    FbBlackBoardString_1 = require("./FbBlackBoardString"),
-    FbBlackBoardVector_1 = require("./FbBlackBoardVector");
-class UnionBlackBoardHelper {
-    static GetUnionBlackBoardObject(r) {
-        switch (r) {
+});
+exports.UnionBlackBoardHelper = void 0;
+const fb_var_1 = require("../../../../Game/World/EntityFb/fb-var");
+FbBlackBoardBoolean_1 = require("./FbBlackBoardBoolean");
+FbBlackBoardEntityId_1 = require("./FbBlackBoardEntityId");
+FbBlackBoardEntityPos_1 = require("./FbBlackBoardEntityPos");
+FbBlackBoardFloat_1 = require("./FbBlackBoardFloat");
+FbBlackBoardInt_1 = require("./FbBlackBoardInt");
+FbBlackBoardString_1 = require("./FbBlackBoardString");
+FbBlackBoardVector_1 = require("./FbBlackBoardVector");
+class UnionBlackBoardHelper
+{
+
+    static GetUnionBlackBoardObject(r)
+    {
+
+        switch (r)
+        {
+
             case fb_var_1.UnionBlackBoard.BlackBoardBoolean:
                 return new fb_var_1.BlackBoardBoolean;
             case fb_var_1.UnionBlackBoard.BlackBoardEntityId:
@@ -31,8 +40,12 @@ class UnionBlackBoardHelper {
                 return
         }
     }
-    static ReadUnionBlackBoard(r, a) {
-        if (void 0 !== a) switch (r) {
+    static ReadUnionBlackBoard(r, a)
+    {
+
+        if (void 0 !== a) switch (r)
+        {
+
             case fb_var_1.UnionBlackBoard.BlackBoardBoolean:
                 return FbBlackBoardBoolean_1.FbBlackBoardBoolean.Create(a);
             case fb_var_1.UnionBlackBoard.BlackBoardEntityId:

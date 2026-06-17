@@ -1,31 +1,52 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LauncherLogUploadHelper = void 0;
-const HotPatchKuroSdk_1 = require("../HotPatchKuroSdk/HotPatchKuroSdk"),
-    LauncherStorageLib_1 = require("../Util/LauncherStorageLib"),
-    LauncherLogUpload_1 = require("./LauncherLogUpload");
-class LauncherLogUploadHelper {
-    static CreateParams() {
+});
+exports.LauncherLogUploadHelper = void 0;
+const HotPatchKuroSdk_1 = require("../HotPatchKuroSdk/HotPatchKuroSdk");
+LauncherStorageLib_1 = require("../Util/LauncherStorageLib");
+LauncherLogUpload_1 = require("./LauncherLogUpload");
+class LauncherLogUploadHelper
+{
+
+    static CreateParams()
+    {
+
         return {
-            Net: {
+
+            Net:
+            {
+
                 IsServerConnected: () => !1
             },
-            PlayerInfoModel: {
+            PlayerInfoModel:
+            {
+
                 GetId: () => 0
             },
-            LocalStorage: {
+            LocalStorage:
+            {
+
                 GetRecentlyLoginUid: () => LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.RecentlyLoginUID)
             },
-            KuroSdkController: {
+            KuroSdkController:
+            {
+
                 CanUseSdk: () => HotPatchKuroSdk_1.HotPatchKuroSdk.CanUseSdk()
             },
-            LoginModel: {
-                GetSdkLoginConfigUid: () => {}
+            LoginModel:
+            {
+
+                GetSdkLoginConfigUid: () =>
+                {}
             }
         }
     }
-    static InitLogUpload() {
+    static InitLogUpload()
+    {
+
         LauncherLogUpload_1.LauncherLogUpload.SetParams(LauncherLogUploadHelper.CreateParams()), LauncherLogUpload_1.LauncherLogUpload.Init()
     }
 }

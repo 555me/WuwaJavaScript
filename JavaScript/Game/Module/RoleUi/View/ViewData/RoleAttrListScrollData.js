@@ -1,20 +1,33 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.RoleAttrListScrollData = void 0;
-const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    AttrListScrollData_1 = require("./AttrListScrollData");
-class RoleAttrListScrollData extends AttrListScrollData_1.AttrListScrollData {
-    rTo() {
+});
+exports.RoleAttrListScrollData = void 0;
+const ConfigManager_1 = require("../../../../Manager/ConfigManager");
+AttrListScrollData_1 = require("./AttrListScrollData");
+class RoleAttrListScrollData extends AttrListScrollData_1.AttrListScrollData
+{
+
+    rTo()
+    {
+
         return ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(this.Id)
     }
-    GetName() {
+    GetName()
+    {
+
         return this.rTo().Name
     }
-    GetIcon() {
+    GetIcon()
+    {
+
         return this.rTo().Icon
     }
-    GetDesc() {
+    GetDesc()
+    {
+
         return this.rTo().Dec
     }
 }

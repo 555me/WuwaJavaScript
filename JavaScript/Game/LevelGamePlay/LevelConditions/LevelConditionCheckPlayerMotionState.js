@@ -1,21 +1,30 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LevelConditionCheckPlayerMotionState = void 0;
-const Log_1 = require("../../../Core/Common/Log"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    CharacterUnifiedStateTypes_1 = require("../../NewWorld/Character/Common/Component/Abilities/CharacterUnifiedStateTypes"),
-    LevelGeneralBase_1 = require("../LevelGeneralBase");
-class LevelConditionCheckPlayerMotionState extends LevelGeneralBase_1.LevelConditionBase {
-    CheckNew(e, a) {
+});
+exports.LevelConditionCheckPlayerMotionState = void 0;
+const Log_1 = require("../../../Core/Common/Log");
+ModelManager_1 = require("../../Manager/ModelManager");
+CharacterUnifiedStateTypes_1 = require("../../NewWorld/Character/Common/Component/Abilities/CharacterUnifiedStateTypes");
+LevelGeneralBase_1 = require("../LevelGeneralBase");
+class LevelConditionCheckPlayerMotionState extends LevelGeneralBase_1.LevelConditionBase
+{
+
+    CheckNew(e, a)
+    {
+
         if (!e) return !1;
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 7, "[CheckPlayerMotionState]无法获取当前角色"), !1;
         var r = t.Entity.GetComponent(188);
         if (!r) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 7, "[CheckPlayerMotionState]无法获取当前角色UnifiedState组件"), !1;
-        let i = !1,
-            n = !1;
-        switch (e.MotionState) {
+        let i = !1;
+        n = !1;
+        switch (e.MotionState)
+        {
+
             case "Ground":
                 i = r.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && r.PositionSubState === CharacterUnifiedStateTypes_1.ECharPositionSubState.None;
                 break;
@@ -49,10 +58,14 @@ class LevelConditionCheckPlayerMotionState extends LevelGeneralBase_1.LevelCondi
             default:
                 n = !0
         }
-        if (n) {
+        if (n)
+        {
+
             var s = t.Entity.GetComponent(220);
             if (!s) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 7, "[CheckPlayerMotionState]无法获取当前角色CharacterGameplayTag组件"), !1;
-            switch (e.MotionState) {
+            switch (e.MotionState)
+            {
+
                 case "SwitchSkill":
                     i = s.HasTag(1674960297);
                     break;
@@ -63,7 +76,9 @@ class LevelConditionCheckPlayerMotionState extends LevelGeneralBase_1.LevelCondi
                     i = s.HasTag(1733479717)
             }
         }
-        switch (e.Compare) {
+        switch (e.Compare)
+        {
+
             case "Eq":
                 return i;
             case "Ne":

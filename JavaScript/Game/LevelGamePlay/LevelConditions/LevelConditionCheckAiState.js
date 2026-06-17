@@ -1,20 +1,29 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LevelConditionCheckAiState = void 0;
-const Log_1 = require("../../../Core/Common/Log"),
-    ICondition_1 = require("../../../UniverseEditor/Interface/ICondition"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    LevelGeneralBase_1 = require("../LevelGeneralBase");
-class LevelConditionCheckAiState extends LevelGeneralBase_1.LevelConditionBase {
-    CheckNew(e, o, n) {
+});
+exports.LevelConditionCheckAiState = void 0;
+const Log_1 = require("../../../Core/Common/Log");
+ICondition_1 = require("../../../UniverseEditor/Interface/ICondition");
+ModelManager_1 = require("../../Manager/ModelManager");
+LevelGeneralBase_1 = require("../LevelGeneralBase");
+class LevelConditionCheckAiState extends LevelGeneralBase_1.LevelConditionBase
+{
+
+    CheckNew(e, o, n)
+    {
+
         if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 29, "参数不合法"), !1;
         if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 29, "上下文不合法"), !1;
         n = ModelManager_1.ModelManager.CreatureModel.GetEntityById(n.EntityId);
         if (!n?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 29, "对象Entity不合法"), !1;
         var i = n.Entity.GetComponent(220);
         let r = !1;
-        switch (e.StateType) {
+        switch (e.StateType)
+        {
+
             case ICondition_1.EAiStateType.AnimalRandomAction:
                 r = i?.HasTag(502364103) || !1;
                 break;

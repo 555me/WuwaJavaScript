@@ -1,13 +1,20 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.unionListToUnionConveyorBeltFieldType = exports.unionToUnionConveyorBeltFieldType = exports.UnionConveyorBeltFieldType = void 0;
-const directional_field_js_1 = require("../fb-component/directional-field.js"),
-    point_field_js_1 = require("../fb-component/point-field.js");
+});
+exports.unionListToUnionConveyorBeltFieldType = exports.unionToUnionConveyorBeltFieldType = exports.UnionConveyorBeltFieldType = void 0;
+const directional_field_js_1 = require("../fb-component/directional-field.js");
+point_field_js_1 = require("../fb-component/point-field.js");
 var UnionConveyorBeltFieldType;
 
-function unionToUnionConveyorBeltFieldType(e, n) {
-    switch (UnionConveyorBeltFieldType[e]) {
+function unionToUnionConveyorBeltFieldType(e, n)
+{
+
+    switch (UnionConveyorBeltFieldType[e])
+    {
+
         case "NONE":
             return;
         case "DirectionalField":
@@ -19,8 +26,12 @@ function unionToUnionConveyorBeltFieldType(e, n) {
     }
 }
 
-function unionListToUnionConveyorBeltFieldType(e, n, i) {
-    switch (UnionConveyorBeltFieldType[e]) {
+function unionListToUnionConveyorBeltFieldType(e, n, i)
+{
+
+    switch (UnionConveyorBeltFieldType[e])
+    {
+
         case "NONE":
             return;
         case "DirectionalField":
@@ -30,7 +41,13 @@ function unionListToUnionConveyorBeltFieldType(e, n, i) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.DirectionalField = 1] = "DirectionalField", e[e.PointField = 2] = "PointField"
-}(UnionConveyorBeltFieldType = exports.UnionConveyorBeltFieldType || (exports.UnionConveyorBeltFieldType = {})), exports.unionToUnionConveyorBeltFieldType = unionToUnionConveyorBeltFieldType, exports.unionListToUnionConveyorBeltFieldType = unionListToUnionConveyorBeltFieldType;
+}! function (e)
+{
+
+    e[e.NONE = 0] = "NONE";
+    e[e.DirectionalField = 1] = "DirectionalField";
+    e[e.PointField = 2] = "PointField"
+}(UnionConveyorBeltFieldType = exports.UnionConveyorBeltFieldType || (exports.UnionConveyorBeltFieldType = {}));
+exports.unionToUnionConveyorBeltFieldType = unionToUnionConveyorBeltFieldType;
+exports.unionListToUnionConveyorBeltFieldType = unionListToUnionConveyorBeltFieldType;
 //# sourceMappingURL=union-conveyor-belt-field-type.js.map

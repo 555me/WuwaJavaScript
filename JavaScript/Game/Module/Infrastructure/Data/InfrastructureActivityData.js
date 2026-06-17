@@ -1,74 +1,111 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.InfrastructureActivityData = void 0;
-const Log_1 = require("../../../../Core/Common/Log"),
-    CommonDefine_1 = require("../../../../Core/Define/CommonDefine"),
-    Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    TimeUtil_1 = require("../../../Common/TimeUtil"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    ActivityData_1 = require("../../Activity/ActivityData"),
-    InfrastructureLimitTaskData_1 = require("./InfrastructureLimitTaskData");
-class InfrastructureActivityData extends ActivityData_1.ActivityBaseData {
-    constructor() {
-        super(...arguments), this.K4m = new Map
+});
+exports.InfrastructureActivityData = void 0;
+const Log_1 = require("../../../../Core/Common/Log");
+CommonDefine_1 = require("../../../../Core/Define/CommonDefine");
+Protocol_1 = require("../../../../Core/Define/Net/Protocol");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+TimeUtil_1 = require("../../../Common/TimeUtil");
+ModelManager_1 = require("../../../Manager/ModelManager");
+ActivityData_1 = require("../../Activity/ActivityData");
+InfrastructureLimitTaskData_1 = require("./InfrastructureLimitTaskData");
+class InfrastructureActivityData extends ActivityData_1.ActivityBaseData
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.K4m = new Map
     }
-    OnInit(t) {
+    OnInit(t)
+    {
+
         t = t.G3m;
         void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityData初始化 无效activityInfo") : this.cig(t.L$s)
     }
-    PhraseEx(t) {
+    PhraseEx(t)
+    {
+
         t = t.G3m;
         void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityDataPhrase 无效activityInfo") : this.cig(t.L$s)
     }
-    GetExDataRedPointShowState() {
+    GetExDataRedPointShowState()
+    {
+
         return this.CheckRedDot()
     }
-    CheckRedDot() {
+    CheckRedDot()
+    {
+
         return !!this.IsUnLock() && (this.GetLimitedTaskReadDot() || this.GetShopHasNewRedDot() || ModelManager_1.ModelManager.InfrastructureModel.GetArchiveRedDot())
     }
-    GetLimitedTaskReadDot() {
+    GetLimitedTaskReadDot()
+    {
+
         for (const t of this.K4m.values())
             if (t.Status === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0;
         return !1
     }
-    GetShopHasNewRedDot() {
-        var t = ModelManager_1.ModelManager.InfrastructureModel,
-            e = t.GetInfrRecordObservatoryLevel();
+    GetShopHasNewRedDot()
+    {
+
+        var t = ModelManager_1.ModelManager.InfrastructureModel;
+        e = t.GetInfrRecordObservatoryLevel();
         return t.FireLevel > e
     }
-    GetQuestRedDot() {
+    GetQuestRedDot()
+    {
+
         var t = ModelManager_1.ModelManager.InfrastructureModel.GetCurrentQuestId();
         return 0 !== t && (ModelManager_1.ModelManager.QuestNewModel.CheckQuestRedDotDataState(t) ?? !1)
     }
-    GetActivityCountDownData() {
+    GetActivityCountDownData()
+    {
+
         let t = 0 < this.EndOpenTime ? this.EndOpenTime - TimeUtil_1.TimeUtil.GetServerTime() : 0;
-        var e = (t = t <= 1 ? 1 : t) >= CommonDefine_1.SECOND_PER_DAY ? 3 : t >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1,
-            r = t >= CommonDefine_1.SECOND_PER_DAY ? 2 : t >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0;
+        var e = (t = t <= 1 ? 1 : t) >= CommonDefine_1.SECOND_PER_DAY ? 3 : t >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1;
+        r = t >= CommonDefine_1.SECOND_PER_DAY ? 2 : t >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0;
         return TimeUtil_1.TimeUtil.GetCountDownDataFormat2(t, e, r)
     }
-    cig(t) {
+    cig(t)
+    {
+
         this.K4m.clear();
-        for (const r of t?.E$s ?? []) {
+        for (const r of t?.E$s ?? [])
+        {
+
             var e = new InfrastructureLimitTaskData_1.InfrastructureLimitTaskData(r.s5n);
-            e.UpdateData(r), this.K4m.set(r.s5n, e)
+            e.UpdateData(r);
+            this.K4m.set(r.s5n, e)
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InfrastructureActivityTaskDataUpdate)
     }
-    UpdateActivityTaskData(t) {
+    UpdateActivityTaskData(t)
+    {
+
         var e = this.K4m.get(t.s5n);
         void 0 !== e && (e.UpdateData(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InfrastructureActivityTaskDataUpdate))
     }
-    GetActivityTaskDataList() {
+    GetActivityTaskDataList()
+    {
+
         var e = Array.from(this.K4m.values());
         e.sort((t, e) => t.Status !== e.Status ? this.Y4m(t.Status) - this.Y4m(e.Status) : t.ConfigId - e.ConfigId);
         for (let t = 0; t < e.length; t++) e[t].Index = t + 1;
         return e
     }
-    Y4m(t) {
-        switch (t) {
+    Y4m(t)
+    {
+
+        switch (t)
+        {
+
             case Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish:
                 return 1;
             case Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning:
@@ -79,13 +116,19 @@ class InfrastructureActivityData extends ActivityData_1.ActivityBaseData {
                 return 0
         }
     }
-    GetActivityTaskDataById(t) {
+    GetActivityTaskDataById(t)
+    {
+
         return this.K4m.get(t)
     }
-    GetActivityTaskDataListByStatus(e) {
+    GetActivityTaskDataListByStatus(e)
+    {
+
         return Array.from(this.K4m.values()).filter(t => t.Status === e)
     }
-    GetExDataFinishShowState() {
+    GetExDataFinishShowState()
+    {
+
         for (const e of this.K4m.values())
             if (e.Status !== Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken) return !1;
         var t = ModelManager_1.ModelManager.InfrastructureModel;

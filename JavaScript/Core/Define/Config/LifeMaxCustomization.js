@@ -1,56 +1,93 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LifeMaxCustomization = void 0;
-class LifeMaxCustomization {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.LifeMaxCustomization = void 0;
+class LifeMaxCustomization
+{
+
+    constructor()
+    {
+
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
+
         return this.id()
     }
-    get SingleTubeLife() {
+    get SingleTubeLife()
+    {
+
         return this.singletubelife()
     }
-    get LifeCount() {
+    get LifeCount()
+    {
+
         return this.lifecount()
     }
-    get RageMaxCustom() {
+    get RageMaxCustom()
+    {
+
         return this.ragemaxcustom()
     }
-    get InitLifeCount() {
+    get InitLifeCount()
+    {
+
         return this.initlifecount()
     }
-    get LifeCustomType() {
+    get LifeCustomType()
+    {
+
         return this.lifecustomtype()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsLifeMaxCustomization(t, i) {
+    static getRootAsLifeMaxCustomization(t, i)
+    {
+
         return (i || new LifeMaxCustomization).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
+
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    singletubelife() {
+    singletubelife()
+    {
+
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    lifecount() {
+    lifecount()
+    {
+
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    ragemaxcustom() {
+    ragemaxcustom()
+    {
+
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    initlifecount() {
+    initlifecount()
+    {
+
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    lifecustomtype() {
+    lifecustomtype()
+    {
+
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

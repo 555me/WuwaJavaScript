@@ -1,40 +1,70 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.CiacconaGalEndingData = void 0;
-class CiacconaGalEndingData {
-    constructor(t) {
-        this.Lo = t, this.jqc = !1, this.iVc = !1
+});
+exports.CiacconaGalEndingData = void 0;
+class CiacconaGalEndingData
+{
+
+    constructor(t)
+    {
+
+        this.Lo = t;
+        this.jqc = !1;
+        this.iVc = !1
     }
-    get Id() {
+    get Id()
+    {
+
         return this.Lo.Id
     }
-    get Title() {
+    get Title()
+    {
+
         return this.Lo.Title
     }
-    get Desc() {
+    get Desc()
+    {
+
         return this.Lo.Desc
     }
-    get ImagePath() {
+    get ImagePath()
+    {
+
         return this.Lo.BackgroundImage
     }
-    get DetailImagePath() {
+    get DetailImagePath()
+    {
+
         return this.Lo.DetailBackgroundImage
     }
-    get Type() {
+    get Type()
+    {
+
         return this.Lo.Type
     }
-    get RewardId() {
+    get RewardId()
+    {
+
         return this.Lo.Reward
     }
-    get IsFinished() {
+    get IsFinished()
+    {
+
         return this.jqc
     }
-    get IsRewarded() {
+    get IsRewarded()
+    {
+
         return this.iVc
     }
-    UpdateByServerData(t) {
-        this.jqc = !0, this.iVc = t.d4c
+    UpdateByServerData(t)
+    {
+
+        this.jqc = !0;
+        this.iVc = t.d4c
     }
 }
 exports.CiacconaGalEndingData = CiacconaGalEndingData;

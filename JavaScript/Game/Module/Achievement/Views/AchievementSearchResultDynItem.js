@@ -1,32 +1,50 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.AchievementSearchResultDynItem = void 0;
-const UE = require("ue"),
-    Vector2D_1 = require("../../../../Core/Utils/Math/Vector2D"),
-    UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
-class AchievementSearchResultDynItem extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.MGe = void 0, this.EGe = void 0
+});
+exports.AchievementSearchResultDynItem = void 0;
+const UE = require("ue");
+Vector2D_1 = require("../../../../Core/Utils/Math/Vector2D");
+UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
+class AchievementSearchResultDynItem extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.MGe = void 0;
+        this.EGe = void 0
     }
-    async Init(e) {
+    async Init(e)
+    {
+
         await super.CreateByActorAsync(e.GetOwner())
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UIItem]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
-    OnStart() {
+    OnStart()
+    {
+
         this.MGe = Vector2D_1.Vector2D.Create();
         let e = this.GetItem(0);
-        this.MGe.Set(e.GetWidth(), e.GetHeight()), this.EGe = Vector2D_1.Vector2D.Create(), e = this.GetItem(1), this.EGe.Set(e.GetWidth(), e.GetHeight())
+        this.MGe.Set(e.GetWidth(); e.GetHeight());
+        this.EGe = Vector2D_1.Vector2D.Create();
+        e = this.GetItem(1);
+        this.EGe.Set(e.GetWidth(); e.GetHeight())
     }
-    GetItemSize(e) {
+    GetItemSize(e)
+    {
+
         return e.AchievementSearchGroupData ? this.MGe.ToUeVector2D(!0) : e.AchievementData ? this.EGe.ToUeVector2D(!0) : (new Vector2D_1.Vector2D).ToUeVector2D()
     }
-    ClearItem() {}
+    ClearItem()
+    {}
 }
 exports.AchievementSearchResultDynItem = AchievementSearchResultDynItem;
 //# sourceMappingURL=AchievementSearchResultDynItem.js.map

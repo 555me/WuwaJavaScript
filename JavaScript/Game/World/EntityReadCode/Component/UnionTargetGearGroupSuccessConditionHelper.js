@@ -1,15 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.UnionTargetGearGroupSuccessConditionHelper = void 0;
-const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
-    FbSuccessConditionCountDownState_1 = require("./FbSuccessConditionCountDownState"),
-    FbSuccessConditionSameArbitraryState_1 = require("./FbSuccessConditionSameArbitraryState"),
-    FbSuccessConditionSameSpecificState_1 = require("./FbSuccessConditionSameSpecificState"),
-    FbSuccessConditionSpecificTargetState_1 = require("./FbSuccessConditionSpecificTargetState");
-class UnionTargetGearGroupSuccessConditionHelper {
-    static GetUnionTargetGearGroupSuccessConditionObject(e) {
-        switch (e) {
+});
+exports.UnionTargetGearGroupSuccessConditionHelper = void 0;
+const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component");
+FbSuccessConditionCountDownState_1 = require("./FbSuccessConditionCountDownState");
+FbSuccessConditionSameArbitraryState_1 = require("./FbSuccessConditionSameArbitraryState");
+FbSuccessConditionSameSpecificState_1 = require("./FbSuccessConditionSameSpecificState");
+FbSuccessConditionSpecificTargetState_1 = require("./FbSuccessConditionSpecificTargetState");
+class UnionTargetGearGroupSuccessConditionHelper
+{
+
+    static GetUnionTargetGearGroupSuccessConditionObject(e)
+    {
+
+        switch (e)
+        {
+
             case fb_component_1.UnionTargetGearGroupSuccessCondition.SuccessConditionCountDownState:
                 return new fb_component_1.SuccessConditionCountDownState;
             case fb_component_1.UnionTargetGearGroupSuccessCondition.SuccessConditionSameArbitraryState:
@@ -22,8 +31,12 @@ class UnionTargetGearGroupSuccessConditionHelper {
                 return
         }
     }
-    static ReadUnionTargetGearGroupSuccessCondition(e, t) {
-        if (void 0 !== t) switch (e) {
+    static ReadUnionTargetGearGroupSuccessCondition(e, t)
+    {
+
+        if (void 0 !== t) switch (e)
+        {
+
             case fb_component_1.UnionTargetGearGroupSuccessCondition.SuccessConditionCountDownState:
                 return FbSuccessConditionCountDownState_1.FbSuccessConditionCountDownState.Create(t);
             case fb_component_1.UnionTargetGearGroupSuccessCondition.SuccessConditionSameArbitraryState:

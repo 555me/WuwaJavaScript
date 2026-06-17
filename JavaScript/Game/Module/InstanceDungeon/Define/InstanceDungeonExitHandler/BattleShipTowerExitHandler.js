@@ -1,20 +1,33 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.BattleShipTowerExitHandler = void 0;
-const ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../../../Manager/ModelManager"),
-    ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine"),
-    InstanceDungeonExitHandlerBase_1 = require("./InstanceDungeonExitHandlerBase");
-class BattleShipTowerExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeonExitHandlerBase {
-    Checker() {
+});
+exports.BattleShipTowerExitHandler = void 0;
+const ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine");
+InstanceDungeonExitHandlerBase_1 = require("./InstanceDungeonExitHandlerBase");
+class BattleShipTowerExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeonExitHandlerBase
+{
+
+    Checker()
+    {
+
         return ModelManager_1.ModelManager.ShipTowerModel.CheckInBattleShipTower()
     }
-    HandleExit(e) {
+    HandleExit(e)
+    {
+
         var r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(252);
-        r.IsEscViewTriggerCallBack = !1, r.FunctionMap.set(1, () => {
+        r.IsEscViewTriggerCallBack = !1, r.FunctionMap.set(1, () =>
+        {
+
             ModelManager_1.ModelManager.ShipTowerModel?.OpenViewMainFromFight(), e.CancelBack?.()
-        }), r.FunctionMap.set(2, () => {
+        }), r.FunctionMap.set(2, () =>
+        {
+
             ModelManager_1.ModelManager.ShipTowerModel?.AgainChallenge(), e.ConfirmBack?.()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)
     }

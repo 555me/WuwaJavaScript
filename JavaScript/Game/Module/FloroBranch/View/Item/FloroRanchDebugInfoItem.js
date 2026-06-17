@@ -1,26 +1,43 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.FloroRanchDebugInfoItem = void 0;
-const UE = require("ue"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
-class FloroRanchDebugInfoItem extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0
+});
+exports.FloroRanchDebugInfoItem = void 0;
+const UE = require("ue");
+UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+class FloroRanchDebugInfoItem extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.ScrollViewDelegate = void 0;
+        this.GridIndex = 0;
+        this.DisplayIndex = 0
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIText]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UIText]]
     }
-    Refresh(e, s, t) {
+    Refresh(e, s, t)
+    {
+
         this.GetText(0).SetText(e)
     }
-    async RefreshAsync(e, s, t) {}
-    Clear() {}
-    OnSelected(e) {}
-    OnDeselected(e) {}
-    GetKey(e, s) {}
+    async RefreshAsync(e, s, t)
+    {}
+    Clear()
+    {}
+    OnSelected(e)
+    {}
+    OnDeselected(e)
+    {}
+    GetKey(e, s)
+    {}
 }
 exports.FloroRanchDebugInfoItem = FloroRanchDebugInfoItem;
 //# sourceMappingURL=FloroRanchDebugInfoItem.js.map

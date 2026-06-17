@@ -1,47 +1,85 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MechanismEventBase = void 0;
+});
+exports.MechanismEventBase = void 0;
 const ControllerHolder_1 = require("../../../Manager/ControllerHolder");
-class MechanismEventBase {
-    constructor(t, s, e, i) {
-        this.EventInfo = t, this.Context = s, this.EventListenerComponent = e, this.IsServerAction = i
+class MechanismEventBase
+{
+
+    constructor(t, s, e, i)
+    {
+
+        this.EventInfo = t;
+        this.Context = s;
+        this.EventListenerComponent = e;
+        this.IsServerAction = i
     }
-    get Type() {
+    get Type()
+    {
+
         return this.EventInfo.Info.Action.Name
     }
-    get SeqGuid() {
+    get SeqGuid()
+    {
+
         return this.EventInfo.SeqGuid
     }
-    get EventName() {
+    get EventName()
+    {
+
         return this.EventInfo.Info.EventName
     }
-    get PlayerId() {
+    get PlayerId()
+    {
+
         return this.EventListenerComponent.GetPlayerId()
     }
-    get CreatureDataId() {
+    get CreatureDataId()
+    {
+
         return this.EventListenerComponent.GetCreatureDataId()
     }
-    Dispose() {
+    Dispose()
+    {
+
         this.OnDispose()
     }
-    Trigger() {
-        this.OnTrigger(this.EventInfo.Info.Action.Params), this.IsServerAction && ControllerHolder_1.ControllerHolder.MechanismTimelineController.RequestSceneItemSequenceFrameStart(this.PlayerId, this.CreatureDataId, this.SeqGuid, this.EventName)
+    Trigger()
+    {
+
+        this.OnTrigger(this.EventInfo.Info.Action.Params);
+        this.IsServerAction && ControllerHolder_1.ControllerHolder.MechanismTimelineController.RequestSceneItemSequenceFrameStart(this.PlayerId; this.CreatureDataId; this.SeqGuid; this.EventName)
     }
-    Start() {
-        this.OnStart(this.EventInfo.Info.Action.Params), this.IsServerAction && ControllerHolder_1.ControllerHolder.MechanismTimelineController.RequestSceneItemSequenceFrameStart(this.PlayerId, this.CreatureDataId, this.SeqGuid, this.EventName)
+    Start()
+    {
+
+        this.OnStart(this.EventInfo.Info.Action.Params);
+        this.IsServerAction && ControllerHolder_1.ControllerHolder.MechanismTimelineController.RequestSceneItemSequenceFrameStart(this.PlayerId; this.CreatureDataId; this.SeqGuid; this.EventName)
     }
-    Tick() {
+    Tick()
+    {
+
         this.OnTick()
     }
-    End() {
-        this.OnEnd(this.EventInfo.Info.Action.Params), this.IsServerAction && ControllerHolder_1.ControllerHolder.MechanismTimelineController.RequestSceneItemSequenceFrameEnd(this.PlayerId, this.CreatureDataId, this.SeqGuid, this.EventName)
+    End()
+    {
+
+        this.OnEnd(this.EventInfo.Info.Action.Params);
+        this.IsServerAction && ControllerHolder_1.ControllerHolder.MechanismTimelineController.RequestSceneItemSequenceFrameEnd(this.PlayerId; this.CreatureDataId; this.SeqGuid; this.EventName)
     }
-    OnTrigger(t) {}
-    OnStart(t) {}
-    OnTick() {}
-    OnEnd(t) {}
-    OnDispose() {}
+    OnTrigger(t)
+    {}
+    OnStart(t)
+    {}
+    OnTick()
+    {}
+    OnEnd(t)
+    {}
+    OnDispose()
+    {}
 }
 exports.MechanismEventBase = MechanismEventBase;
 //# sourceMappingURL=MechanismEventBase.js.map

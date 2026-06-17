@@ -1,153 +1,272 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.TetrisGemData = exports.TetrisScoreData = exports.TetrisBoardData = exports.TetrisCellData = void 0;
-const Log_1 = require("../../../../../Core/Common/Log"),
-    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    TerisDefine_1 = require("./TerisDefine");
-class TetrisCellData {
-    constructor() {
-        this.Type = 0, this.SealState = 0, this.GemType = 0, this.ColorId = 0
+});
+exports.TetrisGemData = exports.TetrisScoreData = exports.TetrisBoardData = exports.TetrisCellData = void 0;
+const Log_1 = require("../../../../../Core/Common/Log");
+ConfigManager_1 = require("../../../../Manager/ConfigManager");
+TerisDefine_1 = require("./TerisDefine");
+class TetrisCellData
+{
+
+    constructor()
+    {
+
+        this.Type = 0;
+        this.SealState = 0;
+        this.GemType = 0;
+        this.ColorId = 0
     }
-    Reset() {
-        this.Type = 0, this.SealState = 0, this.GemType = 0, this.ColorId = 0
+    Reset()
+    {
+
+        this.Type = 0;
+        this.SealState = 0;
+        this.GemType = 0;
+        this.ColorId = 0
     }
-    get IsOccupied() {
+    get IsOccupied()
+    {
+
         return 0 !== this.Type
     }
-    get CanBeCleared() {
+    get CanBeCleared()
+    {
+
         return 2 !== this.Type
     }
-    Clone() {
+    Clone()
+    {
+
         var t = new TetrisCellData;
-        return t.Type = this.Type, t.SealState = this.SealState, t.GemType = this.GemType, t.ColorId = this.ColorId, t
+        return t.Type = this.Type;
+        t.SealState = this.SealState;
+        t.GemType = this.GemType;
+        t.ColorId = this.ColorId, t
     }
 }
 exports.TetrisCellData = TetrisCellData;
-class TetrisBoardData {
-    constructor() {
+class TetrisBoardData
+{
+
+    constructor()
+    {
+
         this.CellsInternal = [];
-        for (let e = 0; e < TerisDefine_1.BOARDROWS; e++) {
+        for (let e = 0; e < TerisDefine_1.BOARDROWS; e++)
+        {
+
             this.CellsInternal[e] = [];
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) this.CellsInternal[e][t] = new TetrisCellData
         }
     }
-    Reset() {
+    Reset()
+    {
+
         for (let e = 0; e < TerisDefine_1.BOARDROWS; e++)
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) this.CellsInternal[e][t].Reset()
     }
-    get Cells() {
+    get Cells()
+    {
+
         return this.CellsInternal
     }
-    GetBoardOccupancy() {
+    GetBoardOccupancy()
+    {
+
         var s = [];
-        for (let e = 0; e < TerisDefine_1.BOARDROWS; e++) {
+        for (let e = 0; e < TerisDefine_1.BOARDROWS; e++)
+        {
+
             s[e] = [];
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) s[e][t] = this.CellsInternal[e][t].IsOccupied
         }
         return s
     }
-    CloneCells() {
+    CloneCells()
+    {
+
         var s = [];
-        for (let e = 0; e < TerisDefine_1.BOARDROWS; e++) {
+        for (let e = 0; e < TerisDefine_1.BOARDROWS; e++)
+        {
+
             s[e] = [];
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) s[e][t] = this.CellsInternal[e][t].Clone()
         }
         return s
     }
-    RestoreFromSnapshot(s) {
+    RestoreFromSnapshot(s)
+    {
+
         for (let e = 0; e < TerisDefine_1.BOARDROWS; e++)
-            for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) {
-                var r = s[e][t],
-                    i = this.CellsInternal[e][t];
-                i.Type = r.Type, i.SealState = r.SealState, i.GemType = r.GemType, i.ColorId = r.ColorId
+            for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++)
+            {
+
+                var r = s[e][t];
+                i = this.CellsInternal[e][t];
+                i.Type = r.Type;
+                i.SealState = r.SealState;
+                i.GemType = r.GemType;
+                i.ColorId = r.ColorId
             }
     }
 }
 exports.TetrisBoardData = TetrisBoardData;
-class TetrisScoreData {
-    constructor() {
-        this.HFe = 0, this.keC = -999, this.qeC = 0, this.CkC = 0
+class TetrisScoreData
+{
+
+    constructor()
+    {
+
+        this.HFe = 0;
+        this.keC = -999;
+        this.qeC = 0;
+        this.CkC = 0
     }
-    Reset() {
-        this.HFe = 0, this.keC = -999, this.qeC = 0, this.CkC = 0
+    Reset()
+    {
+
+        this.HFe = 0;
+        this.keC = -999;
+        this.qeC = 0;
+        this.CkC = 0
     }
-    Calculate(t, e, s) {
+    Calculate(t, e, s)
+    {
+
         if (t <= 0) return 2 <= s - this.keC && (this.qeC = 0), 0;
         var r = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("BasicScore").BasicScore;
         if (t > r.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "消除行数没有对应的分数", ["行数", t]), 0;
         let i = r[t - 1];
-        e && (i += ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("AllClear").AllClear), s - this.keC < 2 ? this.qeC++ : this.qeC = 1, this.qeC = Math.min(ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation").ComboAddation.length, this.qeC), this.qeC > this.CkC && (this.CkC = this.qeC);
-        r = 100 + ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation").ComboAddation[this.qeC - 1], i = Math.floor(i * r / 100), this.keC = s, t = this.HFe;
-        return this.HFe = Math.min(this.HFe + i, TetrisScoreData.xte), this.HFe - t
+        e && (i += ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("AllClear").AllClear), s - this.keC < 2 ? this.qeC++ : this.qeC = 1;
+        this.qeC = Math.min(ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation").ComboAddation.length; this.qeC);
+        this.qeC > this.CkC && (this.CkC = this.qeC);
+        r = 100 + ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation").ComboAddation[this.qeC - 1];
+        i = Math.floor(i * r / 100);
+        this.keC = s;
+        t = this.HFe;
+        return this.HFe = Math.min(this.HFe + i, TetrisScoreData.xte);
+        this.HFe - t
     }
-    GetScore() {
+    GetScore()
+    {
+
         return this.HFe
     }
-    AddScore(t) {
+    AddScore(t)
+    {
+
         this.HFe = Math.min(this.HFe + t, TetrisScoreData.xte)
     }
-    GetComboCount() {
+    GetComboCount()
+    {
+
         return this.qeC
     }
-    SetComboCount(t, e) {
-        this.qeC = t, this.keC = e, this.qeC > this.CkC && (this.CkC = this.qeC)
+    SetComboCount(t, e)
+    {
+
+        this.qeC = t;
+        this.keC = e;
+        this.qeC > this.CkC && (this.CkC = this.qeC)
     }
-    GetMaxComboCount() {
+    GetMaxComboCount()
+    {
+
         return this.CkC
     }
-    CreateSnapshot() {
+    CreateSnapshot()
+    {
+
         return {
+
             CurrentScore: this.HFe,
             LastClearTurn: this.keC,
             ComboCount: this.qeC,
             MaxComboCount: this.CkC
         }
     }
-    RestoreFromSnapshot(t) {
-        this.HFe = Math.min(t.CurrentScore, TetrisScoreData.xte), this.keC = t.LastClearTurn, this.qeC = t.ComboCount, this.CkC = t.MaxComboCount
+    RestoreFromSnapshot(t)
+    {
+
+        this.HFe = Math.min(t.CurrentScore, TetrisScoreData.xte);
+        this.keC = t.LastClearTurn;
+        this.qeC = t.ComboCount;
+        this.CkC = t.MaxComboCount
     }
 }(exports.TetrisScoreData = TetrisScoreData).xte = 999999;
-class TetrisGemData {
-    constructor() {
-        this.OeC = new Map, this.GeC = [], this.FeC = new Map
+class TetrisGemData
+{
+
+    constructor()
+    {
+
+        this.OeC = new Map;
+        this.GeC = [];
+        this.FeC = new Map
     }
-    Reset() {
-        this.OeC.clear(), this.FeC.clear(), this.GeC = []
+    Reset()
+    {
+
+        this.OeC.clear();
+        this.FeC.clear();
+        this.GeC = []
     }
-    get CurrentGemBag() {
+    get CurrentGemBag()
+    {
+
         return this.GeC
     }
-    set CurrentGemBag(t) {
+    set CurrentGemBag(t)
+    {
+
         this.GeC = t
     }
-    GetCurrentGem() {
+    GetCurrentGem()
+    {
+
         return this.OeC
     }
-    GetSpawnCount(t) {
+    GetSpawnCount(t)
+    {
+
         return this.FeC.get(t) ?? 0
     }
-    SetSpawnCount(t, e) {
+    SetSpawnCount(t, e)
+    {
+
         this.FeC.set(t, e)
     }
-    AddGem(t, e) {
+    AddGem(t, e)
+    {
+
         var s = this.OeC.get(t) ?? 0;
         this.OeC.set(t, s + 1)
     }
-    GetGem(t) {
+    GetGem(t)
+    {
+
         return this.OeC.get(t) ?? 0
     }
-    CreateSnapshot() {
+    CreateSnapshot()
+    {
+
         return {
+
             CollectedGems: new Map(this.OeC),
             CurrentGemBag: [...this.GeC],
             SpawnCounts: new Map(this.FeC)
         }
     }
-    RestoreFromSnapshot(t) {
+    RestoreFromSnapshot(t)
+    {
+
         this.OeC.clear();
         for (var [e, s] of t.CollectedGems) this.OeC.set(e, s);
-        this.GeC = [...t.CurrentGemBag], this.FeC.clear();
+        this.GeC = [...t.CurrentGemBag];
+        this.FeC.clear();
         for (var [r, i] of t.SpawnCounts) this.FeC.set(r, i)
     }
 }

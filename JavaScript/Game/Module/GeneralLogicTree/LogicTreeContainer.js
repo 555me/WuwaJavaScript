@@ -1,127 +1,207 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.LogicTreeContainer = void 0;
-const EventDefine_1 = require("../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../Common/Event/EventSystem");
-class LogicTreeContainer {
-    constructor() {
-        this.BehaviorTree = void 0, this.vYt = !1
+});
+exports.LogicTreeContainer = void 0;
+const EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
+class LogicTreeContainer
+{
+
+    constructor()
+    {
+
+        this.BehaviorTree = void 0;
+        this.vYt = !1
     }
-    get Tree() {
+    get Tree()
+    {
+
         if (this.BehaviorTree) return this.BehaviorTree
     }
-    get TreeId() {
+    get TreeId()
+    {
+
         return this.Tree?.TreeIncId
     }
-    get TreeConfigId() {
+    get TreeConfigId()
+    {
+
         return this.Tree?.TreeConfigId
     }
-    Destroy() {
+    Destroy()
+    {
+
         this.d$1()
     }
-    get IsBelongPlayer() {
+    get IsBelongPlayer()
+    {
+
         return this.vYt
     }
-    SetUpBehaviorTree(e) {
+    SetUpBehaviorTree(e)
+    {
+
         (this.BehaviorTree = e) && (this.vYt = !0)
     }
-    d$1() {
-        this.BehaviorTree && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TearDownGeneralLogicTree, this.TreeId, this.TreeConfigId), this.BehaviorTree = void 0)
+    d$1()
+    {
+
+        this.BehaviorTree && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TearDownGeneralLogicTree; this.TreeId; this.TreeConfigId); this.BehaviorTree = void 0)
     }
-    GetNode(e) {
+    GetNode(e)
+    {
+
         return this.Tree?.GetNode(e)
     }
-    GetCurrentActiveChildQuestNode() {
+    GetCurrentActiveChildQuestNode()
+    {
+
         return this.Tree?.GetCurrentActiveChildQuestNode()
     }
-    GetCurrentActiveChildQuestNodes() {
+    GetCurrentActiveChildQuestNodes()
+    {
+
         return this.Tree?.GetCurrentActiveChildQuestNodes()
     }
-    GetActiveChildQuestNodesId() {
+    GetActiveChildQuestNodesId()
+    {
+
         return this.Tree?.GetActiveChildQuestNodesId()
     }
-    GetCurrentCorrelativeEntities() {
+    GetCurrentCorrelativeEntities()
+    {
+
         return this.Tree?.GetCurrentCorrelativeEntities()
     }
-    GetCurrentTrackCustomBoard() {
+    GetCurrentTrackCustomBoard()
+    {
+
         return this.Tree?.GetCurrentNodeCustomTrackBoard()
     }
-    SetTrack(e, t = 0) {
+    SetTrack(e; t = 0)
+    {
+
         this.Tree?.SetTrack(e, t)
     }
-    GetNodeTrackPosition(e) {
+    GetNodeTrackPosition(e)
+    {
+
         return this.Tree?.GetNodeTrackPosition(e)
     }
-    GetTrackDistance(e) {
+    GetTrackDistance(e)
+    {
+
         return this.Tree?.GetTrackDistance(e)
     }
-    GetDefaultMark(e) {
+    GetDefaultMark(e)
+    {
+
         return this.Tree?.GetDefaultMark(e)
     }
-    GetGuideLineHideDistance(e) {
+    GetGuideLineHideDistance(e)
+    {
+
         return this.Tree?.GetGuideLineHideDistance(e)
     }
-    IsInTrackRange() {
+    IsInTrackRange()
+    {
+
         return this.Tree.IsInTrackRange()
     }
-    IsRangeTrack(e) {
+    IsRangeTrack(e)
+    {
+
         return this.Tree.IsRangeTrack(e)
     }
-    CreateMapMarks() {
+    CreateMapMarks()
+    {
+
         this.Tree.CreateMapMarks()
     }
-    GetUiPriority() {
+    GetUiPriority()
+    {
+
         return 0
     }
-    CanShowInUiPanel() {
+    CanShowInUiPanel()
+    {
+
         return this.Tree?.CheckCanShow() ?? !1
     }
-    CanShowTrackExpression() {
+    CanShowTrackExpression()
+    {
+
         return this.Tree?.CanShowTrackExpression() ?? !1
     }
-    StartTextExpress(e = 0) {
+    StartTextExpress(e = 0)
+    {
+
         this.Tree?.StartTextExpress(e)
     }
-    EndTextExpress(e = 0) {
+    EndTextExpress(e = 0)
+    {
+
         this.Tree?.EndTextExpress(e)
     }
-    IsSuspend() {
+    IsSuspend()
+    {
+
         return this.Tree?.IsSuspend() ?? !1
     }
-    GetSuspendType() {
+    GetSuspendType()
+    {
+
         return this.Tree?.GetSuspendType() ?? 0
     }
-    GetSuspendText() {
+    GetSuspendText()
+    {
+
         return this.Tree?.GetSuspendText()
     }
-    GetOccupations() {
+    GetOccupations()
+    {
+
         return this.Tree?.GetOccupations()
     }
-    HasRefOccupiedEntity() {
+    HasRefOccupiedEntity()
+    {
+
         return this.Tree?.HasRefOccupiedEntity() ?? !1
     }
-    GetRefOccupiedEntityText() {
+    GetRefOccupiedEntityText()
+    {
+
         return this.Tree?.GetRefOccupiedEntityText()
     }
-    HasBehaviorTree() {
+    HasBehaviorTree()
+    {
+
         return void 0 !== this.BehaviorTree
     }
-    CanShowGuideLine() {
+    CanShowGuideLine()
+    {
+
         var e = this.GetCurrentActiveChildQuestNodes();
         if (e)
             for (const t of e)
                 if (t?.ContainTag(4)) return !0;
         return !1
     }
-    IsAlwaysShowGuideLine() {
+    IsAlwaysShowGuideLine()
+    {
+
         var e = this.GetCurrentActiveChildQuestNodes();
         if (e)
             for (const t of e)
                 if (t?.ContainTag(5)) return !0;
         return !1
     }
-    GetShowGuideLineNode() {
+    GetShowGuideLineNode()
+    {
+
         var e = this.GetCurrentActiveChildQuestNodes();
         if (e)
             for (const t of e)

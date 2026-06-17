@@ -1,189 +1,355 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.MonsterCursorHandle = void 0;
-const Stats_1 = require("../../../../Core/Common/Stats"),
-    CommonDefine_1 = require("../../../../Core/Define/CommonDefine"),
-    CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById"),
-    ObjectSystem_1 = require("../../../../Core/Object/ObjectSystem"),
-    TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
-    MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
-    CameraController_1 = require("../../../Camera/CameraController"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    CampUtils_1 = require("../../../NewWorld/Character/Common/Blueprint/Utils/CampUtils"),
-    MonsterCursorUnit_1 = require("../HudUnit/MonsterCursorUnit"),
-    HudUnitHandleBase_1 = require("./HudUnitHandleBase");
-class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
-    constructor() {
-        super(...arguments), this.Pri = [], this.xri = new Map, this.wri = new Set, this.Bri = new Map, this.bri = 0, this.qri = 0, this.Gri = void 0, this.CurrentEntity = void 0, this.dri = void 0, this.f7e = void 0, this.Ztp = void 0, this.p7e = !1, this.eip = !1, this.Nri = new Set, this.Ori = 0, this.kri = 0, this.Fri = 0, this.Vri = 0, this.Hri = 0, this.PVs = 0, this.gri = void 0, this.GUe = (t, s, i) => {
-            this.jri(s.Entity) && (this.Wri(s.Entity), this.Kri(), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, s, EventDefine_1.EEventName.RemoveEntity, this.zpe))
-        }, this.zpe = (t, s) => {
+});
+exports.MonsterCursorHandle = void 0;
+const Stats_1 = require("../../../../Core/Common/Stats");
+CommonDefine_1 = require("../../../../Core/Define/CommonDefine");
+CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById");
+ObjectSystem_1 = require("../../../../Core/Object/ObjectSystem");
+TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
+MathUtils_1 = require("../../../../Core/Utils/MathUtils");
+CameraController_1 = require("../../../Camera/CameraController");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+ModelManager_1 = require("../../../Manager/ModelManager");
+CampUtils_1 = require("../../../NewWorld/Character/Common/Blueprint/Utils/CampUtils");
+MonsterCursorUnit_1 = require("../HudUnit/MonsterCursorUnit");
+HudUnitHandleBase_1 = require("./HudUnitHandleBase");
+class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.Pri = [];
+        this.xri = new Map;
+        this.wri = new Set;
+        this.Bri = new Map;
+        this.bri = 0;
+        this.qri = 0;
+        this.Gri = void 0;
+        this.CurrentEntity = void 0;
+        this.dri = void 0;
+        this.f7e = void 0;
+        this.Ztp = void 0;
+        this.p7e = !1;
+        this.eip = !1;
+        this.Nri = new Set;
+        this.Ori = 0;
+        this.kri = 0;
+        this.Fri = 0;
+        this.Vri = 0;
+        this.Hri = 0;
+        this.PVs = 0;
+        this.gri = void 0;
+        this.GUe = (t, s, i) =>
+        {
+
+            this.jri(s.Entity) && (this.Wri(s.Entity); this.Kri(), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, s, EventDefine_1.EEventName.RemoveEntity; this.zpe))
+        };
+        this.zpe = (t, s) =>
+        {
+
             var i;
-            this.jri(s.Entity) && (EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, s, EventDefine_1.EEventName.RemoveEntity, this.zpe), (i = this.HudEntitySet.GetByEntity(s.Entity)) && (this.Qri(i), this.Xri(s.Entity)), this.HudEntitySet.Num() <= 0) && this.$ri()
-        }, this.fHe = (t, s) => {
-            this.CurrentEntity = t, this.dri = this.CurrentEntity.Entity.GetComponent(1);
-            var i = this.p7e && !this.eip,
-                t = (this.tip(t), this.iip(t), this.p7e && !this.eip);
+            this.jri(s.Entity) && (EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, s, EventDefine_1.EEventName.RemoveEntity; this.zpe), (i = this.HudEntitySet.GetByEntity(s.Entity)) && (this.Qri(i); this.Xri(s.Entity)); this.HudEntitySet.Num() <= 0) && this.$ri()
+        };
+        this.fHe = (t, s) =>
+        {
+
+            this.CurrentEntity = t;
+            this.dri = this.CurrentEntity.Entity.GetComponent(1);
+            var i = this.p7e && !this.eip;
+            t = (this.tip(t); this.iip(t); this.p7e && !this.eip);
             i !== t && this.rip()
-        }, this.Yri = (t, s) => {
+        };
+        this.Yri = (t, s) =>
+        {
+
             s ? this.wri.add(t) : this.wri.delete(t)
-        }, this.v7e = (t, s) => {
-            this.p7e = s, this.rip()
-        }, this.oip = (t, s) => {
-            this.eip = s, this.rip()
-        }, this.zri = () => {
-            this.CurrentEntity?.Valid && (MonsterCursorHandle.Zri.Start(), this.Nri.clear(), this.HudEntitySet.Num() <= this.bri ? this.eni() : this.tni() || this.ini() || this.oni(), MonsterCursorHandle.Zri.Stop())
-        }, this.wal = []
+        };
+        this.v7e = (t, s) =>
+        {
+
+            this.p7e = s;
+            this.rip()
+        };
+        this.oip = (t, s) =>
+        {
+
+            this.eip = s;
+            this.rip()
+        };
+        this.zri = () =>
+        {
+
+            this.CurrentEntity?.Valid && (MonsterCursorHandle.Zri.Start(); this.Nri.clear(); this.HudEntitySet.Num() <= this.bri ? this.eni() : this.tni() || this.ini() || this.oni(), MonsterCursorHandle.Zri.Stop())
+        };
+        this.wal = []
     }
-    OnInitialize() {
+    OnInitialize()
+    {
+
         var t;
-        this.InitCursorAxis(), this.bri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxCount"), this.qri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorRefreshInterval"), this.Hri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxDistance"), this.PVs = Math.pow(this.Hri, 2), this.Ori = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxScale"), this.kri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMinScale"), this.Fri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxScaleDistance"), this.Vri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMinScaleDistance"), this.gri = CameraController_1.CameraController.FightCamera.GetComponent(5), this.CurrentEntity = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.CurrentEntity?.Valid && (this.dri = this.CurrentEntity.Entity.GetComponent(1), t = this.CurrentEntity.Entity.GetComponent(220), this.p7e = t.HasTag(1996802261), this.eip = t.HasTag(-92344892), this.NewHudEntitySet(), this.rni(), this.nni(), this.tip(this.CurrentEntity), this.iip(this.CurrentEntity), this.Kri() || this.$ri())
+        this.InitCursorAxis();
+        this.bri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxCount");
+        this.qri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorRefreshInterval");
+        this.Hri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxDistance");
+        this.PVs = Math.pow(this.Hri, 2);
+        this.Ori = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxScale");
+        this.kri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMinScale");
+        this.Fri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxScaleDistance");
+        this.Vri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMinScaleDistance");
+        this.gri = CameraController_1.CameraController.FightCamera.GetComponent(5);
+        this.CurrentEntity = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
+        this.CurrentEntity?.Valid && (this.dri = this.CurrentEntity.Entity.GetComponent(1); t = this.CurrentEntity.Entity.GetComponent(220); this.p7e = t.HasTag(1996802261); this.eip = t.HasTag(-92344892); this.NewHudEntitySet(); this.rni(); this.nni(); this.tip(this.CurrentEntity); this.iip(this.CurrentEntity); this.Kri() || this.$ri())
     }
-    OnDestroyed() {
-        this.CurrentEntity = void 0, this.dri = void 0, this.wri.clear(), this.Bri.clear(), this.qng(), this.$ri(), this.sni()
+    OnDestroyed()
+    {
+
+        this.CurrentEntity = void 0;
+        this.dri = void 0;
+        this.wri.clear();
+        this.Bri.clear();
+        this.qng();
+        this.$ri();
+        this.sni()
     }
-    OnShowHud() {
+    OnShowHud()
+    {
+
         super.OnShowHud();
         for (const t of this.Pri) t.SetActive(!1)
     }
-    OnHideHud() {
+    OnHideHud()
+    {
+
         super.OnHideHud()
     }
-    OnTick(t) {
-        if (this.IsHudVisible && (this.p7e && !this.eip && ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Valid)) {
-            var s, i, e = this.j$e();
-            for (const r of this.xri.values()) r.IsValid() && (i = r.GetHudEntityData()).IsValid() && (s = i.GetLocation(), s = this.GetInEllipsePosition(e, s)[0], i = i.GetDistanceSquaredTo(e), i = MathUtils_1.MathUtils.RangeClamp(i, this.Vri, this.Fri, this.Ori, this.kri), r.Refresh(i / CommonDefine_1.PERCENTAGE_FACTOR, s), r.GetActive() || r.SetActive(!0))
+    OnTick(t)
+    {
+
+        if (this.IsHudVisible && (this.p7e && !this.eip && ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Valid))
+        {
+
+            var s, i;
+            e = this.j$e();
+            for (const r of this.xri.values()) r.IsValid() && (i = r.GetHudEntityData()).IsValid() && (s = i.GetLocation(); s = this.GetInEllipsePosition(e, s)[0]; i = i.GetDistanceSquaredTo(e); i = MathUtils_1.MathUtils.RangeClamp(i; this.Vri; this.Fri; this.Ori; this.kri), r.Refresh(i / CommonDefine_1.PERCENTAGE_FACTOR, s); r.GetActive() || r.SetActive(!0))
         }
     }
-    OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.fHe)
+    OnAddEvents()
+    {
+
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.GUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.fHe)
     }
-    OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.fHe)
+    OnRemoveEvents()
+    {
+
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.GUe), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.fHe)
     }
-    rni() {
+    rni()
+    {
+
         var t = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
         if (t)
             for (const s of t) s.IsInit && this.jri(s.Entity) && this.Wri(s.Entity)
     }
-    nni() {
+    nni()
+    {
+
         for (let t = 0; t < this.bri; t++) this.ani()
     }
-    sni() {
-        this.DestroyAllHudUnit(), this.Pri.length = 0, this.xri.clear()
+    sni()
+    {
+
+        this.DestroyAllHudUnit();
+        this.Pri.length = 0;
+        this.xri.clear()
     }
-    ani() {
-        this.NewHudUnit(MonsterCursorUnit_1.MonsterCursorUnit, "UiItem_MonCursor_Prefab").then(t => {
-            t.SetActive(!1), this.Pri.push(t)
-        }, () => {})
+    ani()
+    {
+
+        this.NewHudUnit(MonsterCursorUnit_1.MonsterCursorUnit, "UiItem_MonCursor_Prefab").then(t =>
+        {
+
+            t.SetActive(!1);
+            this.Pri.push(t)
+        }, () =>
+        {})
     }
-    Wri(t) {
-        var t = this.HudEntitySet.Add(t),
-            s = (t.SetComponent(0), t.SetComponent(1), t.SetComponent(220), t.ListenForTagCountChanged(-1371021686, this.Yri), t.GetMonsterMatchType());
+    Wri(t)
+    {
+
+        var t = this.HudEntitySet.Add(t);
+        s = (t.SetComponent(0); t.SetComponent(1); t.SetComponent(220), t.ListenForTagCountChanged(-1371021686; this.Yri); t.GetMonsterMatchType());
         let i = this.Bri.get(s);
-        i || (i = new Set, this.Bri.set(s, i)), i.add(t)
+        i || (i = new Set; this.Bri.set(s, i)), i.add(t)
     }
-    Xri(t) {
-        var s, i = this.HudEntitySet.GetByEntity(t);
-        i && (s = i.GetMonsterMatchTypeNumber(), this.HudEntitySet.Remove(t), this.wri.delete(i), t = this.Bri.get(s)) && t.delete(i)
+    Xri(t)
+    {
+
+        var s;
+        i = this.HudEntitySet.GetByEntity(t);
+        i && (s = i.GetMonsterMatchTypeNumber(); this.HudEntitySet.Remove(t); this.wri.delete(i); t = this.Bri.get(s)) && t.delete(i)
     }
-    tip(t) {
+    tip(t)
+    {
+
         t = t.Entity.GetComponent(220);
-        this.p7e = t.HasTag(1996802261), this.eip = t.HasTag(-92344892)
+        this.p7e = t.HasTag(1996802261);
+        this.eip = t.HasTag(-92344892)
     }
-    iip(t) {
+    iip(t)
+    {
+
         this.qng();
         t = t.Entity.GetComponent(220);
-        this.f7e = t.ListenForTagAddOrRemove(1996802261, this.v7e, MonsterCursorHandle.SYe), this.Ztp = t.ListenForTagAddOrRemove(-92344892, this.oip, MonsterCursorHandle.SYe)
+        this.f7e = t.ListenForTagAddOrRemove(1996802261; this.v7e, MonsterCursorHandle.SYe);
+        this.Ztp = t.ListenForTagAddOrRemove(-92344892; this.oip, MonsterCursorHandle.SYe)
     }
-    qng() {
-        this.f7e?.EndTask(), this.f7e = void 0, this.Ztp?.EndTask(), this.Ztp = void 0
+    qng()
+    {
+
+        this.f7e?.EndTask();
+        this.f7e = void 0;
+        this.Ztp?.EndTask();
+        this.Ztp = void 0
     }
-    rip() {
-        this.p7e && !this.eip ? this.Kri() : (this.Jri(), this.$ri())
+    rip()
+    {
+
+        this.p7e && !this.eip ? this.Kri() : (this.Jri(); this.$ri())
     }
-    Kri() {
+    Kri()
+    {
+
         return !(this.HudEntitySet.Num() <= 0 || !this.p7e || this.eip || (this.hni(), 0))
     }
-    hni() {
-        TimerSystem_1.TimerSystem.Has(this.Gri) || (this.Gri = TimerSystem_1.TimerSystem.Forever(this.zri, this.qri))
+    hni()
+    {
+
+        TimerSystem_1.TimerSystem.Has(this.Gri) || (this.Gri = TimerSystem_1.TimerSystem.Forever(this.zri; this.qri))
     }
-    $ri() {
-        TimerSystem_1.TimerSystem.Has(this.Gri) && (TimerSystem_1.TimerSystem.Remove(this.Gri), this.Gri = void 0)
+    $ri()
+    {
+
+        TimerSystem_1.TimerSystem.Has(this.Gri) && (TimerSystem_1.TimerSystem.Remove(this.Gri); this.Gri = void 0)
     }
-    eni() {
+    eni()
+    {
+
         for (const t of this.HudEntitySet.GetAll())
-            if (this.lni(t), this.Nri.size >= this.bri) break;
+            if (this.lni(t); this.Nri.size >= this.bri) break;
         this._ni(this.Nri)
     }
-    tni() {
+    tni()
+    {
+
         for (const t of this.wri)
-            if (this.lni(t), this.Nri.size >= this.bri) return this._ni(this.Nri), !0;
+            if (this.lni(t); this.Nri.size >= this.bri) return this._ni(this.Nri), !0;
         return !1
     }
-    ini() {
-        for (let t = 2; 1 <= t; t--) {
+    ini()
+    {
+
+        for (let t = 2; 1 <= t; t--)
+        {
+
             var s = this.Bri.get(t);
             if (s && !(s.size <= 0))
                 for (const i of s)
-                    if (this.lni(i), this.Nri.size >= this.bri) return this._ni(this.Nri), !0
+                    if (this.lni(i); this.Nri.size >= this.bri) return this._ni(this.Nri), !0
         }
         return !1
     }
-    oni() {
-        ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(this.PVs, 192, this.wal);
-        for (const s of this.wal) {
+    oni()
+    {
+
+        ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(this.PVs, 192; this.wal);
+        for (const s of this.wal)
+        {
+
             var t = this.HudEntitySet.GetByEntityId(s.Id);
             if (t && (this.lni(t, !1) && this.Nri.size >= this.bri)) break
         }
         this._ni(this.Nri)
     }
-    lni(t, s = !0) {
+    lni(t; s = !0)
+    {
+
         return !!t.IsValid() && !(s && t.GetEntity().DistanceWithCamera > this.PVs || !this.cni(t) || this.mni(t.GetLocationProxy()) || (this.Nri.add(t.GetId()), 0))
     }
-    cni(t) {
+    cni(t)
+    {
+
         return MonsterCursorHandle.dni.Start(), !t.ContainsTagById(1996802261) || t.ContainsTagById(1963731483) ? (MonsterCursorHandle.dni.Stop(), !1) : (MonsterCursorHandle.dni.Stop(), !0)
     }
-    mni(t) {
+    mni(t)
+    {
+
         MonsterCursorHandle.Cni.Start();
-        t = this.gri.CheckPositionInScreen(t, this.gri.CameraAdjustController.CheckInScreenMinX, this.gri.CameraAdjustController.CheckInScreenMaxX, this.gri.CameraAdjustController.CheckInScreenMinY, this.gri.CameraAdjustController.CheckInScreenMaxY);
+        t = this.gri.CheckPositionInScreen(t; this.gri.CameraAdjustController.CheckInScreenMinX; this.gri.CameraAdjustController.CheckInScreenMaxX; this.gri.CameraAdjustController.CheckInScreenMinY; this.gri.CameraAdjustController.CheckInScreenMaxY);
         return MonsterCursorHandle.Cni.Stop(), t
     }
-    _ni(t) {
-        var s, i, e = [];
-        for (const h of this.xri.values()) {
+    _ni(t)
+    {
+
+        var s, i;
+        e = [];
+        for (const h of this.xri.values())
+        {
+
             var r = h.GetEntityId();
-            t.has(r) || (h.Deactivate(), h.SetActive(!1), e.push(r), this.Pri.push(h))
+            t.has(r) || (h.Deactivate(); h.SetActive(!1), e.push(r); this.Pri.push(h))
         }
         for (const o of e) this.xri.delete(o);
-        for (const n of t) this.gni(n) || (s = this.fni()) && (i = this.HudEntitySet.GetByEntityId(n), this.pni(i, s))
+        for (const n of t) this.gni(n) || (s = this.fni()) && (i = this.HudEntitySet.GetByEntityId(n); this.pni(i, s))
     }
-    pni(t, s) {
+    pni(t, s)
+    {
+
         var i;
-        s && (i = t.GetId(), s.GetEntityId() !== i) && (s.Activate(t), this.xri.set(i, s))
+        s && (i = t.GetId(); s.GetEntityId() !== i) && (s.Activate(t); this.xri.set(i, s))
     }
-    Qri(t) {
+    Qri(t)
+    {
+
         var s;
-        t?.IsValid() && (t = t.GetId(), s = this.gni(t)) && s.IsValid() && (s.Deactivate(), s.SetActive(!1), this.xri.delete(t), this.Pri.push(s))
+        t?.IsValid() && (t = t.GetId(); s = this.gni(t)) && s.IsValid() && (s.Deactivate(); s.SetActive(!1); this.xri.delete(t); this.Pri.push(s))
     }
-    Jri() {
-        for (const t of this.xri.values()) t.IsValid() && (t.Deactivate(), t.SetActive(!1), this.Pri.push(t));
+    Jri()
+    {
+
+        for (const t of this.xri.values()) t.IsValid() && (t.Deactivate(); t.SetActive(!1); this.Pri.push(t));
         this.xri.clear()
     }
-    gni(t) {
+    gni(t)
+    {
+
         return this.xri.get(t)
     }
-    fni() {
+    fni()
+    {
+
         return this.Pri.pop()
     }
-    j$e() {
+    j$e()
+    {
+
         return this.dri.ActorLocationProxy
     }
-    jri(t) {
+    jri(t)
+    {
+
         var s;
-        return !!ObjectSystem_1.ObjectSystem.IsValid(t) && !!(t = t.GetComponent(0)) && "Monster" === t.GetBaseInfo()?.Category?.MainType && (s = t.GetEntityCamp(), 2 === CampUtils_1.CampUtils.GetCampRelationship(s, 0)) && void 0 !== (s = t.GetMonsterMatchType()) && 3 !== s
+        return !!ObjectSystem_1.ObjectSystem.IsValid(t) && !!(t = t.GetComponent(0)) && "Monster" === t.GetBaseInfo()?.Category?.MainType && (s = t.GetEntityCamp(); 2 === CampUtils_1.CampUtils.GetCampRelationship(s, 0)) && void 0 !== (s = t.GetMonsterMatchType()) && 3 !== s
     }
-}(exports.MonsterCursorHandle = MonsterCursorHandle).Zri = Stats_1.Stat.Create("[MonsterCursor]RefreshMonsterCursor"), MonsterCursorHandle.Cni = Stats_1.Stat.Create("[MonsterCursor]IsInScreen"), MonsterCursorHandle.dni = Stats_1.Stat.Create("[MonsterCursor]CheckMonsterCursorTagStatObject"), MonsterCursorHandle.GetTargetInfo2StatObject = Stats_1.Stat.Create("[MonsterCursor]GetTargetInfo2StatObject"), MonsterCursorHandle.SYe = Stats_1.Stat.Create("[MonsterCursor]ListenTag");
+}(exports.MonsterCursorHandle = MonsterCursorHandle).Zri = Stats_1.Stat.Create("[MonsterCursor]RefreshMonsterCursor");
+MonsterCursorHandle.Cni = Stats_1.Stat.Create("[MonsterCursor]IsInScreen");
+MonsterCursorHandle.dni = Stats_1.Stat.Create("[MonsterCursor]CheckMonsterCursorTagStatObject");
+MonsterCursorHandle.GetTargetInfo2StatObject = Stats_1.Stat.Create("[MonsterCursor]GetTargetInfo2StatObject");
+MonsterCursorHandle.SYe = Stats_1.Stat.Create("[MonsterCursor]ListenTag");
 //# sourceMappingURL=MonsterCursorHandle.js.map

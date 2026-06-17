@@ -1,47 +1,72 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.ActivityRewardList = void 0;
-const UE = require("ue"),
-    UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase"),
-    CommonItemSmallItemGrid_1 = require("../../../../Common/ItemGrid/CommonItemSmallItemGrid"),
-    GenericLayout_1 = require("../../../../Util/Layout/GenericLayout");
-class ActivityRewardList extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.s4e = void 0, this.a4e = void 0, this.InitCommonGridItem = () => {
+});
+exports.ActivityRewardList = void 0;
+const UE = require("ue");
+UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
+CommonItemSmallItemGrid_1 = require("../../../../Common/ItemGrid/CommonItemSmallItemGrid");
+GenericLayout_1 = require("../../../../Util/Layout/GenericLayout");
+class ActivityRewardList extends UiPanelBase_1.UiPanelBase
+{
+
+    constructor()
+    {
+
+        super(...arguments);
+        this.s4e = void 0;
+        this.a4e = void 0;
+        this.InitCommonGridItem = () =>
+        {
+
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UITexture],
-            [1, UE.UIText],
-            [2, UE.UIHorizontalLayout],
-            [3, UE.UIItem]
-        ]
+    OnRegisterComponent()
+    {
+
+        this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIHorizontalLayout], [3, UE.UIItem]]
     }
-    InitGridLayout(t) {
-        this.a4e = t, void 0 === this.s4e && (this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.a4e))
+    InitGridLayout(t)
+    {
+
+        this.a4e = t, void 0 === this.s4e && (this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.a4e))
     }
-    SetCommonTitle() {
+    SetCommonTitle()
+    {
+
         this.GetText(1).ShowTextNew("CollectActivity_reward")
     }
-    SetTitleByTextId(t) {
+    SetTitleByTextId(t)
+    {
+
         this.GetText(1).ShowTextNew(t)
     }
-    SetTitleByText(t) {
+    SetTitleByText(t)
+    {
+
         this.GetText(1).SetText(t)
     }
-    GetBgTexture() {
+    GetBgTexture()
+    {
+
         return this.GetTexture(0)
     }
-    RefreshItemLayout(t, e) {
+    RefreshItemLayout(t, e)
+    {
+
         this.s4e.RefreshByData(t, e)
     }
-    GetLayoutItemList() {
+    GetLayoutItemList()
+    {
+
         return this.s4e.GetLayoutItemList()
     }
-    SetItemLayoutVisible(t) {
+    SetItemLayoutVisible(t)
+    {
+
         this.s4e.SetActive(t)
     }
 }

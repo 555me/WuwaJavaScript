@@ -1,65 +1,107 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
+
     value: !0
-}), exports.KurotatoBattleData = void 0;
-const IQuest_1 = require("../../../../UniverseEditor/Interface/IQuest"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    BehaviorTreeUpdateDelegateProxy_1 = require("../../GeneralLogicTree/BaseBehaviorTree/BehaviorTreeUpdateDelegateProxy");
-class KurotatoBattleData {
-    constructor() {
+});
+exports.KurotatoBattleData = void 0;
+const IQuest_1 = require("../../../../UniverseEditor/Interface/IQuest");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+BehaviorTreeUpdateDelegateProxy_1 = require("../../GeneralLogicTree/BaseBehaviorTree/BehaviorTreeUpdateDelegateProxy");
+class KurotatoBattleData
+{
+
+    constructor()
+    {
+
         this.BehaviorDelegate = new BehaviorTreeUpdateDelegateProxy_1.BehaviorTreeUpdateDelegateProxy
     }
-    static Create() {
+    static Create()
+    {
+
         return new KurotatoBattleData
     }
-    Clear() {
+    Clear()
+    {
+
         this.BehaviorDelegate?.Clear()
     }
-    SetBehaviorTreeVar(e) {
-        var t, r, a = new Map;
+    SetBehaviorTreeVar(e)
+    {
+
+        var t, r;
+        a = new Map;
         for ([t, r] of Object.entries(e)) a.set(t, r);
         this.BehaviorDelegate.SetBehaviorTreeVarRelation(a)
     }
-    GetBehaviorTreeVar(e) {
+    GetBehaviorTreeVar(e)
+    {
+
         return this.BehaviorDelegate.GetBehaviorTreeVar(e)
     }
-    GetBehaviorTreeVarToNumber(e) {
+    GetBehaviorTreeVarToNumber(e)
+    {
+
         return this.BehaviorDelegate.GetBehaviorTreeVarToNumber(e)
     }
-    GetCurrencyCount() {
+    GetCurrencyCount()
+    {
+
         return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.Gold)
     }
-    GetRoleLevel() {
+    GetRoleLevel()
+    {
+
         return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.RoleLevel)
     }
-    GetRoleExp() {
+    GetRoleExp()
+    {
+
         return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.TotalRoleExp)
     }
-    GetBatchConfigId() {
+    GetBatchConfigId()
+    {
+
         return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.BatchConfigId)
     }
-    GetBatch() {
+    GetBatch()
+    {
+
         return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.Batch)
     }
-    GetBatchType() {
+    GetBatchType()
+    {
+
         return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.BatchType)
     }
-    GetMaxBatch() {
+    GetMaxBatch()
+    {
+
         return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.MaxBatch)
     }
-    GetChestCount() {
+    GetChestCount()
+    {
+
         return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.TreasureBoxCount)
     }
-    GetComboKillCount() {
+    GetComboKillCount()
+    {
+
         return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.ConsecutiveKillCount)
     }
-    GetGoldGainEfficiency() {
+    GetGoldGainEfficiency()
+    {
+
         return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.GoldGainEfficiency)
     }
-    GetSpareGold() {
+    GetSpareGold()
+    {
+
         return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.SpareGold)
     }
-    GetPlayerPropertyValue(e) {
+    GetPlayerPropertyValue(e)
+    {
+
         return (ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.KscPlayerEntity?.GetSkillComp()?.AttrSet_?.Attrs_)?.Get(e) ?? 0
     }
 }
